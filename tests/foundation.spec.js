@@ -95,6 +95,15 @@ test.describe("theme", () => {
     expect(await background(page)).toBe(LIGHT);
   });
 
+  test("applies the choice before the app hears of it", async ({ page }) => {
+    await page.goto(PAGE);
+    await page.locator("header").evaluate((header) =>
+      header.addEventListener("change", () => (window.heard = document.documentElement.dataset.theme)),
+    );
+    await choose(page, "Sombre");
+    expect(await page.evaluate(() => window.heard)).toBe("dark");
+  });
+
   test("shows the theme in use after a return with the Back button", async ({ page }) => {
     await page.goto(PAGE);
     await page.goto("/_site/docs/composants/segmented.html");

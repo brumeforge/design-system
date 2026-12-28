@@ -38,12 +38,17 @@
   const initial = stored();
   if (["light", "dark"].includes(initial)) apply(initial);
 
-  document.addEventListener("change", ({ target }) => {
-    if (!target.closest(SWITCH)) return;
-    apply(target.value);
-    store(target.value);
-    show();
-  });
+  // Capture: an app that listens to the switch must find the new theme already applied.
+  document.addEventListener(
+    "change",
+    ({ target }) => {
+      if (!target.closest(SWITCH)) return;
+      apply(target.value);
+      store(target.value);
+      show();
+    },
+    true,
+  );
   document.addEventListener("DOMContentLoaded", show);
   document.addEventListener("htmx:after:swap", show);
   // After a return with the Back button, Chrome ticks the option of the last visit again.
