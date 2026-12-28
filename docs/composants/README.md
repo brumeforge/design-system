@@ -23,10 +23,8 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 
 | Composant | Classe | État |
 |---|---|---|
-| Mise en page | `page` | À concevoir |
-| Menu à gauche | `nav` | Maquette validée |
-| Menu en haut, pour peu d'entrées | `nav` | À concevoir |
-| Menu sur téléphone | `nav` | À concevoir |
+| [Mise en page](page.md), lien d'évitement | `page-top`, `page-side`, `skip-link` | Livré |
+| [Menu](nav.md) en haut, à gauche, sur téléphone | `nav` | Livré, à corriger |
 | [Lien de retour](back.md) | `back` | Livré |
 | [Choix segmenté](segmented.md) | `segmented` | Livré, à corriger |
 
@@ -67,6 +65,9 @@ Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 **Badge d'état**
 - Sur une ligne choisie, le fond du badge d'information se confond avec celui de la ligne. Le mot reste lisible.
+
+**Menu sur téléphone**
+- Dans WebKit, le moteur de Safari, un menu ouvert au doigt ou à la souris est sauté par la touche Tab. Ouvert au clavier, tout va bien.
 
 **Choix segmenté**
 - En couleurs forcées (contraste élevé de Windows), l'option choisie ne se distingue presque pas des autres.

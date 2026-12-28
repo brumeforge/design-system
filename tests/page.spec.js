@@ -1,0 +1,209 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const PHONE = { width: 320, height: 640 };
+const WIDE = { width: 1100, height: 700 };
+
+const nav = (page) => page.getByRole("navigation", { name: "Principal" });
+const button = (page) => page.getByRole("button", { name: "Menu" });
+const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+for (const layout of ["page-top", "page-side"]) {
+  test.describe(layout, () => {
+    test.beforeEach(({ page }) => page.goto(`/_site/docs/composants/${layout}.html`));
+
+    test.describe("on a phone, without JavaScript", () => {
+      test.use({ viewport: PHONE, javaScriptEnabled: false });
+
+      test("the keyboard opens the menu, enters it, and Escape gives the focus back", async ({ page }) => {
+        await expect(nav(page)).toBeHidden();
+
+        await button(page).press("Enter");
+        await expect(nav(page)).toBeVisible();
+        await page.keyboard.press("Tab");
+        await expect(nav(page).getByRole("link").first()).toBeFocused();
+
+        await page.keyboard.press("Escape");
+        await expect(nav(page)).toBeHidden();
+        await expect(button(page)).toBeFocused();
+      });
+
+      test("a press beside the menu closes it", async ({ page }) => {
+        await button(page).click();
+        await page.mouse.click(PHONE.width / 2, PHONE.height - 10);
+        await expect(nav(page)).toBeHidden();
+      });
+    });
+
+    test("the page stays still behind the opened menu, whose last entry stays within reach", async ({ page }) => {
+      await page.setViewportSize({ width: 640, height: 240 });
+      await page.evaluate(() => {
+        for (let i = 0; i < 80; i++) document.querySelector("main").append(document.createElement("p"), "Ligne");
+      });
+      await button(page).click();
+      await page.mouse.move(320, 150);
+      await page.mouse.wheel(0, 2000);
+
+      const account = page.getByRole("link", { name: "Camille Roussel" });
+      await expect(account).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+    });
+
+    test("the focus never goes behind the opened menu", async ({ page }) => {
+      await page.setViewportSize(PHONE);
+      await button(page).press("Enter");
+      await page.getByRole("link", { name: "Camille Roussel" }).focus();
+      await page.keyboard.press("Tab");
+      expect(await page.evaluate(() => document.activeElement.closest("main"))).toBeNull();
+
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    });
+
+    test("a page restored from the history comes back with its menu closed", async ({ page }) => {
+      await page.setViewportSize(PHONE);
+      await button(page).click();
+      await page.evaluate(() => dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+      await expect(nav(page)).toBeHidden();
+    });
+
+    test("a long name stays inside the bar of a phone", async ({ page }) => {
+      await page.setViewportSize(PHONE);
+      const brand = page.getByRole("link", { name: "Exemple" });
+      await brand.evaluate((link) => link.append(" de gestion des accès"));
+      const box = await page.locator(".brand").boundingBox();
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height).toBeLessThanOrEqual((await page.locator(".page-header").boundingBox()).height);
+    });
+
+    test("the opened menu starts right under the bar and fits twice longer labels", async ({ page }) => {
+      await page.setViewportSize(PHONE);
+      await page.evaluate(() => {
+        for (const link of document.querySelectorAll(".nav a")) link.append(` ${link.textContent}`);
+      });
+      await button(page).click();
+      const bar = await page.locator(".page-header").boundingBox();
+      const menu = await page.locator(".page-menu").boundingBox();
+      expect(menu).toMatchObject({ x: 0, y: bar.height, width: PHONE.width });
+      expect(await overflow(page)).toBeLessThanOrEqual(0);
+    });
+
+    test("a wide screen always shows the menu, without the button", async ({ page }) => {
+      await page.setViewportSize(WIDE);
+      await expect(nav(page)).toBeVisible();
+      await expect(page.getByRole("link", { name: "Camille Roussel" })).toBeVisible();
+      await expect(button(page)).toBeHidden();
+    });
+
+    test("a menu left open while the screen widens leaves the page usable", async ({ page }) => {
+      await page.setViewportSize(PHONE);
+      await button(page).click();
+      await page.setViewportSize(WIDE);
+
+      const header = await page.locator(".page-header").boundingBox();
+      const menu = await page.locator(".page-menu").boundingBox();
+      expect(menu.x).toBe(0);
+      if (layout === "page-side") expect(menu.width).toBeLessThanOrEqual(header.width);
+      else expect(menu.y).toBe(header.height);
+      const title = await page.getByRole("main").locator(":scope > *").first().boundingBox();
+      if (layout === "page-top") expect(title.y).toBeGreaterThanOrEqual(menu.y + menu.height);
+      await page.keyboard.press("Escape");
+      await expect(nav(page)).toBeVisible();
+    });
+
+    test("the skip link shows up first and leads past the menu", async ({ page }) => {
+      const skip = page.getByRole("link", { name: "Aller au contenu" });
+      await expect(skip).not.toHaveCSS("clip-path", "none");
+
+      await page.keyboard.press("Tab");
+      await expect(skip).toBeFocused();
+      await expect(skip).toHaveCSS("clip-path", "none");
+
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      await expect(page.getByRole("main").getByRole("link").first()).toBeFocused();
+    });
+
+    test("the current page stands out in forced colours", async ({ page, browserName }) => {
+      test.skip(browserName === "webkit", "WebKit has no forced colours");
+      await page.emulateMedia({ forcedColors: "active" });
+      // Compared with the system colour: next to its neighbours, a transparent background would pass for a mark.
+      const selected = await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        probe.style.cssText = "forced-color-adjust: none; background: SelectedItem; color: SelectedItemText";
+        const { backgroundColor, color } = getComputedStyle(probe);
+        probe.remove();
+        return { backgroundColor, color };
+      });
+      for (const viewport of [WIDE, PHONE]) {
+        await page.setViewportSize(viewport);
+        if (viewport === PHONE) await button(page).click();
+        const current = nav(page).locator("[aria-current]");
+        await expect(current).toHaveCSS("background-color", selected.backgroundColor);
+        await expect(current).toHaveCSS("color", selected.color);
+      }
+    });
+
+    for (const colorScheme of ["light", "dark"]) {
+      for (const viewport of [WIDE, PHONE]) {
+        test(`has no defect that axe can find, ${colorScheme}, ${viewport.width} px`, async ({ page }) => {
+          await page.emulateMedia({ colorScheme });
+          await page.setViewportSize(viewport);
+          if (viewport === PHONE) await button(page).click();
+          expect(await overflow(page)).toBeLessThanOrEqual(0);
+          // The opened menu hides the content on purpose: these two rules, not part of WCAG, would ask for it.
+          const content = { enabled: viewport !== PHONE };
+          const { violations } = await new AxeBuilder({ page })
+            .options({
+              rules: { "target-size": { enabled: true }, "landmark-one-main": content, "page-has-heading-one": content },
+            })
+            .analyze();
+          expect(violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
+        });
+      }
+    }
+  });
+}
+
+test("the top bar marks the current page with a line, the other menus with a pill", async ({ page }) => {
+  const mark = async (layout, viewport) => {
+    await page.goto(`/_site/docs/composants/${layout}.html`);
+    await page.setViewportSize(viewport);
+    if (viewport === PHONE) await button(page).click();
+    return nav(page)
+      .locator("[aria-current]")
+      .evaluate((link) => ({
+        line: getComputedStyle(link, "::after").content !== "none",
+        pill: getComputedStyle(link).backgroundColor !== "rgba(0, 0, 0, 0)",
+      }));
+  };
+  expect(await mark("page-top", WIDE)).toEqual({ line: true, pill: false });
+  expect(await mark("page-top", PHONE)).toEqual({ line: false, pill: true });
+  expect(await mark("page-side", WIDE)).toEqual({ line: false, pill: true });
+  expect(await mark("page-side", PHONE)).toEqual({ line: false, pill: true });
+});
+
+for (const width of [761, 900, 1024]) {
+  test(`five entries fit in the top bar, with the line on its edge, ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 600 });
+    await page.goto("/_site/docs/composants/page-top.html");
+    await page.evaluate(() => {
+      const last = document.querySelector(".nav li:last-child");
+      for (const label of ["Personnes", "Réglages"]) {
+        const entry = last.cloneNode(true);
+        entry.querySelector("a").lastChild.data = label;
+        last.after(entry);
+      }
+    });
+    const bar = await page.locator(".page-header").boundingBox();
+    expect(bar.height).toBe(57);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+    const tops = await nav(page).getByRole("link").evaluateAll((all) => all.map((a) => a.getBoundingClientRect().top));
+    expect(new Set(tops).size).toBe(1);
+    const lineBottom = await nav(page).locator("[aria-current]").evaluate((link) => {
+      const { bottom } = getComputedStyle(link, "::after");
+      return link.offsetParent.getBoundingClientRect().bottom - Number.parseFloat(bottom);
+    });
+    expect(lineBottom).toBeCloseTo(bar.height, 0);
+  });
+}

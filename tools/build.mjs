@@ -27,11 +27,13 @@ const ICONS = [
   "file-text",
   "info-circle",
   "login-2",
+  "menu-2",
   "minus",
   "plus",
   "robot",
   "search",
   "settings",
+  "user-circle",
   "users",
   "users-group",
 ];

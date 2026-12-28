@@ -1,0 +1,139 @@
+# Mise en page
+
+Le cadre de chaque écran une fois connecté : le menu, le compte et le contenu.
+
+- **Menu en haut**, `page-top` : jusqu'à cinq entrées courtes. Le contenu est centré sur 1 000 px.
+- **Menu à gauche**, `page-side` : au-delà, ou quand le contenu demande toute la largeur. Les entrées sont rangées sous des titres.
+- **Ne pas l'employer** pour une page sans compte, comme la connexion : elle n'a pas de menu.
+
+Sous 760 px, les deux se ressemblent : le [menu](nav.md) attend derrière un bouton « Menu ».
+
+## Menu en haut
+
+```html page page-top
+<body class="page-top">
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <header class="page-header">
+    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Exemple</a>
+    <button class="btn" type="button" popovertarget="menu">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
+      Menu
+    </button>
+    <div class="page-menu" id="menu" popover>
+      <nav class="nav" aria-label="Principal">
+        <ul>
+          <li><a href="#applications" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#apps"/></svg>
+            Applications
+          </a></li>
+          <li><a href="#groups">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users-group"/></svg>
+            Groupes
+          </a></li>
+          <li><a href="#log">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>
+            Journal
+          </a></li>
+        </ul>
+      </nav>
+      <a class="account" href="#account">
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>
+        Camille Roussel
+      </a>
+    </div>
+  </header>
+  <main id="content">
+    <h1>Applications</h1>
+    <p>Huit applications sont ouvertes à <a href="#family">votre groupe</a>.</p>
+  </main>
+</body>
+```
+
+## Menu à gauche
+
+Le même HTML, avec une autre classe et des titres dans le menu.
+
+```html page page-side
+<body class="page-side">
+  <a class="skip-link" href="#content">Aller au contenu</a>
+  <header class="page-header">
+    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Exemple</a>
+    <button class="btn" type="button" popovertarget="menu">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
+      Menu
+    </button>
+    <div class="page-menu" id="menu" popover>
+      <nav class="nav" aria-label="Principal">
+        <p id="nav-access">Accès</p>
+        <ul aria-labelledby="nav-access">
+          <li><a href="#people" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>
+            Personnes
+            <span class="nav-count">38</span>
+          </a></li>
+          <li><a href="#groups">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users-group"/></svg>
+            Groupes
+            <span class="nav-count">4</span>
+          </a></li>
+        </ul>
+        <p id="nav-system">Système</p>
+        <ul aria-labelledby="nav-system">
+          <li><a href="#status">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#activity"/></svg>
+            État du service
+          </a></li>
+          <li><a href="#settings">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>
+            Réglages
+          </a></li>
+        </ul>
+      </nav>
+      <a class="account" href="#account">
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>
+        Camille Roussel
+      </a>
+    </div>
+  </header>
+  <main id="content">
+    <a class="back" href="#people">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-left"/></svg>
+      Retour aux personnes
+    </a>
+    <h1>Anne-Sophie de La Rochefoucauld-Montmorency</h1>
+    <p>Dernière connexion le 28 décembre 2026 à 09:12.</p>
+  </main>
+</body>
+```
+
+## Contrat
+
+| Élément, classe ou attribut | Rôle |
+|---|---|
+| `page-top` ou `page-side` | Obligatoire, sur `<body>`. Passer de l'une à l'autre ne change que la place du menu. |
+| `<a class="skip-link" href="#content">` | Obligatoire, premier élément de la page. Invisible jusqu'à ce que le clavier l'atteigne. |
+| `<header class="page-header">` | Obligatoire, enfant direct de `<body>`. Contient la marque, le bouton et le menu, dans cet ordre. |
+| `brand` | Obligatoire. Lien vers l'accueil. Le nom est écrit, l'image a donc un `alt` vide. |
+| `<button class="btn" popovertarget="menu">` | Obligatoire. Visible sur téléphone seulement, il ouvre `page-menu`. L'icône est toujours suivie du mot « Menu ». |
+| `<div class="page-menu" id="menu" popover>` | Obligatoire. `id` et `popovertarget` ont la même valeur. |
+| `account` | Obligatoire. Lien vers le compte de la personne, dans `page-menu`, après le `<nav>`. |
+| `<main id="content">` | Obligatoire, juste après l'en-tête. Un seul par page. |
+
+## Règles
+
+| Règle | | Vérification |
+|---|---|---|
+| **PAG-01** | Une application garde la même mise en page sur tous ses écrans. | relecture |
+| **PAG-02** | Le lien d'évitement est le premier arrêt du clavier et mène au contenu. | test |
+| **PAG-03** | Rien ne se place avant l'en-tête, à part le lien d'évitement : le menu du téléphone s'ouvre juste sous la barre. Un message se met en haut de `<main>`. | relecture |
+| **PAG-04** | Le nom de la personne mène à son compte. Le réglage du thème et la déconnexion s'y trouvent, pas dans le menu. | relecture |
+
+## Clavier et lecteurs d'écran
+
+Le premier appui sur Tab montre « Aller au contenu ». Entrée y mène, sans traverser le menu.
+
+Sur téléphone, le bouton annonce si le menu est ouvert. Ouvert au clavier, l'appui suivant sur Tab entre dans le menu. Échap ou un appui à côté le ferme ; Échap rend aussi le focus au bouton. Tant qu'il est ouvert, le contenu est masqué : le focus ne peut pas passer derrière.
+
+## Sans JavaScript, avec htmx
+
+L'ouverture du menu vient du navigateur (`popover`) : elle marche sans script, et rien n'est à initialiser. `brume.js` ferme seulement le menu quand on quitte la page, pour ne pas le retrouver ouvert avec le bouton Retour.

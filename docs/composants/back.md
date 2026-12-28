@@ -2,7 +2,7 @@
 
 Remonter d'une fiche à la liste d'où elle vient.
 
-- **À employer** en première ligne du contenu, au-dessus du titre, sur une page qui n'a pas d'entrée dans le menu.
+- **À employer** en première ligne du contenu, au-dessus du titre, sur une page qui n'a pas d'entrée dans le [menu](nav.md).
 - **Prendre plutôt** le bouton « Annuler » pour abandonner un formulaire. Sur une page du menu, ne rien mettre : le menu suffit.
 
 ## Exemple

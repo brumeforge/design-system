@@ -17,8 +17,8 @@
 | Police | [Geist](https://github.com/vercel/geist-font), licence SIL OFL 1.1 sans nom réservé. I, l et 1 y sont distincts. L'italique est celle de la police, chargée seulement par les pages qui en contiennent. JetBrains Mono pour les codes, identifiants et adresses IP. |
 | Densité | Boutons et champs de 38 px, texte de 14 px, lignes de tableau de 48 px, ou de 56 px avec deux niveaux de texte |
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre |
-| Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. |
-| Menu actif | Pastille claire, texte en encre, icône en bleu |
+| Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. Sur téléphone, les deux s'ouvrent avec un bouton « Menu ». |
+| Menu actif | Texte en encre, icône en bleu. Dans la barre du haut, un trait bleu ; dans le menu à gauche et sur téléphone, une pastille claire. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
@@ -43,6 +43,9 @@
 | Couleurs pastel | Pas assez percutantes |
 | Boutons en relief, champs creusés | Trop de relief |
 | Menu actif en bleu plein | Pas convaincant |
+| Pastille claire dans la barre du haut | Le trait bleu lui a été préféré |
+| Trait bleu dans le menu à gauche | La pastille lui a été préférée |
+| Entrées toujours visibles sur téléphone | Beaucoup trop de place : 117 px de haut, contre 61 |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |

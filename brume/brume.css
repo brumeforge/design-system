@@ -1841,4 +1841,323 @@
       min-height: 44px;
     }
   }
+
+  /* The main menu, vertical. The top bar lays it out in a row, see the page. */
+  .nav p {
+    padding: 14px 11px 4px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .nav p:first-child {
+    padding-top: 0;
+  }
+
+  .nav a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: var(--control-size);
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  /* Fainter than the pill: in the dark theme, --line would look like it. */
+  .nav a:hover,
+  .page-header .account:hover {
+    background: color-mix(in srgb, var(--line) 55%, transparent);
+    color: var(--ink);
+  }
+
+  .nav a[aria-current] {
+    border-color: var(--line);
+    background: var(--pill);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .nav a[aria-current] > .icon {
+    color: var(--link);
+  }
+
+  .nav-count {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  /* The frame of a page: a header that holds the menu, on top or on the left, then <main>. */
+  .page-top,
+  .page-side {
+    --gutter: 28px;
+    --bar: calc(var(--control-size) + 19px);
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: var(--ground-muted);
+  }
+
+  .page-header + main {
+    padding: 24px var(--gutter) 48px;
+  }
+
+  .page-top > main {
+    max-width: calc(1000px + 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  .page-header :is(.brand, .account) {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    min-height: var(--control-size);
+    padding: 0 8px;
+    border-radius: var(--radius);
+    overflow-wrap: break-word;
+    text-decoration: none;
+  }
+
+  .page-header .brand {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .page-header .account {
+    color: var(--ink-muted);
+  }
+
+  .skip-link {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    align-items: center;
+    min-height: var(--control-size);
+    padding: 0 14px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+    font-weight: 500;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+
+  /* The popover rests in place on a wide screen, and opens under the bar on a phone. */
+  .page-menu {
+    margin: 0;
+    border: 0;
+    background: var(--ground-muted);
+    color: inherit;
+  }
+
+  @media (min-width: 760.02px) {
+    .page-header > [popovertarget] {
+      display: none;
+    }
+
+    .page-top {
+      --bar-gutter: max(var(--gutter) - 8px, (100% - 1016px) / 2);
+    }
+
+    .page-top > .page-header {
+      gap: 20px;
+      min-height: var(--bar);
+      padding: 0 var(--bar-gutter);
+    }
+
+    .page-top .page-menu {
+      display: contents;
+    }
+
+    /* The name takes two lines before an entry does. */
+    .page-top .account {
+      flex-shrink: 99;
+      margin-left: auto;
+    }
+
+    .page-top .nav {
+      align-self: stretch;
+    }
+
+    .page-top .nav ul {
+      display: flex;
+      gap: 4px;
+      height: 100%;
+    }
+
+    .page-top .nav li {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .page-top .nav a {
+      gap: 8px;
+      padding-inline: 11px;
+      overflow-wrap: break-word;
+    }
+
+    .page-top .nav a[aria-current] {
+      border-color: transparent;
+      background: none;
+    }
+
+    /* On the edge of the bar, over its own line. */
+    .page-top .nav a[aria-current]::after {
+      position: absolute;
+      inset: auto 12px -1px;
+      border-bottom: 2px solid var(--link);
+      content: "";
+    }
+
+    .page-side {
+      --gutter: 32px;
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+    }
+
+    .page-side > main {
+      max-width: 1400px;
+    }
+
+    .page-side > .page-header {
+      position: sticky;
+      top: 0;
+      flex-direction: column;
+      gap: 14px;
+      align-items: stretch;
+      height: 100dvh;
+      padding: 12px 10px;
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      border-bottom: 0;
+    }
+
+    .page-side .page-menu {
+      position: static;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 14px;
+      width: auto;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .page-side :is(.brand, .account) {
+      padding-inline: 11px;
+    }
+
+    .page-side .account {
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    /* Left open while the screen widens, a tablet that turns: the menu stays in the top layer until it is closed. */
+    .page-top .page-menu:popover-open {
+      position: absolute;
+      inset: var(--bar) 0 auto;
+      display: flex;
+      align-items: center;
+      width: auto;
+      min-height: var(--bar);
+      padding: 0 var(--bar-gutter);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-top:has(.page-menu:popover-open) > main {
+      padding-top: calc(var(--bar) + 24px);
+    }
+
+    .page-side .page-menu:popover-open {
+      top: calc(var(--control-size) + 26px);
+      width: 231px;
+      padding-inline: 10px;
+    }
+  }
+
+  /* Room for five entries and a name. */
+  @media (min-width: 760.02px) and (max-width: 960px) {
+    .page-top .nav .icon {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .page-top,
+    .page-side {
+      --gutter: 16px;
+      --bar: calc(var(--control-size) + 17px);
+    }
+
+    .page-header {
+      gap: 8px;
+      justify-content: space-between;
+      height: var(--bar);
+      padding: 8px;
+    }
+
+    .page-header:has(> :popover-open) > [popovertarget] {
+      background: var(--line);
+    }
+
+    .page-header + main {
+      padding-top: 16px;
+    }
+
+    .page-menu:popover-open {
+      position: absolute;
+      inset: var(--bar) 0 auto;
+      width: auto;
+      max-height: calc(100dvh - var(--bar));
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--control);
+    }
+
+    /* Behind the opened menu, the page neither scrolls nor takes the focus. */
+    :root:has(.page-menu:popover-open) {
+      overflow: hidden;
+    }
+
+    .page-header:has(> :popover-open) + main {
+      visibility: hidden;
+    }
+
+    .page-menu > .account {
+      gap: 10px;
+      margin-top: 12px;
+      padding-inline: 11px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* A transparent border would be painted, and every entry framed. */
+    .nav a {
+      border-color: Canvas;
+    }
+
+    .nav a[aria-current],
+    .page-top .nav a[aria-current] {
+      background: SelectedItem;
+      color: SelectedItemText;
+      forced-color-adjust: none;
+    }
+
+    .nav a[aria-current] > .icon {
+      color: inherit;
+    }
+  }
 }

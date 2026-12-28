@@ -171,3 +171,6 @@ document.addEventListener("input", ({ target }) => {
     target.querySelectorAll('.password > [type="text"] ~ [data-password-toggle]').forEach(toggle);
   });
 })();
+
+// The browser may keep the page as it is and show it again with the Back button: not with its menu open.
+addEventListener("pagehide", () => document.querySelector(".page-menu:popover-open")?.hidePopover());
