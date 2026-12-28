@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
+    "site": "node tools/site.mjs",
     "test": "playwright test"
   },
   "devDependencies": {
@@ -11,6 +12,7 @@
     "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@playwright/test": "^1.66.1",
-    "@tabler/icons": "^3.63.0"
+    "@tabler/icons": "^3.63.0",
+    "marked": "^18.4.4"
   }
 }
