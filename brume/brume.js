@@ -148,7 +148,7 @@
   document.addEventListener("change", ({ target }) => {
     const { form } = target;
     if (target.matches("[data-submit]")) form.requestSubmit();
-    if (!form?.matches("[data-submit]") || !target.closest(".filter, .period, .drawer")) return;
+    if (!form?.matches("[data-submit]") || !target.name || !target.closest(".filter, .period, .drawer")) return;
     if (isOpen(form)) changed.add(form);
     else form.requestSubmit();
   });
@@ -519,6 +519,403 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   );
 
   const refreshAll = () => document.querySelectorAll(".period:has(.period-value)").forEach(refresh);
+  addEventListener("pageshow", refreshAll);
+  document.addEventListener("htmx:after:swap", refreshAll);
+})();
+
+// Filters: the button of each one says what is chosen. A drawer gathers them all; a bar lets experts type them.
+(() => {
+  const CHOICES = '[type="checkbox"], [type="radio"]';
+  const parts = new WeakMap(); // While the drawer is open: where the fields of each filter are.
+  const bars = new WeakMap();
+
+  const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const filtersOf = (form) => [...form.querySelectorAll(".filter")];
+  const nameOf = (filter) => filter.querySelector(".filter-name").textContent;
+  const valueOf = (filter) => filter.querySelector(".filter-value").textContent;
+  const fieldsOf = (filter) => [...(parts.get(filter) ?? filter.querySelector(".panel")).querySelectorAll("[name]")];
+
+  // The text of a choice, without the number that follows it.
+  const labelOf = (input) =>
+    [...input.closest("label").childNodes]
+      .filter((node) => node.nodeType === Node.TEXT_NODE)
+      .map((node) => node.data)
+      .join("")
+      .trim();
+
+  function rangeText({ dataset }, min, max) {
+    const text = min && max ? dataset.between : min ? dataset.from : dataset.upTo;
+    const number = (value) => Number(value).toLocaleString(document.documentElement.lang || undefined);
+    return text.replace("{min}", number(min)).replace("{max}", number(max));
+  }
+
+  // The reason waits for the end of the typing: 2 comes before 20.
+  function checkRange(range, typing) {
+    const [first, last] = range.querySelectorAll("input");
+    const wrong = Boolean(first.value && last.value && Number(first.value) > Number(last.value));
+    const error = range.parentElement.querySelector(".error > span");
+    last.setCustomValidity(wrong ? error.textContent : "");
+    if (typing && wrong) return wrong;
+    error.hidden = !wrong;
+    if (wrong) last.setAttribute("aria-invalid", "true");
+    else last.removeAttribute("aria-invalid");
+    return wrong;
+  }
+
+  function summary(filter) {
+    const fields = fieldsOf(filter);
+    if (!fields.length) return "";
+    if (fields[0].matches(CHOICES)) {
+      const chosen = fields.filter((input) => input.checked).map(labelOf);
+      return chosen.length > 2 ? `${chosen[0]} +${chosen.length - 1}` : chosen.join(", ");
+    }
+    const [first, second] = fields.map((input) => input.value);
+    return second === undefined || !(first || second) ? first : rangeText(filter, first, second);
+  }
+
+  function refresh(form) {
+    const filters = filtersOf(form);
+    for (const filter of filters) {
+      const text = summary(filter);
+      for (const place of [filter.querySelector(".filter-value"), parts.get(filter)?.querySelector(".drawer-value")]) {
+        if (place && place.textContent !== text) place.textContent = text;
+      }
+    }
+    const count = form.querySelector(".filters-count");
+    if (count) count.textContent = filters.filter(valueOf).length || "";
+    const bar = form.querySelector(".query");
+    if (bar) draw(barOf(bar));
+  }
+
+  // As if by hand, for the form, for htmx and for the text of the button.
+  function tell(input) {
+    for (const type of ["input", "change"]) input.dispatchEvent(new Event(type, { bubbles: true }));
+  }
+
+  function clear(filters) {
+    const filled = filters.flatMap(fieldsOf).filter((input) => (input.matches(CHOICES) ? input.checked : input.value));
+    for (const input of filled) {
+      if (input.matches(CHOICES)) input.checked = false;
+      else input.value = "";
+    }
+    for (const input of filled) {
+      const range = input.closest(".filter-range");
+      if (range) checkRange(range);
+    }
+    if (filled.length) tell(filled[0]);
+  }
+
+  /* The drawer borrows the fields of the panels: each one exists, and is sent, once. */
+
+  function openDrawer(form) {
+    const drawer = form.querySelector(".drawer");
+    for (const filter of filtersOf(form)) {
+      const part = document.createElement("details");
+      const title = document.createElement("summary");
+      const value = document.createElement("span");
+      value.className = "drawer-value";
+      title.append(nameOf(filter), value, filter.querySelector("[popovertarget] > .icon:last-child").cloneNode(true));
+      part.open = valueOf(filter) !== "";
+      part.append(title, ...filter.querySelector(".panel").childNodes);
+      drawer.querySelector(".drawer-body").append(part);
+      parts.set(filter, part);
+    }
+    refresh(form);
+    drawer.showModal();
+  }
+
+  function emptyDrawer(form) {
+    for (const filter of filtersOf(form)) {
+      const part = parts.get(filter);
+      if (!part) continue;
+      part.querySelector("summary").remove();
+      filter.querySelector(".panel").append(...part.childNodes);
+      part.remove();
+      parts.delete(filter);
+    }
+  }
+
+  function find(input) {
+    const place = input.parentElement;
+    const labels = [...place.querySelectorAll("label")];
+    for (const label of labels) {
+      label.hidden = !plain(labelOf(label.querySelector("input"))).includes(plain(input.value.trim()));
+    }
+    place.querySelector(".filter-none").hidden = labels.some((label) => !label.hidden);
+  }
+
+  /* The bar: `editing` is the filter whose values are listed, `current` the option in focus. */
+
+  function barOf(element) {
+    const query = element.closest(".filters .query");
+    if (query && !bars.has(query)) {
+      const input = query.querySelector('[role="combobox"]');
+      const list = query.querySelector('[role="listbox"]');
+      const { placeholder } = input;
+      const { title } = list.dataset;
+      bars.set(query, { query, input, list, title, placeholder, editing: null, items: [], current: -1 });
+    }
+    return bars.get(query);
+  }
+
+  // « >50 », « <50 », « 50-200 », or « 50 », which may mean either end.
+  function ranges(text) {
+    const typed = text.replace(/\s/g, "").replaceAll(",", ".");
+    const number = "(\\d+(?:\\.\\d+)?)";
+    const [, sign, first, second] = typed.match(new RegExp(`^([<>]?)${number}(?:[-–]${number})?\\D?$`)) ?? [];
+    if (!first) return [];
+    if (second) return [[first, second].sort((a, b) => a - b)];
+    if (sign) return [sign === ">" ? [first, ""] : ["", first]];
+    return [
+      [first, ""],
+      ["", first],
+    ];
+  }
+
+  function suggest({ query, input, editing }) {
+    const text = input.value.trim();
+    const filters = editing ? [editing] : [...query.querySelectorAll(".filter")];
+    if (!text && !editing) return filters.map((filter) => ({ filter }));
+    const values = [];
+    const names = [];
+    const texts = [];
+    for (const filter of filters) {
+      const fields = fieldsOf(filter);
+      if (!editing && plain(nameOf(filter)).startsWith(plain(text))) names.push({ filter });
+      if (!fields.length) continue;
+      if (fields[0].matches(CHOICES)) {
+        const found = fields.filter((field) => plain(labelOf(field)).includes(plain(text)));
+        values.push(...found.map((field) => ({ filter, field })));
+      } else if (fields.length === 2) {
+        values.unshift(...ranges(text).map((typed) => ({ filter, typed, label: rangeText(filter, ...typed) })));
+      } else if (text) {
+        texts.push({ filter, typed: [text], label: text });
+      }
+    }
+    return [...names, ...(editing ? values : values.slice(0, 7)), ...texts];
+  }
+
+  function option({ list, editing, current }, { filter, field, label }, i) {
+    const row = document.createElement("div");
+    row.id = `${list.id}-${i}`;
+    row.role = "option";
+    row.dataset.option = i;
+    row.ariaSelected = Boolean(field?.checked);
+    row.classList.toggle("is-current", i === current);
+    const mark = field ? document.createElement("span") : filter.querySelector(".filter-icon")?.cloneNode(true);
+    if (mark) row.append(mark);
+    if (field) mark.className = "query-tick";
+
+    const text = label ?? (field ? labelOf(field) : nameOf(filter));
+    if ((field || label) && !editing) {
+      const name = document.createElement("span");
+      name.className = "muted";
+      name.textContent = `${nameOf(filter)} :`;
+      row.append(name, " ");
+    }
+    row.append(text);
+    const count = field?.closest("label").querySelector(".check-count");
+    if (count) row.append(count.cloneNode(true));
+    return row;
+  }
+
+  function draw(bar) {
+    const { query, input, list, editing, title, placeholder } = bar;
+    for (const filter of query.querySelectorAll(".filter")) filter.toggleAttribute("data-editing", filter === editing);
+    bar.items = suggest(bar);
+    bar.current = Math.min(bar.current, bar.items.length - 1);
+    if (editing) list.dataset.title = nameOf(editing);
+    else list.dataset.title = input.value.trim() ? "" : title;
+    input.placeholder = editing ? (editing.dataset.hint ?? "") : placeholder;
+    list.replaceChildren(...bar.items.map((item, i) => option(bar, item, i)));
+    input.ariaExpanded = !list.hidden && bar.items.length > 0;
+    if (bar.current < 0 || list.hidden) input.removeAttribute("aria-activedescendant");
+    else input.setAttribute("aria-activedescendant", `${list.id}-${bar.current}`);
+  }
+
+  function show(bar) {
+    bar.list.hidden = false;
+    draw(bar);
+  }
+
+  function hide(bar) {
+    if (bar.list.hidden) return;
+    bar.list.hidden = true;
+    bar.input.value = "";
+    bar.editing = null;
+    bar.current = -1;
+    draw(bar);
+    // Like a panel: a form that goes by itself was waiting for it.
+    bar.list.dispatchEvent(new Event("close"));
+  }
+
+  function edit(bar, filter) {
+    bar.editing = filter;
+    bar.current = 0;
+    bar.input.value = "";
+    bar.input.focus();
+    show(bar);
+  }
+
+  function choose(bar, { filter, field, typed }) {
+    if (!field && !typed) return edit(bar, filter);
+    bar.input.value = "";
+    // Several values can follow each other; the rest is chosen once.
+    if (bar.editing && field?.type !== "checkbox") bar.editing = null;
+    if (!bar.editing) bar.current = -1;
+    if (typed) {
+      const fields = fieldsOf(filter);
+      fields.forEach((input, i) => (input.value = typed[i]));
+      return tell(fields[0]);
+    }
+    field.checked = !field.checked;
+    tell(field);
+  }
+
+  const KEYS = {
+    ArrowDown: (bar) => (bar.current + 1) % bar.items.length,
+    ArrowUp: (bar) => (Math.max(bar.current, 0) || bar.items.length) - 1,
+  };
+
+  function press(bar, event) {
+    const { key } = event;
+    if (KEYS[key]) {
+      event.preventDefault();
+      if (bar.list.hidden) return show(bar);
+      if (!bar.items.length) return;
+      bar.current = KEYS[key](bar);
+      draw(bar);
+      bar.list.children[bar.current].scrollIntoView({ block: "nearest" });
+    } else if (key === "Enter" && !bar.list.hidden) {
+      // Nothing typed, nothing in focus: the form goes.
+      if (!bar.input.value && bar.current < 0) return;
+      event.preventDefault();
+      if (bar.items[bar.current]) choose(bar, bar.items[bar.current]);
+    } else if (key === "Escape" && !bar.list.hidden) {
+      event.preventDefault();
+      hide(bar);
+    } else if (key === "Backspace" && !bar.input.value) {
+      const last = bar.editing ?? [...bar.query.querySelectorAll(".filter")].findLast(valueOf);
+      bar.editing = null;
+      if (last && valueOf(last)) clear([last]);
+      else draw(bar);
+    }
+  }
+
+  for (const type of ["input", "change"]) {
+    document.addEventListener(
+      type,
+      (event) => {
+        const range = event.target.closest?.(".filter-range");
+        if (range && checkRange(range, type === "input")) event.stopPropagation();
+      },
+      true,
+    );
+  }
+
+  // When a panel closes on a filter it has emptied, the button that opened it is no longer there.
+  document.addEventListener(
+    "toggle",
+    ({ target, newState }) => {
+      if (newState !== "closed" || !target.matches(".filters .filter > .panel")) return;
+      const { activeElement } = document;
+      const filter = target.parentElement;
+      if (filter.checkVisibility() || (activeElement !== document.body && !filter.contains(activeElement))) return;
+      target.closest(".filters").querySelector("[data-filters-all]")?.focus();
+    },
+    true,
+  );
+
+  // What is typed to find a value is not a choice: neither the form nor htmx hears of it.
+  document.addEventListener(
+    "input",
+    (event) => {
+      const { target } = event;
+      if (target.matches("[data-filter-find]")) find(target);
+      else if (target.matches('.query > [role="combobox"]')) {
+        const bar = barOf(target);
+        bar.current = target.value ? 0 : -1;
+        show(bar);
+      } else return;
+      event.stopPropagation();
+    },
+    true,
+  );
+
+  document.addEventListener("input", ({ target }) => {
+    if (target.form?.matches(".filters")) refresh(target.form);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const { target } = event;
+    if (event.key === "Enter" && target.matches?.("[data-filter-find]")) event.preventDefault();
+    if (target.matches?.('.query > [role="combobox"]')) press(barOf(target), event);
+  });
+
+  document.addEventListener("click", (event) => {
+    const { target } = event;
+    const form = target.closest?.(".filters");
+    if (!form) return;
+    const bar = barOf(target);
+    const filter = target.closest(".filter");
+    const row = target.closest("[data-option]");
+
+    if (target.closest("[data-filter-clear]")) {
+      if (bar?.editing === filter) bar.editing = null;
+      clear([filter]);
+      const next = [filter.querySelector("[popovertarget]"), form.querySelector("[data-filters-all]")];
+      (bar?.input ?? next.find((button) => button?.checkVisibility()))?.focus();
+    } else if (row) {
+      choose(bar, bar.items[row.dataset.option]);
+    } else if (bar && target.closest(".filter > [popovertarget]")) {
+      event.preventDefault();
+      edit(bar, filter);
+    } else if (bar && !target.closest(".panel")) {
+      bar.input.focus();
+      show(bar);
+    }
+    if (target.closest("[data-filters-all]")) openDrawer(form);
+    if (target.closest("[data-filters-clear]")) clear(filtersOf(form));
+    if (target.closest("[data-filters-close]") || target.matches(".drawer")) form.querySelector(".drawer").close();
+  });
+
+  // The focus stays in the field while the rest of the bar is pressed.
+  document.addEventListener("mousedown", (event) => {
+    const { target } = event;
+    if (target.closest?.(".filters .query") && !target.closest('[role="combobox"], [popover]')) event.preventDefault();
+  });
+
+  document.addEventListener("focusin", ({ target }) => {
+    if (target.matches('.query > [role="combobox"]')) show(barOf(target));
+  });
+
+  document.addEventListener("focusout", ({ target, relatedTarget }) => {
+    const bar = target.closest && barOf(target);
+    // Another window took the focus: the field is still the active element, and nothing is over.
+    if (bar && !bar.query.contains(relatedTarget) && document.activeElement !== target) hide(bar);
+  });
+
+  // On the window, to give the fields back before a form that goes by itself hears of it.
+  // Browsers do not agree on which of the two events comes first.
+  for (const type of ["toggle", "close"]) {
+    addEventListener(
+      type,
+      ({ target }) => {
+        if (target.matches?.(".filters .drawer:not([open])")) emptyDrawer(target.closest("form"));
+      },
+      true,
+    );
+  }
+
+  // Sent with Enter: what was open has served.
+  document.addEventListener("submit", ({ target }) => {
+    if (!target.matches(".filters")) return;
+    for (const panel of target.querySelectorAll(":popover-open")) panel.hidePopover();
+    target.querySelector(".drawer[open]")?.close();
+    if (bars.has(target.querySelector(".query"))) hide(bars.get(target.querySelector(".query")));
+  });
+
+  const refreshAll = () => document.querySelectorAll(".filters").forEach(refresh);
   addEventListener("pageshow", refreshAll);
   document.addEventListener("htmx:after:swap", refreshAll);
 })();

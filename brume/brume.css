@@ -2274,22 +2274,554 @@
     }
   }
 
-  /* What to keep in the list below. */
+  /* What to keep in the list below: one button for each filter, which says what is chosen. */
   .filters {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    align-items: center;
   }
 
-  .filters > .input {
-    flex: 1 1 140px;
+  .filters-search {
+    position: relative;
+    flex: 1 1 170px;
+    max-width: 280px;
+  }
+
+  .filters-search > .icon {
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    color: var(--ink-muted);
+    pointer-events: none;
+    translate: 0 -50%;
+  }
+
+  .filters-search > .input {
+    padding-inline-start: 37px;
+  }
+
+  .filters-narrow,
+  .filters-count {
+    display: none;
+  }
+
+  .filter {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: var(--control-size);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .filter > button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius) - 1px);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .filter > button:hover {
+    background: var(--ground-muted);
+  }
+
+  .filter > [popovertarget] {
     min-width: 0;
-    max-width: 200px;
+    padding-inline: 13px 9px;
+    font-weight: 500;
   }
 
-  .filters > [type="search"] {
-    flex-basis: 240px;
-    max-width: 360px;
+  .filter > [data-filter-clear] {
+    flex: none;
+    justify-content: center;
+    width: 32px;
+  }
+
+  .filter > button > .icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--ink-muted);
+  }
+
+  .filter-value {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The text of the button is the state: what is seen and what is read cannot diverge. */
+  .filter:has(> button > .filter-value:not(:empty)) {
+    border-color: transparent;
+    background: var(--selection);
+
+    > [popovertarget] {
+      padding-inline-end: 4px;
+
+      > .filter-name {
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      > .filter-name::after {
+        content: " :";
+      }
+
+      > .icon:last-child {
+        display: none;
+      }
+    }
+
+    > button > .icon {
+      color: inherit;
+    }
+
+    > button:hover {
+      background: color-mix(in srgb, var(--selection), var(--link) 14%);
+    }
+  }
+
+  .filter:not(:has(> button > .filter-value:not(:empty))) > :is([data-filter-clear], button > .filter-value),
+  .filter-value:empty,
+  .filter .filter-icon {
+    display: none;
+  }
+
+  /* The values of a filter. */
+  .panel fieldset {
+    max-height: 288px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+  }
+
+  .panel > .input,
+  .drawer details > .input {
+    margin-block-end: 6px;
+  }
+
+  :is(.panel, .drawer) .check {
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 8px;
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  :is(.panel, .drawer) .check[hidden] {
+    display: none;
+  }
+
+  :is(.panel, .drawer) .check:hover {
+    background: var(--ground-muted);
+  }
+
+  .check-count {
+    margin-inline-start: auto;
+    color: var(--ink-muted);
+  }
+
+  .filter-none {
+    padding: 8px;
+    color: var(--ink-muted);
+  }
+
+  .filter-range {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 6px;
+  }
+
+  .panel > .field {
+    padding: 6px;
+  }
+
+  .filter-range + .error {
+    padding: 0 6px 6px;
+  }
+
+  /* All the filters at once: on the side, or from the bottom of a phone. */
+  .drawer {
+    width: 400px;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-inline-start: 1px solid var(--edge);
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .drawer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drawer::backdrop {
+    background: color-mix(in srgb, var(--canvas) 78%, transparent);
+  }
+
+  .drawer > :is(header, footer) {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 20px;
+    border: 0 solid var(--line);
+  }
+
+  .drawer > header {
+    justify-content: space-between;
+    padding-inline-end: 10px;
+    border-block-end-width: 1px;
+  }
+
+  .drawer > footer {
+    border-block-start-width: 1px;
+  }
+
+  .drawer > footer > .btn-primary {
+    flex: 1;
+  }
+
+  .drawer h2 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .drawer-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .drawer details {
+    padding-inline: 12px;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .drawer details[open] {
+    padding-block-end: 10px;
+  }
+
+  .drawer fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .drawer summary {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 46px;
+    padding-inline: 8px;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .drawer summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .drawer summary > .icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--ink-muted);
+  }
+
+  .drawer details[open] > summary > .icon {
+    rotate: 180deg;
+  }
+
+  .drawer-value {
+    flex: 1;
+    overflow: hidden;
+    color: var(--link);
+    font-weight: 400;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* One bar for experts: the filters in use, then a field that suggests the others. */
+  .query {
+    position: relative;
+    display: flex;
+    flex: 1 1 420px;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    align-items: center;
+    min-width: 0;
+    min-height: 40px;
+    padding: 4px 5px 4px 11px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+    cursor: text;
+  }
+
+  .query:has(> [role="combobox"]:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: 1px;
+  }
+
+  .query > .icon {
+    color: var(--ink-muted);
+  }
+
+  .query > [role="combobox"] {
+    flex: 1 1 150px;
+    min-width: 0;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .query > [role="combobox"]::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  .query > [role="listbox"] {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    left: -1px;
+    width: min(420px, 100% + 2px);
+    max-height: 340px;
+    margin-block-start: 6px;
+    cursor: default;
+  }
+
+  .query > [role="listbox"]:empty {
+    display: none;
+  }
+
+  .query > [role="listbox"]:not([data-title=""])::before {
+    display: block;
+    padding: 6px 8px;
+    color: var(--ink-muted);
+    content: attr(data-title);
+    font-size: 13px;
+  }
+
+  .query [role="option"] {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 8px;
+    border-radius: calc(var(--radius) - 2px);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .query [role="option"]:is(:hover, .is-current) {
+    background: var(--ground-muted);
+  }
+
+  .query [role="option"] > :is(.icon, .query-tick) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-inline-end: 5px;
+    color: var(--ink-muted);
+  }
+
+  .query [aria-selected="true"] > .query-tick::before {
+    display: block;
+    width: 6px;
+    height: 11px;
+    margin: 1px 0 0 6px;
+    border: solid var(--link);
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  @media (scripting: enabled) {
+    .filter-more:not(:has(> button > .filter-value:not(:empty)), :has(:popover-open)),
+    .query > .filter:not(:has(> button > .filter-value:not(:empty)), [data-editing]) {
+      display: none;
+    }
+
+    .query > .filter {
+      min-height: 30px;
+      border: 0;
+      border-radius: calc(var(--radius) - 2px);
+      background: var(--selection);
+    }
+
+    .query > .filter > [popovertarget] {
+      padding-inline-start: 9px;
+      font-weight: 400;
+    }
+
+    .query > .filter > button:not(:hover) > .filter-name {
+      color: var(--ink-muted);
+    }
+
+    .query > .filter > [data-filter-clear] {
+      width: 28px;
+    }
+
+    .query > .filter[data-editing] {
+      outline: 1px solid var(--link);
+      outline-offset: -1px;
+    }
+
+    .query > .filter[data-editing]:has(> button > .filter-value:empty) > [popovertarget]::after {
+      content: ": …";
+    }
+
+    .query > .filter[data-editing] > [popovertarget] > .icon:last-child {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    /* The button takes the rest of the line, and the filters in use go below. */
+    .filters-search {
+      flex: 1 1 calc(100% - 140px);
+      order: -2;
+      min-width: 0;
+      max-width: none;
+    }
+
+    .filters > .period {
+      flex: 1 1 100%;
+    }
+
+    .filters > [data-filters-all] {
+      order: -1;
+      border-color: var(--edge);
+    }
+
+    .filters:not(:has([data-filters-all])) > .filters-search {
+      flex-basis: 100%;
+    }
+
+    .filters-wide {
+      display: none;
+    }
+
+    .filters-narrow {
+      display: inline;
+    }
+
+    .filters-count:not(:empty) {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding-inline: 5px;
+      border-radius: calc(var(--radius) - 2px);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 13px;
+    }
+
+    .panel fieldset {
+      max-height: none;
+    }
+
+    /* The name of the panel is its title; a screen reader already has it. */
+    .filter > .panel::before {
+      display: block;
+      padding: 10px 8px;
+      content: attr(aria-label);
+      content: attr(aria-label) / "";
+      font-weight: 600;
+    }
+
+    .filter > .panel > .panel-done {
+      margin-block-start: 8px;
+    }
+
+    :is(.panel, .drawer) .check,
+    .query [role="option"] {
+      min-height: 44px;
+      font-size: 16px;
+    }
+
+    .drawer {
+      width: 100%;
+      height: auto;
+      max-height: 90dvh;
+      margin: auto 0 0;
+      border-block-start: 1px solid var(--edge);
+      border-inline-start: 0;
+      border-start-start-radius: var(--radius);
+      border-start-end-radius: var(--radius);
+    }
+
+    .query {
+      flex-basis: 100%;
+    }
+
+    .query > [role="combobox"] {
+      height: 34px;
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 760px) and (scripting: enabled) {
+    .filters:has([data-filters-all]) > .filter {
+      min-height: 36px;
+
+      &:not(:has(> button > .filter-value:not(:empty)), :has(:popover-open)) {
+        display: none;
+      }
+
+      > [data-filter-clear] {
+        width: 36px;
+      }
+    }
+
+    .query > .filter {
+      min-height: 34px;
+    }
+  }
+
+  @media (scripting: none) {
+    .filters [data-filters-all],
+    .filter > [data-filter-clear],
+    [data-filter-find],
+    .query > :is(.icon, [role="combobox"]) {
+      display: none;
+    }
+
+    .query {
+      display: contents;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .query > .filter {
+      border: 1px solid;
+    }
+
+    .query [role="option"].is-current {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
 
   /* Why there is nothing to show, and the way out. */

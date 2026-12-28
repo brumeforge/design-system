@@ -34,9 +34,9 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 |---|---|---|
 | [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré, à corriger |
 | [Liste de lignes avec actions](rows.md) | `rows` | Livré |
-| [Tableau : tri, sélection, pagination](table.md) | `table` | Livré, à corriger |
+| [Tableau : tri, sélection, pagination, groupes](table.md) | `table` | Livré, à corriger |
 | Ligne de tableau qui se déplie | `table` | Maquette validée |
-| [Filtres](filters.md) | `filters` | Livré |
+| [Filtres : boutons, panneau, barre pour experts](filters.md) | `filters`, `query` | Livré |
 | [Période](period.md) | `period` | Livré |
 | [État vide](empty.md) | `empty` | Livré |
 | [Fenêtre](dialog.md) | `dialog` | Livré |
