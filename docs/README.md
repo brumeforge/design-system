@@ -3,8 +3,9 @@
 | Document | Contenu |
 |---|---|
 | [direction-artistique.md](direction-artistique.md) | Les décisions, les couleurs, ce qui reste ouvert. **À lire en premier.** |
-| [maquettes/composants.html](maquettes/composants.html) | Les composants et leurs règles d'usage numérotées |
+| [maquettes/composants.html](maquettes/composants.html) | L'apparence validée des composants qui n'ont pas encore de fiche |
 | [maquettes/journal-connexions.html](maquettes/journal-connexions.html) | Un écran complet : un journal de connexions |
+| [composants/](composants/README.md) | L'inventaire des composants et leurs fiches |
 | [technique.md](technique.md) | Livraison, intégration dans les applications, règles pour htmx et Alpine.js |
 | [logos/](../logos/README.md) | Les logos des nuages et leurs règles d'emploi |
 

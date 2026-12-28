@@ -18,7 +18,7 @@ body {
   clip-path: inset(50%);
 }
 
-header {
+body > header {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -39,11 +39,11 @@ header {
   text-decoration: none;
 }
 
-nav {
+body > header nav {
   width: 100%;
 }
 
-nav h2 {
+body > header nav h2 {
   padding: 12px 10px 4px;
   color: var(--ink-muted);
   font-size: 13px;
@@ -52,7 +52,7 @@ nav h2 {
   letter-spacing: 0;
 }
 
-nav a {
+body > header nav a {
   display: flex;
   align-items: center;
   min-height: 36px;
@@ -63,18 +63,18 @@ nav a {
   text-decoration: none;
 }
 
-nav a:hover {
+body > header nav a:hover {
   background: var(--line);
 }
 
-nav a[aria-current] {
+body > header nav a[aria-current] {
   border-color: var(--line);
   background: var(--pill);
   color: var(--ink);
   font-weight: 500;
 }
 
-header .segmented {
+body > header .segmented {
   margin: 0 8px;
   background: var(--canvas);
 }
@@ -105,23 +105,22 @@ main > h3 {
   line-height: 24px;
 }
 
-main :is(ul, ol) {
+main :is(ul, ol):not(.demo *) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding-left: 24px;
 }
 
-main ul {
+main ul:not(.demo *) {
   list-style: disc;
 }
 
-main ol {
+main ol:not(.demo *) {
   list-style: decimal;
 }
 
-main li > pre,
-main li > p + p {
+main li:not(.demo *) > :is(pre, p + p) {
   margin-top: 8px;
 }
 
@@ -130,13 +129,13 @@ main blockquote {
   color: var(--ink-muted);
 }
 
-code {
+code:not(.demo *) {
   font-size: 0.875em;
   font-variant-ligatures: none;
   overflow-wrap: anywhere;
 }
 
-pre {
+pre:not(.demo *) {
   margin-bottom: 0;
   padding: 14px 16px;
   overflow-x: auto;
@@ -146,7 +145,7 @@ pre {
   line-height: 22px;
 }
 
-pre code {
+pre:not(.demo *) code {
   font-size: 13px;
   overflow-wrap: normal;
 }
@@ -155,32 +154,46 @@ pre code {
   overflow-x: auto;
 }
 
-table {
+.scroll table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
   line-height: 20px;
 }
 
-:is(th, td) {
+.scroll :is(th, td) {
   padding: 12px 12px 12px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: middle;
 }
 
-th {
+.scroll th {
   color: var(--ink-muted);
   font-size: 13px;
   font-weight: 500;
 }
 
-td code {
+.scroll td code {
   overflow-wrap: normal;
 }
 
-td img {
+.scroll td img {
   display: block;
+}
+
+/* A live example keeps the text size of an app. */
+.demo {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+main > .demo + pre {
+  margin-top: 8px;
 }
 
 @media (max-width: 860px) {
@@ -188,12 +201,12 @@ td img {
     display: block;
   }
 
-  header {
+  body > header {
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
 
-  nav a {
+  body > header nav a {
     min-height: 44px;
   }
 

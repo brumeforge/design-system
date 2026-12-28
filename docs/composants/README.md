@@ -1,0 +1,65 @@
+# Composants
+
+Un composant est livré quand il a son CSS dans `brume/`, sa fiche ici et ses tests. La fiche fait foi. D'ici là, la [maquette](../maquettes/composants.html) montre l'apparence validée.
+
+L'ordre est celui des familles : chacune permet de construire un écran de plus.
+
+## 1. Se connecter
+
+| Composant | Classe | État |
+|---|---|---|
+| Bouton, lien d'action | `btn` | Maquette validée |
+| Champ de texte, zone de texte, liste | `field` | Maquette validée |
+| Mot de passe avec « Afficher » | `field` | Maquette validée |
+| Code à usage unique | `field` | Maquette validée |
+| Case, bouton radio | `check` | Maquette validée |
+| Récapitulatif d'erreurs | `errors` | Maquette validée |
+| Message | `message` | Maquette validée |
+| Séparateur « ou » | `separator` | À concevoir |
+
+## 2. Se repérer
+
+| Composant | Classe | État |
+|---|---|---|
+| Mise en page | `page` | À concevoir |
+| Menu de l'application | `nav` | Maquette validée |
+| Menu sur téléphone | `nav` | À concevoir |
+| Lien de retour | `back` | À concevoir |
+| [Choix segmenté](segmented.md) | `segmented` | Livré, à corriger |
+
+## 3. Lire et agir
+
+| Composant | Classe | État |
+|---|---|---|
+| Badge d'état, étiquette | `badge`, `tag` | Maquette validée |
+| Liste de lignes avec actions | `rows` | À concevoir |
+| Tableau : tri, sélection, pagination | `table` | Maquette validée |
+| Filtres | `filters` | Maquette validée |
+| État vide | `empty` | Maquette validée |
+| Fenêtre | `dialog` | Maquette validée |
+| Menu d'actions | `menu` | Maquette validée |
+| Interrupteur | `switch` | Maquette validée |
+
+## 4. Suivre
+
+| Composant | Classe | État |
+|---|---|---|
+| Indicateur d'attente, progression, silhouette | `spinner`, `progress`, `skeleton` | Maquette validée |
+| Graphique en barres | `chart` | Maquette validée |
+| Recherche rapide | `search` | Maquette validée |
+
+Les noms de classe sont indicatifs tant que le composant n'est pas livré.
+
+## À corriger
+
+**Choix segmenté**
+- En couleurs forcées (contraste élevé de Windows), l'option choisie ne se distingue presque pas des autres.
+- Dans Safari, le contour de focus disparaît après une flèche du clavier. La pastille suit bien le choix.
+- `disabled` n'a pas d'apparence propre.
+- Quatre libellés longs débordent à 320 px.
+- La piste disparaît sur `ground-muted`, la couleur du menu latéral.
+- Une légende visible déborde de la piste.
+
+**Réglage du thème** (`brume.js`)
+- Une valeur inconnue dans le stockage du navigateur provoque une erreur et masque le réglage.
+- Inséré plus tard par htmx, le réglage reste masqué.

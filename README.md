@@ -4,7 +4,7 @@ Le design system des applications web de Brumeforge : du CSS, un peu de JavaScri
 
 La dépendance va dans un seul sens : une application copie Brume, et ce dépôt ne connaît aucune application.
 
-**État : 0.1.0.** Le socle est prêt (couleurs, police, icônes, thème). Les composants arrivent ensuite, voir [le plan](docs/technique.md).
+**État.** Le socle est prêt (couleurs, police, icônes, thème). Les composants arrivent un par un, voir [l'inventaire](docs/composants/README.md).
 
 ## Intégrer Brume
 
@@ -73,6 +73,8 @@ npm test
 ```
 
 `npm run site` construit la documentation dans `_site/`. Elle est tirée des fichiers Markdown et mise en ligne à chaque changement de `main`.
+
+Pour concevoir, ajouter ou réviser un composant avec Claude Code : `/component <nom>`.
 
 Après toute modification dans `brume/`, lancer `npm run build` : il remet à jour les icônes, les polices et `SHA256SUMS`.
 

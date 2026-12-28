@@ -1,7 +1,12 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["index.html", "docs/direction-artistique.html", "docs/technique.html", "logos/index.html"];
+const CARDS = readdirSync(join(import.meta.dirname, "../docs/composants")).map(
+  (file) => `docs/composants/${file.replace("README", "index").replace(/md$/, "html")}`,
+);
+const PAGES = ["index.html", "docs/direction-artistique.html", "docs/technique.html", "logos/index.html", ...CARDS];
 
 for (const path of PAGES) {
   test.describe(path, () => {
@@ -18,6 +23,15 @@ for (const path of PAGES) {
         if (!pathname.startsWith("/_site/") || !response.ok() || missingAnchor) broken.push(url);
       }
       expect(broken).toEqual([]);
+    });
+
+    test("runs under a strict security policy", async ({ page }) => {
+      await page.addInitScript(() => {
+        window.violations = [];
+        document.addEventListener("securitypolicyviolation", (e) => window.violations.push(e.violatedDirective));
+      });
+      await page.goto(`/_site/${path}`);
+      expect(await page.evaluate(() => window.violations)).toEqual([]);
     });
 
     test("fits a 320 px wide screen", async ({ page }) => {

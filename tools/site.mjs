@@ -1,17 +1,25 @@
 // Builds the documentation site in _site/, with the same paths as the repository so that links work in both.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
-import { Marked } from "marked";
+import { Marked, Renderer } from "marked";
 
 const ROOT = join(import.meta.dirname, "..");
 const OUT = join(ROOT, "_site");
 const REPOSITORY = "https://github.com/brumeforge/design-system";
 
+const CARDS = readdirSync(join(ROOT, "docs/composants"))
+  .filter((file) => file.endsWith(".md") && file !== "README.md")
+  .map((file) => `docs/composants/${file}`);
+const html = (source) => source.replace(/\.md$/, ".html");
+const heading = (source) => readFileSync(join(ROOT, source), "utf8").match(/^# (.*)$/m)[1];
+
 const PAGES = {
   "README.md": "index.html",
   "docs/direction-artistique.md": "docs/direction-artistique.html",
   "docs/technique.md": "docs/technique.html",
+  "docs/composants/README.md": "docs/composants/index.html",
   "logos/README.md": "logos/index.html",
+  ...Object.fromEntries(CARDS.map((card) => [card, html(card)])),
 };
 const COPIES = ["brume", "examples", "logos", "docs/maquettes", "site"];
 const MENU = {
@@ -21,8 +29,12 @@ const MENU = {
     "examples/foundation.html": "Couleurs, texte, icônes",
     "logos/index.html": "Logos",
   },
+  Composants: {
+    "docs/composants/index.html": "Inventaire",
+    ...Object.fromEntries(CARDS.map((card) => [html(card), heading(card)])),
+  },
   Maquettes: {
-    "docs/maquettes/composants.html": "Composants",
+    "docs/maquettes/composants.html": "Tous les composants",
     "docs/maquettes/journal-connexions.html": "Écran complet",
   },
 };
@@ -39,6 +51,7 @@ function resolve(href, source) {
   if (/^(https?:|#)/.test(href)) return href;
   const [path, anchor] = href.split("#");
   const target = posix.join(posix.dirname(source), path);
+  if (!existsSync(join(ROOT, target))) throw new Error(`${source} links to ${target}, which does not exist`);
   const hash = anchor ? `#${anchor}` : "";
   const from = posix.dirname(PAGES[source]);
   if (PAGES[target]) return posix.relative(from, PAGES[target]) + hash;
@@ -46,7 +59,10 @@ function resolve(href, source) {
   return `${REPOSITORY}/tree/main/${target}${hash}`;
 }
 
+const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+
 function render(source) {
+  const kit = posix.join(posix.relative(posix.dirname(PAGES[source]), "."), "brume/");
   const marked = new Marked({
     walkTokens(token) {
       if (token.type === "link") token.href = resolve(token.href, source);
@@ -55,15 +71,19 @@ function render(source) {
       heading({ tokens, depth, text }) {
         return `<h${depth} id="${slug(text)}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
       },
+      // Wide blocks scroll on their own, so the keyboard must reach them.
+      code({ text, lang }) {
+        const code = `<pre tabindex="0"><code>${escape(text)}</code></pre>\n`;
+        if (lang !== "html demo") return code;
+        return `<div class="demo">${text.replaceAll("/static/brume/", kit)}</div>\n${code}`;
+      },
+      table(token) {
+        const table = Renderer.prototype.table.call(this, token).replaceAll("<th></th>", "<td></td>");
+        return `<div class="scroll" tabindex="0" role="region" aria-label="Tableau">${table}</div>\n`;
+      },
     },
   });
-  // Wide blocks scroll on their own, so the keyboard must reach them.
-  return marked
-    .parse(readFileSync(join(ROOT, source), "utf8"))
-    .replaceAll("<table>", '<div class="scroll" tabindex="0" role="region" aria-label="Tableau"><table>')
-    .replaceAll("</table>", "</table></div>")
-    .replaceAll("<pre>", '<pre tabindex="0">')
-    .replaceAll("<th></th>", "<td></td>");
+  return marked.parse(readFileSync(join(ROOT, source), "utf8"));
 }
 
 function menu(page) {
