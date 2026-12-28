@@ -148,6 +148,51 @@ test("without a frame, the text lines up with the page around it", async ({ page
   }
 });
 
+const grouped = (page) => page.locator(".demo .table:has(.table-group)");
+
+test("a group keeps its name in sight while its rows go by", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 500 });
+  await page.goto(CARD);
+  await grouped(page).evaluate((element) => {
+    const row = element.querySelector("tbody:last-child tr:last-child");
+    for (let i = 0; i < 30; i++) row.after(row.cloneNode(true));
+  });
+  const header = grouped(page).getByRole("rowheader", { name: /Novembre 2026/ });
+  await header.evaluate((element) => scrollTo(0, element.getBoundingClientRect().top + scrollY + 600));
+  expect((await header.boundingBox()).y).toBeCloseTo(0, 0);
+});
+
+test("a group steps aside for the bar of the chosen rows", async ({ page }) => {
+  await page.goto(CARD);
+  await table(page).evaluate((form) => {
+    const row = form.querySelector("tbody tr");
+    row.insertAdjacentHTML("beforebegin", '<tr class="table-group"><th scope="rowgroup" colspan="5">Décembre</th></tr>');
+  });
+  const group = table(page).locator(".table-group > th");
+  await expect(group).toHaveCSS("position", "sticky");
+  await box(page, "Choisir Sacha Morel").check();
+  await expect(group).toHaveCSS("position", "static");
+});
+
+test("the grouping goes to the address", async ({ page }) => {
+  await page.goto(CARD);
+  await page.getByRole("combobox", { name: "Grouper par" }).selectOption("Trimestre");
+  await expect(page).toHaveURL(/\?group=quarter$/);
+});
+
+test("a group fits a narrow screen, its subtotal at the end", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(CARD);
+  for (const row of await grouped(page).locator(".table-group").all()) {
+    const outer = await row.boundingBox();
+    const name = await row.locator("th").boundingBox();
+    const total = await row.locator("td").boundingBox();
+    expect(total.x).toBeGreaterThanOrEqual(name.x + name.width);
+    expect(outer.x + outer.width - total.x - total.width).toBeLessThanOrEqual(13);
+    expect(name.y + name.height).toBeLessThanOrEqual(outer.y + outer.height);
+  }
+});
+
 test.describe("on a narrow screen", () => {
   test.use({ viewport: { width: 320, height: 640 } });
 
