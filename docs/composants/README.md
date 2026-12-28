@@ -78,9 +78,6 @@ Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 **Tableau**
 - Sur un téléphone, la barre grandit quand on choisit la première ligne, et la ligne descend d'autant sous le doigt.
 
-**Liens au survol**
-- Un lien garde sa couleur au survol. `btn-link` et les liens d'un message prennent encore celle du texte.
-
 **Réglage du thème** (`brume.js`)
 - Une valeur inconnue dans le stockage du navigateur provoque une erreur et masque le réglage.
 - Inséré plus tard par htmx, le réglage reste masqué.

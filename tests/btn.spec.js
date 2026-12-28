@@ -191,3 +191,15 @@ test("the main button stands out in forced colours", async ({ page, browserName 
     demo(page).getByRole("button", { name }).evaluate((button) => getComputedStyle(button).backgroundColor);
   expect(await background("Enregistrer le profil")).not.toBe(await background("Exporter la liste"));
 });
+
+test("an inline action looks like a link under the pointer too", async ({ page }) => {
+  const action = demo(page).getByRole("button", { name: "Renvoyer le code" });
+  const color = await action.evaluate((button) => getComputedStyle(button).color);
+  await expect(action).toHaveCSS("text-decoration-line", "none");
+  await action.hover();
+  await expect(action).toHaveCSS("color", color);
+  await expect(action).toHaveCSS("text-decoration-line", "underline");
+
+  await action.evaluate((button) => button.setAttribute("aria-disabled", "true"));
+  await expect(action).toHaveCSS("text-decoration-line", "none");
+});

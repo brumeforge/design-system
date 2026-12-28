@@ -60,3 +60,12 @@ test("a single sentence is level with its icon and its button", async ({ page })
   expectLevel(icon, action);
   expectLevel(text, action);
 });
+
+test("a link keeps the colour of its message under the pointer", async ({ page }) => {
+  await page.goto("/_site/docs/composants/message.html");
+  const link = page.locator(".demo").getByRole("link", { name: "Voir le journal" });
+  const color = await link.evaluate((a) => getComputedStyle(a.closest(".message")).color);
+  await link.hover();
+  await expect(link).toHaveCSS("text-decoration-thickness", "2px");
+  await expect(link).toHaveCSS("color", color);
+});

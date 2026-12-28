@@ -639,13 +639,15 @@
 
   .btn-link:is(:hover, :active) {
     background: none;
-    color: var(--ink);
+    color: var(--link);
+    text-decoration: underline;
   }
 
   .btn:is(:disabled, [aria-disabled="true"]) {
     border: 1px dashed var(--control);
     background: var(--ground-muted);
     color: var(--ink-muted);
+    text-decoration: none;
     cursor: not-allowed;
   }
 
@@ -794,10 +796,6 @@
   .message a:not(.btn) {
     color: inherit;
     font-weight: 500;
-  }
-
-  .message a:not(.btn):hover {
-    color: var(--ink);
   }
 
   /* The colours of a state, the same wherever it shows. */
