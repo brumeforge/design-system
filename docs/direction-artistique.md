@@ -1,0 +1,90 @@
+# Direction artistique : Brume
+
+État au 28 décembre 2026. Ce document fait foi ; les rapports de [`recherche/`](recherche/) expliquent d'où viennent les choix.
+
+**L'idée.** La profondeur par la brume : ce qui compte est net, le reste recule. Le normal se tait, l'exception se voit.
+
+**Le ton visé.** Fin, aéré, moyennement dense et complet : une interface de travail, pas une vitrine.
+
+## Décidé
+
+| Sujet | Choix |
+|---|---|
+| Couleur | Bleu franc, entre les essais « Ciel » et « Azur » (60 %). Emploi sobre. |
+| États | Badges et messages teintés, toujours avec un mot |
+| Relief | Plat : un fond et un contour, aucune ombre, même sur une fenêtre |
+| Arrondi | 8 px |
+| Police | [Geist](https://github.com/vercel/geist-font), licence SIL OFL 1.1 sans nom réservé. I, l et 1 y sont distincts. JetBrains Mono pour les codes, identifiants et adresses IP. |
+| Densité | Boutons et champs de 38 px, texte de 14 px, lignes de tableau de 48 px, ou de 56 px avec deux niveaux de texte |
+| Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre |
+| Navigation | Un seul niveau de menu, deux au maximum, rangé sous des titres |
+| Menu actif | Pastille claire, texte en encre, icône en bleu |
+| Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
+
+## Proposé, à valider
+
+- **Graisses.** 400 pour lire, 500 pour repérer, 600 pour les titres.
+- **Taille des icônes.** 18 px, trait de 1,5.
+- **Logos.** Voir [`logos/`](logos/README.md).
+
+## Références
+
+- **GitHub, Cloudflare, Sentry**, pour la densité, la navigation, les couleurs et les graphiques. Voir [la fiche](recherche/github-cloudflare-sentry.md).
+- **Un outil de support interne**, pour sa finesse : graisses légères, filets presque invisibles, menu gris à pastille blanche, lignes à deux niveaux de texte, recherche globale en haut. Sa capture n'est pas conservée ici, car elle contient des données réelles.
+
+## Essayé et écarté
+
+| Essai | Pourquoi |
+|---|---|
+| Directions « Atlas » et « Forge » | Brume leur a été préférée |
+| Première maquette de Brume | Trop d'arrondis, effet « carte », aspect vieilli |
+| « Nappes », « Horizon », « Repère » | Fades, carrés, trop aérés. « Horizon » était le moins mauvais. |
+| Couleurs pastel | Pas assez percutantes |
+| Boutons en relief, champs creusés | Trop de relief |
+| Menu actif en bleu plein | Pas convaincant |
+| Mona Sans, Public Sans | Geist leur a été préférée |
+
+## Couleurs
+
+Une couleur se choisit par son rôle, jamais par sa valeur.
+
+| Rôle | Clair | Sombre | Usage |
+|---|---|---|---|
+| `canvas` | `#fafbfc` | `#0b0e14` | Fond de page |
+| `ground` | `#ffffff` | `#11151c` | Zones de travail, champs, fenêtres |
+| `ground-muted` | `#f3f5f7` | `#171c25` | Menu latéral, piste, survol |
+| `pill` | `#ffffff` | `#262f3b` | Menu actif, choix en cours |
+| `line` | `#e5e9ee` | `#232b36` | Filets décoratifs |
+| `edge` | `#cfd6de` | `#37414e` | Contour des boutons |
+| `control` | `#8a94a1` | `#677384` | Contour des champs |
+| `ink` | `#0c121b` | `#f1f4f9` | Texte |
+| `ink-muted` | `#57616e` | `#aab5c4` | Texte secondaire |
+| `accent` | `#005ce9` | `#1c6cf0` | Action principale |
+| `on-accent` | `#ffffff` | `#ffffff` | Texte sur accent |
+| `link` | `#0051cc` | `#7eb3ff` | Liens, focus, marque de sélection |
+| `selection` | `#dce9ff` | `#122c56` | Ligne choisie, information |
+| `success-bg` | `#c4f5d5` | `#073e21` | Fond succès |
+| `success` | `#045424` | `#73eea2` | Texte succès |
+| `warning-bg` | `#ffe198` | `#4c3502` | Fond attention |
+| `warning` | `#5a3b00` | `#ffd261` | Texte attention |
+| `danger-bg` | `#ffcfd5` | `#570e1a` | Fond danger |
+| `danger` | `#950b23` | `#ffa7b4` | Texte danger, erreur de champ |
+| `danger-solid` | `#d41a35` | `#d41a35` | Bouton destructif |
+| `chart` | `#005ce9` | `#3d83ff` | Barres et courbes |
+| `chart-fail` | `#d41a35` | `#f0465e` | Échecs dans un graphique |
+
+## Règles d'usage
+
+Les règles numérotées (`BTN-02`, `CHP-03`…) sont écrites à côté de chaque composant dans [`maquettes/composants.html`](maquettes/composants.html).
+
+## Accessibilité
+
+- Cible : WCAG 2.2 AA. Texte à 4,5:1, contour de champ et graphique à 3:1.
+- Les deux maquettes ne relèvent aucun défaut avec axe-core 4.10, en clair, en sombre et en 500 px de large. Un outil automatique ne voit qu'une partie des défauts.
+- Reste à faire : lecteurs d'écran, Firefox, Safari, 320 px.
+
+## Reste à décider
+
+- Les logos.
+- La technique : format des fichiers, intégration dans les applications, version de htmx, guide pour les agents IA.
+- Pour Pileus : la spécification prévoit des mots de passe de 12 caractères, alors que le NIST en demande 15 quand le mot de passe est utilisé seul. Voir [les pratiques UX](recherche/pratiques-ux.md).
