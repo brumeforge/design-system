@@ -1,6 +1,6 @@
 # État de l'art des interfaces web, 28 déc. 2026
 
-> Rapport de recherche du 28 décembre 2026, conservé tel quel. Les choix retenus ensuite sont dans [direction-artistique.md](../direction-artistique.md) et priment sur ses recommandations.
+> Rapport de recherche du 28 décembre 2026, conservé sans les passages propres à une application. Les choix retenus ensuite sont dans [direction-artistique.md](../direction-artistique.md) et priment sur ses recommandations.
 
 Les noms de fichiers cités désignent des captures qui ne sont pas dans le dépôt ; les adresses capturées sont listées [à la fin](#adresses-capturées). Valeurs lues dans les styles calculés, en visiteur non connecté. **[O]** observé ou lu à la source, **[D]** déduit.
 

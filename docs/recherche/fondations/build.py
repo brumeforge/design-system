@@ -78,8 +78,8 @@ TYPES = {
 COMBOS = {
     "altitude-antenne": {
         "rank": 1, "name": "Altitude + Antenne", "palette": "altitude", "type": "antenne",
-        "character": "Air froid et voix humaine : net, lumineux, dans la continuité de Cumulus.",
-        "why": "Prolonge Cumulus, contraste le plus fort, police la mieux adaptée au français, aux chiffres et aux identifiants, sans nom réservé.",
+        "character": "Air froid et voix humaine : net, lumineux.",
+        "why": "Contraste le plus fort, police la mieux adaptée au français, aux chiffres et aux identifiants, sans nom réservé.",
         "traits": {"radius-control": "4px", "radius-dialog": "6px", "row": "48px", "control": "40px", "separation": "lignes fines, fonds presque égaux", "density": "moyenne"},
     },
     "graphite-atelier": {
@@ -166,7 +166,7 @@ def screen():
         f'<td class="muted">{d}</td><td><span class="status {s}">{icon(s)}{l}</span></td></tr>'
         for i, (n, m, f, d, s, l) in enumerate(PEOPLE))
     msgs = "".join(f'<p class="message {s}">{icon(s)}<span>{m}</span></p>' for s, m in MESSAGES.items())
-    return f"""<div class="bar"><strong>Pileus</strong><span class="tab current">Personnes</span><span class="tab">Groupes</span><span class="tab">Applications</span><span class="tab">Journal</span></div>
+    return f"""<div class="bar"><strong>Exemple</strong><span class="tab current">Personnes</span><span class="tab">Groupes</span><span class="tab">Applications</span><span class="tab">Journal</span></div>
 <div class="page"><div class="head"><h3>Personnes</h3><span class="btn secondary">Exporter</span><span class="btn primary">Inviter quelqu’un</span></div>
 <p class="body">Chaque compte ouvre toutes vos applications. Ajoutez un second facteur aux comptes d’administration ; <a>voir les règles d’accès</a>.</p>
 <label class="lab">Rechercher une personne</label><div class="field focused">garnier<i></i></div>
@@ -263,7 +263,7 @@ def planche(tokens, stylesheet):
             for th, fr, note in (("light", "clair", p["character"]), ("dark", "sombre", p["dark_character"][0].upper() + p["dark_character"][1:] + "."))) + "</div>"
     types = ""
     for key, t in tokens["types"].items():
-        types += f"""<article class="type" data-type="{key}"><h3>Se connecter à Pileus</h3><p class="by">{t['name']} : {t['ui']} et {t['mono']}</p>
+        types += f"""<article class="type" data-type="{key}"><h3>Se connecter</h3><p class="by">{t['name']} : {t['ui']} et {t['mono']}</p>
 <p class="body">« Où ai-je rangé ma clé d’accès ? » Un cœur, une Œuvre, Élodie, ça et là : 1\u202f284\u202f€ réglés à 09:41.</p>
 <p class="big">Il1 O0 rn m B8 5S</p><p class="bigm">Il1 O0 rn m B8 5S</p>
 <table><thead><tr><th>Événement</th><th>Adresse</th><th class="num">Durée</th><th class="num">Volume</th></tr></thead><tbody>

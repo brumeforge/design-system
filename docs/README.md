@@ -4,10 +4,9 @@
 |---|---|
 | [direction-artistique.md](direction-artistique.md) | Les décisions, les couleurs, ce qui reste ouvert. **À lire en premier.** |
 | [maquettes/composants.html](maquettes/composants.html) | Les composants et leurs règles d'usage numérotées |
-| [maquettes/pileus-connexions.html](maquettes/pileus-connexions.html) | Un écran complet de Pileus |
+| [maquettes/journal-connexions.html](maquettes/journal-connexions.html) | Un écran complet : un journal de connexions |
 | [technique.md](technique.md) | Livraison, intégration dans les applications, règles pour htmx et Alpine.js |
-| [logos/figuratifs/index.html](logos/figuratifs/index.html) | Les douze nuages dans trois styles, à départager |
-| [logos/](logos/README.md) | La première série de logos, écartée |
+| [logos/](../logos/README.md) | Les logos des nuages et leurs règles d'emploi |
 
 Les maquettes s'ouvrent directement dans un navigateur. Elles chargent leurs polices depuis Google Fonts, et leurs données sont fictives. Ce ne sont pas les fichiers à intégrer dans une application.
 

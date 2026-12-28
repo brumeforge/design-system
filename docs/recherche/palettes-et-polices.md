@@ -1,6 +1,6 @@
 # Palettes et polices : premières propositions
 
-> Rapport de recherche du 28 décembre 2026, conservé tel quel. Les choix retenus ensuite sont dans [direction-artistique.md](../direction-artistique.md) et priment sur ses recommandations.
+> Rapport de recherche du 28 décembre 2026, conservé sans les passages propres à une application. Les choix retenus ensuite sont dans [direction-artistique.md](../direction-artistique.md) et priment sur ses recommandations.
 
 Les quatre palettes, les quatre choix typographiques, les trois associations et la planche sont prêts. Les 640 paires contrôlées (80 par thème) passent les seuils AA. J'ai relu le PNG final.
 
@@ -10,7 +10,7 @@ Valeurs : fond / encre / accent.
 | Palette | Clair | Sombre | Caractère |
 |---|---|---|---|
 | **Graphite** | `#ffffff` / `#1a1c20` / `#1e5ebf` | `#131416` / `#e6e8ea` / `#3573d2` | Gris sans teinte, la plus proche de GitHub. Seul sombre à bouton moyen et texte blanc. |
-| **Altitude** | `#f7fbfd` / `#071119` / `#025d87` | `#0a0a0a` / `#eeeeee` / `#8ecbf5` | Froide, contraste maximal, reprend Cumulus. En sombre, les lignes font la profondeur. |
+| **Altitude** | `#f7fbfd` / `#071119` / `#025d87` | `#0a0a0a` / `#eeeeee` / `#8ecbf5` | Froide, contraste maximal. En sombre, les lignes font la profondeur. |
 | **Sous-bois** | `#edf3ed` / `#24312a` / `#155744` | `#28302c` / `#e5ebe6` / `#96dbc8` | Gris-vert, contraste doux. Le sombre est une « nuit claire », pas un noir. |
 | **Bruyère** (le pari) | `#fbf7f9` / `#291d25` / `#7e255a` | `#1e171b` / `#eee8eb` / `#ebafd4` | Gris rosé et prune ; sombre brun-prune chaud. |
 
@@ -18,8 +18,8 @@ Valeurs : fond / encre / accent.
 - **`ink-faint` :** icônes et texte désactivé seulement, jamais un texte à lire.
 - **`line` :** purement décorative, donc exemptée de seuil.
 - **Voile :** brume de la teinte du fond, sauf Graphite, qui assombrit classiquement.
-- **Cumulus :** deux couleurs éclaircies en texte pour tenir 4,5:1 sur une ligne sélectionnée : erreur `#e06c75` → `#e5707b`, lilas `#9d7cd8` → `#af96ec`.
-- **Proches du déjà-vu, choix assumés :** le bleu sur gris de Graphite (sobriété demandée) et le noir et bleu ciel d'Altitude (héritage de Cumulus).
+- **Altitude sombre :** deux couleurs éclaircies en texte pour tenir 4,5:1 sur une ligne sélectionnée : erreur `#e06c75` → `#e5707b`, lilas `#9d7cd8` → `#af96ec`.
+- **Proches du déjà-vu, choix assumés :** le bleu sur gris de Graphite (sobriété demandée) et le noir et bleu ciel d'Altitude.
 
 ## Typographies
 Toutes sont sur Google Fonts. Poids : sous-ensemble latin servi par Google, interface + mono.
@@ -37,7 +37,7 @@ Toutes sont sur Google Fonts. Poids : sous-ensemble latin servi par Google, inte
 - **Français :** tous les caractères demandés sont présents, sauf l'espace fine insécable, absente des fichiers servis. Chrome la compose à une demi-espace. En mono, utiliser l'insécable normale.
 
 ## Associations, par préférence
-1. **Altitude + Antenne** : air froid et voix humaine. Continuité avec Cumulus, contraste le plus fort, aucune confusion entre états. Rayons 4/6 px, lignes fines, rangs de 48 px.
+1. **Altitude + Antenne** : air froid et voix humaine. Contraste le plus fort, aucune confusion entre états. Rayons 4/6 px, lignes fines, rangs de 48 px.
 2. **Graphite + Atelier** : l'outil professionnel exact. La moins risquée, la moins reconnaissable. Rayons 3/4 px, en-têtes de tableau teintés, rangs de 44 px.
 3. **Bruyère + Fonderie** : une identité immédiate, plus clivante. Rayon 2 px, écarts de ton plutôt que lignes, rangs de 52 px.
 
@@ -54,7 +54,7 @@ Simulation Brettel 1997 (matrices libDaltonLens), écarts CIEDE2000. Mon repère
 - **L'accent se confond avec le succès en tritanopie** dans Graphite, Altitude et Sous-bois (jusqu'à 1,4). Il se rapproche aussi de l'info dans les quatre palettes, et du danger ou de l'alerte dans Bruyère.
 - Règle : l'accent ne dit jamais un état ; chaque état porte une icône de forme propre et un libellé.
 
-## Accent personnalisé dans Pileus (même règle partout)
+## Accent personnalisé
 - **Dérivent :** accent, survol, texte sur accent, liens, sélection.
 - **Fixes :** neutres, états, bordures, focus, voile.
 - **Saisie :** une couleur par thème, car une même teinte passe rarement dans les deux.

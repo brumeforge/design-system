@@ -2,13 +2,14 @@
 
 État au 28 décembre 2026.
 
-## Décidé
+## Principes
 
+- **La dépendance va dans un seul sens** : des applications vers le design system. Ce dépôt ne nomme aucune application et ne contient rien qui soit propre à l'une d'elles.
 - **Des fichiers à copier.** Aucun paquet et aucune compilation : toute application web peut s'en servir, quel que soit son langage.
 - **htmx 4 et Alpine.js.** L'application envoie du HTML, le JavaScript l'améliore.
 - **Django** est le premier cas servi, sans être une condition.
 
-## Proposé, à valider
+## Fonctionnement
 
 ### Ce qu'une application copie
 
@@ -28,7 +29,7 @@ Ce dossier **ne se modifie jamais dans une application**. Pour mettre à jour, o
 ### Le HTML est le contrat
 
 - Un composant est un extrait de HTML documenté, avec ses classes. Chaque application l'écrit dans son propre système de gabarits. Des exemples Django sont fournis, à recopier eux aussi.
-- Les classes ont des noms simples (`btn`, `btn-primary`, `field`, `badge`), proches de ceux que Pileus emploie déjà.
+- Les classes ont des noms simples (`btn`, `btn-primary`, `field`, `badge`).
 - Tout le CSS est dans une couche `@layer brume`. Celui de l'application passe donc toujours devant, sans `!important`.
 - Une application règle son accent avec quelques variables, sans toucher au dossier.
 
@@ -51,7 +52,7 @@ Accessibilité avec axe, en clair et en sombre, clavier, largeur de 320 px et fo
 
 ## Vérifié
 
-Essai dans Chrome, avec une politique de sécurité (CSP) aux règles équivalentes à celle de Pileus : `script-src 'self'; style-src 'self'`, le reste interdit par défaut.
+Essai dans Chrome, avec une politique de sécurité (CSP) stricte : `script-src 'self'; style-src 'self'`, le reste interdit par défaut.
 
 | Point | Résultat |
 |---|---|
@@ -62,12 +63,12 @@ Essai dans Chrome, avec une politique de sécurité (CSP) aux règles équivalen
 | Icônes tirées de `icons.svg` | Affichées |
 | Police locale | **Bloquée** sans `font-src 'self'`, chargée avec |
 
-Poids compressé : htmx 13 Ko, Alpine.js 24 Ko, Geist (alphabet latin) 30 Ko, soit 67 Ko avant le CSS. Pileus limite sa page de connexion à 100 Ko.
+Poids compressé : htmx 13 Ko, Alpine.js 24 Ko, Geist (alphabet latin) 30 Ko, soit 67 Ko avant le CSS.
 
 ## À savoir
 
 - npm propose encore htmx 2.0.11 par défaut ; la 4.0.2 y porte l'étiquette `next`. La version copiée est donc à fixer nous-mêmes.
-- **Pileus** devra ajouter `font-src 'self'` à sa politique de sécurité. Il a déjà sa feuille de style (`pileus.css`) : son passage à Brume sera un chantier à part, écran par écran.
+- Une application à politique de sécurité stricte doit autoriser `font-src 'self'`, sinon Geist est bloquée.
 - Restent à essayer : Firefox, Safari et les lecteurs d'écran.
 
 ## Ordre proposé
@@ -76,7 +77,7 @@ Poids compressé : htmx 13 Ko, Alpine.js 24 Ko, Geist (alphabet latin) 30 Ko, so
 2. Les composants de la page de connexion : bouton, champ, message, fenêtre.
 3. La navigation et les tableaux.
 4. Le guide pour les agents et les écrans modèles.
-5. L'essai grandeur nature dans Pileus.
+5. L'essai dans une première application.
 
 ## Sources
 

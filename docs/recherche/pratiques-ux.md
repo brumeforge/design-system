@@ -1,6 +1,6 @@
 # Pratiques UX, état au 28/12/2026
 
-> Rapport de recherche du 28 décembre 2026, conservé tel quel. Les choix retenus ensuite sont dans [direction-artistique.md](../direction-artistique.md) et priment sur ses recommandations.
+> Rapport de recherche du 28 décembre 2026, conservé sans les passages propres à une application. Les choix retenus ensuite sont dans [direction-artistique.md](../direction-artistique.md) et priment sur ses recommandations.
 
 
 Détail et toutes les sources : [pratiques-ux-detail.md](pratiques-ux-detail.md)
@@ -94,14 +94,14 @@ Durées : [Primer](https://primer.style/product/ui-patterns/loading/) ; NN/g dit
 | CSP stricte | Version CSP d'Alpine ; éviter `hx-on` et `js:` |
 | Alpine et échanges « morph » en v4 | Extension `hx-alpine-compat` |
 
-## Ce que cela implique pour le portail
+## Appliqué à une connexion et à une administration
 
 **Connexion**
 - Identifiant et mot de passe sur le même écran, `autocomplete="username webauthn"`. L'auto-remplissage est la voie principale des passkeys : c'est la mieux réussie en test ([FIDO](https://www.passkeycentral.org/design-guidelines/required-patterns/sign-in-with-a-passkey)).
 - Ajouter un bouton secondaire « Utiliser une passkey », affiché seulement si le navigateur la gère. FIDO l'admet quand plusieurs méthodes coexistent.
 - Échec : « Identifiant ou mot de passe incorrect », suivi des issues possibles. Une erreur de second facteur peut être plus précise [D].
 - Lien magique lié au navigateur : dire **avant** l'envoi de l'ouvrir sur le même appareil, et prévoir « Renvoyer ».
-- **Écart à trancher :** la spécification prévoit 12 caractères et un niveau « simple » par mot de passe seul. [NIST 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) (08/2025) en exige 15 dans ce cas. NIST n'oblige pas le projet.
+- Mot de passe utilisé seul : [NIST 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) (08/2025) exige 15 caractères. Cette norme américaine ne s'impose pas, mais c'est la référence courante.
 
 **Tableaux d'administration**
 - `<table>` natif, bouton de tri dans l'en-tête, `aria-sort`, nom lisible en première colonne.

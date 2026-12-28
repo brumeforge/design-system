@@ -19,13 +19,13 @@
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre |
 | Navigation | Un seul niveau de menu, deux au maximum, rangé sous des titres |
 | Menu actif | Pastille claire, texte en encre, icône en bleu |
+| Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
 
 ## Proposé, à valider
 
 - **Graisses.** 400 pour lire, 500 pour repérer, 600 pour les titres.
 - **Taille des icônes.** 18 px, trait de 1,5.
-- **Logos.** Trois styles figuratifs à départager : [vignettes, volumes, gravure](logos/figuratifs/index.html).
 
 ## Références
 
@@ -43,7 +43,8 @@
 | Boutons en relief, champs creusés | Trop de relief |
 | Menu actif en bleu plein | Pas convaincant |
 | Mona Sans, Public Sans | Geist leur a été préférée |
-| [Première série de logos](logos/README.md), en masses pleines | Trop simplistes et abstraits |
+| Logos en masses pleines | Trop simplistes et abstraits |
+| Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |
 
 ## Couleurs
 
@@ -83,9 +84,3 @@ Les règles numérotées (`BTN-02`, `CHP-03`…) sont écrites à côté de chaq
 - Cible : WCAG 2.2 AA. Texte à 4,5:1, contour de champ et graphique à 3:1.
 - Les deux maquettes ne relèvent aucun défaut avec axe-core 4.10, en clair, en sombre et en 500 px de large. Un outil automatique ne voit qu'une partie des défauts.
 - Reste à faire : lecteurs d'écran, Firefox, Safari, 320 px.
-
-## Reste à décider
-
-- Les logos.
-- Les propositions de [technique.md](technique.md).
-- Pour Pileus : la spécification prévoit des mots de passe de 12 caractères, alors que le NIST en demande 15 quand le mot de passe est utilisé seul. Voir [les pratiques UX](recherche/pratiques-ux.md).

@@ -97,11 +97,11 @@ Les pages sans date de publication ont été consultées le 28/12/2026.
 - Chaque étape de l'authentification, récupération comprise, doit avoir un chemin sans mémorisation ni recopie. **[N]** 3.3.8. Exemptés : reconnaissance d'objets, contenu personnel non textuel.
 - `inputmode="numeric"`, jamais `type="number"`. Accepter espaces et tirets. https://web.dev/articles/sms-otp-form
 - NIST : gestionnaires autorisés (SHALL), affichage du mot de passe (SHOULD), pas de règle de composition ni de changement périodique (SHALL NOT), dire combien de temps attendre en cas de limitation. https://pages.nist.gov/800-63-4/sp800-63b.html
-- **Écart avec la spécification du portail :** NIST exige 15 caractères pour un mot de passe utilisé seul (8 s'il s'accompagne d'un second facteur). La spécification prévoit 12, et un niveau « simple » par mot de passe seul. NIST ne s'impose pas au projet, mais c'est la référence citée partout.
+- **Longueur du mot de passe :** NIST exige 15 caractères pour un mot de passe utilisé seul (8 s'il s'accompagne d'un second facteur). NIST ne s'impose pas ici, mais c'est la référence citée partout.
 
 ### Lien magique
 
-- NIST interdit le mail comme second canal d'authentification ; la spécification le classe déjà « simple », cohérent.
+- NIST interdit le mail comme second canal d'authentification.
 - NN/g (25/06/2023) : changer d'application pour lire son mail a un coût ; proposer aussi une autre méthode. https://www.nngroup.com/articles/passwordless-accounts/
 - Un lien lié au navigateur échoue si le mail est ouvert sur le téléphone. Le dire **avant** l'envoi et sur la page d'échec, avec un bouton pour renvoyer. [D]
 
@@ -147,7 +147,7 @@ Sources : https://www.nngroup.com/articles/response-times-3-important-limits/ (1
 - **[C]** Annuler plutôt qu'avertir : argument classique (https://alistapart.com/article/neveruseawarning), sans comparaison contrôlée trouvée.
 - **[C]** APG : dans un dialogue irréversible, focus initial sur l'action la moins destructrice. https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
-| Cas du portail | Choix |
+| Cas | Choix |
 |---|---|
 | Retirer d'un groupe, fermer une session | Agir, message en ligne, « Annuler » si le retour est vrai ; sinon confirmation simple |
 | Désactiver un compte | Confirmation qui nomme la personne et dit : sessions fermées, jetons révoqués. Proposer cette voie avant la suppression |

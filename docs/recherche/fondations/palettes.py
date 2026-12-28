@@ -117,7 +117,7 @@ SPECS = {
     },
     "altitude": {
         "name": "Altitude",
-        "character": "Au-dessus de la couche : lumière froide le jour, noir presque pur la nuit. Reprend les couleurs de Cumulus.",
+        "character": "Au-dessus de la couche : lumière froide le jour, noir presque pur la nuit.",
         "neutrals": "froids en clair (teinte 235), noirs neutres en sombre", "contrast_level": "maximal",
         "dark_character": "noir de terminal (#0a0a0a) : la profondeur vient des lignes, presque pas des fonds",
         "light": {

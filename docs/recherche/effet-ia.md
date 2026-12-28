@@ -1,6 +1,6 @@
 # L’effet « interface générée par IA »
 
-> Rapport de recherche du 28 décembre 2026, conservé tel quel. Les choix retenus ensuite sont dans [direction-artistique.md](../direction-artistique.md) et priment sur ses recommandations.
+> Rapport de recherche du 28 décembre 2026, conservé sans les passages propres à une application. Les choix retenus ensuite sont dans [direction-artistique.md](../direction-artistique.md) et priment sur ses recommandations.
 
 ## Verdict
 
