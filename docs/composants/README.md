@@ -13,7 +13,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Champ de texte, zone de texte, liste](field.md) | `field` | Livré |
 | [Mot de passe avec « Afficher »](password.md) | `password` | Livré |
 | [Code à usage unique](code.md) | `input-code` | Livré |
-| Case, bouton radio | `check` | Maquette validée |
+| [Case, bouton radio](check.md) | `check` | Livré |
 | Récapitulatif d'erreurs | `errors` | Maquette validée |
 | [Message](message.md) | `message` | Livré |
 | Séparateur « ou » | `separator` | À concevoir |

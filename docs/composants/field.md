@@ -3,7 +3,7 @@
 Saisir un texte ou choisir dans une liste, avec une étiquette, une aide et une erreur.
 
 - **À employer** pour un texte court, un texte long, ou un choix parmi cinq options ou plus.
-- **Prendre plutôt** le [mot de passe](password.md), le [code à usage unique](code.md), des boutons radio jusqu'à quatre options, un [choix segmenté](segmented.md) pour changer une vue.
+- **Prendre plutôt** le [mot de passe](password.md), le [code à usage unique](code.md), des [boutons radio](check.md) jusqu'à quatre options, un [choix segmenté](segmented.md) pour changer une vue.
 
 ## Exemple
 
@@ -85,7 +85,7 @@ Une **liste**.
 
 | Classe, élément ou attribut | Rôle |
 |---|---|
-| `<div class="field">` | Obligatoire. Contient, dans l'ordre : étiquette, aide, contrôle, erreur. Pour un groupe de cases ou de boutons radio, c'est un `<fieldset>`. |
+| `<div class="field">` | Obligatoire. Contient, dans l'ordre : étiquette, aide, contrôle, erreur. Pour un groupe de [cases ou de boutons radio](check.md), c'est un `<fieldset>`. |
 | `<label for="…">` | Obligatoire, sans classe. |
 | `optional` | La mention « (facultatif) », dans l'étiquette ou la légende. |
 | `hint` | L'aide. Son `id` est dans `aria-describedby`. |
