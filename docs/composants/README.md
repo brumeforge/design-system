@@ -9,6 +9,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Composant | Classe | État |
 |---|---|---|
 | [Bouton, lien d'action](btn.md) | `btn` | Livré |
+| [Groupe d'actions](actions.md) | `actions` | Livré |
 | Champ de texte, zone de texte, liste | `field` | Maquette validée |
 | Mot de passe avec « Afficher » | `field` | Maquette validée |
 | Code à usage unique | `field` | Maquette validée |

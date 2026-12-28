@@ -395,4 +395,22 @@
       color: GrayText;
     }
   }
+
+  /* Buttons that belong together, and the reason of an unavailable one. */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .actions > p {
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 760px) {
+    .actions > .btn:not(.btn-icon, .btn-link) {
+      flex: 1 1 auto;
+    }
+  }
 }
