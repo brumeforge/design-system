@@ -47,7 +47,7 @@ Une icône seule dans un bouton ne suffit pas : le bouton porte aussi un nom (`a
 
 ## Adapter
 
-Le CSS de l'application passe toujours devant celui de Brume, sans `!important`. Pour changer l'accent, redéfinir ensemble `--accent`, `--on-accent`, `--link` et `--selection`, avec une valeur par thème :
+Le CSS de l'application passe toujours devant celui de Brume, sans `!important`. Les applications Brumeforge gardent toutes le bleu de Brume. Si quelqu'un doit pourtant changer l'accent chez lui, il redéfinit ensemble `--accent`, `--on-accent`, `--link` et `--selection`, avec une valeur par thème :
 
 ```css
 :root {

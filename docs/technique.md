@@ -32,7 +32,7 @@ Ce dossier **ne se modifie jamais dans une application**. Pour mettre à jour, o
 - Un composant est un extrait de HTML documenté, avec ses classes. Chaque application l'écrit dans son propre système de gabarits. Des exemples Django sont fournis, à recopier eux aussi.
 - Les classes ont des noms simples (`btn`, `btn-primary`, `field`, `badge`).
 - Tout le CSS est dans des couches `@layer brume.*`. Celui de l'application passe donc toujours devant, sans `!important`.
-- Une application règle son accent avec quelques variables, sans toucher au dossier.
+- L'accent est le même partout. Il reste réglable avec quelques variables, sans toucher au dossier, pour qui installe une application chez lui.
 
 ### Règles pour le JavaScript
 

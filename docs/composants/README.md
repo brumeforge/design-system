@@ -22,7 +22,8 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Composant | Classe | État |
 |---|---|---|
 | Mise en page | `page` | À concevoir |
-| Menu de l'application | `nav` | Maquette validée |
+| Menu à gauche | `nav` | Maquette validée |
+| Menu en haut, pour peu d'entrées | `nav` | À concevoir |
 | Menu sur téléphone | `nav` | À concevoir |
 | Lien de retour | `back` | À concevoir |
 | [Choix segmenté](segmented.md) | `segmented` | Livré, à corriger |

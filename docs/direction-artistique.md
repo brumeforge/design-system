@@ -10,14 +10,14 @@
 
 | Sujet | Choix |
 |---|---|
-| Couleur | Bleu franc, entre les essais « Ciel » et « Azur » (60 %). Emploi sobre. |
+| Couleur | Bleu franc, entre les essais « Ciel » et « Azur » (60 %). Emploi sobre. Le même dans toutes les applications : la couleur d'un logo reste sur le logo. |
 | États | Badges et messages teintés, toujours avec un mot |
 | Relief | Plat : un fond et un contour, aucune ombre, même sur une fenêtre |
 | Arrondi | 8 px |
 | Police | [Geist](https://github.com/vercel/geist-font), licence SIL OFL 1.1 sans nom réservé. I, l et 1 y sont distincts. JetBrains Mono pour les codes, identifiants et adresses IP. |
 | Densité | Boutons et champs de 38 px, texte de 14 px, lignes de tableau de 48 px, ou de 56 px avec deux niveaux de texte |
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre |
-| Navigation | Un seul niveau de menu, deux au maximum, rangé sous des titres |
+| Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. |
 | Menu actif | Pastille claire, texte en encre, icône en bleu |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
