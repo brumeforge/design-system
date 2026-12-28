@@ -1235,6 +1235,24 @@
     }
   }
 
+  /* A word between two ways to do the same thing. */
+  .separator {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .separator::before,
+  .separator::after {
+    flex: 1 0 24px;
+    border-top: 1px solid var(--line);
+    content: "";
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {

@@ -37,7 +37,7 @@ Un bloc de code garde ses lignes. Trop longues, elles défilent, et le bord droi
 
 ## Séparation
 
-Un filet sépare deux sujets sans titre.
+Un filet sépare deux sujets sans titre. Entre deux façons de faire la même chose, prendre le [séparateur « ou »](separator.md).
 
 ```html demo
 <p>Dernière sauvegarde cette nuit.</p>

@@ -17,7 +17,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Récapitulatif d'erreurs](errors.md) | `errors` | Livré |
 | [Formulaire](form.md) | `form` | Livré |
 | [Message](message.md) | `message` | Livré |
-| Séparateur « ou » | `separator` | À concevoir |
+| [Séparateur « ou »](separator.md) | `separator` | Livré |
 
 ## 2. Se repérer
 
