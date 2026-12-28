@@ -33,4 +33,4 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(404).end();
   }
-}).listen(8930, "127.0.0.1");
+}).listen(process.env.PORT ?? 8930, "127.0.0.1");

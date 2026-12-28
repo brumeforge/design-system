@@ -138,7 +138,8 @@ npm test -- --project=chromium --project=firefox
 node .claude/skills/component/scripts/shots.mjs _site/docs/composants/<name>.html
 ```
 
-One after the other: both use the same port. On a card, the sheets show the examples only.
+One after the other: both use the same port. When other worktrees work at the same time, set a
+`PORT` of your own on both commands. On a card, the sheets show the examples only.
 
 WebKit, the engine of Safari, runs in CI. Where it cannot run locally, reproduce its failures in the
 Playwright container, with the version of `package.json`:

@@ -8,11 +8,13 @@ import { chromium } from "@playwright/test";
 
 const ROOT = resolve(import.meta.dirname, "../../../..");
 const [path, folder = join(ROOT, "_design", "shots")] = process.argv.slice(2);
-const URL_BASE = "http://127.0.0.1:8930/";
+const URL_BASE = `http://127.0.0.1:${process.env.PORT ?? 8930}/`;
 
 if (path.startsWith("_site/")) spawnSync("node", ["tools/site.mjs"], { cwd: ROOT, stdio: "inherit" });
 mkdirSync(folder, { recursive: true });
 const server = spawn("node", ["tests/server.mjs"], { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });
+// Port taken: stop, rather than photograph the files of another worktree.
+server.on("exit", (code) => code && process.exit(code));
 const browser = await chromium.launch();
 
 const SHEETS = {
