@@ -174,3 +174,19 @@ document.addEventListener("input", ({ target }) => {
 
 // The browser may keep the page as it is and show it again with the Back button: not with its menu open.
 addEventListener("pagehide", () => document.querySelector(".page-menu:popover-open")?.hidePopover());
+
+// Copy: `data-copy` is the id of what to copy, `data-copied` the label once it is done, announced by the next element.
+document.addEventListener("click", async ({ target }) => {
+  const button = target.closest?.("[data-copy]");
+  if (!button) return;
+  const source = document.getElementById(button.dataset.copy);
+  try {
+    await navigator.clipboard.writeText(source.innerText);
+  } catch {
+    // Refused, or absent outside HTTPS: select the text and copy it the old way.
+    getSelection().selectAllChildren(source);
+    if (!document.execCommand("copy")) return;
+  }
+  button.lastChild.data = button.dataset.copied;
+  button.nextElementSibling.textContent = button.dataset.copied;
+});

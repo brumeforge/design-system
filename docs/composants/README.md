@@ -57,6 +57,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Texte : titres, codes, touches, filet](text.md) | `muted` | Livré |
 | [Lien](link.md) | `link` | Livré |
 | [Liste de faits](facts.md) | `facts` | Livré |
+| [Codes à garder](codes.md) | `codes` | Livré |
 | [Long texte, venu de Markdown ou d'un éditeur](prose.md) | `prose` | Livré |
 
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.
