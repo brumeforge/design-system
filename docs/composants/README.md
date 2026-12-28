@@ -11,7 +11,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Bouton, lien d'action](btn.md) | `btn` | Livré |
 | [Groupe d'actions](actions.md) | `actions` | Livré |
 | [Champ de texte, zone de texte, liste](field.md) | `field` | Livré |
-| Mot de passe avec « Afficher » | `field` | Maquette validée |
+| [Mot de passe avec « Afficher »](password.md) | `password` | Livré |
 | Code à usage unique | `field` | Maquette validée |
 | Case, bouton radio | `check` | Maquette validée |
 | Récapitulatif d'erreurs | `errors` | Maquette validée |

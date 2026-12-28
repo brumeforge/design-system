@@ -151,3 +151,23 @@ document.addEventListener("input", ({ target }) => {
   for (const input of field.querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
   field.querySelector(".error")?.remove();
 });
+
+// Passwords: the button shows or hides, and `data-password-toggle` holds the label of the other state.
+(() => {
+  function toggle(button) {
+    const input = button.parentElement.querySelector("input");
+    const label = button.firstChild;
+    input.type = input.type === "password" ? "text" : "password";
+    [label.data, button.dataset.passwordToggle] = [button.dataset.passwordToggle, label.data];
+  }
+
+  document.addEventListener("click", ({ target }) => {
+    const button = target.closest("[data-password-toggle]");
+    if (button) toggle(button);
+  });
+
+  // The browser would remember a shown password as ordinary text.
+  document.addEventListener("submit", ({ target }) => {
+    target.querySelectorAll('.password > [type="text"] ~ [data-password-toggle]').forEach(toggle);
+  });
+})();

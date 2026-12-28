@@ -846,6 +846,85 @@
     }
   }
 
+  /* A password and the button that shows it. The box surrounds both, so that a long label never covers the text. */
+  .password {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding-right: 4px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .password:has([aria-invalid="true"]) {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 1px var(--danger);
+  }
+
+  .password:has(input:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .password > .input {
+    flex: 1;
+    min-width: 0;
+    min-height: calc(var(--control-size) - 2px);
+    border: 0;
+    background: none;
+    box-shadow: none;
+    outline: 0;
+  }
+
+  .password > button {
+    min-height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 5px;
+    background: none;
+    color: var(--link);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    cursor: pointer;
+  }
+
+  .password:has(input:disabled) {
+    border: 1px dashed var(--control);
+    background: var(--ground-muted);
+  }
+
+  .password:has(input:disabled) > button {
+    display: none;
+  }
+
+  .password > button:hover {
+    background: var(--ground-muted);
+  }
+
+  @media (scripting: none) {
+    .password > button {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .password > button {
+      min-height: 36px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .password:has([aria-invalid="true"]):not(:has(input:focus-visible)) {
+      outline: 2px solid;
+    }
+
+    .password > .input[aria-invalid="true"] {
+      outline: 0;
+    }
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {
