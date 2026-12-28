@@ -38,3 +38,62 @@
     }
   });
 })();
+
+// Waiting buttons: `data-busy` is the label to show when the answer takes more than a second.
+(() => {
+  const waits = new WeakMap();
+
+  // The label follows the icon; a button that shows an icon only is named by `aria-label`.
+  function relabel(button, from, to) {
+    if (button.ariaLabel === from) button.ariaLabel = to;
+    else if (button.lastChild?.data === from) button.lastChild.data = to;
+  }
+
+  function start(button) {
+    if (!button?.matches("[data-busy]") || waits.has(button)) return;
+    const label = button.ariaLabel ?? button.lastChild.data;
+    const timer = setTimeout(() => {
+      button.setAttribute("aria-busy", "true");
+      relabel(button, label, button.dataset.busy);
+    }, 1000);
+    waits.set(button, { label, timer });
+  }
+
+  function stop(button) {
+    const wait = waits.get(button);
+    if (!wait) return;
+    clearTimeout(wait.timer);
+    waits.delete(button);
+    button.removeAttribute("aria-busy");
+    relabel(button, button.dataset.busy, wait.label);
+  }
+
+  // Capture: before htmx, which would queue the second click and send it afterwards.
+  document.addEventListener(
+    "click",
+    (event) => {
+      const button = event.target.closest?.(".btn");
+      if (!button) return;
+      if (!waits.has(button) && !button.matches('[aria-busy="true"], [aria-disabled="true"]')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
+
+  // An app or htmx that takes over the form prevents its submission. On `window`, to come after their listeners.
+  addEventListener("submit", (event) => {
+    if (!event.defaultPrevented) start(event.submitter);
+  });
+
+  const htmxButton = ({ ctx }) => ctx.request.submitter ?? ctx.sourceElement;
+  document.addEventListener("htmx:before:request", ({ detail }) => start(htmxButton(detail)));
+  document.addEventListener("htmx:finally:request", ({ detail }) => {
+    const { redirect, refresh } = detail.ctx.hx ?? {};
+    // The page is about to leave: the button waits until then.
+    if (!redirect && !refresh) stop(htmxButton(detail));
+  });
+
+  // The browser may keep the page as it is and show it again with the Back button.
+  addEventListener("pagehide", () => document.querySelectorAll("[data-busy]").forEach(stop));
+})();

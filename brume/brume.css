@@ -253,4 +253,146 @@
     opacity: 0;
     cursor: pointer;
   }
+
+  /* An action, or a link that deserves the same weight. */
+  .btn {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control-size);
+    padding: 6px 14px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground);
+    color: var(--ink);
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background: var(--ground-muted);
+    color: var(--ink);
+  }
+
+  .btn:active {
+    background: var(--line);
+  }
+
+  .btn-primary,
+  .btn-danger {
+    --fill: var(--accent);
+    border-color: transparent;
+    background: var(--fill);
+    color: var(--on-accent);
+  }
+
+  .btn-danger {
+    --fill: var(--danger-solid);
+  }
+
+  :is(.btn-primary, .btn-danger):hover {
+    background: color-mix(in oklab, var(--fill) 86%, black);
+    color: var(--on-accent);
+  }
+
+  :is(.btn-primary, .btn-danger):active {
+    background: color-mix(in oklab, var(--fill) 72%, black);
+  }
+
+  .btn-quiet {
+    border-color: transparent;
+    background: none;
+  }
+
+  .btn-icon {
+    flex: none;
+    width: var(--control-size);
+    padding: 0;
+  }
+
+  .btn-link {
+    min-height: 28px;
+    padding: 0 4px;
+    border-color: transparent;
+    border-radius: 5px;
+    background: none;
+    color: var(--link);
+  }
+
+  .btn-link:is(:hover, :active) {
+    background: none;
+    color: var(--ink);
+  }
+
+  .btn:is(:disabled, [aria-disabled="true"]) {
+    border: 1px dashed var(--control);
+    background: var(--ground-muted);
+    color: var(--ink-muted);
+    cursor: not-allowed;
+  }
+
+  .btn[aria-busy="true"] {
+    cursor: progress;
+  }
+
+  /* The ring takes the place of the icon, and exactly its room. */
+  .btn[aria-busy="true"] > .icon {
+    display: none;
+  }
+
+  .btn[aria-busy="true"]::before {
+    box-sizing: border-box;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: brume-turn 0.8s linear infinite;
+    content: "";
+    forced-color-adjust: none;
+  }
+
+  @keyframes brume-turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn[aria-busy="true"]::before {
+      animation-duration: 4s;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .btn-primary,
+    .btn-primary:is(:hover, :active) {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+      outline-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    /* A transparent border would be painted: draw the ring without forced colours. */
+    .btn[aria-busy="true"]::before {
+      border-color: ButtonText;
+      border-right-color: transparent;
+    }
+
+    .btn-primary[aria-busy="true"]::before {
+      border-color: HighlightText;
+      border-right-color: transparent;
+    }
+
+    .btn:is(:disabled, [aria-disabled="true"]) {
+      border-color: GrayText;
+      background: ButtonFace;
+      color: GrayText;
+    }
+  }
 }
