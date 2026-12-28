@@ -14,11 +14,12 @@
 | États | Badges et messages teintés, toujours avec un mot |
 | Relief | Plat : un fond et un contour, aucune ombre, même sur une fenêtre |
 | Arrondi | 8 px |
-| Police | [Geist](https://github.com/vercel/geist-font), licence SIL OFL 1.1 sans nom réservé. I, l et 1 y sont distincts. JetBrains Mono pour les codes, identifiants et adresses IP. |
+| Police | [Geist](https://github.com/vercel/geist-font), licence SIL OFL 1.1 sans nom réservé. I, l et 1 y sont distincts. L'italique est celle de la police, chargée seulement par les pages qui en contiennent. JetBrains Mono pour les codes, identifiants et adresses IP. |
 | Densité | Boutons et champs de 38 px, texte de 14 px, lignes de tableau de 48 px, ou de 56 px avec deux niveaux de texte |
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre |
 | Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. |
 | Menu actif | Pastille claire, texte en encre, icône en bleu |
+| Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
 
@@ -64,6 +65,7 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `accent` | `#005ce9` | `#1c6cf0` | Action principale |
 | `on-accent` | `#ffffff` | `#ffffff` | Texte sur accent |
 | `link` | `#0051cc` | `#7eb3ff` | Liens, focus, marque de sélection |
+| `visited` | `#6f35a8` | `#c9a9ff` | Lien déjà visité, dans un long texte |
 | `selection` | `#dce9ff` | `#122c56` | Ligne choisie, information |
 | `success-bg` | `#c4f5d5` | `#073e21` | Fond succès |
 | `success` | `#045424` | `#73eea2` | Texte succès |

@@ -51,6 +51,15 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Graphique en barres | `chart` | Maquette validée |
 | Recherche rapide | `search` | Maquette validée |
 
+## 5. Lire un texte
+
+| Composant | Classe | État |
+|---|---|---|
+| [Texte : titres, codes, touches, filet](text.md) | `muted` | Livré |
+| [Lien](link.md) | `link` | Livré |
+| [Liste de faits](facts.md) | `facts` | Livré |
+| [Long texte, venu de Markdown ou d'un éditeur](prose.md) | `prose` | Livré |
+
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 ## À corriger
@@ -68,6 +77,9 @@ Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 **Tableau**
 - Sur un téléphone, la barre grandit quand on choisit la première ligne, et la ligne descend d'autant sous le doigt.
+
+**Liens au survol**
+- Un lien garde sa couleur au survol. `btn-link` et les liens d'un message prennent encore celle du texte.
 
 **Réglage du thème** (`brume.js`)
 - Une valeur inconnue dans le stockage du navigateur provoque une erreur et masque le réglage.

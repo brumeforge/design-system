@@ -120,7 +120,7 @@ test("shows every colour and every icon of the kit", async ({ page, request }) =
 // Minimum contrast of WCAG 2.2 AA: 4.5 for text, 3 for the outline of a control and for charts.
 const SURFACES = ["canvas", "ground", "ground-muted"];
 const PAIRS = [
-  ...["ink", "ink-muted", "link", "danger"].flatMap((text) => SURFACES.map((s) => [text, s, 4.5])),
+  ...["ink", "ink-muted", "link", "visited", "danger"].flatMap((text) => SURFACES.map((s) => [text, s, 4.5])),
   ...["ink", "ink-muted", "link"].map((text) => [text, "selection", 4.5]),
   ["ink", "line", 4.5],
   ["ink", "pill", 4.5],

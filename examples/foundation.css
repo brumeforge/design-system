@@ -117,6 +117,10 @@ main {
   background: var(--link);
 }
 
+[data-color="visited"] .swatch {
+  background: var(--visited);
+}
+
 [data-color="selection"] .swatch {
   background: var(--selection);
 }

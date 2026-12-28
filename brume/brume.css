@@ -21,6 +21,26 @@
 }
 
 @font-face {
+  font-family: Geist;
+  src: url("fonts/geist-latin-ext-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1E4-1E9, U+218-21B,
+    U+237, U+259, U+1E00-1E9F, U+1EF2-1EF9, U+2020, U+20A0-20AB, U+20AD-20C0;
+}
+
+@font-face {
+  font-family: Geist;
+  src: url("fonts/geist-latin-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
   font-family: "JetBrains Mono";
   src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
   font-weight: 100 800;
@@ -50,6 +70,7 @@
     --accent: light-dark(#005ce9, #1c6cf0);
     --on-accent: light-dark(#ffffff, #ffffff);
     --link: light-dark(#0051cc, #7eb3ff);
+    --visited: light-dark(#6f35a8, #c9a9ff);
     --selection: light-dark(#dce9ff, #122c56);
 
     /* States */
@@ -103,11 +124,17 @@
   h1,
   h2,
   h3,
+  h4,
+  h5,
+  h6,
   p,
   ul,
   ol,
   dl,
   dd,
+  hr,
+  pre,
+  blockquote,
   figure,
   fieldset {
     margin: 0;
@@ -123,6 +150,9 @@
   h1,
   h2,
   h3,
+  h4,
+  h5,
+  h6,
   b,
   strong {
     font-weight: 600;
@@ -140,9 +170,22 @@
     letter-spacing: -0.005em;
   }
 
-  h3 {
+  h3,
+  h4,
+  h5,
+  h6 {
     font-size: 14px;
     line-height: 20px;
+  }
+
+  small {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  hr {
+    margin-block: 16px;
+    border-top: 1px solid var(--line);
   }
 
   button,
@@ -154,11 +197,33 @@
   }
 
   code,
-  kbd,
   samp,
   pre {
     font-family: var(--font-mono);
     font-size: 13px;
+    /* A ligature would hide the characters to type. */
+    font-variant-ligatures: none;
+  }
+
+  pre {
+    padding: 12px 14px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground-muted);
+    line-height: 20px;
+    tab-size: 2;
+  }
+
+  kbd {
+    display: inline-block;
+    min-width: 22px;
+    padding: 0 5px;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: var(--ground);
+    font: 13px/18px var(--font);
+    text-align: center;
   }
 
   a {
@@ -167,7 +232,200 @@
   }
 
   a:hover {
-    color: var(--ink);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Text from Markdown or an editor: no class on its elements. In this layer, so that components win. */
+  .prose {
+    min-width: 0;
+    max-width: 640px;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  .prose-small {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .prose :is(p, ul, ol, dl, blockquote, pre, table, figure) {
+    margin-top: 1em;
+  }
+
+  .prose :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 1.75em;
+    font-size: 1em;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .prose h1 {
+    font-size: 1.75em;
+    line-height: 1.3;
+  }
+
+  .prose h2 {
+    font-size: 1.25em;
+  }
+
+  .prose :is(h4, h5, h6) {
+    color: var(--ink-muted);
+  }
+
+  .prose :is(h1, h2, h3, h4, h5, h6) + * {
+    margin-top: 0.5em;
+  }
+
+  .prose hr {
+    margin-block: 2em;
+  }
+
+  .prose :is(ul, ol) {
+    padding-left: 1.625em;
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li::marker {
+    color: var(--ink-muted);
+  }
+
+  .prose li + li,
+  .prose li > :is(ul, ol, pre, p + p) {
+    margin-top: 0.375em;
+  }
+
+  /* Task list, as Markdown writes it. */
+  .prose li:has(> input[type="checkbox"]) {
+    list-style: none;
+  }
+
+  .prose li > input[type="checkbox"] {
+    width: 1em;
+    height: 1em;
+    margin: 0 0.5em 0 -1.5em;
+    vertical-align: -0.125em;
+  }
+
+  .prose dt {
+    margin-top: 0.75em;
+    font-weight: 500;
+  }
+
+  .prose dd {
+    padding-left: 1.625em;
+  }
+
+  .prose blockquote {
+    padding-left: 1em;
+    border-left: 2px solid var(--edge);
+    color: var(--ink-muted);
+  }
+
+  .prose code {
+    padding: 0.125em 0.3em;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--line) 65%, transparent);
+    font-size: max(13px, 0.875em);
+  }
+
+  .prose pre code {
+    padding: 0;
+    background: none;
+    font-size: 13px;
+  }
+
+  .prose img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .prose figure img {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .prose figcaption {
+    margin-top: 0.5em;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .prose blockquote + figcaption {
+    padding-left: 18px;
+  }
+
+  /* A block, so that a wide table scrolls without a wrapper. */
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .prose :is(th, td) {
+    padding: 8px 24px 8px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .prose td {
+    min-width: 96px;
+  }
+
+  .prose :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  .prose :is(th, td):not([align]) {
+    text-align: start;
+  }
+
+  .prose th {
+    color: var(--ink-muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .prose a:visited {
+    color: var(--visited);
+  }
+
+  .prose > :first-child,
+  .prose :is(blockquote, dl, figure) > :first-child,
+  .prose li > p:first-child {
+    margin-top: 0;
+  }
+
+  .prose p:empty {
+    display: none;
+  }
+
+  /* What scrolls sideways is the containing block of its hidden texts, which would widen the page otherwise. */
+  :is(pre, .prose table) {
+    position: relative;
+  }
+
+  /* The side that continues fades out, until the end is reached. */
+  @supports (animation-timeline: scroll()) {
+    :is(pre, .prose table):not(:focus-visible) {
+      animation: brume-more linear;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  @keyframes brume-more {
+    0%,
+    95% {
+      mask-image: linear-gradient(to left, transparent, #000 48px);
+    }
   }
 
   :focus-visible {
@@ -205,6 +463,63 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  /* Secondary text. */
+  .muted {
+    color: var(--ink-muted);
+  }
+
+  /* An icon at the end of a link in a sentence. It sits in the padding, so that it never wraps alone. */
+  :is(p, .prose *) > a:not([class]):has(> .icon) {
+    padding-inline-end: 1.2em;
+  }
+
+  :is(p, .prose *) > a:not([class]) > .icon {
+    position: absolute;
+    width: 1em;
+    height: 1em;
+    margin: 0.2em 0 0 0.2em;
+  }
+
+  /* A link that stands alone, outside a sentence. */
+  .link {
+    display: inline-flex;
+    gap: 6px;
+    padding-block: 2px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  .link > .icon {
+    margin-top: 1px;
+  }
+
+  /* What is known about one thing: names and their values. */
+  .facts > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 24px;
+    padding-block: 9px;
+  }
+
+  .facts > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  .facts dt {
+    flex: 0 0 150px;
+    color: var(--ink-muted);
+  }
+
+  .facts dd {
+    flex: 1 1 220px;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   /* A short choice between two to four options, made of radio buttons. */

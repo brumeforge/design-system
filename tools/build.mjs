@@ -21,6 +21,8 @@ const ICONS = [
   "chevron-right",
   "circle-check",
   "copy",
+  "download",
+  "external-link",
   "file-text",
   "info-circle",
   "login-2",
@@ -36,6 +38,8 @@ const ICONS = [
 const COPIES = {
   "fonts/geist-latin.woff2": "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
   "fonts/geist-latin-ext.woff2": "@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2",
+  "fonts/geist-latin-italic.woff2": "@fontsource-variable/geist/files/geist-latin-wght-italic.woff2",
+  "fonts/geist-latin-ext-italic.woff2": "@fontsource-variable/geist/files/geist-latin-ext-wght-italic.woff2",
   "fonts/jetbrains-mono-latin.woff2":
     "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
   "licenses/geist.txt": "@fontsource-variable/geist/LICENSE",
