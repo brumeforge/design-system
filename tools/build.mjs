@@ -13,6 +13,7 @@ const ICONS = [
   "alert-triangle",
   "apps",
   "arrow-down",
+  "arrow-left",
   "arrow-up",
   "arrows-sort",
   "check",
