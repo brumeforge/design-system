@@ -106,7 +106,7 @@ Le même état, déjà posé :
 | **BTN-02** | Libellé = verbe + objet. Jamais « OK », « Oui » ni « Valider » seul. Le verbe seul suffit pour « Annuler ». | relecture |
 | **BTN-03** | Un formulaire incomplet ne désactive pas l'envoi. Une action interdite dit pourquoi, à côté. | relecture |
 | **BTN-04** | Le rouge plein n'apparaît que dans l'étape qui supprime vraiment. Le bouton qui y mène est normal. | relecture |
-| **BTN-05** | Aucune ombre. Le survol et le clic changent seulement le fond, ou la couleur du texte d'une action en ligne. | relecture |
+| **BTN-05** | Aucune ombre. Le survol et le clic changent seulement le fond, ou soulignent une action en ligne. | relecture |
 | **BTN-06** | Un bouton sans texte visible porte un `aria-label` qui nomme l'action et son objet. | axe |
 | **BTN-07** | `<button>` agit, `<a>` mène à une adresse. Jamais de `<a>` sans `href`. | relecture |
 | **BTN-08** | Une action en ligne se place après la phrase, jamais dedans : rien ne la souligne. | relecture |
