@@ -75,3 +75,7 @@ npm test
 `npm run site` construit la documentation dans `_site/`. Elle est tirée des fichiers Markdown et mise en ligne à chaque changement de `main`.
 
 Après toute modification dans `brume/`, lancer `npm run build` : il remet à jour les icônes, les polices et `SHA256SUMS`.
+
+## Licence
+
+[MIT](LICENSE). Les polices et les icônes gardent la leur, dans `brume/licenses/`.

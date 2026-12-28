@@ -54,6 +54,8 @@ for (const [target, source] of Object.entries(COPIES)) {
   copyFileSync(join(MODULES, source), join(KIT, target));
 }
 
+copyFileSync(join(ROOT, "LICENSE"), join(KIT, "licenses/brume.txt"));
+
 const symbols = ICONS.map(symbol).join("\n");
 writeFileSync(join(KIT, "icons.svg"), `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols}\n</svg>\n`);
 
