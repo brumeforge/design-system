@@ -33,7 +33,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 
 | Composant | Classe | État |
 |---|---|---|
-| Badge d'état, étiquette | `badge`, `tag` | Maquette validée |
+| [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré, à corriger |
 | Liste de lignes avec actions | `rows` | À concevoir |
 | Tableau : tri, sélection, pagination | `table` | Maquette validée |
 | Filtres | `filters` | Maquette validée |
@@ -53,6 +53,9 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 ## À corriger
+
+**Badge d'état**
+- Sur une ligne choisie, le fond du badge d'information se confond avec celui de la ligne. Le mot reste lisible.
 
 **Choix segmenté**
 - En couleurs forcées (contraste élevé de Windows), l'option choisie ne se distingue presque pas des autres.

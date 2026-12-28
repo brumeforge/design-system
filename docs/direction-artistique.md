@@ -56,7 +56,7 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `ground` | `#ffffff` | `#11151c` | Zones de travail, champs, fenêtres |
 | `ground-muted` | `#f3f5f7` | `#171c25` | Menu latéral, piste, survol |
 | `pill` | `#ffffff` | `#262f3b` | Menu actif, choix en cours |
-| `line` | `#e5e9ee` | `#232b36` | Filets décoratifs |
+| `line` | `#e5e9ee` | `#232b36` | Filets décoratifs, badge neutre |
 | `edge` | `#cfd6de` | `#37414e` | Contour des boutons |
 | `control` | `#848e9b` | `#677384` | Contour des champs |
 | `ink` | `#0c121b` | `#f1f4f9` | Texte |

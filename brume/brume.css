@@ -413,4 +413,55 @@
       flex: 1 1 auto;
     }
   }
+
+  /* The state of a thing, in one to three words. */
+  .badge,
+  .tag {
+    display: inline-block;
+    flex: none;
+    max-width: 100%;
+    /* Two rows of badges in a sentence or a narrow column never touch. */
+    margin-block: 2px;
+    padding: 0 7px;
+    /* Transparent on a badge: forced colours draw it. */
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .badge {
+    background: var(--line);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* A group or a category: never tinted. */
+  .tag {
+    border-color: var(--line);
+    background: var(--ground);
+    color: var(--ink-muted);
+  }
+
+  /* The colours of a state, the same wherever it shows. */
+  .badge-info {
+    background: var(--selection);
+    color: var(--link);
+  }
+
+  .badge-success {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .badge-warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+  }
+
+  .badge-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
 }

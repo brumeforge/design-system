@@ -122,6 +122,7 @@ const SURFACES = ["canvas", "ground", "ground-muted"];
 const PAIRS = [
   ...["ink", "ink-muted", "link", "danger"].flatMap((text) => SURFACES.map((s) => [text, s, 4.5])),
   ...["ink", "ink-muted", "link"].map((text) => [text, "selection", 4.5]),
+  ["ink", "line", 4.5],
   ["ink", "pill", 4.5],
   ["link", "pill", 4.5],
   ["on-accent", "accent", 4.5],
