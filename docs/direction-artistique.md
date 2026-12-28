@@ -62,7 +62,7 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `ground-muted` | `#f3f5f7` | `#171c25` | Menu latéral, piste, survol |
 | `pill` | `#ffffff` | `#262f3b` | Menu actif, choix en cours |
 | `line` | `#e5e9ee` | `#232b36` | Filets décoratifs, badge neutre |
-| `edge` | `#cfd6de` | `#37414e` | Contour des boutons |
+| `edge` | `#cfd6de` | `#37414e` | Contour des boutons, de la piste |
 | `control` | `#848e9b` | `#677384` | Contour des champs |
 | `ink` | `#0c121b` | `#f1f4f9` | Texte |
 | `ink-muted` | `#57616e` | `#aab5c4` | Texte secondaire |

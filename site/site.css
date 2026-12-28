@@ -76,7 +76,6 @@ body > header nav a[aria-current] {
 
 body > header .segmented {
   margin: 0 8px;
-  background: var(--canvas);
 }
 
 main {

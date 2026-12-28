@@ -458,7 +458,8 @@
     stroke-linejoin: round;
   }
 
-  .visually-hidden {
+  .visually-hidden,
+  .segmented > legend {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -550,8 +551,10 @@
   /* A short choice between two to four options, made of radio buttons. */
   .segmented {
     display: inline-flex;
+    flex-wrap: wrap;
     gap: 2px;
-    padding: 2px;
+    padding: 1px;
+    border: 1px solid var(--edge);
     border-radius: var(--radius);
     background: var(--ground-muted);
   }
@@ -559,12 +562,15 @@
   .segmented label {
     position: relative;
     display: flex;
+    flex: 1 1 auto;
     align-items: center;
+    justify-content: center;
     min-height: calc(var(--control-size) - 4px);
     padding: 0 12px;
     border: 1px solid transparent;
     border-radius: calc(var(--radius) - 2px);
     color: var(--ink-muted);
+    text-align: center;
     cursor: pointer;
   }
 
@@ -579,7 +585,8 @@
     font-weight: 500;
   }
 
-  .segmented label:has(:focus-visible) {
+  /* Not `:focus-visible`: WebKit drops it when an arrow key moves the choice. */
+  .segmented label:has(:focus) {
     outline: 2px solid var(--link);
     outline-offset: 2px;
   }
@@ -591,7 +598,51 @@
     height: 100%;
     margin: 0;
     opacity: 0;
-    cursor: pointer;
+    cursor: inherit;
+  }
+
+  .segmented label:has(:disabled) {
+    color: var(--ink-muted);
+    cursor: not-allowed;
+  }
+
+  /* One dashed outline: around the track when nothing is available, otherwise around the option. */
+  .segmented:not(:has(:enabled)),
+  .segmented:has(:enabled) label:has(:disabled) {
+    border: 1px dashed var(--control);
+  }
+
+  @media (forced-colors: active) {
+    /* A transparent border would be painted, and every option framed. */
+    .segmented label {
+      border-color: Canvas;
+    }
+
+    .segmented label:has(:checked) {
+      border-color: SelectedItem;
+      background: SelectedItem;
+      color: SelectedItemText;
+      forced-color-adjust: none;
+    }
+
+    .segmented label:has(:focus) {
+      outline-color: CanvasText;
+    }
+
+    .segmented label:has(:disabled) {
+      color: GrayText;
+    }
+
+    .segmented:not(:has(:enabled)),
+    .segmented:has(:enabled) label:has(:disabled) {
+      border-color: GrayText;
+    }
+
+    .segmented label:has(:disabled:checked) {
+      border-color: GrayText;
+      background: GrayText;
+      color: Canvas;
+    }
   }
 
   /* An action, or a link that deserves the same weight. */
