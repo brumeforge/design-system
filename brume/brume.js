@@ -190,3 +190,21 @@ document.addEventListener("click", async ({ target }) => {
   button.lastChild.data = button.dataset.copied;
   button.nextElementSibling.textContent = button.dataset.copied;
 });
+
+// Windows open and close through `command` and `closedby`. The rest is for browsers from before 2026, which ignore them.
+if (!("commandForElement" in HTMLButtonElement.prototype)) {
+  document.addEventListener("click", ({ target }) => {
+    const button = target.closest?.("button[commandfor]");
+    if (!button) return;
+    const dialog = document.getElementById(button.getAttribute("commandfor"));
+    const command = button.getAttribute("command");
+    if (command === "show-modal") dialog.showModal();
+    if (command === "close") dialog.close();
+  });
+}
+
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.querySelector('dialog[open][closedby="none"]')) event.preventDefault();
+  });
+}

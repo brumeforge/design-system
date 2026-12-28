@@ -1276,6 +1276,55 @@
     content: "";
   }
 
+  /* A window over the page, for one decision or one to three questions. */
+  .dialog {
+    width: min(480px, 100% - 32px);
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 24px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  /* The page recedes into the mist, it does not go dark. */
+  .dialog::backdrop {
+    background: color-mix(in srgb, var(--canvas) 78%, transparent);
+  }
+
+  .dialog > form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dialog :is(h2, p) {
+    overflow-wrap: anywhere;
+  }
+
+  .dialog h2 {
+    text-wrap: balance;
+  }
+
+  .dialog h2 + p {
+    margin-top: -8px;
+    text-wrap: pretty;
+  }
+
+  .dialog .actions {
+    justify-content: end;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .dialog {
+      padding: 20px;
+    }
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {

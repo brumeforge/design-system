@@ -38,7 +38,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Ligne de tableau qui se déplie | `table` | Maquette validée |
 | [Filtres](filters.md) | `filters` | Livré |
 | [État vide](empty.md) | `empty` | Livré |
-| Fenêtre | `dialog` | Maquette validée |
+| [Fenêtre](dialog.md) | `dialog` | Livré |
 | Menu d'actions | `menu` | Maquette validée |
 | [Interrupteur](switch.md) | `switch` | Livré |
 

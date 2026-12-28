@@ -38,7 +38,7 @@ Montrer des codes à mettre en lieu sûr, et les copier d'un geste.
 | Règle | | Vérification |
 |---|---|---|
 | **COD-01** | Dire à quoi servent les codes et s'ils seront encore affichés. | relecture |
-| **COD-02** | Des codes affichés une seule fois sont dans une fenêtre que seul un bouton ferme, ou sur une page qui demande de confirmer. | relecture |
+| **COD-02** | Des codes affichés une seule fois sont dans une [fenêtre](dialog.md) que seul un bouton ferme, ou sur une page qui demande de confirmer. | relecture |
 | **COD-03** | Le libellé ne change que si la copie a réussi. | test |
 
 ## Clavier et lecteurs d'écran
