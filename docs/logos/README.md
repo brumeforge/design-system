@@ -1,6 +1,6 @@
 # Logos des nuages
 
-> Proposition du 28 décembre 2026, pas encore validée.
+> Première série, **écartée le 28 décembre 2026** : trop simpliste et abstraite. La suite est dans [`figuratifs/`](figuratifs/index.html).
 
 | Logo | Nom |
 |---|---|
