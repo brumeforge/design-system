@@ -9,6 +9,7 @@ const MODULES = join(ROOT, "node_modules");
 
 const ICONS = [
   "activity",
+  "adjustments-horizontal",
   "alert-circle",
   "alert-triangle",
   "apps",
@@ -16,12 +17,15 @@ const ICONS = [
   "arrow-left",
   "arrow-up",
   "arrows-sort",
+  "calendar",
+  "category",
   "check",
   "chevron-down",
   "chevron-left",
   "chevron-right",
   "circle-check",
   "copy",
+  "currency-euro",
   "download",
   "external-link",
   "file-text",
@@ -34,8 +38,11 @@ const ICONS = [
   "search",
   "settings",
   "user-circle",
+  "tag",
+  "user",
   "users",
   "users-group",
+  "x",
 ];
 
 const COPIES = {

@@ -37,6 +37,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Tableau : tri, sélection, pagination](table.md) | `table` | Livré, à corriger |
 | Ligne de tableau qui se déplie | `table` | Maquette validée |
 | [Filtres](filters.md) | `filters` | Livré |
+| [Période](period.md) | `period` | Livré |
 | [État vide](empty.md) | `empty` | Livré |
 | [Fenêtre](dialog.md) | `dialog` | Livré |
 | Menu d'actions | `menu` | Maquette validée |
