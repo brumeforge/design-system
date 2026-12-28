@@ -66,6 +66,62 @@ test.describe("theme", () => {
     expect(errors).toEqual([]);
   });
 
+  test("ignores a stored value it does not know", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.addInitScript(() => localStorage.setItem("brume-theme", "sepia"));
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto(PAGE);
+    await expect(page.getByRole("radio", { name: "Auto" })).toBeChecked();
+    expect(await background(page)).toBe(DARK);
+    expect(errors).toEqual([]);
+  });
+
+  test("works on a switch that htmx brings later", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto(PAGE);
+    await page.addScriptTag({ url: "/node_modules/htmx.org/dist/htmx.js" });
+    await choose(page, "Sombre");
+
+    await page.evaluate((url) => {
+      const select = "[data-theme-switch]";
+      document.querySelector(select).id = "replaced";
+      return window.htmx.ajax("GET", url, { target: select, select, swap: "outerHTML" });
+    }, PAGE);
+
+    await expect(page.locator("#replaced")).toHaveCount(0);
+    await expect(page.getByRole("radio", { name: "Sombre" })).toBeChecked();
+    await choose(page, "Clair");
+    expect(await background(page)).toBe(LIGHT);
+  });
+
+  test("shows the theme in use after a return with the Back button", async ({ page }) => {
+    await page.goto(PAGE);
+    await page.goto("/_site/docs/composants/segmented.html");
+    await choose(page, "Sombre");
+    await page.goBack();
+    expect(await background(page)).toBe(DARK);
+    await expect(page.getByRole("radio", { name: "Sombre" })).toBeChecked();
+  });
+
+  test("keeps two switches of a page in agreement", async ({ page }) => {
+    await page.goto(PAGE);
+    await page.locator("[data-theme-switch]").evaluate((first) => {
+      const second = first.cloneNode(true);
+      for (const radio of second.querySelectorAll("input")) radio.name = "theme-2";
+      first.after(second);
+      second.dispatchEvent(new CustomEvent("htmx:after:swap", { bubbles: true }));
+    });
+    const [first, second] = await page.locator("[data-theme-switch]").all();
+
+    await first.getByRole("radio", { name: "Sombre" }).check();
+    await expect(second.getByRole("radio", { name: "Sombre" })).toBeChecked();
+
+    await second.getByRole("radio", { name: "Clair" }).check();
+    await expect(first.getByRole("radio", { name: "Clair" })).toBeChecked();
+    expect(await background(page)).toBe(LIGHT);
+  });
+
   test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false, colorScheme: "dark" });
 
