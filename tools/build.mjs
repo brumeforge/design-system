@@ -17,6 +17,7 @@ const ICONS = [
   "arrows-sort",
   "check",
   "chevron-down",
+  "chevron-left",
   "chevron-right",
   "circle-check",
   "copy",

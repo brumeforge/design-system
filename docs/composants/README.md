@@ -34,10 +34,11 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Composant | Classe | État |
 |---|---|---|
 | [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré, à corriger |
-| Liste de lignes avec actions | `rows` | À concevoir |
-| Tableau : tri, sélection, pagination | `table` | Maquette validée |
-| Filtres | `filters` | Maquette validée |
-| État vide | `empty` | Maquette validée |
+| [Liste de lignes avec actions](rows.md) | `rows` | Livré |
+| [Tableau : tri, sélection, pagination](table.md) | `table` | Livré, à corriger |
+| Ligne de tableau qui se déplie | `table` | Maquette validée |
+| [Filtres](filters.md) | `filters` | Livré |
+| [État vide](empty.md) | `empty` | Livré |
 | Fenêtre | `dialog` | Maquette validée |
 | Menu d'actions | `menu` | Maquette validée |
 | Interrupteur | `switch` | Maquette validée |
@@ -64,6 +65,9 @@ Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 - Quatre libellés longs débordent à 320 px.
 - La piste disparaît sur `ground-muted`, la couleur du menu latéral.
 - Une légende visible déborde de la piste.
+
+**Tableau**
+- Sur un téléphone, la barre grandit quand on choisit la première ligne, et la ligne descend d'autant sous le doigt.
 
 **Réglage du thème** (`brume.js`)
 - Une valeur inconnue dans le stockage du navigateur provoque une erreur et masque le réglage.

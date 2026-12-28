@@ -97,3 +97,49 @@
   // The browser may keep the page as it is and show it again with the Back button.
   addEventListener("pagehide", () => document.querySelectorAll("[data-busy]").forEach(stop));
 })();
+
+// Tables: the box of the header chooses the rows of the page, and the bar counts them.
+(() => {
+  const SELECTABLE = ".table:has([data-select-all])";
+  const ROWS = "tbody .table-select :enabled";
+
+  function count(table) {
+    const rows = [...table.querySelectorAll(ROWS)];
+    const chosen = rows.filter((box) => box.checked).length;
+    const all = table.querySelector("[data-select-all]");
+    all.checked = chosen > 0 && chosen === rows.length;
+    all.indeterminate = chosen > 0 && chosen < rows.length;
+
+    const status = table.querySelector("[data-other]");
+    status.dataset.rest ??= status.textContent;
+    const { rest, one, other } = status.dataset;
+    const text = chosen === 0 ? rest : (chosen === 1 ? one : other).replace("{n}", chosen);
+    // Writing the same text again would announce it again.
+    if (status.textContent !== text) status.textContent = text;
+  }
+
+  const countAll = () => document.querySelectorAll(SELECTABLE).forEach(count);
+
+  document.addEventListener("change", ({ target }) => {
+    const table = target.closest(SELECTABLE);
+    if (!table) return;
+    if (target.matches("[data-select-all]")) {
+      for (const box of table.querySelectorAll(ROWS)) box.checked = target.checked;
+    }
+    count(table);
+  });
+
+  // Enter would press the first button of the bar, which may be hidden.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target.matches?.(".table-select input")) event.preventDefault();
+  });
+
+  // Rows may come already chosen: from the browser after a return, or in a response.
+  addEventListener("pageshow", countAll);
+  document.addEventListener("htmx:after:swap", countAll);
+})();
+
+// Lists that apply at once: `data-submit` sends the form of a control as soon as it changes.
+document.addEventListener("change", ({ target }) => {
+  if (target.matches("[data-submit]")) target.form.requestSubmit();
+});

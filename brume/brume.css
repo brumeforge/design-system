@@ -509,4 +509,480 @@
     background: var(--danger-bg);
     color: var(--danger);
   }
+
+  /* A list to compare, sort and act on. When narrow, each row becomes a block. */
+  .table {
+    container: brume-table / inline-size;
+    overflow: clip;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table :is(th, td) {
+    padding: 6px 12px;
+    font-weight: 400;
+    text-align: start;
+  }
+
+  .table thead th {
+    height: 40px;
+    padding-block: 0;
+    border-block-end: 1px solid var(--line);
+    background: var(--ground-muted);
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .table thead a {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    min-height: 28px;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .table thead :is(a:hover, [aria-sort] > a) {
+    color: var(--ink);
+  }
+
+  .table thead .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .table tbody tr {
+    height: 48px;
+  }
+
+  .table tbody tr:has(small) {
+    height: 56px;
+  }
+
+  .table tbody tr + tr > * {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .table tbody tr:hover {
+    background: var(--ground-muted);
+  }
+
+  .table tbody tr:has(.table-select :enabled:checked) {
+    background: var(--selection);
+    box-shadow: inset 3px 0 0 var(--link);
+  }
+
+  .table tbody :is(th, td) {
+    overflow-wrap: anywhere;
+  }
+
+  .table tbody th > a {
+    color: inherit;
+    font-weight: 500;
+  }
+
+  .table small {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .table time {
+    white-space: nowrap;
+  }
+
+  .table .number {
+    text-align: end;
+  }
+
+  .table .table-select {
+    width: 42px;
+    padding-inline-end: 0;
+  }
+
+  /* Cells give way before short words do. */
+  .table :is(.tag, .badge) {
+    overflow-wrap: break-word;
+  }
+
+  /* The rows step back while others are on their way. */
+  .table:is([aria-busy="true"], .htmx-request) tbody :is(th, td, a) {
+    color: var(--ink-muted);
+    transition: color 0s 1s;
+  }
+
+  .table-bar,
+  .table-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 9px 12px;
+  }
+
+  .table-bar {
+    min-height: 58px;
+    border-block-end: 1px solid var(--line);
+    background: var(--ground);
+  }
+
+  .table-pages {
+    justify-content: space-between;
+    padding-block: 8px;
+    border-block-start: 1px solid var(--line);
+    color: var(--ink-muted);
+  }
+
+  /* How many rows to show: quiet, because it rarely changes. */
+  .table-pages > select.input {
+    width: auto;
+    min-height: 32px;
+    margin-inline-end: auto;
+    padding-block: 0;
+    border-color: transparent;
+    border-radius: calc(var(--radius) - 2px);
+    background-color: transparent;
+    color: var(--ink-muted);
+  }
+
+  .table-pages > select.input:hover {
+    background-color: var(--ground-muted);
+    color: var(--ink);
+  }
+
+  .pages {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .pages > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) - 2px);
+    background: none;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .pages > a:hover {
+    background: var(--ground-muted);
+    color: var(--ink);
+  }
+
+  .pages > [aria-current] {
+    border-color: var(--control);
+    background: var(--pill);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .pages > [aria-disabled="true"] {
+    color: var(--control);
+    cursor: not-allowed;
+  }
+
+  .table:not(:has(tbody .table-select :enabled:checked)) > .table-bar > .actions {
+    display: none;
+  }
+
+  .table:has(tbody .table-select :enabled:checked) > .table-bar {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+  }
+
+  .table:has(tbody .table-select :enabled:checked) > .table-bar > [role="status"] {
+    font-weight: 600;
+  }
+
+  /* The bar above must not cover what the keyboard reaches. */
+  .table table :is(a, button, input) {
+    scroll-margin-block-start: calc(4 * var(--control-size));
+  }
+
+  @media (scripting: none) {
+    .table thead .table-select > label {
+      visibility: hidden;
+    }
+
+    .table-pages > select.input {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .table tbody tr:has(.table-select :enabled:checked) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    .table:is([aria-busy="true"], .htmx-request) tbody :is(th, td, a),
+    .pages > [aria-disabled="true"] {
+      color: GrayText;
+    }
+
+    /* Transparent borders would be painted. */
+    .pages > * {
+      border-color: Canvas;
+    }
+
+    .pages > [aria-current] {
+      border-color: Highlight;
+    }
+  }
+
+  @container brume-table (max-width: 660px) {
+    .table :is(table, thead, tbody) {
+      display: block;
+    }
+
+    .table tr {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .table tbody :is(tr, tr:has(small)) {
+      height: auto;
+    }
+
+    .table tr:has(> .table-select) {
+      padding-inline-start: 44px;
+    }
+
+    .table tr > :is(th, td) {
+      height: auto;
+      padding: 0;
+      border: 0;
+      text-align: start;
+    }
+
+    .table tbody tr + tr {
+      border-block-start: 1px solid var(--line);
+    }
+
+    .table tbody tr + tr > * {
+      border: 0;
+    }
+
+    .table tbody :is(th, td:has(.tag)) {
+      flex-basis: 100%;
+    }
+
+    .table td[data-label]::before {
+      color: var(--ink-muted);
+      content: attr(data-label) " ";
+    }
+
+    /* What is left of the header sorts the list. */
+    .table thead tr {
+      gap: 0 12px;
+      padding-block: 0;
+      background: var(--ground-muted);
+    }
+
+    .table thead tr:has(a, input) {
+      min-height: 44px;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .table thead a {
+      min-height: 44px;
+    }
+
+    /* Out of sight, but still there to name the cells. */
+    .table thead th:not(:has(a, input)) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* The whole start of the row is the target of the box. */
+    .table tr > .table-select {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 44px;
+    }
+
+    .table .table-select > label {
+      display: flex;
+      align-items: start;
+      height: 100%;
+      padding: 13px;
+    }
+
+    .table thead .table-select > label {
+      align-items: center;
+      padding-block: 0;
+    }
+
+    .table-bar > .actions {
+      flex: 1 1 100%;
+    }
+
+    .table-bar > .actions > .btn {
+      flex: 1 1 auto;
+      padding-inline: 8px;
+    }
+
+    .table-pages {
+      padding-block: 4px;
+    }
+
+    .pages > * {
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    /* The other pages would not fit under a finger. */
+    .pages > :not([rel], [aria-current], [aria-disabled]) {
+      display: none;
+    }
+
+    .pages > [aria-current] {
+      min-width: 24px;
+      border-color: transparent;
+      background: none;
+    }
+  }
+
+  @container brume-table (max-width: 480px) {
+    .table-pages > select.input {
+      display: none;
+    }
+  }
+
+  /* No frame: a table to read, among other things on the page. */
+  .table-plain {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .table-plain :is(thead tr, thead th, tbody tr:hover) {
+    background: none;
+  }
+
+  .table-plain tr > :first-child {
+    padding-inline-start: 0;
+  }
+
+  .table-plain tr > :last-child {
+    padding-inline-end: 0;
+  }
+
+  .table-plain > .table-pages {
+    padding-inline: 0;
+  }
+
+  @container brume-table (max-width: 660px) {
+    .table-plain tr {
+      padding-inline: 0;
+    }
+  }
+
+  /* A few things, each with its own actions. */
+  .rows {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .rows > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: center;
+    min-height: 56px;
+    padding: 8px 12px 8px 16px;
+  }
+
+  .rows > li + li {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .rows > li > :first-child {
+    flex: 1 1 240px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .rows strong {
+    font-weight: 500;
+  }
+
+  .rows p {
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  /* What to keep in the list below. */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filters > .input {
+    flex: 1 1 140px;
+    min-width: 0;
+    max-width: 200px;
+  }
+
+  .filters > [type="search"] {
+    flex-basis: 240px;
+    max-width: 360px;
+  }
+
+  /* Why there is nothing to show, and the way out. */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: start;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .empty > :is(h2, h3) {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+  }
+
+  .empty > p {
+    max-width: 60ch;
+    margin-block-end: 6px;
+    color: var(--ink-muted);
+  }
+
+  .empty > .btn {
+    margin-block-start: auto;
+  }
 }
