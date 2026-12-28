@@ -8,7 +8,7 @@
 | [technique.md](technique.md) | Livraison, intégration dans les applications, règles pour htmx et Alpine.js |
 | [logos/](../logos/README.md) | Les logos des nuages et leurs règles d'emploi |
 
-Les maquettes s'ouvrent directement dans un navigateur. Elles chargent leurs polices depuis Google Fonts, et leurs données sont fictives. Ce ne sont pas les fichiers à intégrer dans une application.
+Les maquettes s'ouvrent directement dans un navigateur. Elles chargent leurs polices depuis Google Fonts, et leurs données sont fictives. Ce ne sont pas les fichiers à intégrer dans une application : ceux-là sont dans [`brume/`](../README.md).
 
 ## Recherche
 

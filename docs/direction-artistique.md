@@ -58,7 +58,7 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `pill` | `#ffffff` | `#262f3b` | Menu actif, choix en cours |
 | `line` | `#e5e9ee` | `#232b36` | Filets décoratifs |
 | `edge` | `#cfd6de` | `#37414e` | Contour des boutons |
-| `control` | `#8a94a1` | `#677384` | Contour des champs |
+| `control` | `#848e9b` | `#677384` | Contour des champs |
 | `ink` | `#0c121b` | `#f1f4f9` | Texte |
 | `ink-muted` | `#57616e` | `#aab5c4` | Texte secondaire |
 | `accent` | `#005ce9` | `#1c6cf0` | Action principale |
@@ -75,6 +75,8 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `chart` | `#005ce9` | `#3d83ff` | Barres et courbes |
 | `chart-fail` | `#d41a35` | `#f0465e` | Échecs dans un graphique |
 
+Ces valeurs sont celles de [`brume/brume.css`](../brume/brume.css), qui fait foi. Un test vérifie leurs contrastes.
+
 ## Règles d'usage
 
 Les règles numérotées (`BTN-02`, `CHP-03`…) sont écrites à côté de chaque composant dans [`maquettes/composants.html`](maquettes/composants.html).
@@ -83,4 +85,4 @@ Les règles numérotées (`BTN-02`, `CHP-03`…) sont écrites à côté de chaq
 
 - Cible : WCAG 2.2 AA. Texte à 4,5:1, contour de champ et graphique à 3:1.
 - Les deux maquettes ne relèvent aucun défaut avec axe-core 4.10, en clair, en sombre et en 500 px de large. Un outil automatique ne voit qu'une partie des défauts.
-- Reste à faire : lecteurs d'écran, Firefox, Safari, 320 px.
+- Le socle est testé dans Chromium, Firefox et WebKit (le moteur de Safari), à 320 px et sans JavaScript. Reste à faire : les lecteurs d'écran.

@@ -1,0 +1,158 @@
+/* Layout of the example page only. */
+.top,
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+main {
+  display: grid;
+  gap: 40px;
+  padding-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 14px 24px;
+  margin-top: 16px;
+}
+
+.grid li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.swatch {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+}
+
+.note {
+  color: var(--ink-muted);
+}
+
+.type {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.type div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.h1 {
+  font: 600 24px/32px var(--font);
+}
+
+.h2 {
+  font: 600 18px/26px var(--font);
+}
+
+[data-color="canvas"] .swatch {
+  background: var(--canvas);
+}
+
+[data-color="ground"] .swatch {
+  background: var(--ground);
+}
+
+[data-color="ground-muted"] .swatch {
+  background: var(--ground-muted);
+}
+
+[data-color="pill"] .swatch {
+  background: var(--pill);
+}
+
+[data-color="line"] .swatch {
+  background: var(--line);
+}
+
+[data-color="edge"] .swatch {
+  background: var(--edge);
+}
+
+[data-color="control"] .swatch {
+  background: var(--control);
+}
+
+[data-color="ink"] .swatch {
+  background: var(--ink);
+}
+
+[data-color="ink-muted"] .swatch {
+  background: var(--ink-muted);
+}
+
+[data-color="accent"] .swatch {
+  background: var(--accent);
+}
+
+[data-color="on-accent"] .swatch {
+  background: var(--on-accent);
+}
+
+[data-color="link"] .swatch {
+  background: var(--link);
+}
+
+[data-color="selection"] .swatch {
+  background: var(--selection);
+}
+
+[data-color="success-bg"] .swatch {
+  background: var(--success-bg);
+}
+
+[data-color="success"] .swatch {
+  background: var(--success);
+}
+
+[data-color="warning-bg"] .swatch {
+  background: var(--warning-bg);
+}
+
+[data-color="warning"] .swatch {
+  background: var(--warning);
+}
+
+[data-color="danger-bg"] .swatch {
+  background: var(--danger-bg);
+}
+
+[data-color="danger"] .swatch {
+  background: var(--danger);
+}
+
+[data-color="danger-solid"] .swatch {
+  background: var(--danger-solid);
+}
+
+[data-color="chart"] .swatch {
+  background: var(--chart);
+}
+
+[data-color="chart-fail"] .swatch {
+  background: var(--chart-fail);
+}

@@ -18,10 +18,11 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | Fichier | Rôle |
 |---|---|
 | `brume.css` | Couleurs, base et composants |
-| `brume.js` | Thème, menus, fenêtres, messages |
+| `brume.js` | Thème ; menus, fenêtres et messages à venir |
 | `icons.svg` | Les icônes Tabler retenues, dans un seul fichier |
 | `fonts/` | Geist et JetBrains Mono |
-| `vendor/` | htmx et Alpine.js, dans la version testée avec Brume |
+| `licenses/` | Licences des polices et des icônes |
+| `vendor/` (à venir) | htmx et Alpine.js, dans la version testée avec Brume |
 | `VERSION`, `SHA256SUMS` | Version, et empreinte de chaque fichier |
 
 Ce dossier **ne se modifie jamais dans une application**. Pour mettre à jour, on le remplace en entier. L'intégration continue de l'application lance `sha256sum -c SHA256SUMS` et signale toute retouche.
@@ -30,7 +31,7 @@ Ce dossier **ne se modifie jamais dans une application**. Pour mettre à jour, o
 
 - Un composant est un extrait de HTML documenté, avec ses classes. Chaque application l'écrit dans son propre système de gabarits. Des exemples Django sont fournis, à recopier eux aussi.
 - Les classes ont des noms simples (`btn`, `btn-primary`, `field`, `badge`).
-- Tout le CSS est dans une couche `@layer brume`. Celui de l'application passe donc toujours devant, sans `!important`.
+- Tout le CSS est dans des couches `@layer brume.*`. Celui de l'application passe donc toujours devant, sans `!important`.
 - Une application règle son accent avec quelques variables, sans toucher au dossier.
 
 ### Règles pour le JavaScript
@@ -69,11 +70,11 @@ Poids compressé : htmx 13 Ko, Alpine.js 24 Ko, Geist (alphabet latin) 30 Ko, so
 
 - npm propose encore htmx 2.0.11 par défaut ; la 4.0.2 y porte l'étiquette `next`. La version copiée est donc à fixer nous-mêmes.
 - Une application à politique de sécurité stricte doit autoriser `font-src 'self'`, sinon Geist est bloquée.
-- Restent à essayer : Firefox, Safari et les lecteurs d'écran.
+- Restent à essayer : les lecteurs d'écran, puis htmx et Alpine.js dans Firefox et Safari.
 
 ## Ordre proposé
 
-1. Le socle : couleurs, police, icônes, thème.
+1. Le socle : couleurs, police, icônes, thème. **Fait**, voir [l'écran d'exemple](../examples/foundation.html).
 2. Les composants de la page de connexion : bouton, champ, message, fenêtre.
 3. La navigation et les tableaux.
 4. Le guide pour les agents et les écrans modèles.

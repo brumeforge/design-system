@@ -1,0 +1,192 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const PAGE = "/examples/foundation.html";
+const LIGHT = "rgb(250, 251, 252)";
+const DARK = "rgb(11, 14, 20)";
+
+const background = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+const choose = (page, name) => page.getByRole("radio", { name }).check();
+
+test.describe("theme", () => {
+  test("follows the system by default", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto(PAGE);
+    await expect(page.getByRole("radio", { name: "Auto" })).toBeChecked();
+    expect(await background(page)).toBe(LIGHT);
+    await page.emulateMedia({ colorScheme: "dark" });
+    expect(await background(page)).toBe(DARK);
+  });
+
+  test("keeps a forced theme after a reload, until Auto is chosen again", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto(PAGE);
+    await choose(page, "Sombre");
+    expect(await background(page)).toBe(DARK);
+
+    await page.reload();
+    await expect(page.getByRole("radio", { name: "Sombre" })).toBeChecked();
+    expect(await background(page)).toBe(DARK);
+
+    await choose(page, "Auto");
+    expect(await background(page)).toBe(LIGHT);
+    await page.reload();
+    await expect(page.getByRole("radio", { name: "Auto" })).toBeChecked();
+    expect(await background(page)).toBe(LIGHT);
+  });
+
+  test("applies the stored theme before the body is parsed", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("brume-theme", "dark");
+      new MutationObserver((_, observer) => {
+        if (!document.body) return;
+        window.themeAtBody = document.documentElement.dataset.theme;
+        observer.disconnect();
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto(PAGE);
+    expect(await page.evaluate(() => window.themeAtBody)).toBe("dark");
+  });
+
+  test("follows the system when storage is blocked", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "localStorage", {
+        get() {
+          throw new DOMException("denied", "SecurityError");
+        },
+      });
+    });
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto(PAGE);
+    expect(await background(page)).toBe(DARK);
+    await choose(page, "Clair");
+    expect(await background(page)).toBe(LIGHT);
+    expect(errors).toEqual([]);
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false, colorScheme: "dark" });
+
+    test("follows the system and hides the switch", async ({ page }) => {
+      await page.goto(PAGE);
+      await expect(page.locator("body")).toHaveCSS("background-color", DARK);
+      await expect(page.getByRole("radio", { name: "Auto" })).toBeHidden();
+    });
+  });
+});
+
+test("loads its fonts and files under a strict policy", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.violations = [];
+    document.addEventListener("securitypolicyviolation", (e) => window.violations.push(e.violatedDirective));
+  });
+  await page.goto(PAGE);
+  const loaded = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replaceAll('"', ""));
+  });
+  expect(new Set(loaded)).toEqual(new Set(["Geist", "JetBrains Mono"]));
+  expect(await page.evaluate(() => window.violations)).toEqual([]);
+});
+
+test("draws every icon", async ({ page }) => {
+  await page.goto(PAGE);
+  const undrawn = [];
+  // Pixels, not getBBox(): WebKit reports an empty box for a flat shape such as `minus`.
+  for (const icon of await page.locator("#icons .icon").all()) {
+    const drawn = await icon.screenshot();
+    const href = await icon.locator("use").evaluate((use) => {
+      use.remove();
+      return use.getAttribute("href");
+    });
+    if (drawn.equals(await icon.screenshot())) undrawn.push(href);
+  }
+  expect(undrawn).toEqual([]);
+});
+
+test("shows every colour and every icon of the kit", async ({ page, request }) => {
+  await page.goto(PAGE);
+  const css = await (await request.get("/brume/brume.css")).text();
+  const colors = [...css.matchAll(/^ {4}--([a-z-]+): light-dark\(/gm)].map((m) => m[1]);
+  expect(await page.locator("[data-color]").evaluateAll((all) => all.map((e) => e.dataset.color))).toEqual(colors);
+
+  const sprite = await (await request.get("/brume/icons.svg")).text();
+  const icons = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]);
+  expect(await page.locator("#icons code").allTextContents()).toEqual(icons);
+});
+
+// Minimum contrast of WCAG 2.2 AA: 4.5 for text, 3 for the outline of a control and for charts.
+const SURFACES = ["canvas", "ground", "ground-muted"];
+const PAIRS = [
+  ...["ink", "ink-muted", "link", "danger"].flatMap((text) => SURFACES.map((s) => [text, s, 4.5])),
+  ...["ink", "ink-muted", "link"].map((text) => [text, "selection", 4.5]),
+  ["ink", "pill", 4.5],
+  ["link", "pill", 4.5],
+  ["on-accent", "accent", 4.5],
+  ["on-accent", "danger-solid", 4.5],
+  ["success", "success-bg", 4.5],
+  ["warning", "warning-bg", 4.5],
+  ["danger", "danger-bg", 4.5],
+  ...SURFACES.map((s) => ["control", s, 3]),
+  ["chart", "ground", 3],
+  ["chart-fail", "ground", 3],
+];
+
+for (const colorScheme of ["light", "dark"]) {
+  test.describe(`${colorScheme} theme`, () => {
+    test.use({ colorScheme });
+
+    test("keeps readable colour pairs", async ({ page }) => {
+      await page.goto(PAGE);
+      const tooWeak = await page.evaluate((pairs) => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        const luminance = (token) => {
+          probe.style.color = `var(--${token})`;
+          const [r, g, b] = getComputedStyle(probe)
+            .color.match(/\d+/g)
+            .map((v) => v / 255)
+            .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        return pairs
+          .map(([a, b, minimum]) => {
+            const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+            return { a, b, minimum, ratio: (high + 0.05) / (low + 0.05) };
+          })
+          .filter(({ ratio, minimum }) => ratio < minimum);
+      }, PAIRS);
+      expect(tooWeak).toEqual([]);
+    });
+
+    test("has no accessibility defect that axe can find", async ({ page }) => {
+      await page.goto(PAGE);
+      const { violations } = await new AxeBuilder({ page })
+        .options({
+          runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+          rules: { "target-size": { enabled: true } },
+        })
+        .analyze();
+      expect(violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
+    });
+  });
+}
+
+test("fits a 320 px wide screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(PAGE);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("lets the app override a colour without !important", async ({ page }) => {
+  await page.goto(PAGE);
+  await page.evaluate(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(":root { --accent: rgb(1, 2, 3) }");
+    document.adoptedStyleSheets = [sheet];
+  });
+  const accent = page.locator('[data-color="accent"] .swatch');
+  await expect(accent).toHaveCSS("background-color", "rgb(1, 2, 3)");
+});

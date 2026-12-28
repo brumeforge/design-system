@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brume : le socle</title>
+<link rel="icon" href="../logos/stratus.svg">
+<link rel="stylesheet" href="../brume/brume.css">
+<link rel="stylesheet" href="foundation.css">
+<script src="../brume/brume.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Le socle de Brume</h1>
+  <fieldset class="segmented" data-theme-switch hidden>
+    <legend class="visually-hidden">Thème</legend>
+    <label><input type="radio" name="theme" value="auto">Auto</label>
+    <label><input type="radio" name="theme" value="light">Clair</label>
+    <label><input type="radio" name="theme" value="dark">Sombre</label>
+  </fieldset>
+</header>
+<main>
+  <section>
+    <h2>Couleurs</h2>
+    <ul class="grid">
+      <li data-color="canvas"><span class="swatch"></span><span><code>canvas</code><br><span class="note">Fond de page</span></span></li>
+      <li data-color="ground"><span class="swatch"></span><span><code>ground</code><br><span class="note">Zones de travail, champs, fenêtres</span></span></li>
+      <li data-color="ground-muted"><span class="swatch"></span><span><code>ground-muted</code><br><span class="note">Menu latéral, piste, survol</span></span></li>
+      <li data-color="pill"><span class="swatch"></span><span><code>pill</code><br><span class="note">Menu actif, choix en cours</span></span></li>
+      <li data-color="line"><span class="swatch"></span><span><code>line</code><br><span class="note">Filets décoratifs</span></span></li>
+      <li data-color="edge"><span class="swatch"></span><span><code>edge</code><br><span class="note">Contour des boutons</span></span></li>
+      <li data-color="control"><span class="swatch"></span><span><code>control</code><br><span class="note">Contour des champs</span></span></li>
+      <li data-color="ink"><span class="swatch"></span><span><code>ink</code><br><span class="note">Texte</span></span></li>
+      <li data-color="ink-muted"><span class="swatch"></span><span><code>ink-muted</code><br><span class="note">Texte secondaire</span></span></li>
+      <li data-color="accent"><span class="swatch"></span><span><code>accent</code><br><span class="note">Action principale</span></span></li>
+      <li data-color="on-accent"><span class="swatch"></span><span><code>on-accent</code><br><span class="note">Texte sur accent</span></span></li>
+      <li data-color="link"><span class="swatch"></span><span><code>link</code><br><span class="note">Liens, focus, marque de sélection</span></span></li>
+      <li data-color="selection"><span class="swatch"></span><span><code>selection</code><br><span class="note">Ligne choisie, information</span></span></li>
+      <li data-color="success-bg"><span class="swatch"></span><span><code>success-bg</code><br><span class="note">Fond succès</span></span></li>
+      <li data-color="success"><span class="swatch"></span><span><code>success</code><br><span class="note">Texte succès</span></span></li>
+      <li data-color="warning-bg"><span class="swatch"></span><span><code>warning-bg</code><br><span class="note">Fond attention</span></span></li>
+      <li data-color="warning"><span class="swatch"></span><span><code>warning</code><br><span class="note">Texte attention</span></span></li>
+      <li data-color="danger-bg"><span class="swatch"></span><span><code>danger-bg</code><br><span class="note">Fond danger</span></span></li>
+      <li data-color="danger"><span class="swatch"></span><span><code>danger</code><br><span class="note">Texte danger, erreur de champ</span></span></li>
+      <li data-color="danger-solid"><span class="swatch"></span><span><code>danger-solid</code><br><span class="note">Bouton destructif</span></span></li>
+      <li data-color="chart"><span class="swatch"></span><span><code>chart</code><br><span class="note">Barres et courbes</span></span></li>
+      <li data-color="chart-fail"><span class="swatch"></span><span><code>chart-fail</code><br><span class="note">Échecs dans un graphique</span></span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Texte</h2>
+    <dl class="type">
+      <div><dt class="h1">Titre de page</dt><dd class="note">24/32, graisse 600</dd></div>
+      <div><dt class="h2">Titre de section</dt><dd class="note">18/26, graisse 600</dd></div>
+      <div><dt>Texte courant, avec <a href="#icons">un lien</a> et <strong>un mot important</strong></dt><dd class="note">14/20, graisse 400</dd></div>
+      <div><dt class="note">Texte secondaire</dt><dd class="note">14/20, <code>ink-muted</code></dd></div>
+      <div><dt><code>203.0.113.77</code></dt><dd class="note">Codes et identifiants, 13 px</dd></div>
+      <div><dt>I l 1, O 0, Œuvre à Łódź</dt><dd class="note">Caractères proches et accents</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Icônes</h2>
+    <ul class="grid" id="icons">
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#activity"/></svg><code>activity</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#alert-circle"/></svg><code>alert-circle</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#alert-triangle"/></svg><code>alert-triangle</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#apps"/></svg><code>apps</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#arrow-down"/></svg><code>arrow-down</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#arrow-up"/></svg><code>arrow-up</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#arrows-sort"/></svg><code>arrows-sort</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#check"/></svg><code>check</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#chevron-down"/></svg><code>chevron-down</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#chevron-right"/></svg><code>chevron-right</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#circle-check"/></svg><code>circle-check</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#copy"/></svg><code>copy</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#file-text"/></svg><code>file-text</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#info-circle"/></svg><code>info-circle</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#login-2"/></svg><code>login-2</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#minus"/></svg><code>minus</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#plus"/></svg><code>plus</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#robot"/></svg><code>robot</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#search"/></svg><code>search</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#settings"/></svg><code>settings</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#users"/></svg><code>users</code></li>
+      <li><svg class="icon" aria-hidden="true"><use href="../brume/icons.svg#users-group"/></svg><code>users-group</code></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
