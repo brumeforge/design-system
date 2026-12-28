@@ -47,6 +47,7 @@
 | Pastille claire dans la barre du haut | Le trait bleu lui a été préféré |
 | Trait bleu dans le menu à gauche | La pastille lui a été préférée |
 | Entrées toujours visibles sur téléphone | Beaucoup trop de place : 117 px de haut, contre 61 |
+| Filtres en listes déroulantes côte à côte | Trop basiques : un bouton par critère, un panneau, une barre pour les experts |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |
