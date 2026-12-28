@@ -15,6 +15,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Code à usage unique](code.md) | `input-code` | Livré |
 | [Case, bouton radio](check.md) | `check` | Livré |
 | Récapitulatif d'erreurs | `errors` | Maquette validée |
+| [Formulaire](form.md) | `form` | Livré |
 | [Message](message.md) | `message` | Livré |
 | Séparateur « ou » | `separator` | À concevoir |
 

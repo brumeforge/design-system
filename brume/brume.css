@@ -1138,6 +1138,66 @@
     }
   }
 
+  /* Fields in one column, in titled sections when the form is long, then the actions. */
+  .form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 480px;
+  }
+
+  .fields-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 20px 16px;
+    align-items: start;
+  }
+
+  .form-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .form-section + .form-section {
+    margin-top: 4px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .form-section h2 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .form-section > header p {
+    margin-top: 2px;
+    color: var(--ink-muted);
+  }
+
+  /* A size container ignores the width of its content: give it one, for a window that fits what it holds. */
+  .form:has(> .form-section) {
+    contain-intrinsic-inline-size: min(480px, 100vw - 72px);
+    container-type: inline-size;
+  }
+
+  @container (min-width: 700px) {
+    .form-section {
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .form-section ~ .actions {
+      padding-left: 280px;
+    }
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {
