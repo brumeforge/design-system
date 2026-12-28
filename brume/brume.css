@@ -925,6 +925,14 @@
     }
   }
 
+  /* A short code to copy: larger digits of a fixed width, in the middle. */
+  .input-code {
+    min-height: 44px;
+    font: 500 18px/24px var(--font-mono);
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {

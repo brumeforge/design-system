@@ -3,7 +3,7 @@
 Saisir un texte ou choisir dans une liste, avec une étiquette, une aide et une erreur.
 
 - **À employer** pour un texte court, un texte long, ou un choix parmi cinq options ou plus.
-- **Prendre plutôt** le [mot de passe](password.md), le code à usage unique, des boutons radio jusqu'à quatre options, un [choix segmenté](segmented.md) pour changer une vue.
+- **Prendre plutôt** le [mot de passe](password.md), le [code à usage unique](code.md), des boutons radio jusqu'à quatre options, un [choix segmenté](segmented.md) pour changer une vue.
 
 ## Exemple
 
