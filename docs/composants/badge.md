@@ -3,7 +3,7 @@
 Le badge dit dans quel état est une chose. L'étiquette dit à quel groupe elle appartient.
 
 - **À employer** à côté d'un nom, dans une ligne de liste ou de tableau, dans l'en-tête d'une fiche.
-- **Prendre plutôt** du texte simple pour l'état normal, un message quand il faut expliquer ou faire agir.
+- **Prendre plutôt** du texte simple pour l'état normal, un [message](message.md) quand il faut expliquer ou faire agir.
 
 ## Badge d'état
 
@@ -58,4 +58,4 @@ Un texte trop long passe à la ligne, sans être coupé.
 
 Le mot est lu à sa place, dans la phrase, la ligne ou la colonne. Là où rien ne dit de quoi on parle, ajouter le contexte : `<span class="visually-hidden">État : </span>` avant le badge.
 
-Un badge qui change sous les yeux n'est pas annoncé. Si la personne attend ce changement, l'annoncer avec un message.
+Un badge qui change sous les yeux n'est pas annoncé. Si la personne attend ce changement, l'annoncer avec un [message](message.md).

@@ -444,23 +444,68 @@
     color: var(--ink-muted);
   }
 
+  /* What happened, then what to do: an icon, a text and at most one action. */
+  .message {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 13px;
+    /* Transparent: forced colours draw it. */
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+  }
+
+  .message > .icon {
+    margin-top: 1px;
+  }
+
+  /* Short of 220 px, the action goes under the text; the icon (18 px and its gap) never leaves it. */
+  .message > div {
+    flex: 1 1 min(220px, 100% - 28px);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .message > div + * {
+    align-self: center;
+    margin-left: 28px;
+  }
+
+  /* A single sentence is level with the action. */
+  .message:has(> div + *):not(:has(p + p)) {
+    align-items: center;
+  }
+
+  .message a:not(.btn) {
+    color: inherit;
+    font-weight: 500;
+  }
+
+  .message a:not(.btn):hover {
+    color: var(--ink);
+  }
+
   /* The colours of a state, the same wherever it shows. */
-  .badge-info {
+  .badge-info,
+  .message-info {
     background: var(--selection);
     color: var(--link);
   }
 
-  .badge-success {
+  .badge-success,
+  .message-success {
     background: var(--success-bg);
     color: var(--success);
   }
 
-  .badge-warning {
+  .badge-warning,
+  .message-warning {
     background: var(--warning-bg);
     color: var(--warning);
   }
 
-  .badge-danger {
+  .badge-danger,
+  .message-danger {
     background: var(--danger-bg);
     color: var(--danger);
   }

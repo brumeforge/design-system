@@ -15,7 +15,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Code à usage unique | `field` | Maquette validée |
 | Case, bouton radio | `check` | Maquette validée |
 | Récapitulatif d'erreurs | `errors` | Maquette validée |
-| Message | `message` | Maquette validée |
+| [Message](message.md) | `message` | Livré |
 | Séparateur « ou » | `separator` | À concevoir |
 
 ## 2. Se repérer
