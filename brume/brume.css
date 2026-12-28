@@ -1527,6 +1527,36 @@
     transition: color 0s 1s;
   }
 
+  /* The name of a group stays in sight while its rows go by. */
+  .table tbody .table-group {
+    height: 40px;
+  }
+
+  .table .table-group > * {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    border-block: 1px solid var(--line);
+    background: var(--ground-muted);
+    font-weight: 600;
+  }
+
+  .table thead + tbody > .table-group > * {
+    border-block-start: 0;
+  }
+
+  .table-group span {
+    display: inline-block;
+    margin-inline-start: 8px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  /* That place belongs to the bar of the chosen rows. */
+  .table:has(tbody .table-select :enabled:checked) .table-group > * {
+    position: static;
+  }
+
   .table-bar,
   .table-pages {
     display: flex;
@@ -1694,6 +1724,35 @@
       flex-basis: 100%;
     }
 
+    .table tbody .table-group {
+      flex-wrap: nowrap;
+      height: auto;
+      padding-block: 8px;
+      border-block: 1px solid var(--line);
+      background: var(--ground-muted);
+    }
+
+    .table .table-group > *,
+    .table thead + tbody > .table-group > * {
+      position: static;
+      border: 0;
+    }
+
+    .table tbody .table-group > th {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      gap: 0 8px;
+    }
+
+    .table-group span {
+      margin: 0;
+    }
+
+    .table td.number:last-child {
+      margin-inline-start: auto;
+    }
+
     .table td[data-label]::before {
       color: var(--ink-muted);
       content: attr(data-label) " ";
@@ -1777,6 +1836,66 @@
 
   @container brume-table (max-width: 480px) {
     .table-pages > select.input {
+      display: none;
+    }
+  }
+
+  /* What a list holds, and how it is grouped. */
+  .results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: center;
+    min-height: 34px;
+    margin-block: 10px 6px;
+    color: var(--ink-muted);
+  }
+
+  .results > [role="status"] > span {
+    margin-inline-start: 12px;
+  }
+
+  .results strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .results-group {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    margin-inline-start: auto;
+  }
+
+  .results-group > select.input {
+    width: auto;
+    min-height: 32px;
+    padding-block: 0;
+    padding-inline-start: 7px;
+    border-color: transparent;
+    border-radius: calc(var(--radius) - 2px);
+    background-color: transparent;
+    color: var(--ink);
+    font-weight: 500;
+    field-sizing: content;
+  }
+
+  .results-group > select.input:hover {
+    background-color: var(--ground-muted);
+  }
+
+  @media (max-width: 760px) {
+    .results > [role="status"] {
+      flex: 1 1 100%;
+    }
+
+    .results-group > select.input {
+      min-height: 44px;
+    }
+  }
+
+  @media (scripting: none) {
+    .results-group {
       display: none;
     }
   }

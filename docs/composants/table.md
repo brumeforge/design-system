@@ -117,6 +117,50 @@ L'exemple ne montre que quatre des vingt lignes de la page.
 </div>
 ```
 
+**Groupé.** Un `<tbody>` par groupe, ouvert par une ligne qui le nomme, dit combien il contient et, si la colonne s'additionne, son sous-total. La ligne reste en haut de l'écran tant que le groupe défile. Au-dessus du tableau, `results` porte le compte, le total et le choix du regroupement.
+
+```html demo
+<form id="spending-filters" method="get"></form>
+<div class="results">
+  <p role="status">41 dépenses <span>Total : <strong>1 284,30 €</strong></span></p>
+  <label class="results-group">Grouper par
+    <select class="input" id="spending-group" name="group" form="spending-filters" data-submit>
+      <option value="">Aucun</option>
+      <optgroup label="Par date">
+        <option value="day">Jour</option>
+        <option value="week">Semaine</option>
+        <option value="month" selected>Mois</option>
+        <option value="quarter">Trimestre</option>
+        <option value="year">Année</option>
+      </optgroup>
+      <optgroup label="Par critère">
+        <option value="category">Catégorie</option>
+        <option value="payer">Payé par</option>
+      </optgroup>
+    </select>
+  </label>
+</div>
+<div class="table">
+  <table>
+    <caption class="visually-hidden">Dépenses par mois</caption>
+    <thead>
+      <tr><th scope="col">Dépense</th><th scope="col">Payé par</th><th scope="col">Date</th><th scope="col" class="number">Montant</th></tr>
+    </thead>
+    <tbody>
+      <tr class="table-group"><th scope="rowgroup" colspan="3">Décembre 2026 <span>2 dépenses</span></th><td class="number">71,88 €</td></tr>
+      <tr><th scope="row"><a href="#exemple">Épicerie Lenoir</a><small>Courses</small></th><td>Théo</td><td><time datetime="2026-12-26">26 déc. 2026</time></td><td class="number">29,64 €</td></tr>
+      <tr><th scope="row"><a href="#exemple">Supermarché des Halles</a><small>Courses</small></th><td>Louis</td><td><time datetime="2026-12-26">26 déc. 2026</time></td><td class="number">42,24 €</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="table-group"><th scope="rowgroup" colspan="3">Novembre 2026 <span>39 dépenses</span></th><td class="number">1 212,42 €</td></tr>
+      <tr><th scope="row"><a href="#exemple">Menuiserie Vasseur et fils</a><small>Travaux</small></th><td>Camille</td><td><time datetime="2026-11-29">29 nov. 2026</time></td><td class="number">480,00 €</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+L'exemple ne montre qu'une des 39 lignes de novembre.
+
 **En attente.** Les lignes passent en gris et l'en-tête reste net. Quand l'attente démarre sur une page déjà affichée, le gris n'apparaît qu'après une seconde, ou aussitôt si les animations sont réduites.
 
 ```html demo
@@ -145,6 +189,9 @@ L'exemple ne montre que quatre des vingt lignes de la page.
 | `data-label` | Sur une cellule qui ne se comprend pas sans son en-tête. Le texte s'affiche tel quel devant la valeur sur un écran étroit, ponctuation comprise : « Vue : », « Créé le ». |
 | `number` | Colonne de nombres, alignée à droite. |
 | `table-bar` | Barre du haut : le compte, puis les actions. Obligatoire avec une sélection. |
+| `<tbody>` et `table-group` | Un `<tbody>` par groupe, et sa première ligne. Elle contient un `<th scope="rowgroup" colspan="…">`, avec le nombre dans un `<span>`, puis la cellule du sous-total s'il y en a un. |
+| `results` | Facultatif, au-dessus du tableau : le compte dans un `role="status"`, le lien qui retire les filtres, le choix du regroupement. Avec une sélection, le compte reste dans la barre du tableau. |
+| `results-group` | Le `<label>` du choix du regroupement. Sa liste porte `form` et `data-submit`, comme celle du nombre de lignes. |
 | `role="status"`, `data-one`, `data-other` | Le compte au repos, puis ses deux formes quand des lignes sont choisies. `{n}` y est remplacé par le nombre. Le serveur écrit toujours le compte au repos, même s'il renvoie des lignes déjà choisies. |
 | `actions` | [Groupe d'actions](actions.md). Dans la barre, il reste caché tant qu'aucune ligne n'est choisie. |
 | `table-select` | Première cellule de chaque ligne, en-tête compris. Elle contient la case et son libellé, rien d'autre. |
@@ -182,6 +229,9 @@ Sous 660 px de large, mesurés sur le tableau et non sur l'écran, chaque ligne 
 | **TAB-13** | Une seule page : pas de barre du bas. | relecture |
 | **TAB-14** | Lignes par page : trois choix, 20, 50 et 100, 20 par défaut. Le changer ramène à la première page. Ne le proposer que si la liste dépasse 20 lignes. | relecture |
 | **TAB-15** | Avec cadre pour la liste qui occupe l'écran, sans cadre pour lire dans une fiche. | relecture |
+| **TAB-16** | Le nombre et le sous-total d'un groupe portent sur tout le groupe, même s'il continue sur une autre page. Son titre y est alors répété, suivi de « (suite) ». | relecture |
+| **TAB-17** | Regrouper trie d'abord par groupe, puis selon le tri choisi. Le choix est dans l'URL et ramène à la première page. | relecture |
+| **TAB-18** | Le premier choix est « Aucun ». Les dates viennent ensuite, de la plus courte à la plus longue, puis les critères. | relecture |
 
 ## Clavier et lecteurs d'écran
 
