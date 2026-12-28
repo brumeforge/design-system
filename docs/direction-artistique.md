@@ -25,7 +25,7 @@
 
 - **Graisses.** 400 pour lire, 500 pour repérer, 600 pour les titres.
 - **Taille des icônes.** 18 px, trait de 1,5.
-- **Logos.** Voir [`logos/`](logos/README.md).
+- **Logos.** Trois styles figuratifs à départager : [vignettes, volumes, gravure](logos/figuratifs/index.html).
 
 ## Références
 
@@ -43,6 +43,7 @@
 | Boutons en relief, champs creusés | Trop de relief |
 | Menu actif en bleu plein | Pas convaincant |
 | Mona Sans, Public Sans | Geist leur a été préférée |
+| [Première série de logos](logos/README.md), en masses pleines | Trop simplistes et abstraits |
 
 ## Couleurs
 
@@ -86,5 +87,5 @@ Les règles numérotées (`BTN-02`, `CHP-03`…) sont écrites à côté de chaq
 ## Reste à décider
 
 - Les logos.
-- La technique : format des fichiers, intégration dans les applications, version de htmx, guide pour les agents IA.
+- Les propositions de [technique.md](technique.md).
 - Pour Pileus : la spécification prévoit des mots de passe de 12 caractères, alors que le NIST en demande 15 quand le mot de passe est utilisé seul. Voir [les pratiques UX](recherche/pratiques-ux.md).
