@@ -113,8 +113,7 @@ it for a moment. A test that passes either way proves nothing.
 **JavaScript**, the first that suffices:
 1. none: `<dialog>`, `popover`, `<details>`, form controls;
 2. a few lines in `brume/brume.js`, switched on by a `data-…` attribute and listening on
-   `document`, so that HTML inserted later by htmx works without setup (the theme switch predates
-   this rule, do not copy it);
+   `document`, so that HTML inserted later by htmx works without setup;
 3. Alpine.js, strict build, for real local state only.
 
 Without JavaScript the content stays reachable and the action possible. A control that would do

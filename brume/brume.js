@@ -1,6 +1,7 @@
 // Brume. Load it in <head> without `defer`: a forced theme must apply before the first paint.
 (() => {
   const KEY = "brume-theme";
+  const SWITCH = "[data-theme-switch]";
   const root = document.documentElement;
 
   // Reading or writing localStorage throws when the browser blocks site data: the choice then lasts for the page only.
@@ -24,19 +25,34 @@
     else root.dataset.theme = theme;
   }
 
-  const initial = stored();
-  if (initial) apply(initial);
-
-  document.addEventListener("DOMContentLoaded", () => {
-    for (const control of document.querySelectorAll("[data-theme-switch]")) {
-      control.querySelector(`[value="${root.dataset.theme ?? "auto"}"]`).checked = true;
+  // Several switches may share a page, and htmx may bring one later.
+  function show() {
+    const theme = root.dataset.theme ?? "auto";
+    for (const control of document.querySelectorAll(SWITCH)) {
+      for (const radio of control.querySelectorAll("input")) radio.checked = radio.value === theme;
       control.hidden = false;
-      control.addEventListener("change", ({ target }) => {
-        apply(target.value);
-        store(target.value);
-      });
     }
-  });
+  }
+
+  // Another version or another script may have stored something else under this key.
+  const initial = stored();
+  if (["light", "dark"].includes(initial)) apply(initial);
+
+  // Capture: an app that listens to the switch must find the new theme already applied.
+  document.addEventListener(
+    "change",
+    ({ target }) => {
+      if (!target.closest(SWITCH)) return;
+      apply(target.value);
+      store(target.value);
+      show();
+    },
+    true,
+  );
+  document.addEventListener("DOMContentLoaded", show);
+  document.addEventListener("htmx:after:swap", show);
+  // After a return with the Back button, Chrome ticks the option of the last visit again.
+  addEventListener("pageshow", show);
 })();
 
 // Waiting buttons: `data-busy` is the label to show when the answer takes more than a second.

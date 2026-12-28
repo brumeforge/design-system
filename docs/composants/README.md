@@ -78,5 +78,4 @@ Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 - Sur un téléphone, la barre grandit quand on choisit la première ligne, et la ligne descend d'autant sous le doigt.
 
 **Réglage du thème** (`brume.js`)
-- Une valeur inconnue dans le stockage du navigateur provoque une erreur et masque le réglage.
-- Inséré plus tard par htmx, le réglage reste masqué.
+- Une page que le navigateur a gardée en mémoire revient avec son ancien thème, si le choix a changé sur une autre page entre-temps. Elle se met à jour au rechargement.

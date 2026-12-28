@@ -35,7 +35,9 @@ La page suit le système, même sans JavaScript. Pour laisser le choix :
 </fieldset>
 ```
 
-`brume.js` affiche ce réglage, coche la bonne option et retient le choix dans le navigateur.
+`brume.js` affiche ce réglage, coche la bonne option et retient le choix dans le navigateur. Un réglage apporté plus tard par htmx marche aussi.
+
+Une page peut avoir plusieurs réglages, par exemple dans le menu et dans une page de préférences : ils restent d'accord. Donner alors à chacun son propre `name` : avec le même, le navigateur n'en ferait qu'un seul groupe et ne cocherait qu'une option pour tous.
 
 ## Icônes
 
