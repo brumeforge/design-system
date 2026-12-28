@@ -3,6 +3,8 @@
 Copy what follows the line into `docs/composants/<name>.md`, in French. Drop a section that would
 say nothing. The site turns every `html demo` block into a live example followed by its code, and
 the tests run on those examples: they are the reference HTML, so keep them minimal and complete.
+A whole screen goes in an `html page <name>` block instead, from `<body>` to `</body>`: the site
+gives it a page of its own, `<name>.html`, next to the card.
 In a block, write asset paths as an app would (`/static/brume/icons.svg#check`); the site adapts
 them. Give each `id` and each radio `name` a value unique to the page; `theme` is taken by the site's
 own switch. Link to another card only if it exists, otherwise name the component without a link. An

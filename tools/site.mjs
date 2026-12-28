@@ -61,6 +61,22 @@ function resolve(href, source) {
 
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 
+// A whole screen does not fit in a card: it gets a page of its own, made from the HTML of the card.
+function standalone(body, kit) {
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Écran d’exemple | Brume</title>
+<link rel="stylesheet" href="${kit}brume.css">
+<script src="${kit}brume.js"></script>
+</head>
+${body.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/stratus.svg`)}
+</html>
+`;
+}
+
 function render(source) {
   const kit = posix.join(posix.relative(posix.dirname(PAGES[source]), "."), "brume/");
   const marked = new Marked({
@@ -74,6 +90,11 @@ function render(source) {
       // Wide blocks scroll on their own, so the keyboard must reach them.
       code({ text, lang }) {
         const code = `<pre tabindex="0"><code>${escape(text)}</code></pre>\n`;
+        const screen = lang?.match(/^html page (\S+)$/)?.[1];
+        if (screen) {
+          writeFileSync(join(OUT, dirname(PAGES[source]), `${screen}.html`), standalone(text, kit));
+          return `<p><a href="${screen}.html">Ouvrir cet écran</a></p>\n${code}`;
+        }
         if (lang !== "html demo") return code;
         // The site has no server: a form that posts would leave for an error page.
         const live = text.replaceAll("/static/brume/", kit).replaceAll('method="post"', 'method="get"');
