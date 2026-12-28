@@ -75,7 +75,9 @@ function render(source) {
       code({ text, lang }) {
         const code = `<pre tabindex="0"><code>${escape(text)}</code></pre>\n`;
         if (lang !== "html demo") return code;
-        return `<div class="demo">${text.replaceAll("/static/brume/", kit)}</div>\n${code}`;
+        // The site has no server: a form that posts would leave for an error page.
+        const live = text.replaceAll("/static/brume/", kit).replaceAll('method="post"', 'method="get"');
+        return `<div class="demo">${live}</div>\n${code}`;
       },
       table(token) {
         const table = Renderer.prototype.table.call(this, token).replaceAll("<th></th>", "<td></td>");

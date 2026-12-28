@@ -729,6 +729,123 @@
     }
   }
 
+  /* A label, a control, and what goes with them: a hint, an error. */
+  .field {
+    min-width: 0;
+  }
+
+  .field > :is(label:not([class]), legend) {
+    display: block;
+    margin-bottom: 4px;
+    padding: 0;
+    font-weight: 500;
+  }
+
+  .field > :is(label, legend) > .optional {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .hint {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .field > .hint {
+    margin: -2px 0 6px;
+  }
+
+  .field > .error {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    color: var(--danger);
+    font-weight: 500;
+  }
+
+  .field > .error > .icon {
+    margin-top: 1px;
+  }
+
+  /* The label must stay in sight when a link of the error summary leads here. */
+  .field :is(input, select, textarea) {
+    scroll-margin-top: 80px;
+  }
+
+  .input {
+    display: block;
+    width: 100%;
+    min-height: var(--control-size);
+    padding: 6px 10px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background-color: var(--ground);
+    text-overflow: ellipsis;
+  }
+
+  .input::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  textarea.input {
+    min-height: 76px;
+    resize: vertical;
+  }
+
+  /* The arrow is made of gradients: a strict policy may refuse data: images. */
+  select.input {
+    padding-right: 32px;
+    background-image:
+      linear-gradient(45deg, transparent 43%, var(--ink-muted) 43% 60%, transparent 60%),
+      linear-gradient(-45deg, transparent 43%, var(--ink-muted) 43% 60%, transparent 60%);
+    background-position:
+      right 16px center,
+      right 11px center;
+    background-repeat: no-repeat;
+    background-size: 5.5px 5.5px;
+    appearance: none;
+  }
+
+  .input[aria-invalid="true"] {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 1px var(--danger);
+  }
+
+  .input[readonly] {
+    border-color: var(--line);
+    background-color: var(--ground-muted);
+  }
+
+  .input:disabled {
+    border: 1px dashed var(--control);
+    background-color: var(--ground-muted);
+    color: var(--ink-muted);
+    opacity: 1;
+    cursor: not-allowed;
+  }
+
+  /* Below 16 px, the phones of Apple zoom in on the field. */
+  @media (max-width: 760px) {
+    .input {
+      font-size: 16px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    select.input {
+      background-image: none;
+      appearance: auto;
+    }
+
+    .input[aria-invalid="true"]:not(:focus-visible) {
+      outline: 2px solid;
+      outline-offset: 0;
+    }
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {

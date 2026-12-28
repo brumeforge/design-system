@@ -143,3 +143,11 @@
 document.addEventListener("change", ({ target }) => {
   if (target.matches("[data-submit]")) target.form.requestSubmit();
 });
+
+// Fields: an error leaves with its cause. A field that its own attributes still refuse keeps it.
+document.addEventListener("input", ({ target }) => {
+  if (!target.matches('.field [aria-invalid="true"]') || !target.validity.valid) return;
+  const field = target.closest(".field");
+  for (const input of field.querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
+  field.querySelector(".error")?.remove();
+});
