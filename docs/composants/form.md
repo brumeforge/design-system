@@ -86,7 +86,7 @@ Des **sections** titrées. Quand la place suffit, les titres se mettent à côt�
 
 | Classe ou élément | Rôle |
 |---|---|
-| `<form class="form" novalidate>` | Obligatoire. Contient, dans l'ordre : récapitulatif d'erreurs, champs ou sections, [groupe d'actions](actions.md). |
+| `<form class="form" novalidate>` | Obligatoire. Contient, dans l'ordre : [récapitulatif d'erreurs](errors.md), champs ou sections, [groupe d'actions](actions.md). |
 | `fields` | Obligatoire autour des [champs](field.md). Une colonne de 480 px au plus. |
 | `fields-row` | Deux champs courts sur une ligne. Ils s'empilent quand la place manque. |
 | `<section class="form-section">` | Une section : un `<header>` avec un titre et une phrase facultative, puis un `fields`. |

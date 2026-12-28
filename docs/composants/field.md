@@ -101,7 +101,7 @@ Une **liste**.
 |---|---|---|
 | **CHP-01** | Chaque champ a une étiquette visible. Un texte d'exemple (`placeholder`) ne la remplace pas. | axe, relecture |
 | **CHP-02** | Aucune erreur avant l'envoi. Elle s'efface dès la correction. | test |
-| **CHP-03** | Une erreur nomme le champ et dit comment corriger, sans « invalide » ni « Veuillez ». À l'envoi, un récapitulatif reçoit le focus. | relecture |
+| **CHP-03** | Une erreur nomme le champ et dit comment corriger, sans « invalide » ni « Veuillez ». À l'envoi, un [récapitulatif](errors.md) reçoit le focus. | relecture |
 | **CHP-04** | Les champs facultatifs sont signalés, pas les obligatoires. | relecture |
 | **CHP-07** | Un champ sur la personne porte le bon `autocomplete` : `name`, `email`, `username`… | relecture |
 | **CHP-08** | Pas de `maxlength` : il coupe un texte collé sans le dire. Le serveur contrôle la longueur. | relecture |

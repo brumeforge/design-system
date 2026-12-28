@@ -1198,6 +1198,41 @@
     }
   }
 
+  /* What to correct in a refused form. It takes the focus, and each line leads to a field. */
+  .errors {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .errors > .icon {
+    margin-top: 1px;
+  }
+
+  .errors :is(h1, h2, h3, h4) {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+  }
+
+  .errors a {
+    display: inline-block;
+    padding-block: 2px;
+    color: inherit;
+    font-weight: 500;
+  }
+
+  @media (forced-colors: active) {
+    .errors {
+      border: 1px solid;
+    }
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {

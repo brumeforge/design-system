@@ -14,7 +14,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Mot de passe avec « Afficher »](password.md) | `password` | Livré |
 | [Code à usage unique](code.md) | `input-code` | Livré |
 | [Case, bouton radio](check.md) | `check` | Livré |
-| Récapitulatif d'erreurs | `errors` | Maquette validée |
+| [Récapitulatif d'erreurs](errors.md) | `errors` | Livré |
 | [Formulaire](form.md) | `form` | Livré |
 | [Message](message.md) | `message` | Livré |
 | Séparateur « ou » | `separator` | À concevoir |
