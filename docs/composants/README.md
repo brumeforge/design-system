@@ -41,7 +41,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [État vide](empty.md) | `empty` | Livré |
 | Fenêtre | `dialog` | Maquette validée |
 | Menu d'actions | `menu` | Maquette validée |
-| Interrupteur | `switch` | Maquette validée |
+| [Interrupteur](switch.md) | `switch` | Livré |
 
 ## 4. Suivre
 
