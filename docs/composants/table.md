@@ -187,6 +187,7 @@ L'exemple ne montre qu'une des 39 lignes de novembre.
 | `table-plain` | Facultatif, avec `table`. Sans cadre. Jamais avec une sélection. |
 | `<caption class="visually-hidden">` | Obligatoire. Nomme le tableau. |
 | `<th scope="col">`, `<th scope="row">` | Obligatoires. Le second est la cellule qui nomme la ligne. |
+| `avatar` | Facultatif, premier enfant de la cellule qui nomme la ligne. Voir l'[avatar](avatar.md). |
 | `<small>` | Facultatif, après le nom : un second niveau de texte. |
 | `data-label` | Sur une cellule qui ne se comprend pas sans son en-tête. Le texte s'affiche tel quel devant la valeur sur un écran étroit, ponctuation comprise : « Vue : », « Créé le ». |
 | `number` | Colonne de nombres, alignée à droite. |

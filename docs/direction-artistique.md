@@ -24,6 +24,7 @@
 | Étapes d'un parcours | Avec un menu en haut : en colonne, à gauche du formulaire. Avec un menu à gauche : en ligne, au-dessus. Sur téléphone : « Étape 3 sur 4 » et un trait par étape. |
 | Tableau de bord | Quatre chiffres, puis des parties titrées : un graphique principal, et ce qui l'explique à côté. Tout est visible, sans onglet. « Grouper par » offre deux ou trois crans, de la minute à l'année selon les dates. |
 | Graphiques | Bleu quand il n'y a qu'une série, quatre couleurs au plus, puis « Autres » en gris. Rouge et orange pour les échecs et les alertes seulement. Chacun se lit aussi en tableau. |
+| Avatars | Ronds pour une personne, carrés arrondis pour un groupe. Sans image, des initiales grises : aucune teinte tirée du nom. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
@@ -62,6 +63,7 @@
 | Timeline : heure après le titre, ou grosse pastille pour un échec | Heures mal alignées, fil irrégulier. Le badge suffit à signaler l'échec. |
 | Bloc dépliable dans un cadre, titre en noir | Dans la page, le titre bleu dit mieux qu'il se clique, et un formulaire n'a pas de boîte en plus |
 | Tableau sur téléphone : place gardée en haut pour les actions | Un vide de 27 px au repos. Les actions s'affichent en bas de l'écran. |
+| Avatars carrés pour tous | Rond et carré distinguent une personne d'un groupe sans lire |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |
