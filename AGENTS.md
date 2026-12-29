@@ -21,8 +21,8 @@ PORT=8931 npx playwright test tests/btn.spec.js --project=chromium -g "part of t
 PORT=8931 node .claude/skills/component/scripts/shots.mjs _site/docs/composants/btn.html
 ```
 
-- There is no linter. CI (`.github/workflows/test.yml`) runs `npm run build && git diff --exit-code`, then the tests in
-  each browser.
+- There is no linter. CI (`.github/workflows/test.yml`) runs `npm run build && git diff --exit-code`, then the tests of
+  each browser in several shards, in the image of Playwright. Its version must follow the one of `package-lock.json`.
 - Several worktrees often run at once: give each its own `PORT` (default 8930), or the tests fail to start.
 - The site is deployed to GitHub Pages on every push to `main`.
 
@@ -59,6 +59,8 @@ page, and only pages with charts load it.
 - **Works without JavaScript** wherever the platform allows it. State lives in HTML attributes (`aria-current`,
   `aria-busy`…), not in classes.
 - **Colours only through tokens**, chosen by role. A missing token is a design decision: ask first.
+- **The main colour of an app is the one of its logo**, everywhere: buttons, links, selection, charts of one series. It is
+  darkened only when the contrast asks for it. Red, amber and green stay reserved for states.
 - **Read `docs/direction-artistique.md` before drawing anything.** It lists the decisions and what was already turned
   down. Do not propose a rejected direction again.
 - **Designing, adding or changing a component goes through `.claude/skills/component/SKILL.md`**: proposal shown first,
@@ -75,9 +77,16 @@ The site is the first user of Brume. If a page cannot be built with Brume, Brume
   `examples/foundation.css` are older than this rule and on their way out: never add a line to them.
 - **Its own rules apply to it.** The site follows the numbered rules of the cards it publishes: page layout, menu,
   heading order, waiting states.
+- **English only**: pages, cards, examples, search. Issues and pull requests stay in French.
+- **Two levels of navigation.** The bar holds the four sections: Getting started, Foundations, Components, Templates. The
+  menu on the left holds the pages of the section, under titles, each with its icon. A section with two entries is not
+  finished.
+- **The pages that every open source project has**, under their usual names: Installation, Theming, Dark mode, Browser
+  support, Upgrading, Changelog, Contributing… A reader must not have to guess what a title means.
 - **Nothing leaves the documentation.** Every page has the header, the menu and the search. No standalone HTML page:
-  colours, type and icons are ordinary pages. A full screen that cannot fit in a card is shown inside a page of the
-  site.
+  colours, type and icons are ordinary pages. A full screen that cannot fit in a card is a template, shown inside a page
+  of the site with its size, theme and main colour to choose.
+- **A long list has filters**: colours, icons, logos.
 - **Written for the reader, not as a log.** A page says how things are. What was tried, turned down or is still to do
   belongs in `docs/direction-artistique.md`, `docs/recherche/`, `CHANGELOG.md` or an issue.
 - **Every variant is visible.** A card shows all the variants and states of its component, live. A class or a state that
@@ -86,6 +95,17 @@ The site is the first user of Brume. If a page cannot be built with Brume, Brume
   `name`s are unique in the page.
 - **One source for each fact.** Generate a list (icons, tokens, components) from the files that define it; never copy it
   by hand.
+
+### For language models
+
+Agents work in an app, not on the site. What they need travels with the kit, and everything comes from the same Markdown.
+
+- The Markdown source of each page is served next to it, `<page>.md`, and a button copies it. `llms.txt` lists the pages
+  with one line each, `llms-full.txt` holds them all. All three are generated, never written by hand.
+- `brume/` carries a short guide and the cards, so that an agent reads the rules of the version it has, offline.
+- Cards share one outline: what it is for and what to take instead, the minimal HTML, variants, contract, rules, common
+  mistakes. One card must be enough to use its component. Keep it short: whole screens belong to the templates.
+- Never rely on a picture, a colour or a live example alone to state a rule: a model reads the text only.
 
 ### Images, sound and video in examples
 
