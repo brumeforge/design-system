@@ -4,7 +4,7 @@ Dire où l'on en est, en quelques nombres, avant tout graphique.
 
 <!-- Autres noms : kpi statistique indicateur stat tendance sparkline -->
 
-- **À employer** en tête d’un tableau de bord ou d'une fiche : deux à cinq nombres, chacun avec ce qui permet de le juger.
+- **À employer** en tête d’un [tableau de bord](board.md) ou d'une fiche : deux à cinq nombres, chacun avec ce qui permet de le juger.
 - **Prendre plutôt** une [liste de faits](facts.md) pour décrire une chose, un [graphique](chart.md) pour montrer une évolution.
 
 ## Exemple

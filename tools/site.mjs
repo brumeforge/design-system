@@ -30,6 +30,7 @@ const CARD_ICONS = {
   audio: "volume",
   back: "arrow-left",
   badge: "tag",
+  board: "layout-dashboard",
   btn: "hand-click",
   chart: "chart-bar",
   check: "checkbox",

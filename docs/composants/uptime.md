@@ -65,7 +65,7 @@ Quand la place manque, un trait vaut plusieurs jours, et montre le pire d'entre 
 
 ## Clavier et lecteurs d'écran
 
-Chaque service est un seul arrêt de la touche <kbd>Tab</kbd>. Les flèches vont d'un jour à l'autre, <kbd>Début</kbd> et <kbd>Fin</kbd> aux deux bouts. Le jour et l'incident sont annoncés.
+Chaque service est un seul arrêt de la touche <kbd>Tab</kbd>. Les flèches vont d'un trait à l'autre, <kbd>Début</kbd> et <kbd>Fin</kbd> aux deux bouts. Le jour et l'incident sont annoncés.
 
 ## Sans JavaScript, avec htmx
 

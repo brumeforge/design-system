@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { chart, insert } from "./insert.mjs";
 
 const CARD = "/_site/docs/composants/chart.html";
 const figure = (page, title) => page.locator("figure.chart", { has: page.getByRole("heading", { name: title, exact: true }) });
@@ -49,6 +50,16 @@ test.describe("on the card", () => {
       "aria-valuetext",
       /^mardi 22 décembre, 95\s% des requêtes sans mesure, Médiane sans mesure$/,
     );
+  });
+
+  test("the name of the limit and the one of an event never meet", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/_site/docs/composants/dashboard.html");
+    const texts = figure(page, "Temps de réponse").locator("svg text:is(.limit, .note)");
+    await expect(texts).toHaveCount(2);
+    const [limit, note] = await texts.evaluateAll((all) => all.map((text) => text.getBoundingClientRect().toJSON()));
+    const [high, low] = limit.top < note.top ? [limit, note] : [note, limit];
+    expect(high.bottom <= low.top + 2 || limit.right < note.left || note.right < limit.left).toBe(true);
   });
 
   test("a period that is not over looks different", async ({ page }) => {
@@ -120,10 +131,10 @@ test.describe("on the card", () => {
     const chart = plot(page, "Quand le service est utilisé");
     await chart.focus();
     await page.keyboard.press("Home");
-    await expect(chart).toHaveAttribute("aria-valuetext", "lundi, 0 h à 3 h : 38 requêtes");
+    await expect(chart).toHaveAttribute("aria-valuetext", "lundi, 0 h à 3 h : 38 requêtes par heure");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowRight");
-    await expect(chart).toHaveAttribute("aria-valuetext", "mardi, 3 h à 6 h : 31 requêtes");
+    await expect(chart).toHaveAttribute("aria-valuetext", "mardi, 3 h à 6 h : 31 requêtes par heure");
     await expect(chart.locator(".lit")).toHaveCount(1);
   });
 
@@ -151,6 +162,19 @@ test.describe("on the card", () => {
     });
     await expect(plot(page, "Requêtes par semaine").locator(".bar").first()).toBeVisible();
     await expect(page.locator(".plot")).toHaveCount(before);
+  });
+
+  test("a chart that never comes says so under its own title", async ({ page }) => {
+    await page.addScriptTag({ url: "/node_modules/htmx.org/dist/htmx.js" });
+    await page.route("**/traffic", (route) => route.fulfill({ status: 503, body: "Bad Gateway" }));
+    await page.evaluate(() => {
+      const chart = [...document.querySelectorAll("figure.chart")].find((one) => one.querySelector(".spinner"));
+      chart.id = "traffic";
+      return window.htmx.ajax("GET", "/traffic", { target: chart, swap: "outerHTML" });
+    });
+    await expect(page.locator("#traffic").getByRole("heading")).toHaveText("Trafic par service");
+    await expect(page.locator("#traffic").getByText("Les mesures n’ont pas pu être lues.")).toBeVisible();
+    await expect(page.locator("#traffic .spinner")).toHaveCount(0);
   });
 
   test("a chart without rows leaves its table, and the others are drawn", async ({ page }) => {
@@ -187,5 +211,91 @@ test.describe("without JavaScript", () => {
     await page.goto(CARD);
     await expect(figure(page, "Requêtes par jour").getByRole("table")).toBeVisible();
     await expect(switchOf(page, "Requêtes par jour")).toBeHidden();
+  });
+});
+
+test.describe("with unusual data", () => {
+  test.beforeEach(({ page }) => page.goto(CARD));
+  const boxes = (locator) => locator.evaluateAll((all) => all.map((shape) => shape.getBBox()).map(({ y, height }) => ({ y, height })));
+
+  test("negative parts are stacked below zero", async ({ page }) => {
+    const block = await insert(page, chart("bars", ["A", "B"], { lundi: [-10, -20], mardi: [30, -30] }));
+    const [first, second] = await boxes(block.locator(".bar"));
+    expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
+    // Two pixels of the first one are left to the ground.
+    expect(Math.abs(second.height / (first.height + 2) - 2)).toBeLessThan(0.1);
+  });
+
+  test("a total too small for the scale still shows", async ({ page }) => {
+    const block = await insert(page, chart("bars", ["A", "B"], { lundi: [200000, 10], mardi: [120, 60] }));
+    await expect(block.locator(".bar")).toHaveCount(2);
+  });
+
+  test("the labels of the axis are exact", async ({ page }) => {
+    const labels = (block) => block.locator('svg text[text-anchor="end"]').allTextContents();
+    let block = await insert(page, chart("bars", ["A"], { lundi: [0.002], mardi: [0.004] }, 'data-unit="%"'));
+    expect((await labels(block)).map((text) => text.replace(/\s/g, " "))).toEqual(["0", "0,001 %", "0,002 %", "0,003 %", "0,004 %"]);
+    await block.evaluate((element) => element.remove());
+    block = await insert(page, chart("bars", ["A"], { lundi: [1050000], mardi: [400000] }));
+    expect(await labels(block)).toContain("1,25\u00a0M");
+  });
+
+  test("a line is dotted at both of its incomplete ends", async ({ page }) => {
+    const block = await insert(page, chart("lines", ["A"], { "lundi*": [1], mardi: [2], mercredi: [3], "jeudi*": [2] }));
+    await expect(block.locator(".line.partial")).toHaveCount(2);
+    expect((await block.locator(".line:not(.partial)").getAttribute("d")).split("L")).toHaveLength(2);
+  });
+
+  test("a limit stays in the drawing, and is written in the table", async ({ page }) => {
+    const caption = "<caption>Plancher : −50</caption>";
+    const block = await insert(page, chart("lines", ["A"], { lundi: [-10], mardi: [-30] }, 'data-limit="-50"', caption));
+    const { y, height } = await block.locator("line.limit").evaluate((line) => {
+      const { height } = line.closest("svg").getBoundingClientRect();
+      return { y: Number(line.getAttribute("y1")), height };
+    });
+    expect(y).toBeLessThan(height - 20);
+    await expect(block.locator("text.limit")).toHaveText("Plancher : −50");
+    await expect(block.getByRole("slider")).toHaveAccessibleDescription("Plancher : −50");
+  });
+
+  test("in a grid, a missing value is not a zero", async ({ page }) => {
+    const data = { lundi: [0, null], mardi: [5, 10] };
+    const block = await insert(page, chart("heat", ["0 h", "1 h"], data, 'data-unit="requêtes" data-missing="sans mesure" data-less="Moins" data-more="Plus"'));
+    const colours = await block.locator(".plot .cell").evaluateAll((all) => all.map((cell) => getComputedStyle(cell).fill));
+    expect(colours[0]).not.toBe(colours[1]);
+    await block.getByRole("slider").focus();
+    await page.keyboard.press("Home");
+    await page.keyboard.press("ArrowRight");
+    await expect(block.getByRole("slider")).toHaveAttribute("aria-valuetext", "lundi, 1 h : sans mesure");
+  });
+
+  test("the values that are read follow a change of width", async ({ page }) => {
+    const requests = plot(page, "Requêtes par jour");
+    await page.getByRole("button", { name: "Voir en tableau" }).first().focus();
+    await page.keyboard.press("Tab");
+    await page.setViewportSize({ width: 320, height: 640 });
+    await expect.poll(async () => (await requests.boundingBox()).width).toBeLessThan(300);
+    await expect(tip(page, "Requêtes par jour")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("leaves its shortcuts to the browser", async ({ page }) => {
+    const requests = plot(page, "Requêtes par jour");
+    await requests.focus();
+    const before = await requests.getAttribute("aria-valuenow");
+    await page.evaluate(() => addEventListener("keydown", (event) => (window.taken = event.defaultPrevented)));
+    await requests.dispatchEvent("keydown", { key: "ArrowLeft", altKey: true });
+    expect(await page.evaluate(() => window.taken)).toBe(false);
+    await expect(requests).toHaveAttribute("aria-valuenow", before);
+    // The link hears the click with its key, as if it were under the pointer.
+    await page.evaluate(() =>
+      document.querySelector("figure a").closest("figure").addEventListener("click", (event) => {
+        if (!event.target.matches("a")) return;
+        event.preventDefault();
+        window.key = event.ctrlKey;
+      }),
+    );
+    await requests.click({ modifiers: ["Control"] });
+    expect(await page.evaluate(() => window.key)).toBe(true);
   });
 });

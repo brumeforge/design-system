@@ -3,7 +3,6 @@
 (() => {
   const lang = document.documentElement.lang || undefined;
   const full = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
-  const compact = new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1 });
   const { ceil, floor, max, min, round } = Math;
 
   function fill(node, attributes, children) {
@@ -20,20 +19,28 @@
   // ---- Reading a place, with a pointer or with the arrow keys.
 
   // For each drawing: `draw`, its `tip`, the `place` read last, and `reader`, renewed each time it is drawn:
-  // { count, at(x, y), say(i), show(i), hide(), follow(i), up, dated }.
+  // { count, at(x, y), say(i), show(i), hide(), follow(i), columns, dated }.
   const plots = new WeakMap();
 
   function surface(name, draw) {
     const tip = html("div", { class: "plot-tip", hidden: "" });
     const plot = html("div", { class: "plot", tabindex: 0, role: "slider", "aria-label": name, "aria-valuemin": 0 }, tip);
     plots.set(plot, { draw, tip });
-    sizes.observe(plot);
+    resizes.observe(plot);
     return plot;
   }
 
-  function canvas(plot, height = plot.clientHeight) {
+  // The values shown over the old drawing go with it, unless the keyboard is reading them.
+  function redraw(plot) {
+    const { draw, tip } = plots.get(plot);
+    tip.hidden = true;
+    draw(plot);
+    if (plot.matches(":focus-visible")) show(plot);
+  }
+
+  function canvas(plot) {
     plot.querySelector("svg")?.remove();
-    const root = svg("svg", { width: plot.clientWidth, height, "aria-hidden": "true" });
+    const root = svg("svg", { width: plot.clientWidth, height: plot.clientHeight, "aria-hidden": "true" });
     plot.prepend(root);
     return root;
   }
@@ -41,7 +48,7 @@
   function setReader(plot, reader) {
     const state = plots.get(plot);
     state.reader = reader;
-    if (!(state.place < reader.count)) state.place = reader.count - 1;
+    state.place = min(state.place ?? Infinity, reader.count - 1);
     plot.setAttribute("aria-valuemax", reader.count - 1);
     tell(plot);
   }
@@ -58,21 +65,32 @@
     if (!dated) return;
     for (const other of plot.closest("[data-chart-together]")?.querySelectorAll(".plot") ?? []) {
       const reader = plots.get(other)?.reader;
-      if (other !== plot && other.clientWidth && reader?.dated && reader.count === count) action(reader);
+      if (other !== plot && other.clientWidth && reader?.dated && reader.count === count) action(other);
     }
   }
 
-  function go(plot, i) {
-    const state = plots.get(plot);
-    state.place = i;
+  function light(plot, i) {
+    const { reader } = plots.get(plot);
+    reader.hide();
+    reader.show(i);
+  }
+
+  function unlight(plot) {
+    const { reader, tip } = plots.get(plot);
+    reader.hide();
+    tip.hidden = true;
+  }
+
+  function show(plot, i = plots.get(plot).place) {
+    plots.get(plot).place = i;
     tell(plot);
-    state.reader.show(i);
-    mirror(plot, (reader) => reader.show(i));
+    light(plot, i);
+    mirror(plot, (other) => light(other, i));
   }
 
   function leave(plot) {
-    plots.get(plot).reader.hide();
-    mirror(plot, (reader) => reader.hide());
+    unlight(plot);
+    mirror(plot, unlight);
   }
 
   const plotOf = ({ target }) => target.closest?.(".plot");
@@ -93,20 +111,20 @@
       if (!plot) return;
       const i = under(plot, event);
       if (i === null) leave(plot);
-      else go(plot, i);
+      else show(plot, i);
     });
   }
 
   document.addEventListener("pointerout", (event) => {
     const plot = plotOf(event);
     if (!plot || plot === touched || plot.contains(event.relatedTarget)) return;
-    if (plot.matches(":focus-visible")) go(plot, plots.get(plot).place);
+    if (plot.matches(":focus-visible")) show(plot);
     else leave(plot);
   });
 
   document.addEventListener("focusin", (event) => {
     const plot = plotOf(event);
-    if (plot?.matches(":focus-visible")) go(plot, plots.get(plot).place);
+    if (plot?.matches(":focus-visible")) show(plot);
   });
 
   document.addEventListener("focusout", (event) => {
@@ -116,22 +134,24 @@
 
   document.addEventListener("keydown", (event) => {
     const plot = plotOf(event);
-    if (!plot) return;
+    // With another key held, an arrow belongs to the browser: Alt and left go back.
+    if (!plot || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const { place, reader } = plots.get(plot);
-    const { count, up = 1 } = reader;
+    // Up is more, except in a grid, where it is the row above.
+    const { count, columns = -1 } = reader;
     if (event.key === "Escape") return leave(plot);
-    if (event.key === "Enter") return reader.follow?.(place);
+    if (event.key === "Enter") return reader.follow?.(place, new MouseEvent("click", { bubbles: true, cancelable: true }));
     const places = {
       ArrowLeft: place - 1,
       ArrowRight: place + 1,
-      ArrowUp: place - up,
-      ArrowDown: place + up,
+      ArrowUp: place - columns,
+      ArrowDown: place + columns,
       Home: 0,
       End: count - 1,
     };
     if (!(event.key in places)) return;
     event.preventDefault();
-    if (places[event.key] >= 0 && places[event.key] < count) go(plot, places[event.key]);
+    if (places[event.key] >= 0 && places[event.key] < count) show(plot, places[event.key]);
   });
 
   // The values of a place: beside it, never over it.
@@ -203,8 +223,7 @@
     return `M${x} ${y}h${width}v${height}h${-width}z`;
   }
 
-  // Width of a text once drawn.
-  function sizeIn(root, text) {
+  function widthIn(root, text) {
     const node = root.appendChild(svg("text", {}, text));
     const length = node.getComputedTextLength();
     node.remove();
@@ -212,8 +231,8 @@
   }
 
   // As many labels as fit, counted from the last one, the most looked at. An empty one is left out.
-  function drawLabels(root, rows, { x, left, width, height, size }) {
-    const named = rows.map(({ short }, i) => ({ i, text: short, half: size(short) / 2 })).filter(({ text }) => text);
+  function drawLabels(root, rows, { x, left, width, height, widthOf }) {
+    const named = rows.map(({ short }, i) => ({ i, text: short, half: widthOf(short) / 2 })).filter(({ text }) => text);
     if (!named.length) return;
     const last = named.at(-1);
     const step = named.length > 1 ? x(last.i) - x(named.at(-2).i) : width;
@@ -240,52 +259,60 @@
     return runs;
   }
 
+  const isCurrent = ({ key }) => key !== "previous";
+  const dotAt = (key, cx, cy) => svg("circle", { class: "dot", "data-series": key, cx, cy, r: 4 });
+
   function drawLines(root, { rows, series }, { x, y }) {
-    const alone = series.filter(({ key }) => key !== "previous").length === 1;
-    const dot = (key, i, value) => svg("circle", { class: "dot", "data-series": key, cx: x(i), cy: y(value), r: 4 });
+    const alone = series.filter(isCurrent).length === 1;
     // The first series goes on top: it is the one the chart is about.
-    for (const { key, values } of series.toReversed()) {
+    for (const one of series.toReversed()) {
+      const { key, values } = one;
       const path = (list) => list.map((i, n) => `${n ? "L" : "M"}${x(i).toFixed(1)} ${y(values[i]).toFixed(1)}`).join("");
       const runs = runsOf(values);
       for (const run of runs) {
         const last = run.at(-1);
         if (run.length === 1) {
-          root.append(dot(key, last, values[last]));
+          root.append(dotAt(key, x(last), y(values[last])));
           continue;
         }
-        if (alone && key !== "previous") {
+        if (alone && isCurrent(one)) {
           const wash = `${path(run)}L${x(last)} ${y(0)}L${x(run[0])} ${y(0)}z`;
           root.append(svg("path", { class: "wash", "data-series": key, d: wash }));
         }
-        const { partial } = rows[last];
-        root.append(svg("path", { class: "line", "data-series": key, d: path(partial ? run.slice(0, -1) : run) }));
-        if (partial) root.append(svg("path", { class: "line partial", "data-series": key, d: path(run.slice(-2)) }));
+        const [head, tail] = [rows[run[0]].partial, rows[last].partial];
+        const whole = run.slice(head ? 1 : 0, tail ? -1 : undefined);
+        root.append(svg("path", { class: "line", "data-series": key, d: path(whole) }));
+        for (const end of [head && run.slice(0, 2), tail && run.slice(-2)]) {
+          if (end) root.append(svg("path", { class: "line partial", "data-series": key, d: path(end) }));
+        }
       }
       const end = runs.at(-1)?.at(-1);
-      if (key !== "previous" && end !== undefined) root.append(dot(key, end, values[end]));
+      if (isCurrent(one) && end !== undefined) root.append(dotAt(key, x(end), y(values[end])));
     }
   }
 
-  function drawBars(root, { rows, series }, { x, y, left, width, band, touching, size, sums, tallest }) {
-    const stacked = series.filter(({ key }) => key !== "previous");
-    const previous = series.find(({ key }) => key === "previous");
+  function drawBars(root, { rows, series }, { x, y, left, width, band, touching, widthOf, stacked, sums, tallest }) {
+    const previous = series.find((one) => !isCurrent(one));
     const thick = max(1, touching ? band - 2 : min(rows.length > 12 ? 24 : 40, band * 0.68));
     rows.forEach(({ partial }, i) => {
-      const parts = stacked.filter(({ values }) => values[i]);
-      // Thinner than a pixel, a part would only blur the top of every bar: the table and the pointer give it.
-      const seen = parts.filter(({ values }) => parts.length === 1 || Math.abs(y(values[i]) - y(0)) >= 1);
-      let base = 0;
-      seen.forEach(({ key, values }, n) => {
-        const value = values[i];
-        const last = n === seen.length - 1;
-        const [head, foot] = value > 0 ? [y(base + value), y(base)] : [y(0), y(value)];
-        // Two pixels of ground between the parts, taken from the one below.
-        const gap = last || foot - head < 4 ? 0 : 2;
-        const end = last ? (value > 0 ? "up" : "down") : null;
-        const d = barPath(x(i) - thick / 2, head + gap, thick, max(1, foot - head - gap), end);
-        root.append(svg("path", { class: partial ? "bar partial" : "bar", "data-series": key, d }));
-        base += max(0, value);
-      });
+      for (const end of ["up", "down"]) {
+        const parts = stacked.filter(({ values }) => (end === "up" ? values[i] > 0 : values[i] < 0));
+        const tall = ({ values }) => Math.abs(y(values[i]) - y(0));
+        const largest = max(...parts.map(tall));
+        // Thinner than a pixel, a part would only blur the end of every bar: the table and the pointer give it.
+        const seen = parts.filter((part) => tall(part) >= 1 || tall(part) === largest);
+        let base = 0;
+        seen.forEach(({ key, values }, n) => {
+          const [head, foot] = [y(base), y(base + values[i])].sort((a, b) => a - b);
+          base += values[i];
+          const last = n === seen.length - 1;
+          // Two pixels of ground between the parts, taken from the one nearer to zero.
+          const gap = last || foot - head < 4 ? 0 : 2;
+          const place = [x(i) - thick / 2, end === "up" ? head + gap : head, thick, max(1, foot - head - gap)];
+          const d = barPath(...place, last ? end : null);
+          root.append(svg("path", { class: partial ? "bar partial" : "bar", "data-series": key, d }));
+        });
+      }
       const before = previous?.values[i] ?? null;
       if (before !== null) {
         const reach = min(band / 2 - 1, thick / 2 + 4);
@@ -293,7 +320,7 @@
       }
       if (i !== tallest || !sums[i]) return;
       const text = stacked.length === 1 ? stacked[0].texts[i] : full.format(sums[i]);
-      const half = size(text) / 2;
+      const half = widthOf(text) / 2;
       const level = min(y(sums[i]), before === null ? Infinity : y(before)) - 6;
       const middle = between(x(i), left + half, width - half);
       root.append(svg("text", { class: "peak", x: middle, y: level, "text-anchor": "middle" }, text));
@@ -303,28 +330,36 @@
   function drawChart(figure, plot) {
     const data = read(figure);
     const { rows, series, unit } = data;
-    const { chart, limitName } = figure.dataset;
+    const { chart } = figure.dataset;
+    const limitName = figure.querySelector("caption")?.textContent.trim() ?? "";
     const limit = figure.dataset.limit ? Number(figure.dataset.limit) : null;
     const lines = chart === "lines";
     const { clientWidth: width, clientHeight: height } = plot;
     const root = canvas(plot);
-    const size = (text) => sizeIn(root, text);
+    const widthOf = (text) => widthIn(root, text);
 
     const known = series.flatMap(({ values }) => values).filter((value) => value !== null);
-    const stacked = series.filter(({ key }) => key !== "previous");
-    const sums = rows.map((_, i) => stacked.reduce((sum, { values }) => sum + max(0, values[i]), 0));
+    const stacked = series.filter(isCurrent);
+    // What is above zero and what is below do not make up for each other.
+    const stackedOn = (side) => rows.map((_, i) => stacked.reduce((sum, { values }) => sum + side(0, values[i]), 0));
+    const sums = stackedOn(max);
     const tallest = sums.indexOf(max(...sums));
-    const ticks = scale(min(0, ...known), max(0, limit, ...known, ...(lines ? [] : sums)), known.every(Number.isInteger));
+    const reach = [0, limit, ...known, ...(lines ? [] : [...sums, ...stackedOn(min)])];
+    const ticks = scale(min(...reach), max(...reach), known.every(Number.isInteger));
     const [from, to] = [ticks[0], ticks.at(-1)];
 
-    // One way of writing on the whole axis.
-    const format = to >= 10000 ? compact : full;
+    // One way of writing on the whole axis, with the digits that tell its steps apart.
+    let digits = 1;
+    while (ticks.some((value) => Number(value.toPrecision(digits)) !== value)) digits += 1;
+    const notation = to >= 10000 ? "compact" : "standard";
+    const format = new Intl.NumberFormat(lang, { notation, maximumSignificantDigits: digits });
     const tick = (value) => `${format.format(value).replace("-", "\u2212")}${value && unit ? `\u00a0${unit}` : ""}`;
-    const left = ceil(max(...ticks.map((value) => size(tick(value))))) + 10;
-    // A note goes above the drawing, and above the figure of the tallest bar.
-    const top = !lines && rows[tallest].note ? 42 : rows.some(({ note }) => note) ? 26 : 20;
+    const left = ceil(max(...ticks.map((value) => widthOf(tick(value))))) + 10;
+    // A note goes above the drawing, and above what may be written there: the limit, the figure of the tallest bar.
+    const crowded = limit !== null || (!lines && rows[tallest].note);
+    const top = !rows.some(({ note }) => note) ? 20 : crowded ? 42 : 26;
     const bottom = height - 26;
-    const spare = lines ? max(8, size(rows.at(-1).short) / 2) : 0;
+    const spare = lines ? max(8, widthOf(rows.at(-1).short) / 2) : 0;
     const band = (width - left - spare) / (lines ? max(1, rows.length - 1) : rows.length);
     const x = (i) => left + (lines ? (rows.length > 1 ? i * band : (width - left) / 2) : (i + 0.5) * band);
     const y = (value) => bottom - ((value - from) / (to - from)) * (bottom - top);
@@ -337,14 +372,14 @@
       root.append(across(value ? "grid" : "axis", value));
       root.append(svg("text", { x: left - 10, y: round(y(value)) + 4.5, "text-anchor": "end" }, tick(value)));
     }
-    drawLabels(root, rows, { x, left, width, height, size });
+    drawLabels(root, rows, { x, left, width, height, widthOf });
 
     const here = root.appendChild(svg("rect", { class: lines ? "here hair" : "here", y: top, height: bottom - top, width: 0 }));
 
     rows.forEach(({ note }, i) => {
       if (!note) return;
       const at = round(x(i)) + 0.5;
-      const before = at + size(note) + 6 > width;
+      const before = at + widthOf(note) + 6 > width;
       root.append(svg("line", { class: "note", x1: at, x2: at, y1: 6, y2: bottom }));
       const place = { x: at + (before ? -6 : 6), y: 14, "text-anchor": before ? "end" : "start" };
       root.append(svg("text", { class: "note", ...place }, note));
@@ -353,14 +388,14 @@
     if (limit !== null) {
       root.append(across("limit", limit));
       // At the start, or at the end when the drawing goes that high there.
-      const room = size(limitName) + 8;
+      const room = widthOf(limitName) + 8;
       const crossed = rows.some((_, i) => x(i) < left + room && series.some(({ values }) => values[i] > limit * 0.95));
       const place = crossed ? { x: width - 4, "text-anchor": "end" } : { x: left + 4 };
       root.append(svg("text", { class: "limit", y: round(y(limit)) - 5.5, ...place }, limitName));
     }
 
     if (lines) drawLines(root, data, { x, y });
-    else drawBars(root, data, { x, y, left, width, band, touching: chart === "histogram", size, sums, tallest });
+    else drawBars(root, data, { x, y, left, width, band, touching: chart === "histogram", widthOf, stacked, sums, tallest });
 
     const dots = root.appendChild(svg("g"));
     const linked = rows.some(({ link }) => link);
@@ -377,11 +412,7 @@
         here.setAttribute("x", lines ? round(x(i)) : x(i) - band / 2);
         here.setAttribute("width", lines ? 1 : band);
         const marks = lines ? series.filter(({ values }) => values[i] !== null) : [];
-        dots.replaceChildren(
-          ...marks.map(({ key, values }) =>
-            svg("circle", { class: "dot", "data-series": key, cx: x(i), cy: y(values[i]), r: 4 }),
-          ),
-        );
+        dots.replaceChildren(...marks.map(({ key, values }) => dotAt(key, x(i), y(values[i]))));
         const name = (one) => (series.length > 1 ? one.name : "");
         const values = series.map((one) => ({ key: one.key, value: one.texts[i], name: name(one) }));
         showTip(plot, rows[i].label, values, x(i));
@@ -389,9 +420,8 @@
       hide() {
         here.setAttribute("width", 0);
         dots.replaceChildren();
-        plots.get(plot).tip.hidden = true;
       },
-      follow: linked ? (i) => rows[i].link?.click() : undefined,
+      follow: linked ? (i, click) => rows[i].link?.dispatchEvent(click) : undefined,
     });
   }
 
@@ -400,7 +430,7 @@
     const { rows, series, unit } = read(figure);
     const { clientWidth: width, clientHeight: height } = plot;
     const root = canvas(plot);
-    const left = ceil(max(...rows.map(({ short }) => sizeIn(root, short)))) + 10;
+    const left = ceil(max(...rows.map(({ short }) => widthIn(root, short)))) + 10;
     const wide = (width - left) / series.length;
     const tall = (height - 24) / rows.length;
     const high = max(...series.flatMap(({ values }) => values)) || 1;
@@ -408,37 +438,35 @@
     const every = [1, 3, 6, 12].find((n) => n * wide >= 40) ?? series.length;
     const cells = rows.flatMap((row, r) => {
       root.append(svg("text", { x: left - 10, y: (r + 0.5) * tall + 4.5, "text-anchor": "end" }, row.short));
-      return series.map(({ values }, c) => {
+      return series.map(({ name, values, texts }, c) => {
         const place = { x: left + c * wide + 1, y: r * tall + 1, width: max(1, wide - 2), height: tall - 2, rx: min(3, wide / 4) };
-        return root.appendChild(svg("rect", { class: "cell", "data-level": ceil((values[r] / high) * 5), ...place }));
+        const level = values[r] === null ? {} : { "data-level": ceil((values[r] / high) * 5) };
+        const mark = root.appendChild(svg("rect", { class: "cell", ...level, ...place }));
+        return { r, c, mark, title: `${row.label}, ${name}`, value: texts[r], name: values[r] === null ? "" : unit };
       });
     });
     series.forEach(({ short }, c) => {
       if (c % every === 0) root.append(svg("text", { x: left + c * wide + 1, y: height - 6 }, short));
     });
 
-    const split = (i) => [floor(i / series.length), i % series.length];
-    const name = ([r, c]) => `${rows[r].label}, ${series[c].name}`;
-    const text = ([r, c]) => series[c].texts[r];
     setReader(plot, {
       count: cells.length,
-      up: series.length,
+      columns: series.length,
       at(px, py) {
         const [r, c] = [floor(py / tall), floor((px - left) / wide)];
         return c >= 0 && c < series.length && r >= 0 && r < rows.length ? r * series.length + c : null;
       },
-      say: (i) => `${name(split(i))} : ${text(split(i))} ${unit}`,
+      say(i) {
+        const { title, value, name } = cells[i];
+        return `${title} : ${value} ${name}`.trim();
+      },
       show(i) {
-        this.hide();
-        cells[i].classList.add("lit");
-        const [r, c] = split(i);
-        const tip = showTip(plot, name([r, c]), [{ value: text([r, c]), name: unit }], left + (c + 0.5) * wide);
+        const { r, c, mark, title, value, name } = cells[i];
+        mark.classList.add("lit");
+        const tip = showTip(plot, title, [{ value, name }], left + (c + 0.5) * wide);
         tip.style.top = `${r > 2 ? r * tall - tip.offsetHeight - 6 : (r + 1) * tall + 6}px`;
       },
-      hide() {
-        root.querySelector(".lit")?.classList.remove("lit");
-        plots.get(plot).tip.hidden = true;
-      },
+      hide: () => root.querySelector(".lit")?.classList.remove("lit"),
     });
   }
 
@@ -461,12 +489,18 @@
     const title = figure.querySelector("figcaption :is(h2, h3, h4)");
     const heat = figure.dataset.chart === "heat";
     const plot = surface(title.textContent, (target) => (heat ? drawHeat : drawChart)(figure, target));
+    const limit = figure.dataset.limit && figure.querySelector("caption");
+    if (limit) plot.setAttribute("aria-description", limit.textContent.trim());
     const legend = legendOf(figure);
     holder.before(plot);
     if (heat) holder.after(legend);
     else if (legend) figure.querySelector("figcaption").append(legend);
     holder.hidden = true;
-    if (button) button.hidden = false;
+    if (button) {
+      button.hidden = false;
+      // Every chart has the same button.
+      button.setAttribute("aria-description", title.textContent);
+    }
   }
 
   document.addEventListener("click", (event) => {
@@ -484,17 +518,18 @@
     // A finger reads the values; the links are in the table.
     if (!plot || plot === touched) return;
     const i = under(plot, event);
-    if (i !== null) plots.get(plot).reader.follow?.(i);
+    // The same click, so that Ctrl opens another tab.
+    if (i !== null) plots.get(plot).reader.follow?.(i, new MouseEvent("click", event));
   });
 
   // ---- Rankings: each row gets its bar, on the scale of the longest.
 
   function drawRanking(table) {
     const cells = [...table.querySelectorAll("td[data-value]")];
-    const high = max(...cells.map(({ dataset }) => Number(dataset.value))) || 1;
+    const high = max(0, ...cells.map(({ dataset }) => Number(dataset.value))) || 1;
     for (const cell of cells) {
       const bar = html("i");
-      bar.style.inlineSize = `${(100 * Number(cell.dataset.value)) / high}%`;
+      bar.style.inlineSize = `${(100 * max(0, Number(cell.dataset.value))) / high}%`;
       cell.prepend(html("span", { class: "ranking-bar" }, bar));
     }
   }
@@ -536,27 +571,26 @@
     const parts = Array.from({ length: count }, (_, i) => {
       const here = incidents.filter(({ day }) => floor(day / group) === i);
       const { state } = here.find((incident) => incident.state === "fail") ?? here[0] ?? {};
-      const [first, last] = [i * group, min(days, (i + 1) * group) - 1].map((day) => dayName.format(start + day * DAY));
-      const height = { fail: 26, warning: 18 }[state] ?? 10;
-      const place = { x: i * step, y: (26 - height) / 2, width: max(1, step - 2), height, rx: min(2, step / 4) };
+      const [first, last] = [i * group, min(days, (i + 1) * group) - 1].map((day) => start + day * DAY);
+      const height = { fail: plot.clientHeight, warning: 18 }[state] ?? 10;
+      const place = { x: i * step, y: (plot.clientHeight - height) / 2, width: max(1, step - 2), height, rx: min(2, step / 4) };
       const mark = root.appendChild(svg("rect", { class: "day", ...(state && { "data-state": state }), ...place }));
-      return { here, mark, title: here.length === 1 ? here[0].when : first === last ? first : `${first} – ${last}` };
+      return { here, mark, title: here.length === 1 ? here[0].when : dayName.formatRange(first, last) };
     });
     setReader(plot, {
       count,
       at: (px) => between(floor(px / step), 0, count - 1),
-      say: (i) => `${parts[i].title} : ${parts[i].here.map(({ what }) => what).join(", ") || fine}`,
+      say(i) {
+        const { here, title } = parts[i];
+        return `${title} : ${here.map(({ when, what }) => (here.length > 1 ? `${when}, ${what}` : what)).join(" ; ") || fine}`;
+      },
       show(i) {
-        this.hide();
         const { here, mark, title } = parts[i];
         mark.classList.add("lit");
-        const lines = here.map(({ state, what }) => ({ key: state, value: what }));
+        const lines = here.map(({ state, when, what }) => ({ key: state, value: what, name: here.length > 1 ? when : "" }));
         showTip(plot, title, lines.length ? lines : [{ name: fine }], (i + 0.5) * step);
       },
-      hide() {
-        root.querySelector(".lit")?.classList.remove("lit");
-        plots.get(plot).tip.hidden = true;
-      },
+      hide: () => root.querySelector(".lit")?.classList.remove("lit"),
     });
   }
 
@@ -572,7 +606,7 @@
   // ---- Trends: a line beside a figure that is written anyway.
 
   function drawTrend(node) {
-    const values = node.dataset.trend.split(" ").map(Number);
+    const values = node.dataset.trend.trim().split(/\s+/).map(Number);
     const [width, height] = [96, 28];
     const low = min(...values);
     const span = max(...values) - low || 1;
@@ -586,19 +620,19 @@
 
   // ---- Setting up, for what the page holds and for what htmx brings later.
 
-  const sizes = new ResizeObserver((entries) => {
-    for (const { target } of entries) if (target.clientWidth) plots.get(target).draw(target);
+  const resizes = new ResizeObserver((entries) => {
+    for (const { target } of entries) if (target.clientWidth) redraw(target);
   });
   // Texts are measured: their font may come after them.
   document.fonts.addEventListener("loadingdone", () => {
-    for (const plot of document.querySelectorAll(".plot")) if (plot.clientWidth) plots.get(plot).draw(plot);
+    for (const plot of document.querySelectorAll(".plot")) if (plot.clientWidth) redraw(plot);
   });
 
   // What to draw, and what shows that it is done.
   const KINDS = [
     ["figure[data-chart]:has(tbody tr):not(:has(.plot))", setUpChart],
     ["table.ranking:has(td[data-value]):not(:has(.ranking-bar))", drawRanking],
-    ["table.share:not(.share-bar + *)", drawShare],
+    ["table.share:has(tbody tr):not(.share-bar + *)", drawShare],
     [".uptime > li:not(:has(.plot))", setUpUptime],
     ["[data-trend]:empty", drawTrend],
   ];
@@ -606,7 +640,6 @@
   function setUp() {
     for (const [selector, draw] of KINDS) document.querySelectorAll(selector).forEach(draw);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setUp);
-  else setUp();
+  document.addEventListener("DOMContentLoaded", setUp);
   document.addEventListener("htmx:after:swap", setUp);
 })();
