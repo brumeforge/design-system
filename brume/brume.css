@@ -5658,6 +5658,80 @@
     }
   }
 
+  /* From a page up to each one above it: the entry of the menu first, the parent last. */
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+  }
+
+  .breadcrumb li {
+    display: flex;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  /* Level with the first line of a name that takes several. */
+  .breadcrumb li + li::before {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 11px;
+    border: solid var(--ink-muted);
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  .breadcrumb a {
+    display: flex;
+    min-width: 0;
+    padding-block: 4px;
+    border-radius: var(--radius);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  /* Only the parent is left, and looks like a back link: the menu holds the first level. */
+  @media (max-width: 760px) {
+    .breadcrumb li:not(:last-child),
+    .breadcrumb li + li::before {
+      display: none;
+    }
+
+    .breadcrumb a {
+      position: relative;
+      padding-block: 12px;
+    }
+
+    /* The head of the arrow, then its line. */
+    .breadcrumb a::before {
+      box-sizing: border-box;
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin: 6.5px 12px 0 5px;
+      border: solid;
+      border-width: 0 0 1px 1px;
+      transform: rotate(45deg);
+      content: "";
+    }
+
+    .breadcrumb a::after {
+      position: absolute;
+      top: 21.5px;
+      left: 4px;
+      width: 10.5px;
+      border-top: 1px solid;
+      content: "";
+    }
+  }
+
   /* The main menu, vertical. The top bar lays it out in a row, see the page. */
   .nav p {
     padding: 22px 11px 4px;

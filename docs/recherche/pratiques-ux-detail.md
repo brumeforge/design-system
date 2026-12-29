@@ -31,7 +31,7 @@ Les pages sans date de publication ont été consultées le 28/12/2026.
 | Une page hors processus est atteignable par deux moyens au moins (menu et recherche, par exemple). | [N] 2.4.5 | idem |
 | L'élément courant du menu porte `aria-current="page"`. | [T] faible, 5 séances | https://www.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing/ (2019) |
 | Sur grand écran, la navigation principale est visible, pas cachée derrière une icône. | [T] | https://www.nngroup.com/articles/hamburger-menus/ (2016) : menu caché utilisé dans 27 % des cas sur ordinateur, contre 48 à 50 % s'il est visible ou mixte ; sur mobile 57 % contre 86 % pour le mixte |
-| Fil d'Ariane : hiérarchie et non historique, dernier élément non cliquable, jamais à la place du menu. | [C] NN/g | https://www.nngroup.com/articles/breadcrumbs/ (2018, revu 09/2026) |
+| Fil d'Ariane : hiérarchie et non historique, dernier élément non cliquable, jamais à la place du menu. GOV.UK s'arrête au parent, sans la page en cours. | [C] NN/g et GOV.UK, en désaccord | https://www.nngroup.com/articles/breadcrumbs/ (2018, revu 09/2026), https://design-system.service.gov.uk/components/breadcrumbs/ (page en cours retirée en 2020) |
 | Le bouton Retour ramène à la page précédente dans l'état où elle a été vue. | [C] GOV.UK | https://design-system.service.gov.uk/patterns/question-pages/ |
 | Toute URL poussée dans l'historique rend une page complète si on l'ouvre directement. | exigence d'htmx | https://four.htmx.org/docs.md |
 | Filtre, tri, page et onglet sont dans l'URL. | [D] conséquence de la précédente | |
