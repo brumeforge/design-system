@@ -11,7 +11,7 @@
 | Sujet | Choix |
 |---|---|
 | Couleur | Celle du logo de l'application, à peine foncée quand le texte blanc le demande. Emploi sobre. Sans logo choisi, un bleu franc, entre les essais « Ciel » et « Azur » (60 %). |
-| États | Badges et messages teintés, toujours avec un mot |
+| États | Badges et messages teintés, toujours avec un mot. Leurs couleurs ne changent pas avec le logo : « information » reste bleue, car un logo rose ou corail la ferait passer pour une erreur. |
 | Relief | Plat : un fond et un contour, aucune ombre, même sur une fenêtre |
 | Arrondi | 8 px |
 | Police | [Geist](https://github.com/vercel/geist-font), licence SIL OFL 1.1 sans nom réservé. I, l et 1 y sont distincts. L'italique est celle de la police, chargée seulement par les pages qui en contiennent. JetBrains Mono pour les codes, identifiants et adresses IP. |
@@ -99,8 +99,10 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `on-accent` | `#ffffff` | `#ffffff` | Texte sur accent |
 | `link` | `#0051cc` | `#7eb3ff` | Liens, focus, marque de sélection |
 | `visited` | `#6f35a8` | `#c9a9ff` | Lien déjà visité, dans un long texte |
-| `selection` | `#dce9ff` | `#122c56` | Ligne choisie, information |
+| `selection` | `#dce9ff` | `#122c56` | Ligne choisie |
 | `code-value` | `#0a665c` | `#74d3c6` | Valeur dans un extrait de code |
+| `info-bg` | `#dce9ff` | `#122c56` | Fond information |
+| `info` | `#0051cc` | `#7eb3ff` | Texte information |
 | `success-bg` | `#c4f5d5` | `#073e21` | Fond succès |
 | `success` | `#045424` | `#73eea2` | Texte succès |
 | `warning-bg` | `#ffe198` | `#4c3502` | Fond attention |

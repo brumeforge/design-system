@@ -111,3 +111,13 @@ for (const [card, selector, token] of [
     await expect(page.locator(selector).first()).toHaveCSS("background-color", colors[token]);
   });
 }
+
+test("information stays blue, whatever the accent", async ({ page }) => {
+  await page.goto("/_site/docs/composants/message.html");
+  const message = page.locator(".message-info").first();
+  const colors = () => message.evaluate((element) => [getComputedStyle(element).color, getComputedStyle(element).backgroundColor]);
+  for (const accent of CLOUDS) {
+    await dress(page, accent);
+    expect(await colors(), accent).toEqual(["rgb(0, 81, 204)", "rgb(220, 233, 255)"]);
+  }
+});

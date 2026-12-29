@@ -129,6 +129,14 @@ main {
   background: var(--code-value);
 }
 
+[data-color="info-bg"] .swatch {
+  background: var(--info-bg);
+}
+
+[data-color="info"] .swatch {
+  background: var(--info);
+}
+
 [data-color="success-bg"] .swatch {
   background: var(--success-bg);
 }

@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
 test("the dot takes the colour of the badge, never another size", async ({ page }) => {
   const events = await timeline(page, 2).locator("li").all();
   const dots = await Promise.all(events.map(dot));
-  const names = ["--link", "--success", "--chart-fail", "--warning", "--control"];
+  const names = ["--info", "--success", "--chart-fail", "--warning", "--control"];
   expect(dots.map(({ color }) => color)).toEqual(await Promise.all(names.map((name) => token(page, name))));
   expect(new Set(dots.map(({ size }) => size)).size).toBe(1);
 
