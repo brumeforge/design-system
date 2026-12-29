@@ -35,12 +35,22 @@
   }
 
   // Another version or another script may have stored something else under this key.
-  const initial = stored();
-  if (["light", "dark"].includes(initial)) apply(initial);
+  const known = (theme) => ["light", "dark"].includes(theme);
+  let last = stored();
+  if (known(last)) apply(last);
 
   function choose(theme) {
     apply(theme);
     store(theme);
+    last = stored();
+    show();
+  }
+
+  // Only a new stored value counts: without storage, the choice made on this page stays.
+  function follow() {
+    const theme = stored();
+    if (theme !== last) apply(known(theme) ? theme : "auto");
+    last = theme;
     show();
   }
 
@@ -52,8 +62,9 @@
   });
   document.addEventListener("DOMContentLoaded", show);
   document.addEventListener("htmx:after:swap", show);
-  // After a return with the Back button, Chrome ticks the option of the last visit again.
-  addEventListener("pageshow", show);
+  // After a return with the Back button, a page kept in memory missed the choices made since,
+  // and Chrome ticks the option of the last visit again.
+  addEventListener("pageshow", follow);
 
   // Inside the menu of a phone, itself a popover, the browser forgets the focus when the panel closes.
   document.addEventListener(

@@ -27,7 +27,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Menu](nav.md) en haut, à gauche, sur téléphone | `nav` | Livré, à corriger |
 | [Lien de retour](back.md) | `back` | Livré |
 | [Étapes d'un parcours](steps.md) | `steps` | Livré |
-| [Réglage du thème](theme.md) | `theme` | Livré, à corriger |
+| [Réglage du thème](theme.md) | `theme` | Livré |
 | [Choix segmenté](segmented.md) | `segmented` | Livré |
 | [Recherche rapide, ou palette de commandes](search.md) | `search` | Livré |
 
@@ -88,6 +88,3 @@ Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 **Tableau**
 - Sur un téléphone, la barre grandit quand on choisit la première ligne, et la ligne descend d'autant sous le doigt.
-
-**Réglage du thème** (`brume.js`)
-- Une page que le navigateur a gardée en mémoire revient avec son ancien thème, si le choix a changé sur une autre page entre-temps. Elle se met à jour au rechargement.

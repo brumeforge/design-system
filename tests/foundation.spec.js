@@ -7,6 +7,9 @@ const DARK = "rgb(11, 14, 20)";
 
 const background = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const choose = (page, name) => page.getByRole("radio", { name }).check();
+// Playwright keeps no page in memory: the event stands for the return to one.
+const comeBack = (page) =>
+  page.evaluate(() => dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
 
 test.describe("theme", () => {
   test("follows the system by default", async ({ page }) => {
@@ -63,6 +66,8 @@ test.describe("theme", () => {
     expect(await background(page)).toBe(DARK);
     await choose(page, "Clair");
     expect(await background(page)).toBe(LIGHT);
+    await comeBack(page);
+    expect(await background(page)).toBe(LIGHT);
     expect(errors).toEqual([]);
   });
 
@@ -112,6 +117,20 @@ test.describe("theme", () => {
     await page.goBack();
     expect(await background(page)).toBe(DARK);
     await expect(page.getByRole("radio", { name: "Sombre" })).toBeChecked();
+  });
+
+  test("a page kept in memory takes the theme chosen on another page", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto(PAGE);
+    await page.evaluate(() => localStorage.setItem("brume-theme", "dark"));
+    await comeBack(page);
+    expect(await background(page)).toBe(DARK);
+    await expect(page.getByRole("radio", { name: "Sombre" })).toBeChecked();
+
+    await page.evaluate(() => localStorage.removeItem("brume-theme"));
+    await comeBack(page);
+    expect(await background(page)).toBe(LIGHT);
+    await expect(page.getByRole("radio", { name: "Auto" })).toBeChecked();
   });
 
   test("keeps two switches of a page in agreement", async ({ page }) => {
