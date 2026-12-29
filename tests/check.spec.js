@@ -55,6 +55,17 @@ test("a radio button moves with the arrow keys", async ({ page }) => {
   expect(await mark(week)).toBeNull();
 });
 
+test("the focus stays visible while the arrow keys move", async ({ page }) => {
+  const [week, month] = [radio(page, /^7 jours/), radio(page, /^30 jours/)];
+  await week.focus();
+  await expect(week).toHaveCSS("outline-style", "solid");
+
+  await page.keyboard.press("ArrowDown");
+
+  await expect(month).toHaveCSS("outline-style", "solid");
+  await expect(week).toHaveCSS("outline-style", "none");
+});
+
 test("an error on a group leaves with the first choice", async ({ page }) => {
   const group = demo(page).getByRole("group", { name: "Groupes" });
   await expect(group).toHaveAccessibleDescription("Choisissez au moins un groupe");

@@ -92,7 +92,7 @@ Dans un tableau, le libellé d'une case est en `visually-hidden` : « Choisir Ca
 
 ## Clavier et lecteurs d'écran
 
-Espace coche une case. Dans un groupe de boutons radio, Tab mène à l'option cochée et les flèches changent d'option. Le libellé entier est cliquable.
+Espace coche une case. Dans un groupe de boutons radio, Tab mène à l'option cochée et les flèches changent d'option. Le contour de focus d'un bouton radio reste visible après un clic, pour ne pas disparaître dans Safari après une flèche. Le libellé entier est cliquable.
 
 ## Sans JavaScript, avec htmx
 

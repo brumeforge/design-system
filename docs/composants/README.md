@@ -13,7 +13,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Champ de texte, zone de texte, liste](field.md) | `field` | Livré |
 | [Mot de passe avec « Afficher »](password.md) | `password` | Livré |
 | [Code à usage unique](code.md) | `input-code` | Livré |
-| [Case, bouton radio](check.md) | `check` | Livré, à corriger |
+| [Case, bouton radio](check.md) | `check` | Livré |
 | [Récapitulatif d'erreurs](errors.md) | `errors` | Livré |
 | [Formulaire](form.md) | `form` | Livré |
 | [Message](message.md) | `message` | Livré |
@@ -69,9 +69,6 @@ Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 **Badge d'état**
 - Sur une ligne choisie, le fond du badge d'information se confond avec celui de la ligne. Le mot reste lisible.
-
-**Bouton radio**
-- Dans Safari, le contour de focus disparaît après une flèche du clavier. Le choix, lui, se voit bien.
 
 **Menu sur téléphone**
 - Dans WebKit, le moteur de Safari, un menu ouvert au doigt ou à la souris est sauté par la touche Tab. Ouvert au clavier, tout va bien.
