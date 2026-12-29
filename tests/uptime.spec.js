@@ -37,7 +37,7 @@ test("short of room, a line stands for several days and shows the worst", async 
   await expect(plot(page, "Photos").locator('[data-state="fail"]')).toHaveCount(1);
   await plot(page, "Photos").focus();
   await page.keyboard.press("Home");
-  await expect(plot(page, "Photos")).toHaveAttribute("aria-valuetext", "30 septembre – 1 octobre : Aucun incident");
+  await expect(plot(page, "Photos")).toHaveAttribute("aria-valuetext", /^30 septembre\s–\s1 octobre : Aucun incident$/);
 });
 
 test.describe("without JavaScript", () => {
@@ -47,4 +47,16 @@ test.describe("without JavaScript", () => {
     await page.goto(CARD);
     await expect(page.locator(".uptime").getByText("Panne de 1 h 50")).toBeVisible();
   });
+});
+
+test("each incident of a line that stands for several days keeps its day", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(CARD);
+  await plot(page, "Photos").focus();
+  await page.keyboard.press("Home");
+  for (let i = 0; i < 39; i++) await page.keyboard.press("ArrowRight");
+  await expect(plot(page, "Photos")).toHaveAttribute(
+    "aria-valuetext",
+    "17–18 décembre : jeudi 17 décembre, Ralenti pendant 35 minutes ; vendredi 18 décembre, Panne de 42 minutes",
+  );
 });

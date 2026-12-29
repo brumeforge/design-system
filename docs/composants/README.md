@@ -61,6 +61,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Quota](quota.md) | `quota` | Livré |
 | [Disponibilité](uptime.md) | `uptime` | Livré |
 | [Chiffres clés](figures.md), avec une tendance | `figures`, `data-trend` | Livré |
+| [Tableau de bord](board.md) : parties titrées, « Grouper par » | `board` | Livré |
 
 ## 5. Lire un texte
 

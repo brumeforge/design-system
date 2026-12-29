@@ -52,16 +52,17 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
 
 ## Variantes et états
 
-**Courbes.** Comment une ou plusieurs mesures évoluent. Une valeur qui manque interrompt la ligne. `data-limit` trace un objectif.
+**Courbes.** Comment une ou plusieurs mesures évoluent. Une valeur qui manque interrompt la ligne. `data-limit` trace un objectif, dont le `<caption>` donne le texte.
 
 ```html demo
-<figure class="chart" data-chart="lines" data-unit="ms" data-limit="400" data-limit-name="Objectif : 400 ms" data-missing="sans mesure">
+<figure class="chart" data-chart="lines" data-unit="ms" data-limit="400" data-missing="sans mesure">
   <figcaption>
     <h3>Temps de réponse</h3>
     <button type="button" data-chart-switch="Voir le graphique" hidden>Voir en tableau</button>
   </figcaption>
   <div class="chart-table" role="region" tabindex="0" aria-label="Temps de réponse, en tableau">
     <table>
+      <caption>Objectif : 400 ms</caption>
       <thead>
         <tr><th scope="col">Jour</th><th scope="col">95 % des requêtes</th><th scope="col">Médiane</th></tr>
       </thead>
@@ -188,7 +189,7 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
 **Grille.** À quel moment ? Deux entrées, comme les jours et les heures : plus c'est foncé, plus il y en a.
 
 ```html demo
-<figure class="chart" data-chart="heat" data-unit="requêtes" data-less="Moins" data-more="Plus">
+<figure class="chart" data-chart="heat" data-unit="requêtes par heure" data-less="Moins" data-more="Plus">
   <figcaption>
     <h3>Quand le service est utilisé</h3>
     <p>Requêtes par heure, en moyenne</p>
@@ -213,7 +214,7 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
 </figure>
 ```
 
-**Rien à montrer, attente, échec.** Un [état vide](empty.md) ou une [attente](spinner.md) prend la place du dessin, à la même hauteur. Le titre du graphique suffit : l'état vide n'en a pas d'autre.
+**Rien à montrer, attente, échec.** Un [état vide](empty.md) ou une [attente](spinner.md) prend la place du dessin, à la même hauteur. Le titre du graphique suffit à l'état vide. L'échec le répète : il remplace tout le reste.
 
 ```html demo
 <figure class="chart">
@@ -230,7 +231,8 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
   <figcaption><h3>Trafic par service</h3></figcaption>
   <p class="spinner" role="status">Calcul du trafic en cours</p>
   <div class="empty" role="alert" data-failed hidden>
-    <p>Le trafic n’a pas pu être lu.</p>
+    <h3>Trafic par service</h3>
+    <p>Les mesures n’ont pas pu être lues.</p>
     <a class="btn" href="?">Réessayer</a>
   </div>
   <a class="no-script" href="?traffic">Calculer le trafic</a>
@@ -241,8 +243,8 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
 
 | Classe ou attribut | Rôle |
 |---|---|
-| `<figure class="chart">` | Obligatoire. `chart-tall` en plus pour le graphique principal d'un écran. |
-| `data-chart` | Obligatoire. `bars`, `lines`, `histogram` ou `heat`. |
+| `<figure class="chart">` | Obligatoire. `chart-tall` en plus pour le graphique principal et ses voisins de la même ligne. |
+| `data-chart` | Obligatoire, sauf quand il n'y a rien à dessiner. `bars`, `lines`, `histogram` ou `heat`. |
 | `<figcaption>` | Obligatoire. Un titre `<h2>`, `<h3>` ou `<h4>`, qui nomme aussi le dessin. Un `<p>` facultatif précise la mesure. |
 | `data-chart-switch`, `hidden` | Obligatoires, sur le bouton « Voir en tableau » : le texte de l'autre état. Le script montre le bouton. |
 | `chart-table`, `role="region"`, `tabindex="0"`, `aria-label` | Obligatoires, autour du tableau, qui défile quand il est long. |
@@ -254,7 +256,7 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
 | `<a>` | Dans l'en-tête d'une ligne : un clic sur le dessin y mène. |
 | `data-partial` | Sur la ligne d'une période incomplète : barre pâle, trait pointillé. L'en-tête l'écrit aussi. |
 | `data-unit` | L'unité de l'axe : `ms`, `€`. Pour une grille, le nom de ce que l'on compte. |
-| `data-limit`, `data-limit-name` | Un objectif, et son texte. |
+| `data-limit`, `<caption>` | Un objectif, et son texte dans la légende du tableau : « Objectif : 400 ms ». |
 | `data-missing` | Le mot à lire pour une case vide. Obligatoire s'il peut y en avoir. |
 | `data-less`, `data-more` | Pour une grille : les deux bouts de l'échelle. |
 
@@ -262,18 +264,18 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
 
 | Règle | | Vérification |
 |---|---|---|
-| **GRA-01** | Le titre nomme la mesure et la période : « Requêtes par jour ». | relecture |
+| **GRA-01** | Le titre nomme la mesure, et la période quand c'est un total : « Temps de réponse », « Requêtes par jour ». | relecture |
 | **GRA-02** | Quatre séries au plus, puis « Autres », en gris. | relecture |
 | **GRA-03** | Une série garde sa couleur partout. Le rouge et l'orange sont réservés aux échecs et aux alertes. | relecture |
 | **GRA-04** | L'échelle part toujours de zéro. Une seule échelle par graphique. | test |
 | **GRA-05** | Une mesure absente n'est pas un zéro : la case reste vide. | test |
-| **GRA-06** | Les barres montrent des totaux, les courbes des moyennes sur les seuls jours complets. | relecture |
+| **GRA-06** | Les barres montrent des totaux, les courbes des moyennes. Le jour en cours ne compte pas dans la moyenne de sa semaine ou de son mois. | relecture |
 | **GRA-07** | Pas de camembert : deux parts proches ne s'y comparent pas. Prendre une [répartition](share.md). | relecture |
 | **GRA-08** | Le tableau contient tout ce que dit le dessin. | test |
 
 ## Clavier et lecteurs d'écran
 
-- Le dessin est un seul arrêt de la touche <kbd>Tab</kbd>. Les flèches vont d'une période à l'autre, <kbd>Début</kbd> et <kbd>Fin</kbd> aux deux bouts, <kbd>Échap</kbd> ferme les valeurs. <kbd>Entrée</kbd> suit le lien de la ligne.
+- Le dessin est un seul arrêt de la touche <kbd>Tab</kbd>. Les flèches vont d'une période à l'autre, <kbd>Début</kbd> et <kbd>Fin</kbd> aux deux bouts, <kbd>Échap</kbd> ferme les valeurs. <kbd>Entrée</kbd> suit le lien de la ligne ; un clic avec <kbd>Ctrl</kbd> l'ouvre dans un autre onglet.
 - Dans une grille, les flèches haut et bas changent de jour.
 - Il est annoncé comme un curseur, avec son titre et, à chaque place, la période et toutes ses valeurs.
 - Au doigt, toucher montre les valeurs, sans suivre le lien, qui est dans le tableau.
@@ -282,4 +284,18 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
 
 Sans script, le tableau se lit à la place du dessin, à la même hauteur.
 
-Une réponse remplace la `<figure>` entière, ou ce qui la contient. Pendant l'attente, l'ancien dessin pâlit au bout d'une seconde si `hx-indicator` vise ce qui le contient.
+Une réponse remplace la `<figure>` entière, ou ce qui la contient. Un graphique qui arrive après la page :
+
+```html
+<figure class="chart" hx-get="/charts/traffic" hx-trigger="load" hx-swap="outerHTML">
+  <figcaption><h3>Trafic par service</h3></figcaption>
+  <p class="spinner" role="status">Calcul du trafic en cours</p>
+  <div class="empty" role="alert" data-failed hidden>
+    <h3>Trafic par service</h3>
+    <p>Les mesures n’ont pas pu être lues.</p>
+    <a class="btn" href="?">Réessayer</a>
+  </div>
+</figure>
+```
+
+Pour un graphique qui se met à jour, `data-busy` sur le `<p>` du `<figcaption>` donne la phrase d'[attente](spinner.md), et l'ancien dessin pâlit, au bout d'une seconde. `hx-indicator` vise la `<figure>`.

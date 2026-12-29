@@ -67,6 +67,7 @@ Quand la place manque, le nom passe au-dessus de sa barre.
 | **CLA-02** | Huit lignes au plus, puis un [lien](link.md) vers la liste entière. | relecture |
 | **CLA-03** | La plus longue barre est celle du premier ; les autres sont à la même échelle, qui part de zéro. | test |
 | **CLA-04** | Une seule couleur : la longueur suffit. | test |
+| **CLA-05** | Un montant négatif n'a pas de barre. S'il y en a plusieurs, prendre un [graphique](chart.md) en barres. | test |
 
 ## Sans JavaScript, avec htmx
 

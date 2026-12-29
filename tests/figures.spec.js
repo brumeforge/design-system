@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { insert } from "./insert.mjs";
 
 const CARD = "/_site/docs/composants/figures.html";
 
@@ -22,4 +23,10 @@ test("short of room, the trend goes and the figure stays", async ({ page }) => {
   await expect(page.locator(".figures [data-trend]").first()).toBeHidden();
   await expect(page.locator(".figures").getByText("1 190 €")).toBeVisible();
   await expect(page.locator(".table [data-trend]").first()).toBeVisible();
+});
+
+test("spaces around the numbers are not numbers", async ({ page }) => {
+  await page.goto(CARD);
+  const block = await insert(page, '<span data-trend=" 10  20\n30 "></span>');
+  expect((await block.locator(".line").getAttribute("d")).split("L")).toHaveLength(3);
 });
