@@ -3,7 +3,7 @@
 Dire pourquoi il n'y a rien à montrer, et proposer une issue.
 
 - **À employer** à la place d'un [tableau](table.md) ou d'une [liste de lignes](rows.md), jamais dedans.
-- **Prendre plutôt** un [message](message.md) quand seule une partie de l'écran a échoué et que le reste sert encore.
+- **Prendre plutôt** un [message](message.md) quand seule une partie de l'écran a échoué et que le reste sert encore, une [page d'erreur](error-page.md) quand toute la page manque.
 
 ## Exemple
 

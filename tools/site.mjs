@@ -41,6 +41,7 @@ const CARD_ICONS = {
   dialog: "app-window",
   disclosure: "fold-down",
   empty: "inbox",
+  "error-page": "file-unknown",
   errors: "alert-circle",
   facts: "list-letters",
   field: "forms",
