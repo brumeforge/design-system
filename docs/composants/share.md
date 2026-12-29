@@ -5,7 +5,7 @@ Montrer comment un total se partage.
 <!-- Autres noms : camembert pie donut anneau part pourcentage -->
 
 - **À employer** pour deux à cinq parts d'un même tout : le trafic par service, les dépenses par personne.
-- **Prendre plutôt** un [classement](ranking.md) quand il y a plus de parts, ou qu'elles ne font pas un tout, un quota pour une place qui se remplit.
+- **Prendre plutôt** un [classement](ranking.md) quand il y a plus de parts, ou qu'elles ne font pas un tout, un [quota](quota.md) pour une place qui se remplit.
 
 La bande est dessinée par `charts.js`, à charger comme pour un [graphique](chart.md).
 
