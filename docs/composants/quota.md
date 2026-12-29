@@ -28,7 +28,7 @@ Dire si une place est bientôt pleine.
 </div>
 ```
 
-Le navigateur choisit la couleur : bleu, orange à partir de `low`, rouge à partir de `high`.
+Le navigateur choisit la couleur : bleu quelle que soit la couleur de l'application, orange à partir de `low`, rouge à partir de `high`.
 
 ## Variante
 

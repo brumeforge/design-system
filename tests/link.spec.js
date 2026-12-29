@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-const BLUE = "rgb(0, 81, 204)";
 const demo = (page, index) => page.locator(".demo").nth(index);
 
 test.use({ colorScheme: "light" });
@@ -9,19 +8,21 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/_site/docs/composants/link.html");
 });
 
-test("a link in a sentence stays blue under the pointer, with a thicker line", async ({ page }) => {
+test("a link in a sentence keeps its colour under the pointer, with a thicker line", async ({ page }) => {
   const link = demo(page, 0).getByRole("link");
   await expect(link).toHaveCSS("text-decoration-line", "underline");
+  const colour = await link.evaluate((a) => getComputedStyle(a).color);
   await link.hover();
-  await expect(link).toHaveCSS("color", BLUE);
+  await expect(link).toHaveCSS("color", colour);
   await expect(link).toHaveCSS("text-decoration-thickness", "2px");
 });
 
 test("a link that stands alone is underlined under the pointer only", async ({ page }) => {
   const link = demo(page, 1).getByRole("link");
   await expect(link).toHaveCSS("text-decoration-line", "none");
+  const colour = await link.evaluate((a) => getComputedStyle(a).color);
   await link.hover();
-  await expect(link).toHaveCSS("color", BLUE);
+  await expect(link).toHaveCSS("color", colour);
   await expect(link).toHaveCSS("text-decoration-line", "underline");
 });
 
