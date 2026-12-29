@@ -55,6 +55,27 @@ test("lists what is chosen, adds the next choice and removes one", async ({ page
   await expect(files.locator(".file-invite")).toBeVisible();
 });
 
+test("a cross says what it does, clear of the cross of the file before", async ({ page }) => {
+  const files = zone(page);
+  await input(files).setInputFiles([file("Facture hôtel du Port.pdf"), file("billet.pdf")]);
+  const [before, cross] = ["Retirer Facture hôtel du Port.pdf", "Retirer billet.pdf"].map((name) =>
+    files.getByRole("button", { name, exact: true }),
+  );
+  await cross.hover();
+  const name = cross.locator(".tooltip");
+  await expect(name).toHaveText("Retirer");
+  await expect(name).toBeVisible();
+  const [button, tip, above] = [await cross.boundingBox(), await name.boundingBox(), await before.boundingBox()];
+  expect(tip.x + tip.width).toBeLessThanOrEqual(button.x);
+  expect(tip.y).toBeGreaterThanOrEqual(above.y + above.height);
+  await expect(cross).toHaveAccessibleName("Retirer billet.pdf");
+  // The word in the button does not show a second time.
+  expect(await cross.locator("> span").evaluate((word) => getComputedStyle(word).clipPath)).toBe("inset(50%)");
+
+  await page.keyboard.press("Escape");
+  await expect(name).toHaveCount(0);
+});
+
 test("a refused file says why and does not leave", async ({ page }) => {
   const files = zone(page);
   await input(files).setInputFiles([file("visite.mov"), file("scan.PDF", 10_000_001), file("billet.pdf")]);

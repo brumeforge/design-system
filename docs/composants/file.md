@@ -288,6 +288,7 @@ Toute la zone se clique et reçoit les fichiers. Leur liste se dessine à partir
 | **FIC-05** | Un fichier lâché à côté de la zone n'ouvre rien : la saisie n'est pas perdue. | test |
 | **FIC-06** | Le serveur vérifie de nouveau le format, le poids et le contenu. | relecture |
 | **FIC-07** | Un formulaire refusé ne fait rien choisir de nouveau. | test |
+| **FIC-08** | La croix dit « Retirer » dans une [infobulle](tooltip.md), sans couvrir la croix du fichier précédent. | test |
 
 ## Clavier et lecteurs d'écran
 

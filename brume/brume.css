@@ -478,7 +478,8 @@
   }
 
   .visually-hidden,
-  .segmented > legend {
+  .segmented > legend,
+  .file li > .btn-icon > span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1610,41 +1611,11 @@
   }
 
   .file li > .btn-icon {
-    position: relative;
     color: var(--ink-muted);
   }
 
   .file li > .btn-icon:hover {
     color: var(--ink);
-  }
-
-  /* The cross says what it does to the pointer and to the keyboard. */
-  .file li > .btn-icon > span {
-    position: absolute;
-    inset-block-end: calc(100% + 4px);
-    inset-inline-end: 0;
-    z-index: 2;
-    padding: 4px 8px;
-    border: 1px solid var(--control);
-    border-radius: 6px;
-    background: var(--ground);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 18px;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .file li > .btn-icon:focus-visible > span {
-    opacity: 1;
-  }
-
-  /* On a phone, the hover of a finger would stay after the touch. */
-  @media (hover: hover) {
-    .file li > .btn-icon:hover > span {
-      opacity: 1;
-    }
   }
 
   .file-count {
@@ -2720,7 +2691,7 @@
   }
 
   /* Above, it would lie over the button of the row before. */
-  .table-menu .tooltip {
+  :is(.table-menu, .file li) .tooltip {
     position-area: left;
     position-try-fallbacks: flip-inline, flip-block;
   }

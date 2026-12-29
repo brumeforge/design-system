@@ -24,7 +24,7 @@ Survoler la roue, ou l'atteindre avec Tab.
 
 Au-dessus du bouton, ou dessous quand la place manque. Au bord de l'écran, elle se décale pour rester entière. Un nom long passe à la ligne à 280 px.
 
-Dans la colonne `table-menu` d'un [tableau](table.md), elle se place à gauche : au-dessus, elle couvrirait le bouton de la ligne précédente.
+Dans la colonne `table-menu` d'un [tableau](table.md) et dans une liste de [fichiers](file.md), elle se place à gauche : au-dessus, elle couvrirait le bouton de la ligne précédente.
 
 ```html demo
 <div class="table">

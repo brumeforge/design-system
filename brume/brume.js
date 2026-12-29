@@ -735,9 +735,10 @@ addEventListener("pagehide", () => document.querySelector(":is(.page-menu, .menu
   function nameOf(control) {
     const text = control.textContent.trim();
     if (!text) return control.ariaLabel;
-    // In the top bar, the word of the theme button is there, but hidden.
+    // The word is there, but hidden: the theme button in the top bar, the cross of a file. What follows it is for
+    // screen readers only.
     const word = control.querySelector(":scope > span");
-    return word?.textContent.trim() === text && getComputedStyle(word).clipPath !== "none" ? text : null;
+    return word?.textContent.trim() === text && getComputedStyle(word).clipPath !== "none" ? word.firstChild.data : null;
   }
 
   // A press may change the name: the button that cut the sound now puts it back.
