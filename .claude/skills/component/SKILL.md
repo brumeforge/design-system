@@ -167,8 +167,20 @@ review if the session has review agents (`review-bugs`, `review-quality`, `ux-ui
 them the diff, the card and the approved image. Fix what is real, answer the rest in one line.
 
 Commit CSS, JavaScript, card and tests together, push, and open a pull request in French: what the
-component is for, the image of both themes, what apps must do if anything, what was not checked.
-Wait for CI in the three browsers, and mark it ready only when green.
+component is for, the light and dark sheets of step 5, what apps must do if anything, what was not
+checked. Git ignores the sheets, so `gh` uploads them: write
+`![<name>, thème clair](<absolute path of the png>)` in the body file and attach each image.
+
+```bash
+gh pr create --draft --title "<title>" --body-file <file> --attach <light.png> --attach <dark.png>
+gh pr view --json body --jq .body    # the images are there, and no local path is left
+```
+
+On the sheets, what opens (window, menu, panel) is closed: photograph it open. When the look changes
+after that, take the images again and replace them with `gh pr edit`, which takes the same options.
+Start any later edit from the published body, or the images are lost.
+
+Wait for CI in the three browsers, and mark the pull request ready only when green.
 
 ## 7. Merge, on the user's go
 
