@@ -82,6 +82,16 @@ test("a browser that does not know `closedby` does not see Escape either", async
   }
 });
 
+test("opens and closes outside a form without an error in the script", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", ({ message }) => errors.push(message));
+  await page.goto(CARD);
+  await opener(page, "delete").click();
+  await page.keyboard.press("Escape");
+  await expect(opener(page, "delete")).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
 test("a click beside it closes nothing", async ({ page }) => {
   await page.goto(CARD);
   await opener(page, "delete").click();
