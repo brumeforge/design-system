@@ -6,7 +6,7 @@ Le cadre de chaque écran une fois connecté : le menu, le compte et le contenu.
 
 - **Menu en haut**, `page-top` : jusqu'à cinq entrées courtes. Le contenu est centré sur 1 000 px.
 - **Menu à gauche**, `page-side` : au-delà, ou quand le contenu demande toute la largeur. Les entrées sont rangées sous des titres.
-- **Ne pas l'employer** pour une page sans compte, comme la connexion, ni pour une [page d'erreur](error-page.md) : elles n'ont pas de menu.
+- **Ne pas l'employer** pour une page sans menu, comme la connexion, ni pour une [page d'erreur](error-page.md).
 
 Sous 760 px, les deux se ressemblent : le [menu](nav.md) attend derrière un bouton « Menu ».
 
@@ -151,8 +151,9 @@ Le même HTML, avec une autre classe et des titres dans le menu.
 | `<button class="btn" popovertarget="menu">` | Obligatoire. Visible sur téléphone seulement, il ouvre `page-menu`. L'icône est toujours suivie du mot « Menu ». |
 | `<div class="page-menu" id="menu" popover>` | Obligatoire. `id` et `popovertarget` ont la même valeur. |
 | `theme` | Facultatif, dans `page-menu`, entre le `<nav>` et le compte. Le [réglage du thème](theme.md) : une icône dans la barre du haut, une ligne ailleurs. |
-| `account` | Obligatoire. Lien vers le compte de la personne, en dernier dans `page-menu` : son [avatar](avatar.md), puis son nom. Sans avatar, l'icône `user-circle` prend sa place. |
+| `account` | Obligatoire. Lien vers le compte de la personne, en dernier dans `page-menu` : son [avatar](avatar.md), puis son nom. Sans avatar, l'icône `user-circle` prend sa place. Sur un site public, un lien « Se connecter », avec l'icône `login-2`. |
 | `<main id="content">` | Obligatoire, juste après l'en-tête. Un seul par page. |
+| `<footer class="page-footer">` | Facultatif, juste après `<main>`. Le [pied de page](footer.md). |
 
 ## Règles
 
