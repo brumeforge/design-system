@@ -76,6 +76,7 @@ const CARD_ICONS = {
   text: "typography",
   theme: "sun-moon",
   timeline: "timeline-event",
+  tooltip: "tooltip",
   uptime: "heartbeat",
   video: "video",
 };

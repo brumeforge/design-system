@@ -84,6 +84,7 @@ La barre est celle de l'[audio](audio.md#contrat), le curseur de lecture en prem
 | **VID-03** | La barre ne s'efface ni en pause, ni sous le pointeur, ni sous le focus du clavier. | test |
 | **VID-04** | Les sous-titres ne passent jamais sous la barre et ne sont jamais coupés. | test |
 | **VID-05** | La place de la vidéo est gardée avant son arrivée, et si elle n'arrive pas. | test |
+| **VID-06** | L'[infobulle](tooltip.md) d'une icône passe sous la barre. Elle ne couvre le curseur que si la place manque dessous, comme en plein écran. | test |
 
 ## Clavier et lecteurs d'écran
 

@@ -250,7 +250,7 @@
 // until the panel where the choice is made closes.
 (() => {
   const changed = new WeakSet();
-  const isOpen = (form) => form.querySelector(':popover-open, dialog[open], [role="combobox"][aria-expanded="true"]');
+  const isOpen = (form) => form.querySelector(':popover-open:not(.tooltip), dialog[open], [role="combobox"][aria-expanded="true"]');
 
   document.addEventListener("change", ({ target }) => {
     const { form } = target;
@@ -714,6 +714,120 @@ addEventListener("pagehide", () => document.querySelector(":is(.page-menu, .menu
   });
 })();
 
+// Icons alone: the button or the link says its name, which screen readers already get, to the pointer and to the keyboard.
+(() => {
+  // Without anchors, the browser would put the name in the middle of the screen.
+  if (!CSS.supports("position-area", "top")) return;
+
+  const tip = document.createElement("div");
+  tip.className = "tooltip";
+  tip.popover = "manual";
+  tip.ariaHidden = "true";
+
+  let over = null; // The control under the pointer, `rested` once it has stayed there.
+  let rested = false;
+  let focused = null;
+  let quiet = null; // Its name was put away, by Escape or by a press, until the pointer and the focus leave.
+  let timer;
+
+  const controlOf = (target) => target.closest?.(":is(a, button):has(> .icon)") ?? null;
+
+  function nameOf(control) {
+    const text = control.textContent.trim();
+    if (!text) return control.ariaLabel;
+    // In the top bar, the word of the theme button is there, but hidden.
+    const word = control.querySelector(":scope > span");
+    return word?.textContent.trim() === text && getComputedStyle(word).clipPath !== "none" ? text : null;
+  }
+
+  // A press may change the name: the button that cut the sound now puts it back.
+  const renamed = new MutationObserver(() => {
+    quiet = null;
+    show();
+  });
+
+  function show() {
+    tip.remove();
+    renamed.disconnect();
+    if (quiet !== over && quiet !== focused) quiet = null;
+    const control = rested ? over : focused;
+    if (!control?.isConnected) return;
+    renamed.observe(control, { attributeFilter: ["aria-label"] });
+    const name = control !== quiet && nameOf(control);
+    if (!name) return;
+    tip.textContent = name;
+    control.append(tip);
+    tip.showPopover();
+  }
+
+  function moveTo(control) {
+    if (control === over) return;
+    over = control;
+    rested = false;
+    show();
+    clearTimeout(timer);
+    if (!control) return;
+    // Not at once: names would flash all along a table that the pointer goes through.
+    timer = setTimeout(() => {
+      rested = true;
+      show();
+    }, 300);
+  }
+
+  // A finger already acts: it gets no name.
+  document.addEventListener("pointerover", ({ target, pointerType }) => {
+    if (pointerType !== "touch") moveTo(controlOf(target));
+  });
+  document.addEventListener("pointerout", ({ relatedTarget }) => relatedTarget || moveTo(null));
+
+  document.addEventListener("focusin", ({ target, relatedTarget }) => {
+    if (!target.matches(":focus-visible")) return;
+    // A window that opens puts the focus on its cross: nobody asked for a name, and Escape must close the window.
+    const layer = target.closest("dialog[open], :popover-open");
+    if (layer && !layer.contains(relatedTarget)) return;
+    focused = controlOf(target);
+    // The pointer may have been left on another icon.
+    if (focused) {
+      clearTimeout(timer);
+      rested = false;
+    }
+    show();
+  });
+  document.addEventListener("focusout", () => {
+    focused = null;
+    show();
+  });
+
+  // Capture, for both: before the action itself, and before what else Escape would close.
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (tip.contains(event.target)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      const control = controlOf(event.target);
+      if (!control || (control !== over && control !== focused)) return;
+      quiet = control;
+      if (control === over) rested = true;
+      show();
+    },
+    true,
+  );
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Escape" || !tip.matches(":popover-open")) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      quiet = tip.parentElement;
+      show();
+    },
+    true,
+  );
+})();
+
 // Copy: `data-copy` is the id of what to copy, `data-copied` the label once it is done, announced by the next element.
 (() => {
   const marks = new WeakMap();
@@ -944,7 +1058,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     event.preventDefault();
     if (document.querySelector("dialog[open]")) return;
     // The browser would close an open panel without giving its focus back.
-    document.querySelector(":popover-open")?.hidePopover();
+    document.querySelector(":popover-open:not(.tooltip)")?.hidePopover();
     button.click();
   });
 
@@ -1479,10 +1593,6 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   });
 
   document.addEventListener("keydown", (event) => {
-    // Escape puts the name of an icon away without moving the pointer.
-    if (event.key === "Escape") {
-      for (const button of document.querySelectorAll(".player .btn-icon:is(:hover, :focus)")) button.dataset.quiet = "";
-    }
     // The browser would move by a hundredth of the file: seconds here, minutes there.
     const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key];
     const media = step && event.target.matches("[data-position]") && mediaOf(event.target);
@@ -1491,9 +1601,6 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     event.preventDefault();
     media.currentTime = Math.min(Math.max(media.currentTime + step, 0), media.duration || 0);
   });
-  for (const name of ["pointerout", "focusout"]) {
-    document.addEventListener(name, ({ target }) => delete target.closest?.("[data-quiet]")?.dataset.quiet);
-  }
 
   // The bar over a picture leaves after three seconds without a move, never under the pointer or the keyboard.
   const timers = new WeakMap();

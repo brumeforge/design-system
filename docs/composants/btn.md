@@ -33,7 +33,7 @@ Le bouton **dangereux** n'apparaît qu'à la dernière étape, celle qui détrui
 <button class="btn btn-danger" type="submit">Supprimer le groupe</button>
 ```
 
-Une **icône** précède le libellé. Seule, elle demande `btn-icon` et un nom.
+Une **icône** précède le libellé.
 
 ```html demo
 <button class="btn" type="button">
@@ -41,6 +41,8 @@ Une **icône** précède le libellé. Seule, elle demande `btn-icon` et un nom.
   Ajouter une clé d’accès
 </button>
 ```
+
+Une **icône seule** demande `btn-icon` et un nom. L'[infobulle](tooltip.md) l'affiche au survol et au clavier, mais pas au doigt : la réserver à un geste connu, comme copier ou fermer.
 
 ```html demo
 <button class="btn btn-icon" type="button" aria-label="Copier l’adresse">
@@ -91,7 +93,8 @@ Le même état, déjà posé :
 |---|---|
 | `btn` | Obligatoire. Seul, il dessine le bouton normal. |
 | `btn-primary`, `btn-quiet`, `btn-danger`, `btn-link` | Une seule à la fois. |
-| `btn-icon` | Bouton carré, pour une icône seule. Se combine avec `btn-quiet`. |
+| `btn-icon` | Bouton carré, pour une icône seule. Se combine avec `btn-quiet`. Toujours avec `aria-label`, jamais avec `title`. |
+| `aria-label` | Obligatoire avec `btn-icon` : le nom lu par les lecteurs d'écran et affiché par l'infobulle. |
 | `type` | Obligatoire sur `<button>` : `submit` pour envoyer le formulaire, sinon `button`. |
 | Libellé | Du texte posé directement dans le bouton, après l'icône. `brume.js` remplace ce texte pendant l'attente, ou `aria-label` s'il existe. |
 | `data-busy` | Libellé d'attente. Sur un bouton qui envoie un formulaire, ou qui lance une requête htmx. |
@@ -114,6 +117,7 @@ Le même état, déjà posé :
 | **BTN-08** | Une action en ligne se place après la phrase, jamais dedans : rien ne la souligne. | relecture |
 | **BTN-09** | Le libellé d'attente nomme l'action en un mot : « Enregistrement », sans points de suspension. | relecture |
 | **BTN-10** | Pas de `data-busy` sur un envoi natif qui laisse la page en place : téléchargement, nouvel onglet, `method="dialog"`. Rien n'y signale la fin, et le bouton resterait bloqué. | relecture |
+| **BTN-11** | Une icône seule est réservée à un geste connu (INF-02). | relecture |
 
 ## Clavier et lecteurs d'écran
 

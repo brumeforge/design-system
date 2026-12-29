@@ -29,6 +29,7 @@
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. |
 | Envoi de fichiers | Une zone dessinée, avec des feuilles qui citent les formats. Une image montre son aperçu, un document son format. L'avancement se lit sur la ligne de chaque fichier. |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
+| Infobulle | Fond clair et contour, comme un menu, en 13 px. Elle nomme une icône seule, jamais plus. |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
 
 ## Proposé, à valider
@@ -59,6 +60,7 @@
 | Filtres en listes déroulantes côte à côte | Trop basiques : un bouton par critère, un panneau, une barre pour les experts |
 | Trois mots pour le thème, toujours visibles dans la barre | 197 px, plus que le compte, pour un choix rare. Le bouton en prend 38. |
 | Thème qui change à chaque clic, sans panneau | Moins accessible : les choix ne se voient pas, et passer d'Auto à Clair peut sembler sans effet |
+| Infobulle en encre, texte clair sur fond noir | Plus forte que le bouton qu'elle nomme |
 | Tableau de bord : chiffres clés servant d'onglets | Pas reconnus comme des onglets : on passait à côté de la plupart des graphiques |
 | Tableau de bord : grille plate de deux colonnes | Trop simple, pas assez structurée. Des parties titrées, avec un graphique principal, la remplacent. |
 | Timeline : heure après le titre, ou grosse pastille pour un échec | Heures mal alignées, fil irrégulier. Le badge suffit à signaler l'échec. |

@@ -49,6 +49,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [État vide](empty.md) | `empty` | Livré |
 | [Fenêtre](dialog.md) | `dialog` | Livré |
 | [Menu d'actions](menu.md) | `menu` | Livré |
+| [Infobulle](tooltip.md), le nom d'une icône seule | `tooltip` | Livré |
 | [Interrupteur](switch.md) | `switch` | Livré |
 
 ## 4. Suivre

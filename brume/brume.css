@@ -2683,6 +2683,53 @@
     }
   }
 
+  /* The name of an icon alone. The script writes it inside the button: over the name, the pointer is still on the button. */
+  :has(> .tooltip) {
+    anchor-name: --tooltip;
+  }
+
+  .tooltip {
+    position-anchor: --tooltip;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+    inset: auto;
+    width: max-content;
+    max-width: min(280px, 100vw - 16px);
+    margin: 5px 8px;
+    padding: 4px 8px;
+    border: 1px solid var(--control);
+    border-radius: 6px;
+    background: var(--ground);
+    color: var(--ink);
+    overflow: visible;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+    text-align: start;
+    white-space: normal;
+    cursor: default;
+  }
+
+  /* No gap on the way from the button to its name: the margin and the border, not a pixel of the button. */
+  .tooltip::before {
+    position: absolute;
+    z-index: -1;
+    inset: -6px -9px;
+    content: "";
+  }
+
+  /* Above, it would lie over the button of the row before. */
+  .table-menu .tooltip {
+    position-area: left;
+    position-try-fallbacks: flip-inline, flip-block;
+  }
+
+  /* Above, it would lie over the slider. */
+  :is(.player-screen, .player-options) .tooltip {
+    position-area: bottom;
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {
@@ -5984,53 +6031,6 @@
   /* Solid: two hollow bars do not read as a pause. */
   .player :is([data-player="play"], [data-player="start"]) > .icon {
     fill: currentColor;
-  }
-
-  /* An icon says its name to the pointer and to the keyboard, with the very words that a screen reader gets. */
-  .player .btn-icon {
-    position: relative;
-  }
-
-  .player .btn-icon::after {
-    position: absolute;
-    inset-block-end: calc(100% + 4px);
-    inset-inline-end: 50%;
-    z-index: 2;
-    padding: 4px 8px;
-    border: 1px solid var(--control);
-    border-radius: 6px;
-    background: var(--ground);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 18px;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    translate: 50% 0;
-    content: attr(aria-label);
-  }
-
-  .player .btn-icon:focus-visible:not([data-quiet])::after {
-    opacity: 1;
-  }
-
-  /* On a phone, the hover of a finger would stay after the touch. */
-  @media (hover: hover) {
-    .player .btn-icon:hover:not([data-quiet])::after {
-      opacity: 1;
-    }
-  }
-
-  /* Also when the control after it is hidden: a name past the edge would let the page scroll sideways. */
-  .player .btn-icon:is(:last-child, :has(+ [hidden]))::after {
-    inset-inline-end: 0;
-    translate: none;
-  }
-
-  .player .btn-icon[data-player="play"]::after {
-    inset-inline: 0 auto;
-    translate: none;
   }
 
   .player-time {

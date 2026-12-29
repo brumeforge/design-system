@@ -152,19 +152,15 @@ test("gives the line of time all the room beside the play button", async ({ page
   }
 });
 
-test("an icon shows its name to the pointer and to the keyboard, until Escape", async ({ page }) => {
-  const mute = button(player(page), "Couper le son");
-  const shown = () => mute.evaluate((button) => getComputedStyle(button, "::after").opacity);
-  expect(await shown()).toBe("0");
+test("an icon says its name clear of the slider, and the new one once it changes", async ({ page }) => {
+  const mute = player(page).locator('[data-player="mute"]');
+  const name = player(page).locator(".tooltip");
   await mute.hover();
-  expect(await shown()).toBe("1");
-  await page.keyboard.press("Escape");
-  expect(await shown()).toBe("0");
-  await page.mouse.move(0, 0);
-  await player(page).getByLabel("Vitesse").focus();
-  await page.keyboard.press("Shift");
-  await mute.focus();
-  expect(await shown()).toBe("1");
+  await expect(name).toHaveText("Couper le son");
+  const [button, tip] = [await mute.boundingBox(), await name.boundingBox()];
+  expect(tip.y).toBeGreaterThanOrEqual(button.y + button.height);
+  await mute.click();
+  await expect(name).toHaveText("Remettre le son");
 });
 
 test("takes the same room with and without the shape of the sound", async ({ page }) => {

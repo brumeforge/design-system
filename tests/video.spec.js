@@ -38,6 +38,16 @@ test("a click on the picture pauses, and plays again", async ({ page }) => {
   expect(await state(page, "paused")).toBe(false);
 });
 
+test("the name of an icon leaves the slider alone", async ({ page }) => {
+  await play(page);
+  const mute = button(page, "Couper le son");
+  await mute.hover();
+  const name = player(page).locator(".tooltip");
+  await expect(name).toHaveText("Couper le son");
+  const [below, tip] = [await mute.boundingBox(), await name.boundingBox()];
+  expect(tip.y).toBeGreaterThanOrEqual(below.y + below.height);
+});
+
 test("the bar leaves after three seconds, but not in pause nor under the keyboard", async ({ page }) => {
   await play(page);
   await page.waitForTimeout(3300);

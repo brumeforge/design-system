@@ -100,7 +100,7 @@ La forme du son montre les silences, et on y saute d'un clic. Les réglages sont
 | `player-bar`, `hidden` | Obligatoires. La barre ne s'affiche que si elle peut servir. |
 | `data-player` | Sur un bouton à icône : `play`, obligatoire, avec `player-play`, ou `mute` avec `volume`. |
 | `<input type="range" data-player="volume">` | Facultatif : le volume, de 0 à 100, juste après le bouton `mute`. Les attributs sont ceux de l'exemple. |
-| `aria-label`, `data-label` | Sur ces boutons : l'action, puis celle qui la remplace une fois faite. La première s'affiche aussi au survol et au clavier. |
+| `aria-label`, `data-label` | Sur ces boutons : l'action, puis celle qui la remplace une fois faite. L'[infobulle](tooltip.md) affiche la première. |
 | `data-position` | Obligatoire, sur le curseur de lecture : la phrase lue à chaque déplacement. `{at}` et `{duration}` prennent leur valeur. |
 | `player-time` | Obligatoire, vide : `brume.js` y écrit le temps passé et la durée. |
 | `player-wave` | Facultatif. Autour du curseur, avec la forme du son dans un `<svg>`. |
@@ -134,7 +134,7 @@ def wave(path, bars=96):
 | **AUD-01** | Rien ne se lance tout seul. | relecture |
 | **AUD-02** | Un seul enregistrement joue à la fois. | test |
 | **AUD-03** | Un enregistrement qui contient de la parole a sa transcription. | relecture |
-| **AUD-04** | Chaque icône dit son nom au survol et au clavier. Échap le retire. | test |
+| **AUD-04** | Chaque icône dit son nom dans une [infobulle](tooltip.md), qui suit l'action. | test |
 | **AUD-05** | La ligne et la forme du son ont la même hauteur : rien ne bouge quand la seconde arrive. | test |
 | **AUD-06** | Le fichier à télécharger annonce son format et son poids (LIE-04). | relecture |
 | **AUD-07** | À zéro, le son est coupé. Le bouton du son rend le volume d'avant le dernier geste. | test |
