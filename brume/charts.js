@@ -510,6 +510,65 @@
     table.before(html("div", { class: "share-bar", "aria-hidden": "true" }, ...parts));
   }
 
+  // ---- Uptime, day after day. The page lists the incidents only; every other day went well.
+
+  const DAY = 864e5;
+  const dayName = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" });
+
+  function drawUptime(item, plot) {
+    const { from, to, fine } = item.closest(".uptime").dataset;
+    const start = Date.parse(from);
+    const days = round((Date.parse(to) - start) / DAY) + 1;
+    const incidents = [...item.querySelectorAll("ol > li")].map((incident) => {
+      const time = incident.querySelector("time");
+      return {
+        day: floor((Date.parse(time.dateTime.slice(0, 10)) - start) / DAY),
+        state: incident.dataset.state,
+        when: time.textContent,
+        what: incident.querySelector("span").textContent,
+      };
+    });
+    // Short of room, a line stands for several days, and shows the worst of them.
+    const group = ceil((days * 5) / plot.clientWidth);
+    const count = ceil(days / group);
+    const step = plot.clientWidth / count;
+    const root = canvas(plot);
+    const parts = Array.from({ length: count }, (_, i) => {
+      const here = incidents.filter(({ day }) => floor(day / group) === i);
+      const { state } = here.find((incident) => incident.state === "fail") ?? here[0] ?? {};
+      const [first, last] = [i * group, min(days, (i + 1) * group) - 1].map((day) => dayName.format(start + day * DAY));
+      const height = { fail: 26, warning: 18 }[state] ?? 10;
+      const place = { x: i * step, y: (26 - height) / 2, width: max(1, step - 2), height, rx: min(2, step / 4) };
+      const mark = root.appendChild(svg("rect", { class: "day", ...(state && { "data-state": state }), ...place }));
+      return { here, mark, title: here.length === 1 ? here[0].when : first === last ? first : `${first} – ${last}` };
+    });
+    setReader(plot, {
+      count,
+      at: (px) => between(floor(px / step), 0, count - 1),
+      say: (i) => `${parts[i].title} : ${parts[i].here.map(({ what }) => what).join(", ") || fine}`,
+      show(i) {
+        this.hide();
+        const { here, mark, title } = parts[i];
+        mark.classList.add("lit");
+        const lines = here.map(({ state, what }) => ({ key: state, value: what }));
+        showTip(plot, title, lines.length ? lines : [{ name: fine }], (i + 0.5) * step);
+      },
+      hide() {
+        root.querySelector(".lit")?.classList.remove("lit");
+        plots.get(plot).tip.hidden = true;
+      },
+    });
+  }
+
+  function setUpUptime(item) {
+    const name = `${item.querySelector("strong").textContent}, ${item.closest(".uptime").ariaLabel}`;
+    const plot = surface(name, (target) => drawUptime(item, target));
+    plot.classList.add("plot-uptime");
+    item.querySelector("strong").after(plot);
+    const list = item.querySelector("ol");
+    if (list) list.hidden = true;
+  }
+
   // ---- Setting up, for what the page holds and for what htmx brings later.
 
   const sizes = new ResizeObserver((entries) => {
@@ -525,6 +584,7 @@
     ["figure[data-chart]:has(tbody tr):not(:has(.plot))", setUpChart],
     ["table.ranking:has(td[data-value]):not(:has(.ranking-bar))", drawRanking],
     ["table.share:not(.share-bar + *)", drawShare],
+    [".uptime > li:not(:has(.plot))", setUpUptime],
   ];
 
   function setUp() {
