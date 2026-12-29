@@ -51,7 +51,8 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Composant | Classe | État |
 |---|---|---|
 | [Attente](spinner.md) | `spinner` | Livré |
-| Progression, silhouette | `progress`, `skeleton` | Maquette validée |
+| Progression | `progress` | Maquette validée |
+| [Silhouette](skeleton.md) | `skeleton` | Livré |
 | Graphique en barres | `chart` | Maquette validée |
 
 ## 5. Lire un texte

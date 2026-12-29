@@ -5,7 +5,7 @@ Dire qu'une chose est en cours, quand on ne sait pas combien de temps elle prend
 <!-- Autres noms : chargement loader loading anneau patienter -->
 
 - **À employer** pour une partie de l'écran qui arrive ou se met à jour : une liste filtrée, une valeur à calculer.
-- **Prendre plutôt** l'attente du [bouton](btn.md#états) après un clic qui envoie quelque chose. Rien du tout quand toute la page change : le navigateur le montre déjà.
+- **Prendre plutôt** l'attente du [bouton](btn.md#états) après un clic qui envoie quelque chose. Une [silhouette](skeleton.md) en plus, pour tenir la place d'un tableau ou d'un texte qui arrive. Rien du tout quand toute la page change : le navigateur le montre déjà.
 
 ## Exemple
 

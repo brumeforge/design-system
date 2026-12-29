@@ -1042,6 +1042,46 @@
     }
   }
 
+  /* The room of what is about to arrive: its own HTML without the text. Each empty element draws a line. */
+  .skeleton {
+    animation: brume-wait 0s 1s backwards;
+    pointer-events: none;
+  }
+
+  .skeleton :empty::before {
+    display: inline-block;
+    width: 70%;
+    height: 12px;
+    vertical-align: middle;
+    border-radius: 4px;
+    background: var(--line);
+    content: "";
+  }
+
+  .skeleton :empty:nth-child(3n + 1)::before {
+    width: 60%;
+  }
+
+  .skeleton :empty:nth-child(3n + 2)::before {
+    width: 85%;
+  }
+
+  .skeleton tr:nth-child(even) :empty::before {
+    width: 45%;
+  }
+
+  @media (scripting: none) {
+    .skeleton {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .skeleton :empty::before {
+      border: 1px solid GrayText;
+    }
+  }
+
   /* Buttons that belong together, and the reason of an unavailable one. */
   .actions {
     display: flex;
@@ -2382,6 +2422,15 @@
     .table td[data-label]::before {
       color: var(--ink-muted);
       content: attr(data-label) " ";
+    }
+
+    /* An empty cell has no width of its own. */
+    .skeleton tbody td:empty {
+      flex-basis: 96px;
+    }
+
+    .skeleton tbody td:empty::before {
+      content: "";
     }
 
     /* What is left of the header sorts the list. */
