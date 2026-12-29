@@ -243,3 +243,25 @@ test("the figures of a page keep their distance from what follows them", async (
   expect(await gap(page, `<div id="overview">${FIGURES}</div><p>Depuis lundi</p>`, ".figures", "p")).toBe(16);
   expect(await gap(page, `<div class="board"><section>${FIGURES}<p>Depuis lundi</p></section></div>`, ".figures", "p")).toBe(0);
 });
+
+const TABLE = '<div class="table"><table><tbody><tr><th scope="row">Photos</th></tr></tbody></table></div>';
+const FILTERS = '<form class="filters"><div class="filters-search"><input class="input" type="search" aria-label="Chercher"></div></form>';
+
+for (const [name, block, html] of [
+  ["a table", ".table", TABLE],
+  ["filters", ".filters", FILTERS],
+  ["figures", ".figures", FIGURES],
+]) {
+  test(`the title of a part stands apart from what comes before, and close to ${name}`, async ({ page }) => {
+    for (const part of [`<h2>Services</h2>${html}`, `<section><h2>Services</h2>${html}</section>`]) {
+      expect(await gap(page, `<p>Depuis lundi</p>${part}`, "p", "h2")).toBe(28);
+      expect(await gap(page, `<p>Depuis lundi</p>${part}`, "h2", block)).toBe(10);
+    }
+  });
+}
+
+test("a title keeps its place in a cell and in a window", async ({ page }) => {
+  expect(await gap(page, `<div class="board"><section><h3>Services</h3>${TABLE}</section></div>`, "h3", ".table")).toBe(0);
+  const window = `<dialog class="dialog" open><form><h2>Services</h2>${TABLE}</form></dialog>`;
+  expect(await gap(page, window, "h2", ".table")).toBe(16);
+});
