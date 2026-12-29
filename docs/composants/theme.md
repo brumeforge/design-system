@@ -43,6 +43,8 @@ Dans la barre du haut, le bouton ne montre que son icône : [écran avec le menu
 </fieldset>
 ```
 
+**Une action qui change le thème**, dans la [recherche rapide](search.md) : un bouton avec `data-set-theme`, qui vaut `auto`, `light` ou `dark`. Il s'ajoute au réglage, sans le remplacer.
+
 ## Contrat
 
 | Élément, classe ou attribut | Rôle |

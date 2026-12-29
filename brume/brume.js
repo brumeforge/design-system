@@ -38,17 +38,18 @@
   const initial = stored();
   if (["light", "dark"].includes(initial)) apply(initial);
 
+  function choose(theme) {
+    apply(theme);
+    store(theme);
+    show();
+  }
+
   // Capture: an app that listens to the switch must find the new theme already applied.
-  document.addEventListener(
-    "change",
-    ({ target }) => {
-      if (!target.closest(SWITCH)) return;
-      apply(target.value);
-      store(target.value);
-      show();
-    },
-    true,
-  );
+  document.addEventListener("change", ({ target }) => target.closest(SWITCH) && choose(target.value), true);
+  document.addEventListener("click", ({ target }) => {
+    const button = target.closest?.("[data-set-theme]");
+    if (button) choose(button.dataset.setTheme);
+  });
   document.addEventListener("DOMContentLoaded", show);
   document.addEventListener("htmx:after:swap", show);
   // After a return with the Back button, Chrome ticks the option of the last visit again.
@@ -330,7 +331,181 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && document.querySelector('dialog[open][closedby="none"]')) event.preventDefault();
   });
+  // Pressed beside the window, not only released there: a text selected in a field may end on the veil.
+  let beside = false;
+  document.addEventListener("pointerdown", ({ target, clientX: x, clientY: y }) => {
+    const box = target.matches?.('dialog[closedby="any"]') && target.getBoundingClientRect();
+    beside = box && (x < box.left || x > box.right || y < box.top || y > box.bottom);
+  });
+  document.addEventListener("click", ({ target }) => beside && target.matches('dialog[closedby="any"]') && target.close());
 }
+
+// Quick search: the list is in the page. The script keeps what matches, best first, and moves the chosen line.
+(() => {
+  const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+  const orders = new WeakMap(); // For each search open: its groups and their options, as the page wrote them.
+  let ids = 0;
+
+  // One character for one, so that a place in the result is the same in the text.
+  const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").replaceAll("’", "'").toLowerCase();
+  const inputOf = (search) => search.querySelector('[role="combobox"]');
+  const listOf = (search) => search.querySelector('[role="listbox"]');
+  const optionsOf = (search) => [...search.querySelectorAll('[role="option"]:not([hidden])')];
+
+  // Where a word of the text starts with these letters, or -1.
+  function find(text, letters) {
+    let at = text.indexOf(letters);
+    while (at > 0 && /[\p{L}\p{N}]/u.test(text[at - 1])) at = text.indexOf(letters, at + 1);
+    return at;
+  }
+
+  // The lower, the better: the start of the name, another word of it, another name, the description.
+  function rank(option, letters) {
+    const textOf = (selector) => plain(option.querySelector(selector)?.textContent ?? "");
+    const at = find(textOf("strong"), letters);
+    if (at >= 0) return Math.min(at, 1);
+    if (find(`${plain(option.dataset.words ?? "")} ${textOf("code")}`, letters) >= 0) return 2;
+    return find(textOf("small"), letters) >= 0 ? 3 : Infinity;
+  }
+
+  function mark(element, words) {
+    const text = element.textContent.normalize("NFC");
+    const found = words.map((letters) => [find(plain(text), letters), letters.length]).filter(([at]) => at >= 0);
+    let end = 0;
+    element.replaceChildren();
+    for (const [at, length] of found.sort(([a, long], [b, longer]) => a - b || longer - long)) {
+      if (at < end) continue;
+      const part = document.createElement("mark");
+      part.textContent = text.slice(at, at + length);
+      element.append(text.slice(end, at), part);
+      end = at + length;
+    }
+    element.append(text.slice(end));
+  }
+
+  function choose(search, option) {
+    const input = inputOf(search);
+    for (const other of listOf(search).querySelectorAll('[role="option"]')) other.ariaSelected = other === option;
+    if (option) input.setAttribute("aria-activedescendant", option.id);
+    else input.removeAttribute("aria-activedescendant");
+  }
+
+  function filter(search) {
+    const input = inputOf(search);
+    const list = listOf(search);
+    // Replaced while the search is open.
+    if ([...list.children].some((group) => !orders.get(search).has(group))) return start(search);
+    const words = plain(input.value).split(/\s+/).filter(Boolean);
+    const ranks = new Map();
+    for (const [group, options] of orders.get(search)) {
+      for (const option of options) {
+        ranks.set(option, Math.max(0, ...words.map((letters) => rank(option, letters))));
+        option.hidden = ranks.get(option) === Infinity;
+        for (const element of option.querySelectorAll("strong, small")) mark(element, words);
+      }
+      ranks.set(group, Math.min(...options.map((option) => ranks.get(option))));
+      group.hidden = ranks.get(group) === Infinity;
+      group.append(...options.toSorted((a, b) => ranks.get(a) - ranks.get(b)));
+    }
+    list.append(...[...orders.get(search).keys()].sort((a, b) => ranks.get(a) - ranks.get(b)));
+    list.scrollTop = 0;
+
+    const [first] = optionsOf(search);
+    const none = search.querySelector(".search-none > p");
+    none.querySelector("span").textContent = first ? "" : input.value.trim();
+    none.hidden = Boolean(first);
+    list.hidden = !first;
+    input.ariaExpanded = Boolean(first);
+    choose(search, first);
+  }
+
+  function start(search) {
+    const list = listOf(search);
+    orders.set(search, new Map([...list.children].map((group) => [group, [...group.children]])));
+    // Neither the list, which scrolls, nor its lines take a stop of the Tab key: the arrows go through them.
+    list.tabIndex = -1;
+    for (const option of optionsOf(search)) {
+      option.id ||= `${list.id}-${++ids}`;
+      option.tabIndex = -1;
+    }
+    filter(search);
+  }
+
+  document.addEventListener("focusin", ({ target }) => {
+    const search = target.closest(".search");
+    if (search && !orders.has(search)) start(search);
+  });
+
+  document.addEventListener(
+    "close",
+    ({ target }) => {
+      if (!orders.has(target)) return;
+      inputOf(target).value = "";
+      filter(target);
+      orders.delete(target);
+    },
+    true,
+  );
+
+  document.addEventListener("input", ({ target }) => {
+    if (target.matches('.search [role="combobox"]')) filter(target.closest(".search"));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const { target, key } = event;
+    if (!target.matches?.('.search [role="combobox"]') || event.isComposing) return;
+    const search = target.closest(".search");
+    const options = optionsOf(search);
+    const at = options.findIndex((option) => option.ariaSelected === "true");
+    if (key === "Enter") {
+      event.preventDefault();
+      options[at]?.click();
+    } else if ((key === "ArrowDown" || key === "ArrowUp") && options.length) {
+      event.preventDefault();
+      const next = options.at((at + (key === "ArrowDown" ? 1 : -1)) % options.length);
+      choose(search, next);
+      next.scrollIntoView({ block: "nearest" });
+    }
+  });
+
+  document.addEventListener("pointermove", ({ target }) => {
+    const option = target.closest?.('.search [role="option"]');
+    if (option && option.ariaSelected !== "true") choose(option.closest(".search"), option);
+  });
+
+  // The focus stays in the field while the list is pressed.
+  document.addEventListener("mousedown", (event) => {
+    if (event.target.closest?.('.search [role="listbox"]')) event.preventDefault();
+  });
+
+  // Before the action itself, so that a window it opens gives the focus back to the button of the page.
+  document.addEventListener(
+    "click",
+    ({ target }) => target.closest?.('.search [role="option"]')?.closest("dialog").close(),
+    true,
+  );
+
+  document.addEventListener("keydown", (event) => {
+    const pressed = MAC ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
+    if (!pressed || event.defaultPrevented || event.altKey || event.shiftKey || event.key.toLowerCase() !== "k") return;
+    const button = document.querySelector(".search-open");
+    if (!button) return;
+    event.preventDefault();
+    if (document.querySelector("dialog[open]")) return;
+    // The browser would close an open panel without giving its focus back.
+    document.querySelector(":popover-open")?.hidePopover();
+    button.click();
+  });
+
+  function name() {
+    for (const key of document.querySelectorAll(".search-open > kbd")) key.textContent = "⌘ K";
+  }
+  if (MAC) {
+    document.addEventListener("DOMContentLoaded", name);
+    document.addEventListener("htmx:after:swap", name);
+  }
+})();
+
 // Periods: two dates, set by shortcuts, by arrows, by hand or in a calendar drawn here.
 (() => {
   const { min, max } = Math;

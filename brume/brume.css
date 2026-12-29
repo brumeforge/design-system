@@ -1589,6 +1589,214 @@
     }
   }
 
+  /* The button that opens the quick search: it looks like the field that it leads to. */
+  .search-open {
+    justify-content: start;
+    width: 100%;
+    max-width: 320px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .search-open > kbd {
+    margin-inline-start: auto;
+  }
+
+  /* Go to a page or run an action by its name. Held by its top, so that the field stays still while the list changes. */
+  .search {
+    width: min(640px, 100% - 32px);
+    max-height: min(560px, 100dvh - 32px);
+    margin-block-start: min(12vh, 120px);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .search[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-field {
+    display: flex;
+    flex: none;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 8px 6px 16px;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .search-field > .icon {
+    color: var(--ink-muted);
+  }
+
+  /* The window has one field, always in focus while it is typed in: the caret and the current line say so. */
+  .search-field > input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font-size: 16px;
+  }
+
+  .search-field > input::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  .search > [role="listbox"] {
+    padding: 0 6px 6px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 34px 6px;
+  }
+
+  .search [role="group"]::before {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: block;
+    padding: 10px 10px 4px;
+    background: var(--ground);
+    color: var(--ink-muted);
+    content: attr(aria-label);
+    content: attr(aria-label) / "";
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .search [role="option"] {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto 18px;
+    column-gap: 10px;
+    align-items: center;
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    overflow-wrap: anywhere;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .search [role="option"][hidden] {
+    display: none;
+  }
+
+  .search [role="option"] > :is(.icon, code),
+  .search small {
+    color: var(--ink-muted);
+  }
+
+  .search [role="option"] > code {
+    font-size: 13px;
+  }
+
+  .search [aria-selected="true"] {
+    background: var(--selection);
+  }
+
+  /* The arrow of the Enter key, drawn from two elbows. */
+  .search [aria-selected="true"]::before,
+  .search [aria-selected="true"]::after {
+    grid-area: 1 / 4;
+    border: solid var(--link);
+    content: "";
+  }
+
+  .search [aria-selected="true"]::before {
+    width: 10px;
+    height: 7px;
+    margin: -4px 0 0 4px;
+    border-width: 0 1.5px 1.5px 0;
+    border-end-end-radius: 2px;
+  }
+
+  .search [aria-selected="true"]::after {
+    width: 6px;
+    height: 6px;
+    margin: 3px 0 0 4px;
+    border-width: 0 0 1.5px 1.5px;
+    transform: rotate(45deg);
+  }
+
+  .search mark {
+    background: none;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .search strong {
+    font-weight: 500;
+  }
+
+  .search small {
+    display: block;
+  }
+
+  .search-none > p {
+    margin: 0;
+    padding: 20px 16px 24px;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .search-none strong {
+    display: block;
+    margin-block-end: 4px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .search {
+      width: calc(100% - 16px);
+      max-height: calc(100dvh - 16px);
+      margin-block-start: 8px;
+    }
+
+    .search [role="option"] {
+      grid-template-columns: 18px minmax(0, 1fr) auto;
+      min-height: 44px;
+    }
+
+    .search [aria-selected="true"]::before,
+    .search [aria-selected="true"]::after {
+      content: none;
+    }
+  }
+
+  /* No keyboard to expect. */
+  @media (hover: none) {
+    .search-open > kbd {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .search-open {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .search [aria-selected="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    .search .icon {
+      color: inherit;
+    }
+  }
+
   /* A short list of actions that a button opens. */
   .menu {
     width: max-content;

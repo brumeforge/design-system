@@ -16,7 +16,7 @@
 | Arrondi | 8 px |
 | Police | [Geist](https://github.com/vercel/geist-font), licence SIL OFL 1.1 sans nom réservé. I, l et 1 y sont distincts. L'italique est celle de la police, chargée seulement par les pages qui en contiennent. JetBrains Mono pour les codes, identifiants et adresses IP. |
 | Densité | Boutons et champs de 38 px, texte de 14 px, lignes de tableau de 48 px, ou de 56 px avec deux niveaux de texte |
-| Fenêtre | Au centre, même sur un téléphone. Derrière, la page se voile : `canvas` à 78 %, sans couleur à part. |
+| Fenêtre | Au centre, même sur un téléphone. Derrière, la page se voile : `canvas` à 78 %, sans couleur à part. Seule la recherche rapide est tenue par le haut, et se ferme d’un clic à côté. |
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre. Il tient dans un bouton, qui ouvre les trois choix écrits en toutes lettres. |
 | Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. Sur téléphone, les deux s'ouvrent avec un bouton « Menu ». |
 | Menu actif | Texte en encre, icône en bleu. Dans la barre du haut, un trait bleu ; dans le menu à gauche et sur téléphone, une pastille claire. |

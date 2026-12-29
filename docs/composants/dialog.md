@@ -2,6 +2,8 @@
 
 Demander une décision ou une courte saisie sans quitter la page.
 
+<!-- Autres noms : modale popup popin confirmation dialogue -->
+
 - **À employer** pour confirmer une action, poser une à trois questions, donner une information à garder.
 - **Prendre plutôt** une page au-delà de trois questions ou s'il faut une adresse à partager, un [message](message.md) pour dire qu'une action a réussi, rien du tout quand l'action peut s'annuler.
 
@@ -156,7 +158,7 @@ La fenêtre est au centre de l'écran, sur 480 px au plus, même sur un téléph
 | **FEN-02** | Une à trois questions : fenêtre. Au-delà, ou s'il faut une adresse à partager : page. | relecture |
 | **FEN-03** | Action réversible : agir, puis proposer « Annuler ». Irréversible : nommer l'objet, dire la conséquence, faire saisir le nom. Le serveur vérifie le nom. | relecture |
 | **FEN-04** | Échap ferme, et le focus revient au bouton d'ouverture. Seule exception : une information affichée une seule fois. | test |
-| **FEN-05** | Un clic à côté ne ferme rien : une saisie serait perdue. | test |
+| **FEN-05** | Un clic à côté ne ferme rien : une saisie serait perdue. Seule exception : la [recherche rapide](search.md). | test |
 | **FEN-06** | Pas de croix. Un bouton dit comment sortir : « Garder le groupe » plutôt que « Non », « Annuler » pour une saisie. | relecture |
 | **FEN-07** | Le bouton principal reprend le verbe du titre, et reste actif même si la saisie est fausse. | relecture |
 | **FEN-08** | Une fenêtre n'en ouvre pas une autre. | relecture |
