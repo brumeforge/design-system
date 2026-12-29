@@ -74,6 +74,7 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `link` | `#0051cc` | `#7eb3ff` | Liens, focus, marque de sélection |
 | `visited` | `#6f35a8` | `#c9a9ff` | Lien déjà visité, dans un long texte |
 | `selection` | `#dce9ff` | `#122c56` | Ligne choisie, information |
+| `code-value` | `#0a665c` | `#74d3c6` | Valeur dans un extrait de code |
 | `success-bg` | `#c4f5d5` | `#073e21` | Fond succès |
 | `success` | `#045424` | `#73eea2` | Texte succès |
 | `warning-bg` | `#ffe198` | `#4c3502` | Fond attention |

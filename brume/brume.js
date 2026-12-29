@@ -275,20 +275,44 @@ addEventListener("pagehide", () => document.querySelector(":is(.page-menu, .menu
 })();
 
 // Copy: `data-copy` is the id of what to copy, `data-copied` the label once it is done, announced by the next element.
-document.addEventListener("click", async ({ target }) => {
-  const button = target.closest?.("[data-copy]");
-  if (!button) return;
-  const source = document.getElementById(button.dataset.copy);
-  try {
-    await navigator.clipboard.writeText(source.innerText);
-  } catch {
-    // Refused, or absent outside HTTPS: select the text and copy it the old way.
-    getSelection().selectAllChildren(source);
-    if (!document.execCommand("copy")) return;
+(() => {
+  const marks = new WeakMap();
+
+  // A page shows many snippets: each one is soon ready again. Codes to keep stay marked as copied.
+  function mark(button) {
+    const { label, timer } = marks.get(button) ?? { label: button.lastChild.data };
+    const use = button.querySelector("use");
+    const swap = (from, to) => use.setAttribute("href", use.getAttribute("href").replace(from, to));
+    const reset = () => {
+      marks.delete(button);
+      swap("#check", "#copy");
+      button.lastChild.data = label;
+      button.nextElementSibling.textContent = "";
+    };
+    clearTimeout(timer);
+    swap("#copy", "#check");
+    marks.set(button, { label, timer: setTimeout(reset, 2000) });
   }
-  button.lastChild.data = button.dataset.copied;
-  button.nextElementSibling.textContent = button.dataset.copied;
-});
+
+  document.addEventListener("click", async ({ target }) => {
+    const button = target.closest?.("[data-copy]");
+    if (!button) return;
+    const source = document.getElementById(button.dataset.copy);
+    try {
+      // `innerText` is empty while the code is folded.
+      await navigator.clipboard.writeText(source.innerText || source.textContent);
+    } catch {
+      // Refused, or absent outside HTTPS: select the text, which must show, and copy it the old way.
+      const folded = source.closest("details");
+      if (folded) folded.open = true;
+      getSelection().selectAllChildren(source);
+      if (!document.execCommand("copy")) return;
+    }
+    if (button.matches(".snippet > *")) mark(button);
+    button.lastChild.data = button.dataset.copied;
+    button.nextElementSibling.textContent = button.dataset.copied;
+  });
+})();
 
 // Windows open and close through `command` and `closedby`. The rest is for browsers from before 2026, which ignore them.
 if (!("commandForElement" in HTMLButtonElement.prototype)) {

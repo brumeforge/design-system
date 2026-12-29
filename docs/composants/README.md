@@ -60,6 +60,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Lien](link.md) | `link` | Livré |
 | [Liste de faits](facts.md) | `facts` | Livré |
 | [Codes à garder](codes.md) | `codes` | Livré |
+| [Extrait de code](snippet.md), avec son résultat ou en plusieurs fichiers | `snippet`, `snippets` | Livré |
 | [Long texte, venu de Markdown ou d'un éditeur](prose.md) | `prose` | Livré |
 
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.

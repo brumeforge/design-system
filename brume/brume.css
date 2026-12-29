@@ -72,6 +72,7 @@
     --link: light-dark(#0051cc, #7eb3ff);
     --visited: light-dark(#6f35a8, #c9a9ff);
     --selection: light-dark(#dce9ff, #122c56);
+    --code-value: light-dark(#0a665c, #74d3c6);
 
     /* States */
     --success-bg: light-dark(#c4f5d5, #073e21);
@@ -249,7 +250,7 @@
     line-height: 20px;
   }
 
-  .prose :is(p, ul, ol, dl, blockquote, pre, table, figure) {
+  .prose :is(p, ul, ol, dl, blockquote, pre, table, figure, .snippet, .snippets) {
     margin-top: 1em;
   }
 
@@ -542,8 +543,218 @@
     overflow-wrap: anywhere;
   }
 
+  /* A code and its copy, folded or not. The button shares the first row with what starts it. */
+  .snippet,
+  .snippets {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground-muted);
+  }
+
+  .snippet {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .snippet > details {
+    grid-area: 1 / 1 / auto / -1;
+  }
+
+  .snippet > button {
+    grid-area: 1 / 2;
+    align-self: start;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    cursor: pointer;
+  }
+
+  .snippet > :is(figcaption, button),
+  .snippet summary {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: var(--control-size);
+    padding: 0 14px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  /* The name of a file wraps rather than widen the page. A long text would give it a ground and a padding. */
+  .snippet code {
+    min-width: 0;
+    padding: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .snippet > figcaption {
+    margin: 0;
+  }
+
+  .snippet :is(summary, figcaption) {
+    padding-block: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  /* On the right, the room of the button, which lies over the end of the row. */
+  .snippet summary {
+    padding-inline: 10px 96px;
+    border-radius: 7px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .snippet summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .snippet > :is(details, button) .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .snippet summary > .icon {
+    transition: rotate 0.12s;
+  }
+
+  .snippet [open] > summary > .icon {
+    rotate: 90deg;
+  }
+
+  .snippet :is(summary, button):hover {
+    color: var(--ink);
+  }
+
+  .snippet :is(summary, pre, button):focus-visible {
+    outline-offset: -2px;
+  }
+
+  .snippet pre {
+    margin: 0;
+    padding: 2px 14px 14px;
+    border: 0;
+    background: none;
+  }
+
+  .snippet > figcaption + pre {
+    grid-column: 1 / -1;
+  }
+
+  .snippet > pre:first-child {
+    align-self: center;
+    padding-block: 9px;
+  }
+
+  .code-name {
+    color: var(--link);
+  }
+
+  .code-value {
+    color: var(--code-value);
+  }
+
+  /* A result, and the files that make it. */
+  .snippets-result {
+    padding: 24px;
+    border-radius: 7px 7px 0 0;
+    background: var(--ground);
+  }
+
+  .snippets > .snippet {
+    margin: 0;
+    border-width: 0;
+    background: none;
+  }
+
+  .snippets > * + .snippet {
+    border-top-width: 1px;
+    border-radius: 0;
+  }
+
+  /* Several files share one bar: their names, the copy of the opened one, then its code. On a phone, or in a browser
+     that cannot lay out the content of <details>, they keep one row each. */
+  @media (min-width: 761px) {
+    @supports selector(::details-content) {
+      .snippets:has(> .snippet + .snippet) {
+        display: flex;
+        position: relative;
+        flex-wrap: wrap;
+
+        > .snippets-result {
+          flex: 1 0 100%;
+          border-bottom: 1px solid var(--line);
+        }
+
+        > .snippet,
+        > .snippet > details {
+          display: contents;
+        }
+
+        > .snippet > details > summary {
+          position: relative;
+          order: 1;
+          padding-right: 12px;
+        }
+
+        > .snippet > details[open] > summary {
+          color: var(--ink);
+        }
+
+        > .snippet > details[open] > summary::after {
+          position: absolute;
+          inset: auto 10px 0;
+          border-bottom: 2px solid var(--link);
+          content: "";
+        }
+
+        > .snippet > button {
+          order: 2;
+          margin-left: auto;
+        }
+
+        > .snippet > details:not([open]) + button {
+          display: none;
+        }
+
+        > .snippet > details::details-content {
+          order: 3;
+          flex: 1 0 100%;
+          min-width: 0;
+          max-width: 100%;
+        }
+
+        > .snippet > details[open]::details-content {
+          border-top: 1px solid var(--line);
+        }
+
+        > .snippet > details > pre {
+          padding-top: 12px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 760px) {
+    .snippets-result {
+      padding: 16px;
+    }
+
+    /* The command keeps the room: the icon is enough, and the name stays for screen readers. */
+    .snippet > pre:first-child ~ button {
+      gap: 0;
+      font-size: 0;
+    }
+  }
+
   @media (scripting: none) {
-    .btn[data-copy] {
+    .btn[data-copy],
+    .snippet > button {
       display: none;
     }
   }
