@@ -1,7 +1,7 @@
 # Card template
 
 Copy what follows the line into `docs/composants/<name>.md`, in French. Drop a section that would
-say nothing. The site turns every `html demo` block into a live example followed by its code, and
+say nothing. The site turns every `html demo` block into a live example with its code folded under it, and
 the tests run on those examples: they are the reference HTML, so keep them minimal and complete.
 A whole screen goes in an `html page <name>` block instead, from `<body>` to `</body>`: the site
 gives it a page of its own, `<name>.html`, next to the card.

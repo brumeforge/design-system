@@ -22,8 +22,8 @@ test("starts and ends flush with its container", async ({ page }) => {
       bottom - prose.lastElementChild.getBoundingClientRect().bottom,
     ].map(Math.round);
   });
-  // 20 px of padding and the outline.
-  expect(gaps).toEqual([21, 21]);
+  // The padding of the example.
+  expect(gaps).toEqual([24, 24]);
 });
 
 test("a wide table scrolls by itself, even with a hidden text at its far end", async ({ page }) => {
