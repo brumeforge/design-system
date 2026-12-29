@@ -2,6 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
 import { Marked, Renderer } from "marked";
+import { highlight } from "./highlight.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const OUT = join(ROOT, "_site");
@@ -59,8 +60,6 @@ function resolve(href, source) {
   return `${REPOSITORY}/tree/main/${target}${hash}`;
 }
 
-const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
-
 // A whole screen does not fit in a card: it gets a page of its own, made from the HTML of the card.
 function standalone(body, kit) {
   return `<!DOCTYPE html>
@@ -79,6 +78,20 @@ ${body.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}.
 
 function render(source) {
   const kit = posix.join(posix.relative(posix.dirname(PAGES[source]), "."), "brume/");
+  const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="${kit}icons.svg#${name}"/></svg>`;
+  let snippets = 0;
+
+  // The code of an example is folded under its result; a code alone is the content, so it shows.
+  function snippet(text, language, folded) {
+    const id = `code-${++snippets}`;
+    const code = `<pre tabindex="0" id="${id}"><code>${highlight(text, language)}</code></pre>`;
+    return `<div class="snippet">
+${folded ? `<details><summary>${icon("chevron-right")}Code HTML</summary>${code}</details>` : code}
+<button type="button" data-copy="${id}" data-copied="Copié">${icon("copy")}Copier</button>
+<p class="visually-hidden" role="status"></p>
+</div>\n`;
+  }
+
   const marked = new Marked({
     walkTokens(token) {
       if (token.type === "link") token.href = resolve(token.href, source);
@@ -87,18 +100,17 @@ function render(source) {
       heading({ tokens, depth, text }) {
         return `<h${depth} id="${slug(text)}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
       },
-      // Wide blocks scroll on their own, so the keyboard must reach them.
-      code({ text, lang }) {
-        const code = `<pre tabindex="0"><code>${escape(text)}</code></pre>\n`;
-        const screen = lang?.match(/^html page (\S+)$/)?.[1];
+      code({ text, lang = "" }) {
+        const [language] = lang.split(" ");
+        const screen = lang.match(/^html page (\S+)$/)?.[1];
         if (screen) {
           writeFileSync(join(OUT, dirname(PAGES[source]), `${screen}.html`), standalone(text, kit));
-          return `<p><a href="${screen}.html">Ouvrir cet écran</a></p>\n${code}`;
+          return `<p><a href="${screen}.html">Ouvrir cet écran</a></p>\n${snippet(text, language, true)}`;
         }
-        if (lang !== "html demo") return code;
+        if (lang !== "html demo") return snippet(text, language, false);
         // The site has no server: a form that posts would leave for an error page.
         const live = text.replaceAll("/static/brume/", kit).replaceAll('method="post"', 'method="get"');
-        return `<div class="demo">${live}</div>\n${code}`;
+        return `<div class="snippets">\n<div class="snippets-result demo">${live}</div>\n${snippet(text, language, true)}</div>\n`;
       },
       table(token) {
         const table = Renderer.prototype.table.call(this, token).replaceAll("<th></th>", "<td></td>");

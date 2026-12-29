@@ -25,6 +25,7 @@ const SHEETS = {
 
 function keepExamples() {
   if (!document.querySelector(".demo")) return;
+  for (const demo of document.querySelectorAll("main > .snippets > .demo")) demo.parentElement.replaceWith(demo);
   for (const element of document.querySelectorAll("body > :not(main), main > :not(.demo, h2, h3)")) element.remove();
   for (const title of document.querySelectorAll("main > :is(h2, h3)")) {
     if (!title.nextElementSibling?.matches(".demo")) title.remove();

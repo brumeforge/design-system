@@ -119,8 +119,13 @@ main ol:not(.demo *) {
   list-style: decimal;
 }
 
-main li:not(.demo *) > :is(pre, p + p) {
+main li:not(.demo *) > :is(.snippet, .snippet + p, p + p) {
   margin-top: 8px;
+}
+
+/* The sentence between two examples belongs to the second. */
+main > .snippets + p {
+  margin-top: 28px;
 }
 
 main blockquote {
@@ -132,16 +137,6 @@ code:not(.demo *) {
   font-size: 0.875em;
   font-variant-ligatures: none;
   overflow-wrap: anywhere;
-}
-
-pre:not(.demo *) {
-  margin-bottom: 0;
-  padding: 14px 16px;
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--ground);
-  line-height: 22px;
 }
 
 pre:not(.demo *) code {
@@ -183,16 +178,8 @@ pre:not(.demo *) code {
 
 /* A live example keeps the text size of an app. */
 .demo {
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--ground);
   font-size: 14px;
   line-height: 20px;
-}
-
-main > .demo + pre {
-  margin-top: 8px;
 }
 
 @media (max-width: 860px) {
