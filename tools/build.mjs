@@ -1,6 +1,5 @@
-// Refreshes the third-party files of brume/ and its checksums. Run it after any change in brume/.
-import { createHash } from "node:crypto";
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+// Refreshes the third-party files of brume/: icons, fonts and licences. The checksums belong to tools/release.mjs.
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { sprite } from "./icons.mjs";
 
@@ -82,10 +81,3 @@ for (const [target, source] of Object.entries(COPIES)) {
 copyFileSync(join(ROOT, "LICENSE"), join(KIT, "licenses/brume.txt"));
 
 writeFileSync(join(KIT, "icons.svg"), sprite(ICONS));
-
-const sums = readdirSync(KIT, { recursive: true, withFileTypes: true })
-  .filter((entry) => entry.isFile() && entry.name !== "SHA256SUMS")
-  .map((entry) => join(entry.parentPath, entry.name).slice(KIT.length + 1))
-  .sort()
-  .map((file) => `${createHash("sha256").update(readFileSync(join(KIT, file))).digest("hex")}  ${file}\n`);
-writeFileSync(join(KIT, "SHA256SUMS"), sums.join(""));
