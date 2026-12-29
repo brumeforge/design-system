@@ -3532,6 +3532,72 @@
     }
   }
 
+  /* Quiet lines for the days that went well, tall ones for the others. */
+  .uptime > li {
+    display: grid;
+    grid-template-columns: 8.5em minmax(0, 1fr) 5.5em;
+    gap: 4px 16px;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .uptime > li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .uptime strong {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .uptime > li > p {
+    grid-column: 3;
+    text-align: end;
+  }
+
+  .uptime ol {
+    padding-block: 8px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .plot-uptime {
+    height: 26px;
+  }
+
+  .plot-uptime .day {
+    fill: var(--edge);
+  }
+
+  .plot-uptime .day[data-state="warning"] {
+    fill: var(--chart-warning);
+  }
+
+  .plot-uptime .day[data-state="fail"] {
+    fill: var(--chart-fail);
+  }
+
+  /* Under its line: a taller drawing has room above, not this one. */
+  .plot-uptime > .plot-tip {
+    top: 32px;
+  }
+
+  @media (max-width: 760px) {
+    .uptime > li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-block: 10px;
+    }
+
+    .uptime > li > p {
+      grid-column: 2;
+    }
+
+    .uptime > li > :is(ol, .plot) {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
+
   /* For what only serves without a script. */
   @media (scripting: enabled) {
     .no-script {

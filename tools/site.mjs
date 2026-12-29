@@ -70,6 +70,7 @@ const CARD_ICONS = {
   text: "typography",
   theme: "sun-moon",
   timeline: "timeline-event",
+  uptime: "heartbeat",
   video: "video",
 };
 const INVENTORY = readFileSync(join(ROOT, "docs/composants/README.md"), "utf8");
