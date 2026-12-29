@@ -1738,6 +1738,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const [first, last] = inputs(period);
     first.value = write(from);
     last.value = write(to);
+    for (const input of [first, last]) if (texts.has(input)) rewrite(input);
     setHours(period, times);
   }
 
@@ -2021,11 +2022,12 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
      browser stays under it, hidden: it holds what the form sends. A phone follows its own settings. */
 
   const precise = matchMedia("(pointer: fine)");
-  const SOURCE = ':is(.date > [type="date"], .input-time[type="time"])';
+  const SOURCE = ':is(.date > [type="date"], .period-dates [type="date"], .input-time[type="time"])';
   const COPIED = ["disabled", "readonly", "required", "aria-invalid", "aria-describedby"];
   const texts = new WeakMap(); // For each field of the browser: the text field over it.
   const sources = new WeakMap(); // The other way round.
   let writing; // The text field being typed in: what it says is not to be written again.
+  let heard; // The field whose new value the page got while it was typed, before the end of the typing.
   let held; // What had the focus before htmx changed the page.
   let ids = 0;
 
@@ -2146,14 +2148,23 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     event.stopPropagation();
     const done = event.type === "change";
     const value = kindOf(source).read(text.value);
-    const next = done || kindOf(source).show(value) === text.value ? value : "";
+    let next = done || kindOf(source).show(value) === text.value ? value : "";
+    // A period keeps its date until there is another: without one, its list would show everything for a moment.
+    const kept = !next && text.value.trim() && source.closest(".period");
+    if (kept) next = source.value;
     const changed = next !== source.value;
     source.value = next;
-    if (done && value) text.value = kindOf(source).show(value);
+    if (done && (next || kept)) text.value = kindOf(source).show(next);
     judge(source);
     writing = source;
-    if (changed) source.dispatchEvent(new Event("input", { bubbles: true }));
-    if (done) source.dispatchEvent(new Event("change", { bubbles: true }));
+    if (changed) {
+      heard = source;
+      source.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (done) {
+      if (!kept || heard === source) source.dispatchEvent(new Event("change", { bubbles: true }));
+      heard = null;
+    }
     writing = null;
   }
 
