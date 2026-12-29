@@ -4627,10 +4627,9 @@
 
   /* The main menu, vertical. The top bar lays it out in a row, see the page. */
   .nav p {
-    padding: 14px 11px 4px;
-    color: var(--ink-muted);
+    padding: 22px 11px 4px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .nav p:first-child {
