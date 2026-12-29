@@ -33,7 +33,8 @@ test("shows the focus while the arrow keys move", async ({ page }) => {
 });
 
 test("the track stands out from the side menu", async ({ page }) => {
-  const track = page.getByRole("group", { name: "Thème" });
+  await period(page).evaluate((element) => document.querySelector("body > header").append(element));
+  const track = page.getByRole("group", { name: "Période" });
   await expect(track).toHaveCSS("border-style", "solid");
   await expect(track).not.toHaveCSS("border-color", await style(page.locator("body > header"), "backgroundColor"));
 });

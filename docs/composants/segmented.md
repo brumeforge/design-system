@@ -80,7 +80,7 @@ Choisir une option parmi deux à quatre, toutes visibles, avec un effet immédia
 | `<input type="radio">` | Même `name` pour toutes les options du groupe, unique dans la page. |
 | `checked` | Sur l'option en cours. C'est lui qui dessine la pastille : aucune classe à ajouter. |
 | `disabled` | Sur le `<fieldset>` pour tout le groupe, ou sur un `<input>` pour une option. |
-| `data-theme-switch` et `hidden` | Seulement pour le [réglage du thème](../../README.md#thème), que `brume.js` affiche et remplit. |
+| `data-theme-switch` et `hidden` | Seulement pour le [réglage du thème](theme.md), que `brume.js` affiche et remplit. |
 
 ## Règles
 

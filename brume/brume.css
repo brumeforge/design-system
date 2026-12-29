@@ -3278,6 +3278,7 @@
       position: absolute;
       inset: var(--bar) 0 auto;
       display: flex;
+      gap: 20px;
       align-items: center;
       width: auto;
       min-height: var(--bar);
@@ -3364,6 +3365,174 @@
     }
 
     .nav a[aria-current] > .icon {
+      color: inherit;
+    }
+  }
+
+  /* The choice of the theme: a line like those of the menu, or an icon in the top bar, and the panel that it opens. */
+  .theme {
+    display: flex;
+  }
+
+  .theme > .btn {
+    gap: 10px;
+    justify-content: flex-start;
+    width: 100%;
+    padding-inline: 10px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .theme > .btn:hover {
+    background: color-mix(in srgb, var(--line) 55%, transparent);
+    color: var(--ink);
+  }
+
+  .theme > .btn:has(+ :popover-open) {
+    background: var(--line);
+    color: var(--ink);
+  }
+
+  /* Of the three icons, the one of the choice. */
+  .theme:not(:has([value="auto"]:checked)) > .btn > .icon:nth-child(1),
+  .theme:not(:has([value="light"]:checked)) > .btn > .icon:nth-child(2),
+  .theme:not(:has([value="dark"]:checked)) > .btn > .icon:nth-child(3) {
+    display: none;
+  }
+
+  .theme > [popover] {
+    width: 216px;
+    padding: 6px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  /* Without anchors, the browser puts it in the middle of the screen. */
+  @supports (position-area: bottom) {
+    .theme > [popover] {
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+      inset: auto;
+      width: max(216px, anchor-size(width, 0px));
+      margin: 6px 0;
+    }
+  }
+
+  .theme label {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+    column-gap: 10px;
+    align-items: center;
+    min-height: var(--control-size);
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .theme label:hover {
+    background: var(--ground-muted);
+  }
+
+  .theme label:has(:checked) {
+    font-weight: 500;
+  }
+
+  .theme label:has(:checked)::after {
+    grid-column: 3;
+    justify-self: center;
+    box-sizing: border-box;
+    width: 7px;
+    height: 12px;
+    margin-top: -3px;
+    border: solid var(--link);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  /* Not `:focus-visible`: WebKit drops it when an arrow key moves the choice. */
+  .theme label:has(:focus) {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+  }
+
+  .theme :is(label > .icon, small) {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .theme small {
+    display: block;
+  }
+
+  .theme input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* Hidden without JavaScript: the account then keeps its place at the end. */
+  .page-menu > .theme:not([hidden]) + .account {
+    margin-top: 0;
+  }
+
+  @media (max-width: 760px) {
+    .page-menu > .theme {
+      margin-top: 12px;
+    }
+  }
+
+  @media (min-width: 760.02px) {
+    .page-top .theme {
+      margin-left: auto;
+    }
+
+    .page-top .theme:not([hidden]) + .account {
+      margin-left: -12px;
+    }
+
+    .page-top .theme > .btn {
+      width: var(--control-size);
+      padding-inline: 9px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .page-top .theme > .btn > span {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    .page-top .theme > [popover] {
+      position-area: bottom span-left;
+    }
+
+    .page-side .theme {
+      margin-top: auto;
+    }
+
+    .page-side .theme:not([hidden]) + .account {
+      margin-top: -8px;
+    }
+  }
+
+  /* Room for five entries and a name. */
+  @media (min-width: 760.02px) and (max-width: 960px) {
+    .page-top .theme:not([hidden]) + .account {
+      margin-left: -20px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* The colours of a drawing are not forced. */
+    .theme .icon {
       color: inherit;
     }
   }

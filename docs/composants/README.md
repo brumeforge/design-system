@@ -26,6 +26,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Mise en page](page.md), lien d'évitement | `page-top`, `page-side`, `skip-link` | Livré |
 | [Menu](nav.md) en haut, à gauche, sur téléphone | `nav` | Livré, à corriger |
 | [Lien de retour](back.md) | `back` | Livré |
+| [Réglage du thème](theme.md) | `theme` | Livré, à corriger |
 | [Choix segmenté](segmented.md) | `segmented` | Livré |
 
 ## 3. Lire et agir

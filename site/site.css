@@ -74,8 +74,8 @@ body > header nav a[aria-current] {
   font-weight: 500;
 }
 
-body > header .segmented {
-  margin: 0 8px;
+body > header .theme {
+  width: 100%;
 }
 
 main {

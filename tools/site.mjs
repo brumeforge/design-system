@@ -141,12 +141,22 @@ function layout(source, page) {
 <nav aria-label="Documentation">
 ${menu(page)}
 </nav>
-<fieldset class="segmented" data-theme-switch hidden>
+<div class="theme" data-theme-switch hidden>
+<button class="btn btn-quiet" type="button" popovertarget="site-theme">
+<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#device-desktop"/></svg>
+<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#sun"/></svg>
+<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#moon"/></svg>
+<span>Thème</span>
+</button>
+<div id="site-theme" popover>
+<fieldset>
 <legend class="visually-hidden">Thème</legend>
-<label><input type="radio" name="theme" value="auto">Auto</label>
-<label><input type="radio" name="theme" value="light">Clair</label>
-<label><input type="radio" name="theme" value="dark">Sombre</label>
+<label><input type="radio" name="site-theme" value="auto"><svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Suit votre appareil</small></span></label>
+<label><input type="radio" name="site-theme" value="light"><svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#sun"/></svg>Clair</label>
+<label><input type="radio" name="site-theme" value="dark"><svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#moon"/></svg>Sombre</label>
 </fieldset>
+</div>
+</div>
 </header>
 <main id="contenu" tabindex="-1">
 ${body}</main>

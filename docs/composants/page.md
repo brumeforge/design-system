@@ -36,6 +36,22 @@ Sous 760 px, les deux se ressemblent : le [menu](nav.md) attend derrière un bou
           </a></li>
         </ul>
       </nav>
+      <div class="theme" data-theme-switch hidden>
+        <button class="btn btn-quiet" type="button" popovertarget="theme">
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+          <span>Thème</span>
+        </button>
+        <div id="theme" popover>
+          <fieldset>
+            <legend class="visually-hidden">Thème</legend>
+            <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Suit votre appareil</small></span></label>
+            <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Clair</label>
+            <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Sombre</label>
+          </fieldset>
+        </div>
+      </div>
       <a class="account" href="#account">
         <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>
         Camille Roussel
@@ -89,6 +105,22 @@ Le même HTML, avec une autre classe et des titres dans le menu.
           </a></li>
         </ul>
       </nav>
+      <div class="theme" data-theme-switch hidden>
+        <button class="btn btn-quiet" type="button" popovertarget="theme">
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+          <span>Thème</span>
+        </button>
+        <div id="theme" popover>
+          <fieldset>
+            <legend class="visually-hidden">Thème</legend>
+            <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Suit votre appareil</small></span></label>
+            <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Clair</label>
+            <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Sombre</label>
+          </fieldset>
+        </div>
+      </div>
       <a class="account" href="#account">
         <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>
         Camille Roussel
@@ -116,7 +148,8 @@ Le même HTML, avec une autre classe et des titres dans le menu.
 | `brand` | Obligatoire. Lien vers l'accueil. Le nom est écrit, l'image a donc un `alt` vide. |
 | `<button class="btn" popovertarget="menu">` | Obligatoire. Visible sur téléphone seulement, il ouvre `page-menu`. L'icône est toujours suivie du mot « Menu ». |
 | `<div class="page-menu" id="menu" popover>` | Obligatoire. `id` et `popovertarget` ont la même valeur. |
-| `account` | Obligatoire. Lien vers le compte de la personne, dans `page-menu`, après le `<nav>`. |
+| `theme` | Facultatif, dans `page-menu`, entre le `<nav>` et le compte. Le [réglage du thème](theme.md) : une icône dans la barre du haut, une ligne ailleurs. |
+| `account` | Obligatoire. Lien vers le compte de la personne, en dernier dans `page-menu`. |
 | `<main id="content">` | Obligatoire, juste après l'en-tête. Un seul par page. |
 
 ## Règles
@@ -126,7 +159,7 @@ Le même HTML, avec une autre classe et des titres dans le menu.
 | **PAG-01** | Une application garde la même mise en page sur tous ses écrans. | relecture |
 | **PAG-02** | Le lien d'évitement est le premier arrêt du clavier et mène au contenu. | test |
 | **PAG-03** | Rien ne se place avant l'en-tête, à part le lien d'évitement : le menu du téléphone s'ouvre juste sous la barre. Un message se met en haut de `<main>`. | relecture |
-| **PAG-04** | Le nom de la personne mène à son compte. Le réglage du thème et la déconnexion s'y trouvent, pas dans le menu. | relecture |
+| **PAG-04** | Le nom de la personne mène à son compte. La déconnexion s'y trouve, pas dans le menu. | relecture |
 
 ## Clavier et lecteurs d'écran
 

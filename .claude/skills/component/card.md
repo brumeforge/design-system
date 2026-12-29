@@ -6,8 +6,8 @@ the tests run on those examples: they are the reference HTML, so keep them minim
 A whole screen goes in an `html page <name>` block instead, from `<body>` to `</body>`: the site
 gives it a page of its own, `<name>.html`, next to the card.
 In a block, write asset paths as an app would (`/static/brume/icons.svg#check`); the site adapts
-them. Give each `id` and each radio `name` a value unique to the page; `theme` is taken by the site's
-own switch. Link to another card only if it exists, otherwise name the component without a link. An
+them. Give each `id` and each radio `name` a value unique to the page; `site-theme` is taken by the
+site's own switch. Link to another card only if it exists, otherwise name the component without a link. An
 example uses delivered components only; what needs another one is described in words until then.
 
 ---

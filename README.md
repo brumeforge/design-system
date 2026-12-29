@@ -24,20 +24,7 @@ La dépendance va dans un seul sens : une application copie Brume, et ce dépôt
 
 ## Thème
 
-La page suit le système, même sans JavaScript. Pour laisser le choix :
-
-```html
-<fieldset class="segmented" data-theme-switch hidden>
-  <legend class="visually-hidden">Thème</legend>
-  <label><input type="radio" name="theme" value="auto">Auto</label>
-  <label><input type="radio" name="theme" value="light">Clair</label>
-  <label><input type="radio" name="theme" value="dark">Sombre</label>
-</fieldset>
-```
-
-`brume.js` affiche ce réglage, coche la bonne option et retient le choix dans le navigateur. Un réglage apporté plus tard par htmx marche aussi.
-
-Une page peut avoir plusieurs réglages, par exemple dans le menu et dans une page de préférences : ils restent d'accord. Donner alors à chacun son propre `name` : avec le même, le navigateur n'en ferait qu'un seul groupe et ne cocherait qu'une option pour tous.
+La page suit le système, même sans JavaScript. Pour laisser le choix entre Auto, Clair et Sombre, copier le [réglage du thème](docs/composants/theme.md). `brume.js` l'affiche, coche la bonne option et retient le choix dans le navigateur.
 
 ## Icônes
 

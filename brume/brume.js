@@ -53,6 +53,21 @@
   document.addEventListener("htmx:after:swap", show);
   // After a return with the Back button, Chrome ticks the option of the last visit again.
   addEventListener("pageshow", show);
+
+  // Inside the menu of a phone, itself a popover, the browser forgets the focus when the panel closes.
+  document.addEventListener(
+    "beforetoggle",
+    ({ target, newState }) => {
+      if (newState === "closed" && target.matches(".theme > :focus-within")) target.previousElementSibling.focus();
+    },
+    true,
+  );
+
+  // Out of its panel with Tab, the focus would go behind it.
+  document.addEventListener("focusin", ({ target }) => {
+    const panel = document.querySelector(".theme > :popover-open");
+    if (panel && !panel.parentElement.contains(target)) panel.hidePopover();
+  });
 })();
 
 // Waiting buttons: `data-busy` is the label to show when the answer takes more than a second.
