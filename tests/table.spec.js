@@ -233,6 +233,23 @@ test("a long text in the place of a figure stays on a narrow screen", async ({ p
   expect(await overflow(page.locator("html"))).toBeLessThanOrEqual(0);
 });
 
+test("a badge stays on one line in its column", async ({ page }) => {
+  const block = await services(page, 680, { state: '<span class="badge badge-warning">Second facteur manquant</span>' });
+  expect(await lines(block.locator(".badge"))).toBe(1);
+  expect(await overflow(block)).toBeLessThanOrEqual(0);
+});
+
+for (const width of [680, 288]) {
+  test(`a badge too long for its column wraps, in a table of ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width: width + 32, height: 640 });
+    const long = "En attente de la confirmation de l’adresse e-mail par la personne invitée";
+    const block = await services(page, width, { state: `<span class="badge">${long}</span>` });
+    expect(await lines(block.locator(".badge"))).toBeGreaterThan(1);
+    expect(await overflow(block)).toBeLessThanOrEqual(0);
+    expect(await overflow(page.locator("html"))).toBeLessThanOrEqual(0);
+  });
+}
+
 const grouped = (page) => page.locator(".demo .table:has(.table-group):not(:has(.table-detail))");
 
 test("a group keeps its name in sight while its rows go by", async ({ page }) => {

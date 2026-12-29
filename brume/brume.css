@@ -2991,7 +2991,7 @@
     text-align: end;
   }
 
-  /* In a column, a figure stays whole: the other cells give way. A block has room for it. */
+  /* In a column, a figure and a state stay whole: the other cells give way. A block has room for them. */
   @container brume-table (min-width: 660.02px) {
     .table td.number {
       white-space: nowrap;
@@ -3000,6 +3000,11 @@
     .table td.number > small {
       overflow-wrap: break-word;
       white-space: normal;
+    }
+
+    .table .badge {
+      width: max-content;
+      max-width: 200px;
     }
   }
 
