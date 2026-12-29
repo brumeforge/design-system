@@ -758,7 +758,8 @@ addEventListener("pagehide", () => document.querySelector(":is(.page-menu, .menu
     if (!name) return;
     tip.textContent = name;
     control.append(tip);
-    tip.showPopover();
+    // A panel that closes moves the focus before it is closed, and nothing may show until then.
+    setTimeout(() => tip.isConnected && tip.showPopover());
   }
 
   function moveTo(control) {

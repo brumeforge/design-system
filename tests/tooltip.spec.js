@@ -232,6 +232,23 @@ test("a menu that opens takes the place of the name", async ({ page }) => {
   await expect(tip(page)).toHaveCount(0);
 });
 
+// The browser moves the focus in the middle of the closing, when it refuses to show anything else.
+test("a menu that closes gives its button back with the name, without an error", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", ({ message }) => errors.push(message));
+  await open(page, "menu");
+  const button = icon(page, "Actions sur Médias");
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".menu:popover-open")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".menu:popover-open")).toHaveCount(0);
+  await expect(button).toBeFocused();
+  await expect(tip(page)).toBeVisible();
+  await expect(tip(page)).toHaveText("Actions sur Médias");
+  expect(errors).toEqual([]);
+});
+
 test("every icon alone has a name, whatever its component, and a word that shows has none", async ({ page }) => {
   await open(page, "table");
   const pages = page.locator(".demo .pages").first();
