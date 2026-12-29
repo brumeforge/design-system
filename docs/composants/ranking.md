@@ -57,7 +57,7 @@ Les barres sont dessinées par `charts.js`, à charger comme pour un [graphique]
 | `data-value` | Obligatoire, sur la case du montant : le nombre, avec un point. Le texte est écrit par l'application, avec son unité, en dix caractères au plus. |
 | `ranking-note` | Facultatif, sur une troisième colonne et son titre. |
 
-Quand la place manque, le nom passe au-dessus de sa barre.
+La colonne des noms prend un tiers de la largeur, et jusqu'à la moitié pour qu'un long nom de code ne soit pas coupé. Quand la place manque, le nom passe au-dessus de sa barre.
 
 ## Règles
 
