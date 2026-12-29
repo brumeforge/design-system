@@ -207,3 +207,31 @@ for (const width of [761, 900, 1024]) {
     expect(lineBottom).toBeCloseTo(bar.height, 0);
   });
 }
+
+const MESSAGE = '<div class="message message-warning"><div><p>La sauvegarde a échoué</p></div></div>';
+
+// The room between one element and the next, in a page that holds this HTML.
+async function gap(page, html, upper, lower) {
+  await page.goto("/_site/docs/composants/page-top.html");
+  const main = page.locator("main");
+  await main.evaluate((element, html) => (element.innerHTML = html), html);
+  const [above, below] = [await main.locator(upper).boundingBox(), await main.locator(lower).boundingBox()];
+  return Math.round(below.y - above.y - above.height);
+}
+
+test("a message of a page keeps its distance from what follows it", async ({ page }) => {
+  expect(await gap(page, `${MESSAGE}<h1>Sauvegardes</h1>`, ".message", "h1")).toBe(16);
+  expect(await gap(page, `<div role="status">${MESSAGE}</div><h1>Sauvegardes</h1>`, ".message", "h1")).toBe(16);
+});
+
+test("the room after a message does not add up with another", async ({ page }) => {
+  const board = '<h2>Activité</h2><div class="board"><section><h3>Services</h3></section></div>';
+  expect(await gap(page, MESSAGE + board, ".message", "h2")).toBe(28);
+  expect(await gap(page, `<div class="form">${MESSAGE}<div class="fields">Nom</div></div>`, ".message", ".fields")).toBe(20);
+});
+
+test("a message at the end of a page adds nothing to the bottom of it", async ({ page }) => {
+  await gap(page, `<h1>Sauvegardes</h1>${MESSAGE}`, "h1", ".message");
+  const [main, message] = [await page.locator("main").boundingBox(), await page.locator(".message").boundingBox()];
+  await expect(page.locator("main")).toHaveCSS("padding-bottom", `${Math.round(main.y + main.height - message.y - message.height)}px`);
+});

@@ -6844,6 +6844,11 @@
     margin-inline: auto;
   }
 
+  /* The blocks of a page. In <main> or a plain <div> or <section> of it, where margins merge: elsewhere, a gap does this. */
+  :where(main, main > :is(div, section):not([class])) > .message:not(main > :last-child) {
+    margin-block-end: 16px;
+  }
+
   .page-header :is(.brand, .account) {
     display: flex;
     gap: 9px;
