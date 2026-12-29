@@ -148,7 +148,7 @@ Le [champ](field.md) donne l'étiquette, l'aide et l'erreur. S'y ajoutent :
 | `date-words` | Vide : le script y écrit le jour. Son `id` est dans `aria-describedby`, après celui de l'aide. |
 | `popovertarget`, `popover id="…"` | Le bouton et le panneau qu'il ouvre, avec le même `id`. Le panneau porte `role="dialog"` et le nom du champ. |
 | `calendar` | Les deux boutons de mois. Le script y ajoute le mois. |
-| `input-time` | Obligatoire sur un `<input type="time">`, avec `input`. |
+| `input-time` | Obligatoire sur un `<input type="time">`, avec `input`. Sa largeur suit ce que le navigateur écrit : « 02:30 PM » tient en entier. |
 | `date-time` | Un `<div>` pour le jour, un pour l'heure. Ils s'empilent quand la place manque. |
 | `date-parts` | Un `<div>` par partie, dans l'ordre jour, mois, année. |
 | `autocomplete="bday-day"`, `bday-month`, `bday-year` | Pour la naissance de la personne qui remplit, et elle seule. |

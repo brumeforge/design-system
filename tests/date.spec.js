@@ -410,6 +410,25 @@ for (const [lang, locale, date, time] of [
   });
 }
 
+for (const javaScriptEnabled of [true, false]) {
+  test(`the hour of the browser is whole, ${javaScriptEnabled ? "with" : "without"} JavaScript`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ locale: "en-US", baseURL, javaScriptEnabled });
+    const page = await context.newPage();
+    await page.route("**/date.html", async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replace('<html lang="fr"', '<html lang="en"') });
+    });
+    await page.goto(CARD);
+    const [width, needed] = await page.locator("#reminder").evaluate((input) => {
+      const { offsetWidth } = input;
+      input.style.width = "max-content";
+      return [offsetWidth, input.offsetWidth];
+    });
+    expect(width).toBeGreaterThanOrEqual(needed);
+    await context.close();
+  });
+}
+
 test.describe("on a phone", () => {
   test("the button opens the calendar of the phone", async ({ page }) => {
     await page.addInitScript(() => {
