@@ -20,6 +20,7 @@
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre. Il tient dans un bouton, qui ouvre les trois choix écrits en toutes lettres. |
 | Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. Sur téléphone, les deux s'ouvrent avec un bouton « Menu ». |
 | Menu actif | Texte en encre, icône en bleu. Dans la barre du haut, un trait bleu ; dans le menu à gauche et sur téléphone, une pastille claire. |
+| Titres du menu | En encre, graisse 600, sans icône. Les entrées sont en gris, avec une icône. |
 | Étapes d'un parcours | Avec un menu en haut : en colonne, à gauche du formulaire. Avec un menu à gauche : en ligne, au-dessus. Sur téléphone : « Étape 3 sur 4 » et un trait par étape. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. |
@@ -48,6 +49,8 @@
 | Menu actif en bleu plein | Pas convaincant |
 | Pastille claire dans la barre du haut | Le trait bleu lui a été préféré |
 | Trait bleu dans le menu à gauche | La pastille lui a été préférée |
+| Titres du menu gris, comme les entrées | On ne les distinguait pas |
+| Entrées du menu en encre, petits titres gris, filets | Les titres nets leur ont été préférés |
 | Entrées toujours visibles sur téléphone | Beaucoup trop de place : 117 px de haut, contre 61 |
 | Filtres en listes déroulantes côte à côte | Trop basiques : un bouton par critère, un panneau, une barre pour les experts |
 | Trois mots pour le thème, toujours visibles dans la barre | 197 px, plus que le compte, pour un choix rare. Le bouton en prend 38. |

@@ -30,7 +30,7 @@ Pour le voir en place : [menu en haut](page.md#menu-en-haut), [menu à gauche](p
 
 ## Variantes et états
 
-Dans le menu à gauche, des **titres** rangent les entrées. Chaque titre nomme sa liste.
+Dans le menu à gauche, des **titres** rangent les entrées. Chaque titre nomme sa liste. Il est en encre et en gras, sans icône ; les entrées restent grises.
 
 ```html
 <p id="nav-access">Accès</p>
@@ -68,6 +68,7 @@ La **page en cours** porte un trait bleu dans la barre du haut, une pastille cla
 | **NAV-03** | Une seule entrée porte `aria-current`, et l'on voit laquelle dans les deux thèmes et en contraste élevé. | test |
 | **NAV-04** | Un libellé est un nom, d'un ou deux mots, le même que le titre de l'écran. | relecture |
 | **NAV-05** | Les entrées gardent le même ordre sur toutes les pages. | relecture |
+| **NAV-06** | Un titre ne ressemble pas à une entrée : ni la même couleur, ni la même graisse. | test |
 
 ## Clavier et lecteurs d'écran
 
