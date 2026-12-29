@@ -128,7 +128,7 @@ Les pages de panne et de maintenance sont des **fichiers fixes, envoyés par le 
 | `<h1>` | Obligatoire. Le même texte commence le `<title>`. |
 | `<p>` | Obligatoire. Deux ou trois phrases. |
 | `actions` | Obligatoire. Un `btn-primary`, puis un second bouton au plus. |
-| `<svg class="error-drawing" width="340" height="320" aria-hidden="true">` | Obligatoire, après le texte. Sur téléphone, il s'affiche au-dessus. |
+| `<svg class="error-drawing" width="340" height="320" aria-hidden="true">` | Obligatoire, après le texte. Sur téléphone, il s'affiche au-dessus, ou reste à côté quand l'écran est tenu à l'horizontale. |
 
 | Situation | Dessin | Code de la réponse |
 |---|---|---|
