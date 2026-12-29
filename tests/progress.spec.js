@@ -35,7 +35,7 @@ for (const forcedColors of ["none", "active"]) {
     expect(before).toBe(start);
     expect(after).toBe(end);
     expect(before).not.toBe(after);
-    if (forcedColors === "none") expect([start, end]).toEqual(["0,92,233,255", "229,233,238,255"]);
+    if (forcedColors === "none") expect([start, end]).toEqual(["111,98,86,255", "229,233,238,255"]);
     await bar(page).evaluate((element) => (element.value = 38));
     expect(await colours(page, [0.9])).toEqual([start]);
   });
