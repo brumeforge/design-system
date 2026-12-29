@@ -1880,6 +1880,7 @@
     }
 
     .file:not(:has(li)) > .file-add {
+      display: block;
       padding: 12px;
       text-align: start;
     }
@@ -1904,7 +1905,7 @@
       font-weight: 500;
     }
 
-    .file-add > [aria-hidden] {
+    .file > .file-add > [aria-hidden] {
       display: none;
     }
 
