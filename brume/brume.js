@@ -2414,7 +2414,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     if ((field || label) && !editing) {
       const name = document.createElement("span");
       name.className = "muted";
-      name.textContent = `${nameOf(filter)} :`;
+      name.textContent = `${nameOf(filter)}${filter.matches(":lang(fr)") ? "\u00a0" : ""}:`;
       row.append(name, " ");
     }
     row.append(text);

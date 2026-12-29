@@ -48,7 +48,7 @@ Jusqu'à quatre critères : chacun a son bouton, qui dit ce qui est choisi.
 </form>
 ```
 
-Le script tient à jour le texte des boutons d'après les cases cochées : deux valeurs au plus, puis « Amis +2 ».
+Le script tient à jour le texte des boutons d'après les cases cochées : deux valeurs au plus, puis « Amis +2 ». L'espace avant les deux-points suit la langue de la page (`<html lang>`) : insécable en français, absente ailleurs.
 
 ## Beaucoup de critères
 

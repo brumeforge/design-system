@@ -35,6 +35,29 @@ test("the button of a filter says what is chosen", async ({ page }) => {
   expect(await sent(form)).toBe("q=&group=family&group=neighbours");
 });
 
+for (const [lang, colon] of [
+  ["fr", "\u00a0:"],
+  ["en", ":"],
+]) {
+  test(`writes the colon the way of a page in ${lang}`, async ({ page }) => {
+    await page.route("**/filters.html", async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replace('<html lang="fr"', `<html lang="${lang}"`) });
+    });
+    await page.goto(CARD);
+    const after = (locator) => locator.evaluate((element) => getComputedStyle(element, "::after").content);
+    expect(await after(button(few(page), "Groupe").locator(".filter-name"))).toBe(`"${colon}"`);
+
+    const bar = expert(page).getByRole("combobox");
+    await bar.pressSequentially("mir");
+    const name = expert(page).getByRole("option").first().locator(".muted");
+    expect(await name.evaluate((element) => element.textContent)).toBe(`Payé par${colon}`);
+    await bar.fill("payé");
+    await bar.press("Enter");
+    expect(await after(button(expert(page), "Payé par").locator(".filter-name"))).toBe(`"${colon} …"`);
+  });
+}
+
 test("removing a filter empties it and keeps the focus at hand", async ({ page }) => {
   const form = few(page);
   await expect(remove(form, "État")).toBeHidden();
