@@ -79,6 +79,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Liste de faits](facts.md) | `facts` | Livré |
 | [Codes à garder](codes.md) | `codes` | Livré |
 | [Extrait de code](snippet.md), avec son résultat ou en plusieurs fichiers | `snippet`, `snippets` | Livré |
+| [Page à lire](reading.md), avec son sommaire | `reading`, `contents` | Livré |
 | [Long texte, venu de Markdown ou d'un éditeur](prose.md) | `prose` | Livré |
 
 ## 6. Regarder et écouter
