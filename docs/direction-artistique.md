@@ -1,6 +1,6 @@
 # Direction artistique : Brume
 
-État au 28 décembre 2026. Ce document fait foi ; les rapports de [`recherche/`](recherche/) expliquent d'où viennent les choix.
+État au 29 décembre 2026. Ce document fait foi ; les rapports de [`recherche/`](recherche/) expliquent d'où viennent les choix.
 
 **L'idée.** La profondeur par la brume : ce qui compte est net, le reste recule. Le normal se tait, l'exception se voit.
 
@@ -27,6 +27,7 @@
 | Avatars | Ronds pour une personne, carrés arrondis pour un groupe. Sans image, des initiales grises : aucune teinte tirée du nom. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. |
+| Envoi de fichiers | Une zone dessinée, avec des feuilles qui citent les formats. Une image montre son aperçu, un document son format. L'avancement se lit sur la ligne de chaque fichier. |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
 
@@ -64,6 +65,7 @@
 | Bloc dépliable dans un cadre, titre en noir | Dans la page, le titre bleu dit mieux qu'il se clique, et un formulaire n'a pas de boîte en plus |
 | Tableau sur téléphone : place gardée en haut pour les actions | Un vide de 27 px au repos. Les actions s'affichent en bas de l'écran. |
 | Avatars carrés pour tous | Rond et carré distinguent une personne d'un groupe sans lire |
+| Envoi de fichiers avec un bouton et un texte gris, en champ ou en cadre | Très simple, un peu vieillot |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |

@@ -45,6 +45,7 @@ const CARD_ICONS = {
   facts: "list-letters",
   field: "forms",
   figures: "trending-up",
+  file: "file-upload",
   filters: "filter",
   form: "clipboard-text",
   gallery: "layout-grid",

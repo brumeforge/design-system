@@ -1372,6 +1372,519 @@
     }
   }
 
+  /* Files to send: a place to choose or drop them, then their list. One outline around both, and all of it takes a drop. */
+  .file {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .file:not(:has(li)) {
+    background: var(--ground-muted);
+  }
+
+  .file:not(:has(li)):hover {
+    border-color: var(--control);
+  }
+
+  /* The field of the browser lies unseen over what is drawn: it keeps the click, the keyboard and the drop. */
+  .file-add {
+    position: relative;
+    flex: 1 0 auto;
+    max-width: 100%;
+    padding: 5px 12px;
+  }
+
+  .file-add > input {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .file-add > input::file-selector-button {
+    cursor: inherit;
+  }
+
+  .file-add b {
+    color: var(--link);
+    font-weight: 500;
+  }
+
+  .file-add:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .file:not(:has(li)) > .file-add {
+    flex-basis: 100%;
+    padding: 26px 16px 22px;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .file:has(li) :is(.file-fan, .file-invite),
+  .file-add > input:disabled ~ div > .file-more,
+  .file:not(:has(li)) .file-more,
+  .file:not([data-over]) .file-drop,
+  .file[data-over] :is(.file-invite, .file-more),
+  .file-invite > b {
+    display: none;
+  }
+
+  .file-add .hint {
+    margin-top: 2px;
+  }
+
+  /* Said before the choice; without a script, there is no list to say it again. */
+  @media (scripting: enabled) {
+    .file:has(li) input:enabled ~ .hint {
+      display: none;
+    }
+  }
+
+  .file-more,
+  .file:has(li) .file-drop {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: var(--control-size);
+  }
+
+  .file-more > .icon,
+  .file:has(li) .file-drop {
+    color: var(--link);
+  }
+
+  .file:has(li) .file-drop {
+    font-weight: 500;
+  }
+
+  /* Nothing to drop with a finger. */
+  @media (max-width: 760px), (pointer: coarse) {
+    .file-invite > span {
+      display: none;
+    }
+
+    .file-invite > b {
+      display: inline;
+    }
+  }
+
+  /* A sheet of paper: the image itself, or the format of the file. */
+  .file-sheet {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: end center;
+    width: 36px;
+    height: 44px;
+    padding-bottom: 7px;
+    border: 1px solid var(--edge);
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--ground);
+    color: var(--ink-muted);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 12px;
+  }
+
+  .file-sheet:not(:has(img, canvas))::before {
+    position: absolute;
+    top: 8px;
+    left: 7px;
+    width: 14px;
+    height: 7px;
+    border-block: 1.5px solid var(--edge);
+    content: "";
+  }
+
+  .file-sheet > :is(img, canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The accepted formats around an arrow. They spread when a file comes. */
+  .file-fan {
+    display: flex;
+    justify-content: center;
+    height: 54px;
+    margin-bottom: 14px;
+  }
+
+  .file-fan > .icon {
+    z-index: 1;
+    width: 42px;
+    height: 52px;
+    padding: 17px 12px;
+    border-radius: 5px;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .file-fan > * {
+    transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .file-fan > .file-sheet:first-child {
+    transform: translate(3px, 7px) rotate(-10deg);
+  }
+
+  .file-fan > .file-sheet:last-child {
+    transform: translate(-3px, 7px) rotate(10deg);
+  }
+
+  .file-add:hover .file-sheet:first-child {
+    transform: translate(0, 6px) rotate(-14deg);
+  }
+
+  .file-add:hover .file-sheet:last-child {
+    transform: translate(0, 6px) rotate(14deg);
+  }
+
+  .file[data-over] .file-fan > .file-sheet:first-child {
+    transform: translate(-7px, 4px) rotate(-20deg);
+  }
+
+  .file[data-over] .file-fan > .file-sheet:last-child {
+    transform: translate(7px, 4px) rotate(20deg);
+  }
+
+  .file[data-over] .file-fan > .icon {
+    transform: translateY(-5px) scale(1.06);
+  }
+
+  .file > ul {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+
+  .file li {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    padding: 10px 8px 10px 12px;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .file li > div {
+    overflow-wrap: anywhere;
+  }
+
+  .file li strong {
+    font-weight: 500;
+  }
+
+  .file li p {
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .file li .error {
+    color: var(--danger);
+    font-weight: 500;
+  }
+
+  .file li:has(.error) > .file-sheet {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  .file li:has(.error) > .file-sheet::before {
+    border-color: var(--danger);
+  }
+
+  .file li > .btn-icon {
+    position: relative;
+    color: var(--ink-muted);
+  }
+
+  .file li > .btn-icon:hover {
+    color: var(--ink);
+  }
+
+  /* The cross says what it does to the pointer and to the keyboard. */
+  .file li > .btn-icon > span {
+    position: absolute;
+    inset-block-end: calc(100% + 4px);
+    inset-inline-end: 0;
+    z-index: 2;
+    padding: 4px 8px;
+    border: 1px solid var(--control);
+    border-radius: 6px;
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .file li > .btn-icon:focus-visible > span {
+    opacity: 1;
+  }
+
+  /* On a phone, the hover of a finger would stay after the touch. */
+  @media (hover: hover) {
+    .file li > .btn-icon:hover > span {
+      opacity: 1;
+    }
+  }
+
+  .file-count {
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .file-count:not(:empty) {
+    padding: 5px 12px;
+  }
+
+  /* While the files leave, nothing else can be done with them. */
+  .file[data-sending] > :is(.file-add, .file-count),
+  .file[data-sending] li > .btn-icon,
+  .file:not([data-sending]) > .file-sending,
+  .file li:not([data-sent]) > .file-sent,
+  form:has(.file[data-sending]) .actions {
+    display: none;
+  }
+
+  .file-sending {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px 5px 12px;
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .file-sending > .btn-link {
+    margin-inline: -4px;
+  }
+
+  .file li > .file-sent {
+    display: grid;
+    place-items: center;
+    width: var(--control-size);
+    height: var(--control-size);
+    color: var(--success);
+  }
+
+  /* How far a file has gone, on the line that ends its row. */
+  .file li > progress {
+    position: absolute;
+    inset: auto 0 -2px;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 3px;
+    border: 0;
+    background: none;
+    appearance: none;
+  }
+
+  .file ::-webkit-progress-bar {
+    background: none;
+  }
+
+  .file ::-webkit-progress-value {
+    background: var(--accent);
+  }
+
+  .file ::-moz-progress-bar {
+    background: var(--accent);
+  }
+
+  .file:has(> .file-add > input:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .file[data-over] {
+    border-color: var(--link);
+    background: var(--selection);
+    box-shadow: 0 0 0 1px var(--link);
+  }
+
+  .file:has(> .file-add > input[aria-invalid="true"]) {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 1px var(--danger);
+  }
+
+  .file:has(> .file-add > input:disabled) {
+    border: 1px dashed var(--control);
+  }
+
+  .file-add > input:disabled {
+    cursor: not-allowed;
+  }
+
+  .file-add > input:disabled + div > .file-fan > .icon {
+    border: 1px dashed var(--control);
+    background: var(--ground-muted);
+    color: var(--ink-muted);
+  }
+
+  /* The same in less height: among many fields, in a window, on the side of a page. */
+  .file-small .file-sheet {
+    width: 28px;
+    height: 34px;
+    padding-bottom: 4px;
+    border-radius: 4px;
+    font-size: 9px;
+  }
+
+  .file-small .file-sheet::before {
+    top: 6px;
+    left: 5px;
+    width: 11px;
+    height: 6px;
+  }
+
+  .file-small:not(:has(li)) > .file-add {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 9px 12px;
+    text-align: start;
+  }
+
+  .file-small:not(:has(li)) > .file-add > div {
+    display: contents;
+  }
+
+  .file-small .file-fan {
+    grid-row: span 2;
+    height: auto;
+    margin: 0;
+  }
+
+  .file-small .file-fan > .file-sheet {
+    display: none;
+  }
+
+  .file-small .file-fan > .icon {
+    width: 28px;
+    height: 34px;
+    padding: 9px 6px;
+    border-radius: 4px;
+  }
+
+  .file-small .hint {
+    margin: 0;
+  }
+
+  .file-small[data-over] .file-fan > .icon {
+    transform: none;
+  }
+
+  /* As tall as its button, which goes away while the file leaves. */
+  .file-small li {
+    min-height: calc(var(--control-size) + 9px);
+    padding-block: 4px;
+  }
+
+  .file-small li > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: baseline;
+  }
+
+  .file-small li strong {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  .file-small li .error {
+    flex-basis: 100%;
+  }
+
+  /* No list without a script: the browser writes the names itself, and a box keeps or removes a file. */
+  @media (scripting: none) {
+    .file li > .btn-icon {
+      display: none;
+    }
+
+    .file:not(:has(li)) > .file-add {
+      padding: 12px;
+      text-align: start;
+    }
+
+    .file-add > input {
+      position: static;
+      height: auto;
+      color: var(--ink-muted);
+      opacity: 1;
+    }
+
+    .file-add > input::file-selector-button {
+      min-height: var(--control-size);
+      margin: 0;
+      margin-inline-end: 10px;
+      padding: 6px 14px;
+      border: 1px solid var(--edge);
+      border-radius: var(--radius);
+      background: var(--ground);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 500;
+    }
+
+    .file-add > [aria-hidden] {
+      display: none;
+    }
+
+    .file .file-add > .hint {
+      display: block;
+      margin-top: 8px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .file[data-over],
+    .file:has(> .file-add > input[aria-invalid="true"]):not(:has(> .file-add > input:focus-visible)) {
+      outline: 2px solid;
+      outline-offset: 0;
+    }
+
+    .file-fan > .icon {
+      border: 1px solid;
+    }
+
+    .file li > progress {
+      forced-color-adjust: none;
+    }
+
+    .file ::-webkit-progress-value {
+      background: Highlight;
+    }
+
+    .file ::-moz-progress-bar {
+      background: Highlight;
+    }
+  }
+
   /* A short code to copy: larger digits of a fixed width, in the middle. */
   .input-code {
     min-height: 44px;

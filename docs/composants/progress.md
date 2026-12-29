@@ -4,8 +4,8 @@ Dire où en est une tâche dont on connaît l'avancement.
 
 <!-- Autres noms : avancement barre pourcentage jauge -->
 
-- **À employer** pour une tâche de plus de trois secondes qui se compte : un import, un envoi de fichiers, une sauvegarde.
-- **Prendre plutôt** l'[attente](spinner.md) quand on ne sait pas ce qu'il reste. Une place occupée ou un quota ne sont pas une progression : rien n'avance.
+- **À employer** pour une tâche de plus de trois secondes qui se compte : un import, une copie, une sauvegarde.
+- **Prendre plutôt** l'[envoi de fichiers](file.md) pour ce qui part d'un formulaire, l'[attente](spinner.md) quand on ne sait pas ce qu'il reste. Une place occupée ou un quota ne sont pas une progression : rien n'avance.
 
 ## Exemple
 
@@ -83,7 +83,7 @@ Dire où en est une tâche dont on connaît l'avancement.
 |---|---|---|
 | **ATT-02** | Plus de trois secondes : une progression chiffrée quand elle est connue. | relecture |
 | **ATT-10** | Le texte compte des choses, pas seulement des pour cent : « 24 comptes sur 38 ». | relecture |
-| **ATT-11** | La barre ne recule pas. Plusieurs étapes, une seule barre. | relecture |
+| **ATT-11** | La barre ne recule pas. Plusieurs étapes, une seule barre. L'[envoi de fichiers](file.md) a la sienne : un trait par fichier, et le total écrit. | relecture |
 | **ATT-12** | La fin et l'échec sont des messages, à la place de la barre. | relecture |
 | **ATT-13** | La tâche continue si la personne quitte la page, qui montre l'avancement au retour. | relecture |
 

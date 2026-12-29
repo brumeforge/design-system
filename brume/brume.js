@@ -292,7 +292,7 @@ document.addEventListener("input", ({ target }) => {
   if (!target.matches('.field [aria-invalid="true"]') || !target.validity.valid) return;
   const field = target.closest(".field");
   for (const input of field.querySelectorAll("[aria-invalid]")) input.removeAttribute("aria-invalid");
-  field.querySelector(".error")?.remove();
+  field.querySelector(":scope > .error")?.remove();
 });
 
 // Passwords: the button shows or hides, and `data-password-toggle` holds the label of the other state.
@@ -317,6 +317,367 @@ document.addEventListener("input", ({ target }) => {
 
 // An image that never comes gives its place back to the initials of the avatar. This event does not bubble.
 document.addEventListener("error", ({ target }) => target.matches?.(".avatar > img") && target.remove(), true);
+
+// Files to send: the list of what is chosen or dropped, what is refused, then how far the sending has gone.
+(() => {
+  const ZONE = ".file:has(> template)";
+  // The file of each row. A refused one has none: it does not leave.
+  const files = new WeakMap();
+
+  const inputOf = (zone) => zone.querySelector('input[type="file"]');
+  const rowsOf = (zone) => [...zone.querySelectorAll("li")];
+  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]);
+
+  function measure(value, unit, unitDisplay, maximumFractionDigits = 0) {
+    const { lang } = document.documentElement;
+    return new Intl.NumberFormat(lang || undefined, { style: "unit", unit, unitDisplay, maximumFractionDigits }).format(value);
+  }
+
+  function weigh(size) {
+    if (size >= 1e6) return measure(size / 1e6, "megabyte", "short", 1);
+    // « Ko », to go with « Mo ».
+    return measure(Math.ceil(size / 1e3), "kilobyte", "short").replace(/k(?=\w)/, "K");
+  }
+
+  const last = (seconds) =>
+    seconds > 55 ? measure(Math.ceil(seconds / 60), "minute", "long") : measure(Math.ceil(seconds / 5) * 5 || 5, "second", "long");
+
+  function formatOf({ name }) {
+    const end = name.match(/\.(\w{1,5})$/)?.[1].toUpperCase() ?? "";
+    return end === "JPG" ? "JPEG" : end;
+  }
+
+  function fits({ accept }, { name, type }) {
+    const rules = accept.toLowerCase().split(/[\s,]+/).filter(Boolean);
+    return (
+      rules.length === 0 ||
+      rules.some((rule) => {
+        if (rule.startsWith(".")) return name.toLowerCase().endsWith(rule);
+        // The system does not know every type: the server decides.
+        return !type || rule === type || (rule.endsWith("/*") && type.startsWith(rule.slice(0, -1)));
+      })
+    );
+  }
+
+  // On a canvas: a strict policy refuses the address of an image made in the page.
+  async function preview(sheet, file) {
+    let image;
+    try {
+      image = await createImageBitmap(file, { resizeWidth: 144, resizeQuality: "medium" });
+    } catch {
+      // Not an image that this browser can read: the sheet keeps its format.
+      return;
+    }
+    const canvas = document.createElement("canvas");
+    [canvas.width, canvas.height] = [image.width, image.height];
+    canvas.getContext("2d").drawImage(image, 0, 0);
+    image.close();
+    sheet.replaceChildren(canvas);
+  }
+
+  const describe = (file) => [formatOf(file), weigh(file.size)].filter(Boolean).join(", ");
+
+  function add(zone, file) {
+    const input = inputOf(zone);
+    const row = zone.querySelector("template").content.firstElementChild.cloneNode(true);
+    const sheet = row.querySelector(".file-sheet");
+    const error = row.querySelector(".error");
+    sheet.textContent = formatOf(file);
+    row.querySelector("strong").textContent = file.name;
+    row.querySelector("p").textContent = describe(file);
+    row.querySelector("button .visually-hidden").textContent = ` ${file.name}`;
+
+    if (!fits(input, file)) error.textContent = error.dataset.wrongFormat;
+    else if (file.size > Number(zone.dataset.maxSize ?? Infinity)) error.textContent = error.dataset.tooHeavy;
+    else {
+      error.remove();
+      files.set(row, file);
+      if (file.type.startsWith("image/")) preview(sheet, file);
+    }
+    row.setAttribute("data-new", "");
+    zone.querySelector("ul").append(row);
+    return row;
+  }
+
+  function count(zone, added = []) {
+    const status = zone.querySelector(".file-count");
+    const rows = rowsOf(zone);
+    const leaving = rows.filter((row) => !row.querySelector(".error"));
+    const size = leaving.reduce((sum, row) => sum + (files.get(row)?.size ?? Number(row.dataset.size)), 0);
+    const { one, other, refused } = status.dataset;
+    const n = leaving.length;
+    const text = n < rows.length ? refused : n === 1 ? one : other;
+    status.textContent = rows.length ? fill(text, { n, total: rows.length, size: weigh(size) }) : "";
+
+    // The reason shows in the list; the zone is what a screen reader hears.
+    for (const row of added) {
+      const error = row.querySelector(".error");
+      if (!error) continue;
+      const heard = document.createElement("span");
+      heard.className = "visually-hidden";
+      heard.textContent = `. ${row.querySelector("strong").textContent} : ${error.textContent}`;
+      status.append(heard);
+    }
+  }
+
+  // What leaves is what the list shows.
+  function keep(zone) {
+    const transfer = new DataTransfer();
+    for (const row of rowsOf(zone)) if (files.has(row)) transfer.items.add(files.get(row));
+    inputOf(zone).files = transfer.files;
+  }
+
+  function choose(zone, chosen) {
+    const { multiple } = inputOf(zone);
+    // Closing the window of the browser without a choice empties the field in some of them.
+    if (chosen.length && !multiple) zone.querySelector("ul").replaceChildren();
+    const added = (multiple ? chosen : chosen.slice(0, 1)).map((file) => add(zone, file));
+    keep(zone);
+    count(zone, added);
+  }
+
+  // Capture: whoever listens to the field finds it without the refused files.
+  document.addEventListener(
+    "input",
+    ({ target }) => {
+      const zone = target.type === "file" && target.closest(ZONE);
+      if (zone) choose(zone, [...target.files]);
+    },
+    true,
+  );
+
+  document.addEventListener("click", ({ target }) => {
+    const button = target.closest('.file li > button[type="button"]');
+    if (!button) return;
+    const zone = button.closest(".file");
+    const row = button.closest("li");
+    const next = (row.nextElementSibling ?? row.previousElementSibling)?.querySelector(":scope > button");
+    row.remove();
+    keep(zone);
+    count(zone);
+    (next ?? inputOf(zone)).focus();
+  });
+
+  function forget(zone) {
+    for (const row of zone.querySelectorAll("[data-new]")) row.remove();
+    keep(zone);
+    count(zone);
+  }
+
+  // The browser may fill the field again after a return, and a morph keeps its files but not their rows.
+  function restore() {
+    for (const zone of document.querySelectorAll(ZONE)) {
+      // A morph may also have made a row of the server out of one of ours.
+      for (const row of rowsOf(zone)) if (!row.matches("[data-new]")) files.delete(row);
+      const { files: chosen } = inputOf(zone);
+      if (chosen.length && !rowsOf(zone).some((row) => files.has(row))) choose(zone, [...chosen]);
+    }
+  }
+  addEventListener("pageshow", restore);
+  document.addEventListener("htmx:after:swap", restore);
+
+  // The browser empties the field after the event.
+  addEventListener("reset", (event) => {
+    if (!event.defaultPrevented) setTimeout(() => event.target.querySelectorAll(ZONE).forEach(forget));
+  });
+
+  // Dropping. Beside the zone, the browser would open the file and lose the form.
+  let over;
+  let leaving;
+
+  function hover(zone) {
+    if (over !== zone) over?.removeAttribute("data-over");
+    zone?.setAttribute("data-over", "");
+    over = zone;
+  }
+
+  function drop(event) {
+    const { target, dataTransfer, type } = event;
+    if (event.defaultPrevented || !dataTransfer?.types.includes("Files") || !document.querySelector(ZONE)) return;
+    const zone = target.closest?.(ZONE);
+    // Another field of the browser takes its files itself.
+    if (!zone && target.matches?.('input[type="file"]')) return hover();
+    event.preventDefault();
+    const input = zone && !zone.matches("[data-sending]") && inputOf(zone);
+    const open = input && !input.matches(":disabled");
+    clearTimeout(leaving);
+    if (type === "dragover") {
+      dataTransfer.dropEffect = open ? "copy" : "none";
+      hover(open ? zone : undefined);
+      // It repeats as long as the files are over the page, and nothing reliable tells that they left.
+      leaving = setTimeout(hover, 500);
+      return;
+    }
+    hover();
+    if (!open || !dataTransfer.files.length) return;
+    input.files = dataTransfer.files;
+    for (const name of ["input", "change"]) input.dispatchEvent(new Event(name, { bubbles: true }));
+  }
+  document.addEventListener("dragover", drop);
+  document.addEventListener("drop", drop);
+
+  // `fetch` does not tell how much has left.
+  function upload(url, { method, headers, body, signal }, follow) {
+    return new Promise((resolve, reject) => {
+      if (signal.aborted) return reject(signal.reason);
+      const request = new XMLHttpRequest();
+      request.open(method, url);
+      request.responseType = "arraybuffer";
+      for (const [name, value] of Object.entries(headers)) request.setRequestHeader(name, value);
+      request.upload.addEventListener("progress", ({ loaded, total }) => follow(loaded / total));
+      request.addEventListener("error", () => reject(new TypeError("The connection was lost")));
+      request.addEventListener("load", () => {
+        const lines = request.getAllResponseHeaders().trim().split("\r\n");
+        const answer = lines.filter(Boolean).map((line) => [line.slice(0, line.indexOf(":")), line.slice(line.indexOf(":") + 1).trim()]);
+        const empty = [204, 205, 304].includes(request.status);
+        const response = new Response(empty ? null : request.response, { status: request.status, headers: answer });
+        // For the address bar: the server may have led to another page.
+        Object.defineProperty(response, "url", { value: request.responseURL });
+        resolve(response);
+      });
+      // By the browser itself, when the page stops loading.
+      request.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
+      signal.addEventListener("abort", () => {
+        reject(signal.reason);
+        request.abort();
+      });
+      request.send(body);
+    });
+  }
+
+  const sendings = new Map();
+
+  function start(ctx, form, rows) {
+    const zones = new Set(rows.map((row) => row.closest(".file")));
+    const every = form.querySelectorAll(ZONE);
+    const total = rows.reduce((sum, row) => sum + files.get(row).size, 0);
+    const began = Date.now();
+    const sending = { form, rows, zones, every, total, sent: 0 };
+    const failed = form.querySelector("[data-file-failed]");
+    if (failed) failed.hidden = true;
+    // What is added or removed from now on would not be in the request.
+    for (const zone of every) zone.inert = true;
+
+    // Like a button that waits: a short sending shows nothing.
+    sending.timer = setTimeout(() => {
+      sending.shown = true;
+      // From what is about to go away, not from another field where one is typing.
+      const { activeElement } = document;
+      const lost = activeElement === document.body || (form.contains(activeElement) && activeElement.closest(".actions"));
+      for (const zone of zones) {
+        zone.inert = false;
+        zone.setAttribute("data-sending", "");
+      }
+      follow(sending.part ?? 0);
+      if (lost) form.querySelector(".file[data-sending] > .file-sending button").focus();
+    }, 1000);
+
+    function follow(part) {
+      sending.part = part;
+      sending.sent = part * total;
+      if (!sending.shown) return;
+      const seconds = (Date.now() - began) / 1000;
+      for (const zone of zones) {
+        const text = zone.querySelector(".file-sending > p");
+        const values = { sent: weigh(sending.sent), size: weigh(total), time: last((seconds / part) * (1 - part)) };
+        // Before the first bytes, there is no speed to tell the time from.
+        text.textContent = part === 0 ? "" : part < 1 ? fill(text.dataset.sending, values) : text.dataset.received;
+      }
+      // The browser sends the files one after the other, in the order of the form.
+      let left = sending.sent;
+      for (const row of rows) {
+        const { size, name } = files.get(row);
+        const gone = Math.min(size, Math.max(0, left));
+        left -= size;
+        const detail = row.querySelector("p");
+        let bar = row.querySelector("progress");
+        row.toggleAttribute("data-sent", gone === size);
+        if (gone === size) {
+          bar?.remove();
+          detail.textContent = describe(files.get(row));
+          continue;
+        }
+        if (!bar) {
+          bar = document.createElement("progress");
+          bar.ariaLabel = name;
+          row.append(bar);
+        }
+        bar.value = gone / size;
+        detail.textContent = fill(gone ? detail.dataset.sending : detail.dataset.waiting, { sent: weigh(gone), size: weigh(size) });
+      }
+    }
+
+    sendings.set(ctx, sending);
+    return follow;
+  }
+
+  document.addEventListener("htmx:before:request", ({ detail: { ctx } }) => {
+    const { form, body } = ctx.request;
+    if (!form || !(body instanceof FormData)) return;
+    const rows = [...form.querySelectorAll(ZONE)].flatMap(rowsOf).filter((row) => files.has(row));
+    if (!rows.length) return;
+    const follow = start(ctx, form, rows);
+    // The limit of htmx is that of an answer, not of a heavy file on a slow line.
+    clearTimeout(ctx.requestTimeout);
+    ctx.fetch = (url, request) => upload(url, request, follow);
+  });
+
+  // Capture: before htmx, which would send everything again afterwards.
+  document.addEventListener(
+    "submit",
+    (event) => {
+      if (![...sendings.values()].some(({ form }) => form === event.target)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
+
+  document.addEventListener("click", ({ target }) => {
+    const zone = target.closest(".file-sending button")?.closest(".file");
+    if (!zone) return;
+    for (const [ctx, { zones }] of sendings) if (zones.has(zone)) ctx.request.abort();
+  });
+
+  document.addEventListener("htmx:error", ({ detail: { ctx } }) => {
+    if (sendings.has(ctx)) sendings.get(ctx).failed = true;
+  });
+
+  // Received: they must not leave again with the next answer of the form.
+  document.addEventListener("htmx:after:request", ({ detail: { ctx } }) => {
+    const { redirect, refresh } = ctx.hx;
+    if (sendings.has(ctx) && ctx.response.status < 400 && !redirect && !refresh) sendings.get(ctx).zones.forEach(forget);
+  });
+
+  document.addEventListener("htmx:finally:request", ({ detail: { ctx } }) => {
+    const sending = sendings.get(ctx);
+    if (!sending) return;
+    const { form, rows, zones, every, total, sent, timer, shown } = sending;
+    clearTimeout(timer);
+    sendings.delete(ctx);
+    const { redirect, refresh } = ctx.hx ?? {};
+    // The page is about to leave: the list stays as it is until then.
+    if (redirect || refresh) return;
+
+    const focused = [...zones].some((zone) => zone.querySelector(".file-sending").contains(document.activeElement));
+    for (const zone of zones) zone.removeAttribute("data-sending");
+    for (const zone of every) zone.inert = false;
+    for (const row of rows) {
+      // Received, or taken over by an answer of the server.
+      if (!files.has(row)) continue;
+      row.removeAttribute("data-sent");
+      row.querySelector("progress")?.remove();
+      row.querySelector("p").textContent = describe(files.get(row));
+    }
+    const message = sending.failed && form.querySelector("[data-file-failed]");
+    if (message) {
+      const title = message.querySelector("[data-stopped]");
+      if (title) title.textContent = fill(title.dataset.stopped, { sent: weigh(sent), size: weigh(total) });
+      message.hidden = false;
+      message.focus();
+    } else if (shown && focused) ctx.request.submitter?.focus();
+  });
+})();
 
 // The browser may keep the page as it is and show it again with the Back button: not with its menu open.
 addEventListener("pagehide", () => document.querySelector(":is(.page-menu, .menu):popover-open")?.hidePopover());

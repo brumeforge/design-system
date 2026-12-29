@@ -1,0 +1,337 @@
+import { expect, test } from "@playwright/test";
+
+const CARD = "/_site/docs/composants/file.html";
+const zone = (page, name = "Justificatifs") => page.locator(".field", { has: page.getByLabel(name, { exact: true }) }).first().locator(".file");
+const input = (zone) => zone.locator('[type="file"]');
+const rows = (zone) => zone.locator("li");
+const count = (zone) => zone.locator(".file-count");
+const sent = (zone) => input(zone).evaluate(({ files }) => [...files].map(({ name }) => name));
+const file = (name, size = 1200, mimeType = "") => ({ name, mimeType, buffer: Buffer.alloc(size, 1) });
+const picture = {
+  name: "recu.png",
+  mimeType: "image/png",
+  buffer: Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+    "base64",
+  ),
+};
+
+// What a hand does with files over an element: they come over it, then are let go.
+async function drag(target, types, files) {
+  return target.evaluate(
+    (element, [types, files]) => {
+      const dataTransfer = new DataTransfer();
+      for (const name of files) dataTransfer.items.add(new File(["1"], name));
+      return types.map((type) => {
+        const event = new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer });
+        element.dispatchEvent(event);
+        return event.defaultPrevented;
+      });
+    },
+    [types, files],
+  );
+}
+
+test.beforeEach(({ page }) => page.goto(CARD));
+
+test("lists what is chosen, adds the next choice and removes one", async ({ page }) => {
+  const files = zone(page);
+  await expect(files.locator(".file-invite")).toBeVisible();
+  await input(files).setInputFiles([file("Facture hôtel du Port.pdf", 1_200_000), file("billet.pdf", 214_000)]);
+  await expect(rows(files)).toHaveCount(2);
+  await expect(rows(files).first()).toContainText(/PDF, 1,2\sMo/);
+  await expect(count(files)).toHaveText(/^2 fichiers, 1,4\sMo$/);
+  await expect(files.locator(".file-invite")).toBeHidden();
+
+  await input(files).setInputFiles([file("plan.png", 3_000), file("billet.pdf", 214_000)]);
+  expect(await sent(files)).toEqual(["Facture hôtel du Port.pdf", "billet.pdf", "plan.png", "billet.pdf"]);
+
+  await files.getByRole("button", { name: "Retirer Facture hôtel du Port.pdf" }).press("Enter");
+  await expect(files.getByRole("button", { name: "Retirer billet.pdf" }).first()).toBeFocused();
+  expect(await sent(files)).toEqual(["billet.pdf", "plan.png", "billet.pdf"]);
+  for (let i = 0; i < 3; i++) await files.getByRole("button", { name: /^Retirer/ }).last().press("Enter");
+  await expect(input(files)).toBeFocused();
+  await expect(count(files)).toHaveText("");
+  await expect(files.locator(".file-invite")).toBeVisible();
+});
+
+test("a refused file says why and does not leave", async ({ page }) => {
+  const files = zone(page);
+  await input(files).setInputFiles([file("visite.mov"), file("scan.PDF", 10_000_001), file("billet.pdf")]);
+  await expect(rows(files).nth(0).locator(".error")).toHaveText("Ne partira pas : ce n’est ni un PDF, ni un JPEG, ni un PNG");
+  await expect(rows(files).nth(1).locator(".error")).toHaveText("Ne partira pas : 10 Mo au plus");
+  await expect(rows(files).nth(2).locator(".error")).toHaveCount(0);
+  expect(await sent(files)).toEqual(["billet.pdf"]);
+  await expect(count(files)).toContainText("À envoyer : 1 sur 3");
+  // Announced with the count, for who does not see the list.
+  await expect(count(files)).toContainText("visite.mov : Ne partira pas");
+});
+
+test("a required field in error keeps it until a file fits", async ({ page }) => {
+  const files = page.locator(".file", { has: page.locator("#missing") });
+  await input(files).setInputFiles([file("visite.mov")]);
+  await expect(input(files)).toHaveAttribute("aria-invalid", "true");
+  await input(files).setInputFiles([file("billet.pdf")]);
+  await expect(input(files)).not.toHaveAttribute("aria-invalid");
+  await expect(page.locator("#missing-error")).toHaveCount(0);
+  await expect(rows(files).first().locator(".error")).toContainText("Ne partira pas");
+});
+
+test("a single file takes the place of the previous one", async ({ page }) => {
+  const files = zone(page, "Relevé d’identité bancaire");
+  await input(files).setInputFiles(file("ancien.pdf"));
+  await input(files).setInputFiles(file("nouveau.pdf"));
+  await expect(rows(files)).toHaveCount(1);
+  expect(await sent(files)).toEqual(["nouveau.pdf"]);
+});
+
+test("a stored file is kept or removed with the form", async ({ page }) => {
+  const files = page.locator(".file", { has: page.locator("#kept") });
+  const kept = () => files.evaluate((zone) => [...zone.querySelectorAll('[name="kept_ids"]:checked')].map(({ value }) => value));
+  expect(await kept()).toEqual(["12", "13"]);
+  await input(files).setInputFiles(file("a.pdf", 100_000));
+  await expect(count(files)).toHaveText(/^3 fichiers, 1,3\sMo$/);
+  await files.getByRole("button", { name: "Retirer Facture hôtel du Port.pdf" }).click();
+  expect(await kept()).toEqual(["12"]);
+  expect(await sent(files)).toEqual(["a.pdf"]);
+});
+
+test("the list empties with the form", async ({ page }) => {
+  const files = zone(page);
+  await files.evaluate((zone) => {
+    const form = document.createElement("form");
+    zone.closest(".field").replaceWith(form);
+    form.append(zone);
+  });
+  const own = page.locator("form .file");
+  await input(own).setInputFiles(file("a.pdf"));
+  await expect(rows(own)).toHaveCount(1);
+  await page.evaluate(() => document.querySelector("form:has(.file)").reset());
+  await expect(rows(own)).toHaveCount(0);
+  await expect(count(own)).toHaveText("");
+});
+
+test("an image shows itself, under the strict policy", async ({ page }) => {
+  const files = zone(page);
+  await input(files).setInputFiles([picture, file("faux.png", 100, "image/png")]);
+  await expect(rows(files).first().locator("canvas")).toBeVisible();
+  await expect(rows(files).nth(1).locator(".file-sheet")).toHaveText("PNG");
+});
+
+test("takes files dropped anywhere on it, and nothing opens beside it", async ({ page }) => {
+  const files = zone(page);
+  expect(await drag(files, ["dragover"], ["a.pdf"])).toEqual([true]);
+  await expect(files.locator(".file-drop")).toBeVisible();
+  await expect(files.locator(".file-invite")).toBeHidden();
+  await drag(files, ["drop"], ["a.pdf"]);
+  await expect(files.locator(".file-drop")).toBeHidden();
+  expect(await sent(files)).toEqual(["a.pdf"]);
+
+  await drag(rows(files).first(), ["dragover", "drop"], ["b.pdf"]);
+  expect(await sent(files)).toEqual(["a.pdf", "b.pdf"]);
+
+  expect(await drag(page.locator("h1"), ["dragover", "drop"], ["c.pdf"])).toEqual([true, true]);
+  expect(await sent(files)).toEqual(["a.pdf", "b.pdf"]);
+  const closed = page.locator(".file", { has: page.locator("#closed") });
+  await drag(closed, ["dragover", "drop"], ["d.pdf"]);
+  await expect(rows(closed)).toHaveCount(0);
+});
+
+test("the outline follows the focus, and a long name is whole at 320 px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const files = zone(page);
+  const outline = () => files.evaluate((element) => getComputedStyle(element).outlineStyle);
+  expect(await outline()).toBe("none");
+  await input(files).focus();
+  await page.keyboard.press("Shift");
+  expect(await outline()).toBe("solid");
+  const name = `${"recu-".repeat(30)}fin.pdf`;
+  await input(files).setInputFiles(file(name));
+  await expect(rows(files).locator("strong")).toHaveText(name);
+  expect(await rows(files).evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("the small one takes less height, empty and filled, and keeps every text", async ({ page }) => {
+  const [normal, small] = [zone(page), zone(page, "Justificatifs de la dépense")];
+  const height = async (zone) => (await zone.boundingBox()).height;
+  expect(await height(small)).toBeLessThan((await height(normal)) / 2);
+  await expect(small.locator(".hint")).toBeVisible();
+  for (const one of [normal, small]) await input(one).setInputFiles([file("a.pdf"), file("visite.mov")]);
+  expect(await height(small)).toBeLessThan(await height(normal));
+  await expect(rows(small).first().getByText(/PDF, 2\sKo/)).toBeVisible();
+  await expect(rows(small).nth(1).locator(".error")).toBeVisible();
+});
+
+test.describe("sent with htmx", () => {
+  let answer;
+
+  test.beforeEach(async ({ page }) => {
+    await page.route("**/demandes", async (route) => answer(route));
+    await page.addScriptTag({ url: "/node_modules/htmx.org/dist/htmx.js" });
+    // The form of the card, around its own examples.
+    await page.evaluate(() => {
+      const field = document.querySelector(".file").closest(".field");
+      const failed = document.querySelector("[data-file-failed]");
+      const form = document.createElement("form");
+      form.id = "request";
+      form.className = "form";
+      for (const [name, value] of Object.entries({
+        method: "post",
+        enctype: "multipart/form-data",
+        "hx-post": "/demandes",
+        "hx-swap": "outerMorph",
+        novalidate: "",
+      }))
+        form.setAttribute(name, value);
+      field.replaceWith(form);
+      failed.hidden = true;
+      form.innerHTML = '<div class="field"><label for="why">Motif</label><input class="input" id="why" name="why"></div>';
+      form.append(field);
+      form.insertAdjacentHTML("beforeend", '<div class="actions"><button class="btn btn-primary">Envoyer la demande</button></div>');
+      form.append(failed);
+      window.blank = form.outerHTML;
+      htmx.process(form);
+    });
+  });
+
+  const form = (page) => page.locator("#request");
+  const send = (page) => page.getByRole("button", { name: "Envoyer la demande" });
+  const stop = (page) => page.getByRole("button", { name: "Arrêter l’envoi" });
+
+  // What the browser says of the bytes gone, which a local server swallows at once.
+  const slow = (page) =>
+    page.evaluate(() => {
+      XMLHttpRequest.prototype.send = function () {
+        window.upload = this;
+      };
+      window.progress = (loaded, total) =>
+        window.upload.upload.dispatchEvent(new ProgressEvent("progress", { lengthComputable: true, loaded, total }));
+    });
+
+  test("the files arrive, and stay chosen when the form comes back with errors", async ({ page }) => {
+    const blank = await page.evaluate(() => window.blank);
+    let body;
+    answer = (route) => {
+      body = route.request().postDataBuffer()?.toString("latin1");
+      return route.fulfill({
+        status: 422,
+        contentType: "text/html",
+        body: blank.replace("<ul></ul>", "<ul></ul><!-- refused -->").replace('id="receipts"', 'id="receipts" aria-invalid="true"'),
+      });
+    };
+    const files = zone(page);
+    await input(files).setInputFiles([file("a.pdf"), file("b.pdf"), file("c.mov")]);
+    await send(page).click();
+    await expect(input(files)).toHaveAttribute("aria-invalid", "true");
+    if (body) {
+      expect(body).toContain('filename="b.pdf"');
+      expect(body).not.toContain("c.mov");
+    }
+    await expect(rows(files)).toHaveCount(2);
+    expect(await sent(files)).toEqual(["a.pdf", "b.pdf"]);
+    await expect(count(files)).toHaveText(/^2 fichiers/);
+  });
+
+  test("each file moves on its line, then is ticked", async ({ page }) => {
+    const files = zone(page);
+    await input(files).setInputFiles([file("a.pdf", 1_000_000), file("b.pdf", 3_000_000)]);
+    await slow(page);
+    await send(page).click();
+    await page.evaluate(() => window.progress(10, 100));
+    await expect(send(page)).toBeVisible();
+    await expect(stop(page)).toBeHidden();
+    await expect(stop(page)).toBeFocused();
+    await expect(send(page)).toBeHidden();
+
+    await page.evaluate(() => window.progress(50, 100));
+    await expect(files.locator(".file-sending")).toContainText(/Envoi : 2\sMo sur 4\sMo, environ \d+\s(seconde|minute)/);
+    await expect(rows(files).nth(0).getByText("Envoyé")).toBeAttached();
+    await expect(rows(files).nth(0).getByRole("progressbar")).toHaveCount(0);
+    await expect(rows(files).nth(1)).toContainText(/1\sMo sur 3\sMo/);
+    expect(await rows(files).nth(1).getByRole("progressbar", { name: "b.pdf" }).evaluate((bar) => bar.position)).toBeCloseTo(1 / 3, 2);
+    await page.evaluate(() => window.progress(100, 100));
+    await expect(files.locator(".file-sending")).toContainText("Tout est envoyé, enregistrement en cours");
+
+    await stop(page).click();
+    await expect(send(page)).toBeFocused();
+    await expect(rows(files).nth(0)).toContainText(/PDF, 1\sMo/);
+    await expect(rows(files).nth(1).getByRole("button", { name: "Retirer b.pdf" })).toBeVisible();
+    await expect(page.locator("[data-file-failed]")).toBeHidden();
+    expect(await sent(files)).toEqual(["a.pdf", "b.pdf"]);
+  });
+
+  test("a lost connection says how far it went, and the files can leave again", async ({ page }) => {
+    const files = zone(page);
+    await input(files).setInputFiles([file("a.pdf", 4_000_000)]);
+    await slow(page);
+    await send(page).click();
+    await page.evaluate(() => window.progress(50, 100));
+    await expect(stop(page)).toBeFocused();
+    await page.evaluate(() => window.upload.dispatchEvent(new ProgressEvent("error")));
+    const failed = page.locator("[data-file-failed]");
+    await expect(failed).toBeFocused();
+    await expect(failed).toContainText(/L’envoi s’est arrêté à 2\sMo sur 4\sMo/);
+    await failed.getByRole("button", { name: "Renvoyer" }).click();
+    await expect(failed).toBeHidden();
+    await expect(form(page).locator(".file")).toHaveAttribute("data-sending");
+  });
+
+  test("what is typed keeps the focus, and Enter sends only once", async ({ page }) => {
+    const files = zone(page);
+    await input(files).setInputFiles([file("a.pdf")]);
+    await slow(page);
+    await page.evaluate(() => {
+      window.count = 0;
+      const { open } = XMLHttpRequest.prototype;
+      XMLHttpRequest.prototype.open = function (...all) {
+        window.count++;
+        return open.apply(this, all);
+      };
+    });
+    const why = page.getByLabel("Motif");
+    await why.press("Enter");
+    await expect(stop(page)).toBeVisible();
+    await expect(why).toBeFocused();
+    await why.press("Enter");
+    await stop(page).click();
+    await expect(send(page)).toBeVisible();
+    expect(await page.evaluate(() => window.count)).toBe(1);
+  });
+
+  test("files that have arrived do not leave a second time", async ({ page }) => {
+    const blank = await page.evaluate(() => window.blank);
+    const stored = await page.locator(".file li").first().evaluate((row) => row.outerHTML);
+    answer = (route) =>
+      route.fulfill({ contentType: "text/html", body: blank.replace("<ul></ul>", () => `<ul>${stored}</ul>`) });
+    const files = zone(page);
+    await input(files).setInputFiles([file("a.pdf"), file("b.pdf")]);
+    await send(page).click();
+    await expect(rows(files)).toHaveCount(1);
+    await expect(rows(files)).toContainText("déposé le 14 décembre");
+    expect(await sent(files)).toEqual([]);
+  });
+
+  test("a long sending outlives the time limit of htmx", async ({ page }) => {
+    await page.evaluate(() => (htmx.config.defaultTimeout = 300));
+    await input(zone(page)).setInputFiles([file("a.pdf")]);
+    await slow(page);
+    await send(page).click();
+    await expect(stop(page)).toBeFocused();
+    await expect(page.locator("[data-file-failed]")).toBeHidden();
+  });
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the field of the browser takes the place of the drawing", async ({ page }) => {
+    const files = zone(page);
+    await expect(files.locator(".file-invite")).toBeHidden();
+    expect(await input(files).evaluate((element) => getComputedStyle(element).opacity)).toBe("1");
+    await input(files).setInputFiles(file("a.pdf"));
+    expect(await sent(files)).toEqual(["a.pdf"]);
+    await expect(page.getByRole("checkbox", { name: "Garder Facture hôtel du Port.pdf" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Retirer/ })).toHaveCount(0);
+  });
+});
