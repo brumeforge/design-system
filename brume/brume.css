@@ -3273,6 +3273,112 @@
     }
   }
 
+  /* Names, a bar and a figure: what weighs the most comes first. */
+  .ranking {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .ranking :is(th, td) {
+    height: 34px;
+    padding: 0;
+    font-weight: 400;
+    text-align: start;
+  }
+
+  .ranking thead th {
+    height: 24px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .ranking tbody tr:hover {
+    background: var(--ground-muted);
+  }
+
+  .ranking tbody th {
+    width: 34%;
+    padding-inline-end: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .ranking th > a {
+    color: inherit;
+    font-weight: 500;
+  }
+
+  .ranking th > a:not(:hover) {
+    text-decoration: none;
+  }
+
+  .ranking td {
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .ranking .ranking-note {
+    width: 9em;
+    padding-inline-start: 16px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    text-align: end;
+  }
+
+  /* The longest one leaves room for its figure. */
+  .ranking-bar {
+    float: inline-start;
+    width: calc(100% - 10ch);
+    height: 10px;
+    margin-block: 5px;
+  }
+
+  .ranking-bar > i {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    border-radius: 0 4px 4px 0;
+    background: var(--chart);
+  }
+
+  /* Short of room, the name goes above its bar. */
+  :has(> .ranking) {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 400px) {
+    .ranking thead {
+      display: none;
+    }
+
+    .ranking tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-block: 4px;
+    }
+
+    .ranking tbody :is(th, td) {
+      width: auto;
+      height: auto;
+    }
+
+    .ranking tbody th {
+      grid-column: 1 / -1;
+    }
+
+    .ranking .ranking-note {
+      width: auto;
+      min-width: 4.5em;
+      padding-inline-start: 10px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ranking-bar > i {
+      forced-color-adjust: none;
+    }
+  }
+
   /* For what only serves without a script. */
   @media (scripting: enabled) {
     .no-script {

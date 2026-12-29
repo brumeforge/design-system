@@ -54,6 +54,7 @@ const CARD_ICONS = {
   period: "calendar",
   progress: "progress",
   prose: "article",
+  ranking: "sort-descending",
   rows: "list-details",
   search: "search",
   segmented: "columns-3",
