@@ -22,6 +22,7 @@
 | Menu actif | Texte en encre, icône en bleu. Dans la barre du haut, un trait bleu ; dans le menu à gauche et sur téléphone, une pastille claire. |
 | Étapes d'un parcours | Avec un menu en haut : en colonne, à gauche du formulaire. Avec un menu à gauche : en ligne, au-dessus. Sur téléphone : « Étape 3 sur 4 » et un trait par étape. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
+| Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
 
@@ -52,6 +53,7 @@
 | Trois mots pour le thème, toujours visibles dans la barre | 197 px, plus que le compte, pour un choix rare. Le bouton en prend 38. |
 | Thème qui change à chaque clic, sans panneau | Moins accessible : les choix ne se voient pas, et passer d'Auto à Clair peut sembler sans effet |
 | Timeline : heure après le titre, ou grosse pastille pour un échec | Heures mal alignées, fil irrégulier. Le badge suffit à signaler l'échec. |
+| Bloc dépliable dans un cadre, titre en noir | Dans la page, le titre bleu dit mieux qu'il se clique, et un formulaire n'a pas de boîte en plus |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |
