@@ -49,6 +49,7 @@ const CARD_ICONS = {
   figures: "trending-up",
   file: "file-upload",
   filters: "filter",
+  footer: "layout-bottombar",
   form: "clipboard-text",
   gallery: "layout-grid",
   image: "photo",
@@ -147,6 +148,9 @@ function resolve(href, source) {
   return `${REPOSITORY}/tree/main/${target}${hash}`;
 }
 
+const assets = (html, kit) =>
+  html.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/stratus.svg`);
+
 // A whole screen does not fit in a card: it gets a page of its own, made from the HTML of the card.
 function standalone(body, kit) {
   return `<!DOCTYPE html>
@@ -159,7 +163,7 @@ function standalone(body, kit) {
 <script src="${kit}brume.js"></script>
 <script src="${kit}charts.js"></script>
 </head>
-${body.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/stratus.svg`)}
+${assets(body, kit)}
 </html>
 `;
 }
@@ -197,7 +201,7 @@ ${folded ? `<details><summary>${icon("chevron-right")}Code HTML</summary>${code}
         }
         if (lang !== "html demo") return snippet(text, language, false);
         // The site has no server: a form that posts would leave for an error page.
-        const live = text.replaceAll("/static/brume/", kit).replaceAll('method="post"', 'method="get"');
+        const live = assets(text, kit).replaceAll('method="post"', 'method="get"');
         return `<div class="snippets">\n<div class="snippets-result demo">${live}</div>\n${snippet(text, language, true)}</div>\n`;
       },
       table(token) {

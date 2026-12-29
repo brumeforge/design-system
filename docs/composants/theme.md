@@ -4,7 +4,7 @@ Choisir entre le thème de l'appareil, le clair et le sombre.
 
 <!-- Autres noms : sombre clair dark -->
 
-- **À employer** une fois par page, dans la [mise en page](page.md), juste avant le compte.
+- **À employer** une fois par page, dans la [mise en page](page.md), juste avant le compte. Sur un site public, sans compte, dans le [pied de page](footer.md).
 - **Prendre plutôt** un [choix segmenté](segmented.md) dans une page de réglages, où la place ne manque pas : voir plus bas.
 
 ## Exemple

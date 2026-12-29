@@ -31,6 +31,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Lien de retour](back.md) | `back` | Livré |
 | [Fil d'Ariane](breadcrumb.md) | `breadcrumb` | Livré |
 | [Étapes d'un parcours](steps.md) | `steps` | Livré |
+| [Pied de page](footer.md) | `page-footer` | Livré |
 | [Page d'erreur](error-page.md) : introuvable, accès refusé, panne, maintenance | `error-page` | Livré |
 | [Réglage du thème](theme.md) | `theme` | Livré |
 | [Choix segmenté](segmented.md) | `segmented` | Livré |

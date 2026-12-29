@@ -6923,7 +6923,7 @@
       overflow: hidden;
     }
 
-    .page-header:has(> :popover-open) + main {
+    .page-header:has(> :popover-open) ~ :is(main, .page-footer) {
       visibility: hidden;
     }
 
@@ -7160,7 +7160,7 @@
   }
 
   @media (min-width: 760.02px) {
-    .page-top .theme {
+    .page-top .page-menu > .theme {
       margin-left: auto;
     }
 
@@ -7168,23 +7168,23 @@
       margin-left: -12px;
     }
 
-    .page-top .theme > .btn {
+    .page-top .page-menu > .theme > .btn {
       width: var(--control-size);
       padding-inline: 9px;
       overflow: hidden;
       white-space: nowrap;
     }
 
-    .page-top .theme > .btn > span {
+    .page-top .page-menu > .theme > .btn > span {
       position: absolute;
       clip-path: inset(50%);
     }
 
-    .page-top .theme > [popover] {
+    .page-top .page-menu > .theme > [popover] {
       position-area: bottom span-left;
     }
 
-    .page-side .theme {
+    .page-side .page-menu > .theme {
       margin-top: auto;
     }
 
@@ -7204,6 +7204,145 @@
     /* The colours of a drawing are not forced. */
     .theme .icon {
       color: inherit;
+    }
+  }
+
+  /* The foot of every page: groups of links on a public site, then a line. */
+  .page-footer {
+    display: grid;
+    gap: 24px;
+    margin-top: auto;
+    padding: 14px var(--gutter, 28px);
+    border-top: 1px solid var(--line);
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .page-footer :is(a, .btn-link) {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 28px;
+    padding: 3px 0;
+    border: 0;
+    color: inherit;
+    font-weight: 400;
+    text-align: start;
+    text-decoration: none;
+  }
+
+  .page-footer :is(a, .btn-link):hover {
+    text-decoration: underline;
+  }
+
+  .page-footer a[aria-current] {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .page-footer > nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 24px 20px;
+    padding-top: 18px;
+  }
+
+  .page-footer > nav p {
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .page-footer > div,
+  .page-footer > div > :is(p, ul) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    align-items: center;
+  }
+
+  .page-footer > div {
+    row-gap: 4px;
+  }
+
+  .page-footer > div > p {
+    flex-wrap: nowrap;
+    column-gap: 8px;
+    margin-right: auto;
+  }
+
+  .page-footer img {
+    flex: none;
+  }
+
+  .page-footer > nav + div {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .page-footer .theme {
+    margin-inline: -10px;
+  }
+
+  .page-footer .theme > .btn {
+    gap: 8px;
+    min-height: 28px;
+  }
+
+  /* On a short page, it rests at the bottom of the screen. */
+  .page-top:has(> .page-footer) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .page-top:has(> .page-footer) > main {
+    width: 100%;
+  }
+
+  .page-top > .page-footer {
+    padding-inline: max(var(--gutter), (100% - 1000px) / 2);
+  }
+
+  @media (min-width: 760.02px) {
+    .page-side:has(> .page-footer) {
+      grid-template-rows: auto 1fr;
+    }
+
+    .page-side:has(> .page-footer) > .page-header {
+      grid-row: 1 / span 2;
+    }
+
+    .page-side > .page-footer {
+      grid-column: 2;
+      align-self: end;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .page-side:has(> .page-footer) {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    .page-footer {
+      padding-inline: var(--gutter, 16px);
+    }
+
+    .page-footer > nav {
+      grid-template-columns: repeat(auto-fill, minmax(min(128px, 100%), 1fr));
+      padding-top: 6px;
+    }
+
+    .page-footer :is(a, .btn-link),
+    .page-footer .theme > .btn {
+      min-height: 36px;
+      padding-block: 7px;
+    }
+
+    .page-footer > div > p {
+      width: 100%;
     }
   }
 }
