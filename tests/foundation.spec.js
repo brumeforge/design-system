@@ -232,8 +232,7 @@ const PAIRS = [
   ["warning", "warning-bg", 4.5],
   ["danger", "danger-bg", 4.5],
   ...SURFACES.map((s) => ["control", s, 3]),
-  ["chart", "ground", 3],
-  ["chart-fail", "ground", 3],
+  ...["chart", "chart-fail", "chart-warning", "chart-second", "chart-third", "chart-fourth"].map((c) => [c, "ground", 3]),
 ];
 
 for (const colorScheme of ["light", "dark"]) {

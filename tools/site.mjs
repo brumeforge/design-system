@@ -31,6 +31,7 @@ const CARD_ICONS = {
   back: "arrow-left",
   badge: "tag",
   btn: "hand-click",
+  chart: "chart-bar",
   check: "checkbox",
   code: "number-123",
   codes: "key",
@@ -143,6 +144,7 @@ function standalone(body, kit) {
 <title>Écran d’exemple | Brume</title>
 <link rel="stylesheet" href="${kit}brume.css">
 <script src="${kit}brume.js"></script>
+<script src="${kit}charts.js"></script>
 </head>
 ${body.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/stratus.svg`)}
 </html>
@@ -257,6 +259,7 @@ function layout(source, page) {
 <link rel="stylesheet" href="${root}/brume/brume.css">
 <link rel="stylesheet" href="${root}/site/site.css">
 <script src="${root}/brume/brume.js"></script>
+<script src="${root}/brume/charts.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
