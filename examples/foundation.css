@@ -125,6 +125,10 @@ main {
   background: var(--selection);
 }
 
+[data-color="code-value"] .swatch {
+  background: var(--code-value);
+}
+
 [data-color="success-bg"] .swatch {
   background: var(--success-bg);
 }
