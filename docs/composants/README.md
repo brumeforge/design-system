@@ -37,7 +37,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 |---|---|---|
 | [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré, à corriger |
 | [Liste de lignes avec actions](rows.md) | `rows` | Livré |
-| [Tableau : tri, sélection, pagination, groupes](table.md) | `table` | Livré, à corriger |
+| [Tableau : tri, sélection, pagination, groupes](table.md) | `table` | Livré |
 | Ligne de tableau qui se déplie | `table` | Maquette validée |
 | [Bloc dépliable](disclosure.md) | `disclosure` | Livré |
 | [Filtres : boutons, panneau, barre pour experts](filters.md) | `filters`, `query` | Livré |
@@ -92,6 +92,3 @@ Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 **Menu sur téléphone**
 - Dans WebKit, le moteur de Safari, un menu ouvert au doigt ou à la souris est sauté par la touche Tab. Ouvert au clavier, tout va bien.
-
-**Tableau**
-- Sur un téléphone, la barre grandit quand on choisit la première ligne, et la ligne descend d'autant sous le doigt.

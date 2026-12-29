@@ -84,7 +84,8 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("a link takes the place of what will not come", async ({ page }) => {
-    await expect(skeletons(page).first()).toBeHidden();
+    // Not `toBeHidden()`: the first second hides them anyway.
+    for (const skeleton of await skeletons(page).all()) await expect(skeleton).toHaveCSS("display", "none");
     await expect(page.getByRole("link", { name: "Voir les connexions" })).toBeVisible();
   });
 });

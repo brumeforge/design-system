@@ -2146,6 +2146,12 @@
     background: var(--ground);
   }
 
+  /* A column: on a narrow table, the actions of the bar go below the rows. */
+  .table:has(> .table-bar) {
+    display: flex;
+    flex-direction: column;
+  }
+
   .table table {
     width: 100%;
     border-collapse: collapse;
@@ -2554,8 +2560,37 @@
       width: auto;
     }
 
+    /* The count stays above the rows, the actions go below: choosing a row moves nothing under the finger. */
+    .table-bar {
+      display: contents;
+    }
+
+    .table-bar > * {
+      z-index: 1;
+      padding: 9px 12px;
+      background: var(--ground);
+    }
+
+    .table-bar > [role="status"] {
+      min-height: 58px;
+      padding-block: 18px;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .table:has(tbody .table-select :enabled:checked) > .table-bar > [role="status"] {
+      position: sticky;
+      top: 0;
+    }
+
     .table-bar > .actions {
-      flex: 1 1 100%;
+      position: sticky;
+      bottom: 0;
+      order: 1;
+      border-block-start: 1px solid var(--line);
+    }
+
+    .table :is(table, .table-pages) :is(a, button, input, select) {
+      scroll-margin-block-end: calc(3 * var(--control-size));
     }
 
     .table-bar > .actions > .btn {

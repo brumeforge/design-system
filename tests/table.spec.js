@@ -102,18 +102,34 @@ test("shows a chosen row, in forced colours too", async ({ page }) => {
   await expect(row).toHaveCSS("outline-style", "solid");
 });
 
-test("the bar that follows the rows never covers the focus", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 400 });
-  await page.goto(CARD);
-  await box(page, "Choisir Jeanne Petit").check();
-  const bar = table(page).locator(".table-bar");
-  for (const name of ["Choisir Anne-Sophie", "Choisir Sacha", "Choisir Camille", "Tout sélectionner"]) {
-    await box(page, "Choisir Jeanne Petit").focus();
-    await box(page, name).focus();
-    const { y, height } = await bar.boundingBox();
-    expect((await box(page, name).boundingBox()).y).toBeGreaterThanOrEqual(y + height);
-  }
-});
+for (const width of [320, 640]) {
+  test(`what follows the rows never covers the focus at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 400 });
+    await page.goto(CARD);
+    await box(page, "Choisir Jeanne Petit").check();
+    const uncovered = async (target) => {
+      await target.focus();
+      // WebKit scrolls to the focus just before it paints again.
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const { y, height } = await target.boundingBox();
+      const above = await status(page).boundingBox();
+      const below = await suspend(page).locator("..").boundingBox();
+      expect(y).toBeGreaterThanOrEqual(above.y + above.height);
+      expect(y + height).toBeLessThanOrEqual(below.y);
+    };
+    const names = ["Tout sélectionner", "Choisir Camille", "Choisir Sacha", "Choisir Anne-Sophie", "Choisir Jeanne"];
+    for (const name of [...names, ...names.toReversed()]) await uncovered(box(page, name));
+    await uncovered(table(page).getByRole("link", { name: "Page suivante" }));
+
+    const size = table(page).getByRole("combobox", { name: "Lignes par page" });
+    await expect(size).toBeVisible({ visible: width === 640 });
+    if (width === 640) {
+      // At the very bottom of the screen, where the actions are.
+      await size.evaluate((select) => scrollBy(0, select.getBoundingClientRect().bottom - innerHeight));
+      await uncovered(size);
+    }
+  });
+}
 
 test("the number of rows goes to the address, with the filters", async ({ page }) => {
   await page.goto(CARD);
@@ -212,6 +228,25 @@ test.describe("on a narrow screen", () => {
     const label = (cell) => getComputedStyle(cell, "::before").content;
     expect(await table(page).locator("[data-label]").first().evaluate(label)).toContain("Vue\u00a0:");
   });
+
+  for (const label of ["Suspendre", "Suspendre l’accès jusqu’à nouvel ordre"]) {
+    test(`choosing a row moves nothing, its actions at the bottom of the screen: ${label}`, async ({ page }) => {
+      await page.goto(CARD);
+      await table(page).evaluate((form, text) => (form.querySelector("[value=suspend]").textContent = text), label);
+      const first = box(page, "Choisir Camille Roussel");
+      await table(page).evaluate((form) => form.scrollIntoView());
+      const before = await first.boundingBox();
+      // Not `check()`, which scrolls the page by itself.
+      await page.mouse.click(before.x + 9, before.y + 9);
+      await expect(first).toBeChecked();
+      expect(await first.boundingBox()).toEqual(before);
+
+      const actions = await table(page).getByRole("button", { name: label }).locator("..").boundingBox();
+      expect(actions.y + actions.height).toBeCloseTo(640, 0);
+      await page.evaluate(() => scrollBy(0, 200));
+      expect((await status(page).boundingBox()).y).toBeCloseTo(0, 0);
+    });
+  }
 
   test("still sorts, and names the columns for a screen reader", async ({ page }) => {
     await page.goto(CARD);

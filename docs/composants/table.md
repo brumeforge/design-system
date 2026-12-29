@@ -214,6 +214,8 @@ L'icône du tri dit l'état présent : `arrows-sort` pour une colonne à trier, 
 
 Sous 660 px de large, mesurés sur le tableau et non sur l'écran, chaque ligne devient un bloc : le nom, puis les autres cellules à la suite. L'en-tête ne montre plus que la case et les colonnes qui se trient, et le bas que les flèches et la page en cours. Sous 480 px, le choix du nombre de lignes disparaît : la place manque. Il n'y a rien à ajouter au HTML, sauf `data-label`.
 
+Quand une ligne est choisie, le compte reste en haut et les actions s'affichent en bas de l'écran, sous le pouce.
+
 ## Règles
 
 | Règle | | Vérification |
@@ -227,7 +229,7 @@ Sous 660 px de large, mesurés sur le tableau et non sur l'écran, chaque ligne 
 | **TAB-08** | L'état normal s'écrit en texte simple. Seule une exception porte un [badge](badge.md). | relecture |
 | **TAB-09** | Une cellule sans valeur dit un mot : « Jamais », « Aucun ». | relecture |
 | **TAB-10** | Cinq colonnes au plus, case et menu non compris. Le reste est dans la fiche. | relecture |
-| **TAB-11** | Deux actions au plus dans la barre. Sur un téléphone, elle suit les lignes et ne doit pas remplir l'écran. | relecture |
+| **TAB-11** | Deux actions au plus dans la barre. Sur un téléphone, elles restent en bas de l'écran et ne doivent pas le remplir. | relecture |
 | **TAB-12** | Sept places au plus entre les flèches : la première page, la dernière, celle en cours et ses voisines, les sauts. Au-delà de sept pages, toujours sept places, pour que les flèches ne bougent pas. | relecture |
 | **TAB-13** | Une seule page : pas de barre du bas. | relecture |
 | **TAB-14** | Lignes par page : trois choix, 20, 50 et 100, 20 par défaut. Le changer ramène à la première page. Ne le proposer que si la liste dépasse 20 lignes. | relecture |
@@ -235,10 +237,11 @@ Sous 660 px de large, mesurés sur le tableau et non sur l'écran, chaque ligne 
 | **TAB-16** | Le nombre et le sous-total d'un groupe portent sur tout le groupe, même s'il continue sur une autre page. Son titre y est alors répété, suivi de « (suite) ». | relecture |
 | **TAB-17** | Regrouper trie d'abord par groupe, puis selon le tri choisi. Le choix est dans l'URL et ramène à la première page. | relecture |
 | **TAB-18** | Le premier choix est « Aucun ». Les dates viennent ensuite, de la plus courte à la plus longue, puis les critères. | relecture |
+| **TAB-19** | Choisir une ligne ne déplace rien : elle reste sous le doigt. | test |
 
 ## Clavier et lecteurs d'écran
 
-Tab passe par les cases et les liens. Espace coche, Entrée ne fait rien sur une case. La barre reste en haut de l'écran tant que des lignes sont choisies, sans couvrir l'élément qui a le focus. Le compte est annoncé à chaque changement. `aria-sort` annonce la colonne triée et son sens.
+Tab passe par les cases et les liens. Espace coche, Entrée ne fait rien sur une case. Le compte et les actions restent à l'écran tant que des lignes sont choisies, sans couvrir l'élément qui a le focus. Sur un écran étroit, les actions s'affichent sous les lignes, mais Tab les atteint avant. Le compte est annoncé à chaque changement. `aria-sort` annonce la colonne triée et son sens.
 
 ## Sans JavaScript, avec htmx
 

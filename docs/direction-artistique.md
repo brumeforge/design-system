@@ -61,6 +61,7 @@
 | Tableau de bord : grille plate de deux colonnes | Trop simple, pas assez structurée. Des parties titrées, avec un graphique principal, la remplacent. |
 | Timeline : heure après le titre, ou grosse pastille pour un échec | Heures mal alignées, fil irrégulier. Le badge suffit à signaler l'échec. |
 | Bloc dépliable dans un cadre, titre en noir | Dans la page, le titre bleu dit mieux qu'il se clique, et un formulaire n'a pas de boîte en plus |
+| Tableau sur téléphone : place gardée en haut pour les actions | Un vide de 27 px au repos. Les actions s'affichent en bas de l'écran. |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |
