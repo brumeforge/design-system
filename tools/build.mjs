@@ -40,6 +40,7 @@ const ICONS = [
   "minus",
   "moon",
   "player-pause",
+  "player-play",
   "plus",
   "robot",
   "search",
@@ -51,6 +52,8 @@ const ICONS = [
   "user",
   "users",
   "users-group",
+  "volume",
+  "volume-off",
   "x",
   "zoom-in",
 ];

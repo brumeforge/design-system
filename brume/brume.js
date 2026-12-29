@@ -104,7 +104,8 @@
   document.addEventListener(
     "click",
     (event) => {
-      const button = event.target.closest?.(".btn");
+      // A player that waits for the network can still be paused.
+      const button = event.target.closest?.(".btn:not([data-player])");
       if (!button) return;
       if (!waits.has(button) && !button.matches('[aria-busy="true"], [aria-disabled="true"]')) return;
       event.preventDefault();
@@ -635,6 +636,145 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   // `hx-boost` would put the file itself in the page.
   document.addEventListener("htmx:before:init", (event) => event.target.matches(LINK) && event.preventDefault());
+})();
+
+// Players: the page carries the controls of the browser. This bar takes their place once it can work.
+(() => {
+  const MEDIA = ".player > audio";
+  const rootOf = (element) => element.closest?.(".player[data-ready]");
+  const part = (root, name) => root.querySelector(`[data-player="${name}"]`);
+
+  function clock(time) {
+    const seconds = Math.floor(time);
+    const pad = (value) => String(value).padStart(2, "0");
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes}:${pad(seconds % 60)}`;
+    return `${Math.floor(minutes / 60)}:${pad(minutes % 60)}:${pad(seconds % 60)}`;
+  }
+
+  // The icon, the name and the other name change together.
+  function swap(button, from, to) {
+    const use = button.querySelector("use");
+    if (!use.getAttribute("href").endsWith(`#${from}`)) return;
+    use.setAttribute("href", use.getAttribute("href").replace(`#${from}`, `#${to}`));
+    const label = button.getAttribute("aria-label");
+    button.setAttribute("aria-label", button.dataset.label);
+    button.dataset.label = label;
+  }
+
+  function show(media) {
+    const root = rootOf(media);
+    const range = root.querySelector('input[type="range"]');
+    // A live sound has no end, nor does a recording whose file does not tell it.
+    const endless = media.duration === Infinity;
+    const duration = endless ? 0 : media.duration || 0;
+    const [at, end] = [clock(media.currentTime), clock(duration)];
+    range.max = duration;
+    range.value = media.currentTime;
+    range.setAttribute("aria-valuetext", range.dataset.position.replace("{at}", at).replace("{duration}", end));
+    range.parentElement.style.setProperty("--at", `${duration && (media.currentTime / duration) * 100}%`);
+    (range.closest(".player-wave") ?? range).hidden = endless;
+    const now = document.createElement("b");
+    now.textContent = at;
+    const total = document.createElement("span");
+    total.textContent = endless ? "" : `/ ${end}`;
+    root.querySelector(".player-time").replaceChildren(now, " ", total);
+  }
+
+  // The buttons follow the sound, whoever changed it: a person, the browser or an answer of the server.
+  function sync(media) {
+    const [play, mute] = [part(rootOf(media), "play"), part(rootOf(media), "mute")];
+    if (media.paused) swap(play, "player-pause", "player-play");
+    else swap(play, "player-play", "player-pause");
+    if (!mute) return;
+    if (media.muted) swap(mute, "volume", "volume-off");
+    else swap(mute, "volume-off", "volume");
+  }
+
+  function reveal(media) {
+    const root = rootOf(media);
+    root.querySelector(".player-error").hidden = !media.error;
+    root.querySelector(".player-bar").hidden = Boolean(media.error);
+  }
+
+  function start(media) {
+    const root = media.closest(".player");
+    if ("ready" in root.dataset) return;
+    root.dataset.ready = "";
+    media.controls = false;
+    const wave = root.querySelector(".player-wave > svg");
+    wave?.after(wave.cloneNode(true));
+    reveal(media);
+    sync(media);
+    show(media);
+  }
+
+  const startAll = () => document.querySelectorAll(MEDIA).forEach(start);
+  document.addEventListener("DOMContentLoaded", startAll);
+  document.addEventListener("htmx:after:swap", startAll);
+
+  // Media events do not bubble: they are caught on their way down.
+  function on(names, act) {
+    for (const name of names) {
+      document.addEventListener(name, ({ target }) => target.matches?.(MEDIA) && rootOf(target) && act(target), true);
+    }
+  }
+  const wait = (media, waits) => part(rootOf(media), "play").setAttribute("aria-busy", waits);
+
+  on(["loadedmetadata", "durationchange", "timeupdate", "seeking"], show);
+  // `emptied`: another file has taken the place of the one that played.
+  on(["play", "pause", "volumechange", "emptied"], sync);
+  on(["play", "loadedmetadata", "error"], reveal);
+  on(["play"], (media) => {
+    for (const other of document.querySelectorAll(MEDIA)) if (other !== media) other.pause();
+    // The browser may have put back the speed chosen before a reload.
+    media.playbackRate = rootOf(media).querySelector("select")?.value ?? 1;
+  });
+  on(["waiting"], (media) => wait(media, true));
+  on(["playing", "canplay", "pause", "emptied", "error"], (media) => wait(media, false));
+
+  const mediaOf = (control) => rootOf(control)?.querySelector(MEDIA);
+
+  document.addEventListener("click", ({ target }) => {
+    const button = target.closest?.("[data-player]");
+    const media = button && mediaOf(button);
+    if (!media) return;
+    if (button.dataset.player === "play") {
+      // Refused when the file cannot be read: the error is shown by its own event.
+      if (media.paused) media.play().catch(() => {});
+      else media.pause();
+    }
+    if (button.dataset.player === "mute") media.muted = !media.muted;
+  });
+
+  document.addEventListener("input", ({ target }) => {
+    const media = target.type === "range" && mediaOf(target);
+    if (!media) return;
+    media.currentTime = target.value;
+    show(media);
+  });
+
+  document.addEventListener("change", ({ target }) => {
+    const media = target.matches("select") && mediaOf(target);
+    if (media) media.playbackRate = target.value;
+  });
+
+  document.addEventListener("keydown", (event) => {
+    // Escape puts the name of an icon away without moving the pointer.
+    if (event.key === "Escape") {
+      for (const button of document.querySelectorAll(".player .btn-icon:is(:hover, :focus)")) button.dataset.quiet = "";
+    }
+    // The browser would move by a hundredth of the file: seconds here, minutes there.
+    const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key];
+    const media = step && event.target.type === "range" && mediaOf(event.target);
+    // With another key held, an arrow belongs to the browser: Alt and left go back.
+    if (!media || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    media.currentTime = Math.min(Math.max(media.currentTime + step, 0), media.duration || 0);
+  });
+  for (const name of ["pointerout", "focusout"]) {
+    document.addEventListener(name, ({ target }) => delete target.closest?.("[data-quiet]")?.dataset.quiet);
+  }
 })();
 
 // Periods: two dates, set by shortcuts, by arrows, by hand or in a calendar drawn here.

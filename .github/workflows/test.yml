@@ -24,4 +24,9 @@ jobs:
       - run: npm ci
       - run: npm run build && git diff --exit-code
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # Firefox stops a sound when the machine has no output: give it a silent one.
+      - if: matrix.browser == 'firefox'
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1 --load=module-null-sink
       - run: npm test -- --project=${{ matrix.browser }}

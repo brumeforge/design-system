@@ -4090,6 +4090,278 @@
     }
   }
 
+  /* A sound, and the bar that plays it. */
+  .player {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  .player > figcaption {
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .player > figcaption p {
+    color: var(--ink-muted);
+  }
+
+  .player > audio {
+    display: block;
+    width: 100%;
+  }
+
+  .player-bar:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: center;
+  }
+
+  .player-bar input[type="range"] {
+    --track: linear-gradient(to right, var(--chart) var(--at, 0%), var(--control) 0);
+    flex: 1 1 200px;
+    min-width: 0;
+    height: var(--control-size);
+    margin: 0;
+    border-radius: 4px;
+    background: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .player-bar input::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--track);
+  }
+
+  .player-bar input::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--track);
+  }
+
+  .player-bar input::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--chart);
+    appearance: none;
+  }
+
+  .player-bar input::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--chart);
+  }
+
+  /* The last icon is level with the edge of the bar, not its invisible button. */
+  .player-options {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    margin-inline: auto -9px;
+  }
+
+  .player-options > select.input {
+    /* The longest speed, "1,25×", whatever the size of the text. */
+    width: calc(2.9em + 44px);
+    padding-inline-start: 10px;
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .player-options > :is(select.input, .btn):hover {
+    background-color: var(--ground-muted);
+  }
+
+  /* Solid: two hollow bars do not read as a pause. */
+  .player [data-player="play"] > .icon {
+    fill: currentColor;
+  }
+
+  /* An icon says its name to the pointer and to the keyboard, with the very words that a screen reader gets. */
+  .player .btn-icon {
+    position: relative;
+  }
+
+  .player .btn-icon::after {
+    position: absolute;
+    inset-block-end: calc(100% + 4px);
+    inset-inline-end: 50%;
+    z-index: 2;
+    padding: 4px 8px;
+    border: 1px solid var(--control);
+    border-radius: 6px;
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    translate: 50% 0;
+    content: attr(aria-label);
+  }
+
+  .player .btn-icon:focus-visible:not([data-quiet])::after {
+    opacity: 1;
+  }
+
+  /* On a phone, the hover of a finger would stay after the touch. */
+  @media (hover: hover) {
+    .player .btn-icon:hover:not([data-quiet])::after {
+      opacity: 1;
+    }
+  }
+
+  .player .btn-icon:last-child::after {
+    inset-inline-end: 0;
+    translate: none;
+  }
+
+  .player .btn-icon[data-player="play"]::after {
+    inset-inline: 0 auto;
+    translate: none;
+  }
+
+  .player-time {
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .player-time b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .player > details {
+    margin-top: 4px;
+  }
+
+  .player summary {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    width: fit-content;
+    min-height: 32px;
+    color: var(--link);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .player summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .player details[open] > summary > .icon {
+    transform: rotate(90deg);
+  }
+
+  .player details > .prose {
+    padding-block: 4px 8px;
+  }
+
+  /* On a narrow place, the options go under the line of time. */
+  @container (max-width: 560px) {
+    .player-bar input[type="range"] {
+      flex-basis: calc(100% - 64px);
+    }
+  }
+
+  /* A phone has keys for the volume. */
+  @container (max-width: 340px) {
+    .player-options > [data-player="mute"] {
+      display: none;
+    }
+  }
+
+  /* The shape of the sound, once the server knows it. The slider lies over it, and a twin shows what was played. */
+  .player-wave {
+    display: grid;
+    flex: 1 1 200px;
+    min-width: 0;
+    height: var(--control-size);
+  }
+
+  .player-wave > * {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .player-wave svg {
+    stroke: var(--control);
+    stroke-width: 0.6px;
+  }
+
+  .player-wave svg + svg {
+    clip-path: inset(0 calc(100% - var(--at, 0%)) 0 0);
+    stroke: var(--chart);
+  }
+
+  .player-wave input[type="range"] {
+    --track: none;
+    height: 100%;
+  }
+
+  .player-wave input::-webkit-slider-thumb {
+    width: 2px;
+    height: var(--control-size);
+    margin-top: calc(2px - var(--control-size) / 2);
+    border-radius: 0;
+  }
+
+  .player-wave input::-moz-range-thumb {
+    width: 2px;
+    height: var(--control-size);
+    border-radius: 0;
+  }
+
+  @container (max-width: 560px) {
+    .player-wave {
+      flex-basis: calc(100% - 64px);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .player-bar input[type="range"] {
+      --track: linear-gradient(to right, Highlight var(--at, 0%), CanvasText 0);
+      forced-color-adjust: none;
+    }
+
+    .player-bar input::-webkit-slider-thumb {
+      background: Highlight;
+    }
+
+    .player-bar input::-moz-range-thumb {
+      background: Highlight;
+    }
+
+    /* The browser draws its own arrow there. */
+    .player-options > select.input {
+      width: auto;
+      min-width: 84px;
+    }
+
+    .player-wave input[type="range"] {
+      --track: none;
+    }
+
+    .player-wave svg {
+      stroke: CanvasText;
+    }
+
+    .player-wave svg + svg {
+      stroke: Highlight;
+    }
+  }
+
   /* From a record up to its list. */
   .back {
     display: inline-flex;
