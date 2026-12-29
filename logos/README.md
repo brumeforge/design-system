@@ -15,7 +15,7 @@ Douze nuages, chacun dans son ciel. Les deux bandes du bas sont la brume, signat
 
 - **Copier le fichier SVG** du nuage choisi, sans changer ses couleurs ni ses proportions.
 - **Jusqu'à 24 px**, prendre la version `-small` d'altocumulus et de cirrocumulus. Les autres nuages n'ont qu'un dessin.
-- **La couleur du ciel reste sur le logo.** Les boutons et les liens gardent l'accent de Brume.
+- **La couleur du ciel devient celle de l'application** : `<html data-accent="cirrus">` la donne aux boutons, aux liens et à la sélection.
 - À côté du nom de l'application, le logo est décoratif : `alt=""`. Seul, il porte ce nom.
 
 ## Modifier un dessin

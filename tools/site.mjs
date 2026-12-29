@@ -264,7 +264,7 @@ function layout(source, page) {
   const title = body.match(/<h1[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
   const root = relative(dirname(page), ".") || ".";
   const html = `<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-accent="stratus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
