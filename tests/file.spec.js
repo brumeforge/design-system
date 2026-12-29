@@ -355,4 +355,13 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("checkbox", { name: "Garder Facture hôtel du Port.pdf" })).toBeVisible();
     await expect(page.getByRole("button", { name: /^Retirer/ })).toHaveCount(0);
   });
+
+  test("the small one has nothing over the field of the browser, and its hint under it", async ({ page }) => {
+    const small = zone(page, "Justificatifs de la dépense");
+    for (const drawn of [".file-fan", ".file-invite"]) await expect(small.locator(drawn)).toBeHidden();
+    const field = await input(small).boundingBox();
+    const hint = await small.locator(".hint").boundingBox();
+    expect(hint.y).toBeGreaterThanOrEqual(field.y + field.height);
+    expect(hint.x).toBe(field.x);
+  });
 });
