@@ -50,6 +50,46 @@ Choisir les dates entre lesquelles une liste ou un graphique regarde.
 
 Le script dessine le calendrier et tient à jour le texte du bouton : le nom du raccourci, sinon le mois ou l'année, sinon les deux dates.
 
+## Variante
+
+**La dernière heure.** Pour des mesures prises chaque minute. Un raccourci porte des heures en plus de ses dates, et un champ caché les envoie. Les flèches passent alors d'une heure à l'autre, même à minuit. Tout autre choix rend des jours entiers.
+
+```html demo
+<form method="get" aria-label="Période des mesures">
+  <div class="period" role="group" aria-label="Période" data-max="2026-12-28">
+    <input type="hidden" name="hours" data-period-hours value="13:00-14:00">
+    <button type="button" data-period-step="-1" aria-label="Période précédente"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+    <button type="button" popovertarget="metrics-period">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>
+      <span class="period-value">Dernière heure</span>
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg>
+    </button>
+    <button type="button" data-period-step="1" aria-label="Période suivante"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+    <div class="panel period-panel" popover id="metrics-period" role="dialog" aria-label="Choisir une période">
+      <div class="period-presets">
+        <button type="button" data-from="2026-12-28" data-to="2026-12-28" data-hours="13:00-14:00">Dernière heure</button>
+        <button type="button" data-from="2026-12-28" data-to="2026-12-28">Aujourd’hui</button>
+        <button type="button" data-from="2026-12-22" data-to="2026-12-28">7 derniers jours</button>
+        <button type="button" data-from="2026-10-01" data-to="2026-12-31">Ce trimestre</button>
+      </div>
+      <div class="period-custom">
+        <div class="period-dates">
+          <div class="field"><label for="metrics-from">Du</label><input class="input" type="date" id="metrics-from" name="from" value="2026-12-28"></div>
+          <div class="field"><label for="metrics-to">Au</label><input class="input" type="date" id="metrics-to" name="to" value="2026-12-28" aria-describedby="metrics-error"></div>
+        </div>
+        <p class="error" id="metrics-error" role="alert"><span hidden>La date de fin précède la date de début</span></p>
+        <div class="calendar">
+          <button type="button" data-month-step="-1" aria-label="Mois précédent"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+          <button type="button" data-month-step="1" aria-label="Mois suivant"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+        </div>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="metrics-period" popovertargetaction="hide">Voir les mesures</button>
+      </div>
+    </div>
+  </div>
+  <button class="btn no-script" type="submit">Appliquer</button>
+</form>
+```
+
 ## Contrat
 
 | Classe ou attribut | Rôle |
@@ -60,6 +100,8 @@ Le script dessine le calendrier et tient à jour le texte du bouton : le nom du 
 | `popovertarget`, `popover id="…"` | Le bouton et le panneau qu'il ouvre, avec le même `id`. |
 | `period-value` | Ce qui est choisi. Le serveur l'écrit aussi, pour la page sans script. |
 | `data-from`, `data-to` | Sur chaque raccourci : ses dates, calculées par le serveur, sous la forme `AAAA-MM-JJ`. Vides : aucune limite. |
+| `data-hours` | Facultatif, sur un raccourci : ses heures, sous la forme `13:00-14:00`, la fin non comprise. La première est celle de `data-from`, la seconde celle de `data-to`. |
+| `<input type="hidden" data-period-hours>` | Obligatoire avec `data-hours` : les heures choisies, ou rien. Son `name` part au serveur. |
 | `<input type="date">`, le premier puis le second | Le début et la fin, compris tous les deux. Leurs `name` partent au serveur. |
 | `error`, avec un `<span hidden>` | Le texte à montrer quand la fin précède le début. |
 | `calendar` | Les deux boutons de mois. Le script y ajoute le calendrier. |
@@ -79,6 +121,7 @@ Un mois ou une année en cours va jusqu'à son dernier jour, même à venir : la
 | **PER-04** | Les raccourcis vont du plus court au plus long, huit au plus. | relecture |
 | **PER-05** | Une fin avant le début n'est jamais envoyée. | test |
 | **PER-06** | L'adresse porte les dates, pas le nom du raccourci : le lien partagé montre la même chose demain. | relecture |
+| **PER-07** | Une heure s'arrête à la dernière minute entière : une mesure en cours ferait croire à une chute. | relecture |
 
 ## Clavier et lecteurs d'écran
 

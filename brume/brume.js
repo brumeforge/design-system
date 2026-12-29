@@ -896,7 +896,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   on(["webkitendfullscreen"], nativeCaptions("hidden"));
 })();
 
-// Periods: two dates, set by shortcuts, by arrows, by hand or in a calendar drawn here.
+// Periods: two dates, set by shortcuts, by arrows, by hand or in a calendar drawn here. A shortcut may add hours.
 (() => {
   const { min, max } = Math;
   const views = new WeakMap(); // For each period: the last month shown, the day in focus, the first day chosen.
@@ -921,6 +921,19 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   const limit = (period) => read(period.dataset.max);
   const isAfter = (date, last) => last !== null && date > last;
 
+  // "13:00-14:00" when a shortcut has chosen hours, otherwise nothing.
+  const hours = (period) => period.querySelector("[data-period-hours]")?.value ?? "";
+  // In UTC, where every day has 24 hours: one of ours has 23 or 25 when the clocks change.
+  const moment = (date, time) =>
+    new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), ...time.split(":")));
+  const dayOf = (moment) => at(moment.getUTCFullYear(), moment.getUTCMonth(), moment.getUTCDate());
+  const moments = (dates, times) => times.split("-").map((time, i) => moment(dates[i], time));
+  const clock = (moment) => moment.toISOString().slice(11, 16);
+  const isChosen = (period, { dataset }) => {
+    const [from, to] = range(period).map(write);
+    return dataset.from === from && dataset.to === to && (dataset.hours ?? "") === hours(period);
+  };
+
   // The number of whole months between two dates, or 0.
   function wholeMonths(from, to) {
     if (from.getDate() !== 1 || +to !== +endOfMonth(to)) return 0;
@@ -930,7 +943,11 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   function name(period) {
     const [from, to] = range(period);
     for (const shortcut of period.querySelectorAll("[data-from]")) {
-      if (shortcut.dataset.from === write(from) && shortcut.dataset.to === write(to)) return shortcut.textContent;
+      if (isChosen(period, shortcut)) return shortcut.textContent;
+    }
+    if (hours(period)) {
+      const minutes = format({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+      return minutes.formatRange(...moments([from, to], hours(period)));
     }
     const days = format({ day: "numeric", month: "short", year: "numeric" });
     if (!from || !to) return `${from ? days.format(from) : "…"} – ${to ? days.format(to) : "…"}`;
@@ -940,20 +957,35 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     return days.formatRange(from, to);
   }
 
-  function fill(period, from, to) {
+  function setHours(period, times) {
+    const input = period.querySelector("[data-period-hours]");
+    if (input) input.value = times;
+  }
+
+  function fill(period, from, to, times = "") {
     const [first, last] = inputs(period);
     first.value = write(from);
     last.value = write(to);
+    setHours(period, times);
   }
 
-  function set(period, from, to) {
-    fill(period, from, to);
+  let setting = false; // Tells the events sent here from a date typed by hand, which gives up the hours.
+
+  function set(period, from, to, times) {
+    fill(period, from, to, times);
     const [first] = inputs(period);
+    setting = true;
     for (const type of ["input", "change"]) first.dispatchEvent(new Event(type, { bubbles: true }));
+    setting = false;
   }
 
   function shift(period, way) {
     const [from, to] = range(period);
+    if (hours(period)) {
+      const [start, end] = moments([from, to], hours(period));
+      const moved = [start, end].map((date) => new Date(+date + way * (end - start)));
+      return set(period, ...moved.map(dayOf), moved.map(clock).join("-"));
+    }
     const months = way * wholeMonths(from, to);
     if (months) return set(period, move(from, months, 0), endOfMonth(move(monthOf(to), months, 0)));
     const days = Math.round((to - from) / 864e5);
@@ -1047,7 +1079,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     view.focus = date;
     if (pending) set(period, new Date(min(pending, date)), new Date(max(pending, date)));
     else {
-      view.before = range(period);
+      view.before = [...range(period), hours(period)];
       view.pending = date;
       fill(period, date, null);
       refresh(period);
@@ -1065,18 +1097,27 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   const focusDay = (period) => period.querySelector('[data-day][tabindex="0"]').focus();
 
+  // The hours end with those of the shortcut, the days with the last one that can be chosen.
+  function isLast(period, from, to) {
+    const shortcut = period.querySelector("[data-hours]")?.dataset;
+    if (hours(period) && shortcut) {
+      const [, end] = moments([from, to], hours(period));
+      return end >= moments([read(shortcut.from), read(shortcut.to)], shortcut.hours)[1];
+    }
+    const last = limit(period);
+    return last !== null && to >= last;
+  }
+
   function refresh(period) {
     const label = name(period);
     const value = period.querySelector(".period-value");
     if (value.textContent !== label) value.textContent = label;
     const [from, to] = range(period);
     for (const shortcut of period.querySelectorAll("[data-from]")) {
-      const { dataset } = shortcut;
-      shortcut.setAttribute("aria-pressed", dataset.from === write(from) && dataset.to === write(to));
+      shortcut.setAttribute("aria-pressed", isChosen(period, shortcut));
     }
     for (const arrow of period.querySelectorAll("[data-period-step]")) {
-      const last = limit(period);
-      const stuck = !from || !to || (arrow.dataset.periodStep === "1" && last !== null && to >= last);
+      const stuck = !from || !to || (arrow.dataset.periodStep === "1" && isLast(period, from, to));
       arrow.setAttribute("aria-disabled", stuck);
     }
   }
@@ -1087,6 +1128,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const period = target.closest?.(".period");
     if (!period || target.type !== "date") return;
     const [first, last] = inputs(period);
+    if (!setting) setHours(period, "");
     const wrong = Boolean(first.value && last.value && first.value > last.value);
     if (wrong) last.setAttribute("aria-invalid", "true");
     else last.removeAttribute("aria-invalid");
@@ -1119,7 +1161,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const button = target.closest?.(".period button");
     if (!button || button.ariaDisabled === "true") return;
     const period = button.closest(".period");
-    const { periodStep, monthStep, day, from, to } = button.dataset;
+    const { periodStep, monthStep, day, from, to, hours: times } = button.dataset;
     if (periodStep) shift(period, Number(periodStep));
     if (day) choose(period, read(day));
     if (monthStep) {
@@ -1128,7 +1170,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
       draw(period);
     }
     if (from !== undefined) {
-      set(period, read(from), read(to));
+      set(period, read(from), read(to), times);
       button.closest("[popover]").hidePopover();
     }
   });
