@@ -7791,4 +7791,96 @@
       overflow-y: auto;
     }
   }
+
+  /* Things chosen by their look: a preview, then a name. The link of the name covers the whole tile. */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+  }
+
+  .tiles > li {
+    position: relative;
+    display: grid;
+    grid-template-rows: 132px auto;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .tiles > li:has(a:hover) {
+    border-color: var(--control);
+  }
+
+  .tiles-view {
+    display: grid;
+    place-content: center;
+    padding: 16px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+    background: var(--canvas);
+  }
+
+  .tiles-view + div {
+    padding: 10px 14px 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .tiles strong {
+    font-weight: 500;
+  }
+
+  .tiles small {
+    display: block;
+    color: var(--ink-muted);
+  }
+
+  .tiles strong > a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tiles strong > a::after {
+    position: absolute;
+    inset: -1px;
+    border-radius: var(--radius);
+    content: "";
+  }
+
+  .tiles strong > a:focus-visible {
+    outline: none;
+  }
+
+  .tiles strong > a:focus-visible::after {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .tiles-small {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 124px), 1fr));
+    gap: 8px;
+  }
+
+  .tiles-small > li {
+    grid-template-rows: auto 1fr;
+    text-align: center;
+  }
+
+  .tiles-small > li > .tiles-view {
+    padding: 18px 8px 0;
+    border-bottom: 0;
+    background: none;
+  }
+
+  .tiles-small > li > .tiles-view > .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tiles-small > li > .tiles-view + div {
+    padding: 10px 8px 12px;
+    font-size: 13px;
+  }
 }

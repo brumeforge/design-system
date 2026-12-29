@@ -79,6 +79,7 @@ const CARD_ICONS = {
   table: "table",
   text: "typography",
   theme: "sun-moon",
+  tiles: "layout-cards",
   timeline: "timeline-event",
   tooltip: "tooltip",
   uptime: "heartbeat",

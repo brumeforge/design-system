@@ -88,6 +88,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 |---|---|---|
 | [Image](image.md), et son affichage en grand | `image`, `viewer` | Livré |
 | [Galerie](gallery.md) | `gallery` | Livré |
+| [Vignettes](tiles.md) | `tiles`, `tiles-small` | Livré |
 | [Audio](audio.md) | `player` | Livré |
 | [Vidéo](video.md) | `player`, `player-screen` | Livré |
 
