@@ -10,5 +10,9 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   use: { baseURL: BASE_URL },
   webServer: { command: "node tools/site.mjs && node tests/server.mjs", url: `${BASE_URL}/examples/foundation.html` },
-  projects: Object.entries(browsers).map(([name, device]) => ({ name, use: devices[device] })),
+  projects: Object.entries(browsers).map(([name, device]) => ({
+    name,
+    // Firefox would play the sounds of the pages aloud. Chromium is already silent.
+    use: { ...devices[device], ...(name === "firefox" && { launchOptions: { firefoxUserPrefs: { "media.volume_scale": "0.0" } } }) },
+  })),
 });
