@@ -415,17 +415,19 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("click", ({ target }) => beside && target.matches('dialog[closedby="any"]') && target.close());
 }
 
-// Quick search: the list is in the page. The script keeps what matches, best first, and moves the chosen line.
+// Quick search, and fields with suggestions: the list is in the page. The script keeps what matches, best first, and
+// moves the chosen line while the focus stays in the field.
 (() => {
   const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
-  const orders = new WeakMap(); // For each search open: its groups and their options, as the page wrote them.
+  const orders = new WeakMap(); // For each list open: its groups and their options, as the page wrote them.
   let ids = 0;
 
   // One character for one, so that a place in the result is the same in the text.
   const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").replaceAll("’", "'").toLowerCase();
-  const inputOf = (search) => search.querySelector('[role="combobox"]');
-  const listOf = (search) => search.querySelector('[role="listbox"]');
-  const optionsOf = (search) => [...search.querySelectorAll('[role="option"]:not([hidden])')];
+  const inputOf = (box) => box.querySelector('[role="combobox"]');
+  const listOf = (box) => box.querySelector('[role="listbox"]');
+  const optionsOf = (box) => [...box.querySelectorAll('[role="option"]:not([hidden])')];
+  const wordsOf = (text) => plain(text).split(/\s+/).filter(Boolean);
 
   // Where a word of the text starts with these letters, or -1.
   function find(text, letters) {
@@ -458,21 +460,17 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     element.append(text.slice(end));
   }
 
-  function choose(search, option) {
-    const input = inputOf(search);
-    for (const other of listOf(search).querySelectorAll('[role="option"]')) other.ariaSelected = other === option;
+  function choose(box, option) {
+    const input = inputOf(box);
+    for (const other of listOf(box).querySelectorAll('[role="option"]')) other.ariaSelected = other === option;
     if (option) input.setAttribute("aria-activedescendant", option.id);
     else input.removeAttribute("aria-activedescendant");
   }
 
-  function filter(search) {
-    const input = inputOf(search);
-    const list = listOf(search);
-    // Replaced while the search is open.
-    if ([...list.children].some((group) => !orders.get(search).has(group))) return start(search);
-    const words = plain(input.value).split(/\s+/).filter(Boolean);
+  // Hides what does not match, and returns the groups, best first.
+  function sift(groups, words) {
     const ranks = new Map();
-    for (const [group, options] of orders.get(search)) {
+    for (const [group, options] of groups) {
       for (const option of options) {
         ranks.set(option, Math.max(0, ...words.map((letters) => rank(option, letters))));
         option.hidden = ranks.get(option) === Infinity;
@@ -482,7 +480,25 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
       group.hidden = ranks.get(group) === Infinity;
       group.append(...options.toSorted((a, b) => ranks.get(a) - ranks.get(b)));
     }
-    list.append(...[...orders.get(search).keys()].sort((a, b) => ranks.get(a) - ranks.get(b)));
+    return [...groups.keys()].sort((a, b) => ranks.get(a) - ranks.get(b));
+  }
+
+  // Round the list. With no line chosen, from one of its ends.
+  function move(box, key) {
+    const options = optionsOf(box);
+    if (!options.length) return;
+    const at = options.findIndex((option) => option.ariaSelected === "true");
+    const next = options.at(key === "ArrowDown" ? (at + 1) % options.length : Math.max(at, 0) - 1);
+    choose(box, next);
+    next.scrollIntoView({ block: "nearest" });
+  }
+
+  function filter(search) {
+    const input = inputOf(search);
+    const list = listOf(search);
+    // Replaced while the search is open.
+    if ([...list.children].some((group) => !orders.get(search).has(group))) return start(search);
+    list.append(...sift(orders.get(search), wordsOf(input.value)));
     list.scrollTop = 0;
 
     const [first] = optionsOf(search);
@@ -530,16 +546,12 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const { target, key } = event;
     if (!target.matches?.('.search [role="combobox"]') || event.isComposing) return;
     const search = target.closest(".search");
-    const options = optionsOf(search);
-    const at = options.findIndex((option) => option.ariaSelected === "true");
     if (key === "Enter") {
       event.preventDefault();
-      options[at]?.click();
-    } else if ((key === "ArrowDown" || key === "ArrowUp") && options.length) {
+      listOf(search).querySelector('[aria-selected="true"]')?.click();
+    } else if (key === "ArrowDown" || key === "ArrowUp") {
       event.preventDefault();
-      const next = options.at((at + (key === "ArrowDown" ? 1 : -1)) % options.length);
-      choose(search, next);
-      next.scrollIntoView({ block: "nearest" });
+      move(search, key);
     }
   });
 
@@ -550,7 +562,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   // The focus stays in the field while the list is pressed.
   document.addEventListener("mousedown", (event) => {
-    if (event.target.closest?.('.search [role="listbox"]')) event.preventDefault();
+    if (event.target.closest?.('.search [role="listbox"], .suggest-list')) event.preventDefault();
   });
 
   // Before the action itself, so that a window it opens gives the focus back to the button of the page.
@@ -579,6 +591,247 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     document.addEventListener("DOMContentLoaded", name);
     document.addEventListener("htmx:after:swap", name);
   }
+
+  /* Suggestions: a list with `data-suggest` becomes a field where one types. It stays in the page, hidden: it is what
+     the form sends, and its options are read again at each opening. */
+
+  const LIST = "select[data-suggest]";
+  const FIELD = ".suggest > input";
+  const COPIED = ["disabled", "aria-invalid", "aria-describedby"];
+  const sources = new WeakMap(); // For each line of a list open: its option in the list of the page.
+  const typings = new WeakMap(); // For each list open: what was typed since, or nothing.
+  const selectOf = (box) => box.previousElementSibling;
+  const popupOf = (box) => box.querySelector(".suggest-list");
+  const isOpen = (box) => !popupOf(box).hidden;
+  const emptyOf = (select) => select.querySelector('option[value=""]');
+
+  function element(tag, attributes, ...children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    node.append(...children);
+    return node;
+  }
+
+  // At rest, the field says what will be sent.
+  function write(select) {
+    const input = inputOf(select.nextElementSibling);
+    const [option] = select.selectedOptions;
+    input.placeholder = emptyOf(select)?.text ?? "";
+    input.value = option?.value ? option.text : "";
+  }
+
+  // The browser cannot show what it refuses in a hidden list: the field answers for `required`.
+  function follow(select) {
+    const box = select.nextElementSibling;
+    const input = inputOf(box);
+    for (const name of COPIED) {
+      if (select.hasAttribute(name)) input.setAttribute(name, select.getAttribute(name));
+      else input.removeAttribute(name);
+    }
+    if (select.required) {
+      input.required = true;
+      select.required = false;
+    }
+    if (!isOpen(box)) return write(select);
+    const typed = typings.get(box);
+    if (typed === undefined) write(select);
+    open(box);
+    suggest(box, typed);
+  }
+
+  // Another script, or an answer of the server, changes the list of the page.
+  const watcher = new MutationObserver((records) => {
+    for (const select of new Set(records.map(({ target }) => target.closest(LIST)))) {
+      if (select?.nextElementSibling?.matches(".suggest")) follow(select);
+    }
+  });
+
+  function replace(select) {
+    const { id } = select;
+    const focused = document.activeElement === select;
+    const input = element("input", {
+      class: "input",
+      id,
+      type: "text",
+      role: "combobox",
+      "aria-expanded": "false",
+      "aria-controls": `${id}-list`,
+      "aria-autocomplete": "list",
+      autocomplete: "off",
+      spellcheck: "false",
+    });
+    if (select.hasAttribute("form")) input.setAttribute("form", select.getAttribute("form"));
+    const label = select.labels[0].textContent.trim();
+    const list = element("div", { role: "listbox", id: `${id}-list`, "aria-label": label, tabindex: "-1" });
+    // What a screen reader is told must be there before its text is: outside what opens.
+    const none = element("p", { hidden: "", "aria-hidden": "true" });
+    const status = element("p", { class: "visually-hidden", role: "status" });
+    const popup = element("div", { class: "suggest-list", hidden: "" }, list, none);
+    // Over everything, even the edge of a window. Without anchors, the browser would put it in the middle of the screen.
+    if (CSS.supports("position-area: bottom")) popup.popover = "manual";
+    select.removeAttribute("id");
+    select.hidden = true;
+    select.after(element("div", { class: "suggest" }, input, popup, status));
+    follow(select);
+    watcher.observe(select, { attributeFilter: [...COPIED, "required"], childList: true, subtree: true });
+    if (focused) input.focus();
+  }
+
+  function toggle(box, open) {
+    const popup = popupOf(box);
+    popup.hidden = !open;
+    if (popup.popover) popup.togglePopover(open);
+  }
+
+  function lineOf(option) {
+    const line = element("div", { role: "option", id: `suggest-${++ids}`, "data-words": option.dataset.words ?? "" });
+    line.append(element("strong", {}, option.text));
+    line.toggleAttribute("data-chosen", option.selected);
+    sources.set(line, option);
+    return line;
+  }
+
+  function open(box) {
+    const select = selectOf(box);
+    const offered = `:scope > option:not(:disabled, [hidden]${inputOf(box).required ? ', [value=""]' : ""})`;
+    const groups = new Map();
+    for (const parent of [select, ...select.querySelectorAll("optgroup")]) {
+      const lines = [...parent.querySelectorAll(offered)].map(lineOf);
+      const title = parent === select ? {} : { role: "group", "aria-label": parent.label };
+      if (lines.length) groups.set(element("div", title), lines);
+    }
+    orders.set(box, groups);
+    listOf(box).replaceChildren();
+    toggle(box, true);
+  }
+
+  // `typed` is missing when the list just opens.
+  function suggest(box, typed) {
+    if (!isOpen(box)) open(box);
+    typings.set(box, typed);
+    const list = listOf(box);
+    const words = wordsOf(typed ?? "");
+    list.append(...sift(orders.get(box), words));
+    const options = optionsOf(box);
+    const none = popupOf(box).querySelector(":scope > p");
+    none.textContent = options.length ? "" : selectOf(box).dataset.suggest.replace("{text}", () => typed?.trim() ?? "");
+    box.querySelector(":scope > p").textContent = none.textContent;
+    none.hidden = options.length > 0;
+    list.hidden = !options.length;
+    inputOf(box).ariaExpanded = options.length > 0;
+
+    // Just opened, the list stands on the value in use; emptied, on the line without a value.
+    const atRest = (line) => (typed === undefined ? sources.get(line).selected : !sources.get(line).value);
+    const line = words.length ? options[0] : options.find(atRest);
+    choose(box, line);
+    list.scrollTop = line ? line.offsetTop - (list.clientHeight - line.offsetHeight) / 2 : 0;
+  }
+
+  function close(box) {
+    const input = inputOf(box);
+    toggle(box, false);
+    box.querySelector(":scope > p").textContent = "";
+    input.ariaExpanded = false;
+    choose(box);
+    write(selectOf(box));
+    // What is typed next replaces the choice.
+    if (document.activeElement === input) input.select();
+  }
+
+  // Keeps the chosen line, or no value when an optional field was emptied; otherwise the choice made before.
+  function keep(box) {
+    const select = selectOf(box);
+    const input = inputOf(box);
+    const line = listOf(box).querySelector('[aria-selected="true"]');
+    const option = line ? sources.get(line) : !input.required && !input.value.trim() && emptyOf(select);
+    const changed = option && !option.selected;
+    if (changed) option.selected = true;
+    close(box);
+    if (!changed) return;
+    for (const type of ["input", "change"]) select.dispatchEvent(new Event(type, { bubbles: true }));
+  }
+
+  // What is typed is not a choice: neither the form nor htmx hears of it.
+  for (const type of ["input", "change"]) {
+    document.addEventListener(
+      type,
+      (event) => {
+        const { target } = event;
+        if (!target.matches(FIELD)) return;
+        event.stopPropagation();
+        if (type === "input") suggest(target.parentElement, target.value);
+      },
+      true,
+    );
+  }
+
+  document.addEventListener("keydown", (event) => {
+    const { target, key, altKey, isComposing } = event;
+    if (!target.matches?.(FIELD) || isComposing) return;
+    const box = target.parentElement;
+    if (key === "ArrowDown" || key === "ArrowUp") {
+      event.preventDefault();
+      if (!isOpen(box)) suggest(box);
+      else if (!altKey) move(box, key);
+    } else if (isOpen(box) && (key === "Enter" || key === "Escape")) {
+      event.preventDefault();
+      if (key === "Enter") keep(box);
+      else close(box);
+    }
+  });
+
+  document.addEventListener("focusin", ({ target }) => {
+    if (target.matches(FIELD) && !isOpen(target.parentElement)) target.select();
+  });
+
+  document.addEventListener("click", ({ target }) => {
+    const box = target.closest?.(".suggest");
+    if (!box) return;
+    const line = target.closest('[role="option"]');
+    if (line) {
+      choose(box, line);
+      keep(box);
+    } else if (target.matches(FIELD) && !isOpen(box)) {
+      suggest(box);
+      target.select();
+    }
+  });
+
+  document.addEventListener("focusout", ({ target }) => {
+    if (!target.matches?.(FIELD)) return;
+    // Chrome also says so of a field that a script is taking away, and that has nothing to keep: wait for that script.
+    queueMicrotask(() => {
+      const box = target.parentElement;
+      // Another window took the focus: the field is still the active element, and nothing is over.
+      if (target.isConnected && isOpen(box) && document.activeElement !== target) keep(box);
+    });
+  });
+
+  document.addEventListener("change", ({ target }) => {
+    if (target.matches(LIST) && target.hidden) write(target);
+  });
+  // The form is put back after the event.
+  document.addEventListener("reset", ({ target }) => {
+    setTimeout(() => [...target.elements].filter((control) => control.matches(LIST)).forEach(write));
+  });
+
+  function refresh() {
+    for (const select of document.querySelectorAll(LIST)) {
+      const box = select.nextElementSibling;
+      const known = box?.matches(".suggest");
+      if (known && select.hidden) {
+        if (!isOpen(box)) write(select);
+        continue;
+      }
+      // Another list took the place of the one that this field served.
+      if (known) box.remove();
+      replace(select);
+    }
+  }
+  document.addEventListener("DOMContentLoaded", refresh);
+  document.addEventListener("htmx:after:swap", refresh);
+  // The browser puts back the values of the last visit.
+  addEventListener("pageshow", refresh);
 })();
 
 // Images: a link under `data-viewer` opens its file in the window of that id, among the other links of the same block.

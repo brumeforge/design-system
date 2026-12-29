@@ -68,6 +68,7 @@ const CARD_ICONS = {
   snippet: "code",
   spinner: "loader-2",
   steps: "list-numbers",
+  suggest: "list-search",
   switch: "toggle-right",
   table: "table",
   text: "typography",

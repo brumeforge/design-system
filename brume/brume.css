@@ -1798,7 +1798,7 @@
     scroll-padding-block: 34px 6px;
   }
 
-  .search [role="group"]::before {
+  :is(.search, .suggest) [role="group"]::before {
     position: sticky;
     z-index: 1;
     top: 0;
@@ -1843,7 +1843,7 @@
     font-size: 13px;
   }
 
-  .search [aria-selected="true"] {
+  :is(.search, .suggest) [aria-selected="true"] {
     background: var(--selection);
   }
 
@@ -1871,7 +1871,7 @@
     transform: rotate(45deg);
   }
 
-  .search mark {
+  :is(.search, .suggest) mark {
     background: none;
     color: var(--ink);
     font-weight: 600;
@@ -1931,13 +1931,126 @@
   }
 
   @media (forced-colors: active) {
-    .search [aria-selected="true"] {
+    :is(.search, .suggest) [aria-selected="true"] {
       outline: 2px solid Highlight;
       outline-offset: -2px;
     }
 
     .search .icon {
       color: inherit;
+    }
+  }
+
+  /* A field where one types to find a value of a long list. What it suggests looks like the results above. */
+  .suggest {
+    position: relative;
+    anchor-scope: --suggest;
+  }
+
+  .suggest > .input {
+    padding-inline-end: 32px;
+    anchor-name: --suggest;
+  }
+
+  /* The arrow of a list: there is something to open. */
+  .suggest::after {
+    position: absolute;
+    top: calc(var(--control-size) / 2 - 5px);
+    inset-inline-end: 13px;
+    width: 7px;
+    height: 7px;
+    border: solid var(--ink-muted);
+    border-width: 0 1.5px 1.5px 0;
+    content: "";
+    pointer-events: none;
+    transform: rotate(45deg);
+  }
+
+  .suggest-list {
+    position: absolute;
+    z-index: 2;
+    inset-inline: 0;
+    margin: 6px 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  @supports (position-area: bottom) {
+    .suggest-list {
+      position: fixed;
+      inset: auto;
+      width: anchor-size(width);
+      position-anchor: --suggest;
+      position-area: bottom;
+      position-try-fallbacks: flip-block;
+    }
+  }
+
+  .suggest [role="listbox"] {
+    max-height: 296px;
+    padding: 5px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 32px 5px;
+  }
+
+  .suggest [role="group"]::before {
+    top: -5px;
+    padding-block-start: 8px;
+  }
+
+  .suggest [role="option"] {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .suggest strong {
+    min-width: 0;
+    font-weight: 400;
+  }
+
+  .suggest [role="option"]:not([aria-selected="true"]):hover {
+    background: var(--ground-muted);
+  }
+
+  /* The value in use. */
+  .suggest [data-chosen]::after {
+    flex: none;
+    width: 6px;
+    height: 11px;
+    margin: -3px 5px 0 0;
+    border: solid var(--link);
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .suggest-list > p {
+    margin: 0;
+    padding: 12px 14px;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 760px) {
+    .suggest [role="listbox"] {
+      max-height: 250px;
+    }
+
+    .suggest [role="option"] {
+      min-height: 44px;
+      font-size: 16px;
     }
   }
 
