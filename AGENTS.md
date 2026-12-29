@@ -60,7 +60,8 @@ page, and only pages with charts load it.
   `aria-busy`…), not in classes.
 - **Colours only through tokens**, chosen by role. A missing token is a design decision: ask first.
 - **The main colour of an app is the one of its logo**, everywhere: buttons, links, selection, charts of one series. It is
-  darkened only when the contrast asks for it. Red, amber and green stay reserved for states. From two series on, or
+  darkened only when the contrast asks for it. Red, amber and green stay reserved for states, and
+  information stays blue whatever the logo. From two series on, or
   beside a state, a chart uses the fixed palette instead.
 - **Read `docs/direction-artistique.md` before drawing anything.** It lists the decisions and what was already turned
   down. Do not propose a rejected direction again.

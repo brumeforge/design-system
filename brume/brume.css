@@ -74,7 +74,9 @@
     --selection: light-dark(#dce9ff, #122c56);
     --code-value: light-dark(#0a665c, #74d3c6);
 
-    /* States */
+    /* States: the same whatever the accent. */
+    --info-bg: light-dark(#dce9ff, #122c56);
+    --info: light-dark(#0051cc, #7eb3ff);
     --success-bg: light-dark(#c4f5d5, #073e21);
     --success: light-dark(#045424, #73eea2);
     --warning-bg: light-dark(#ffe198, #4c3502);
@@ -2855,8 +2857,8 @@
   /* The colours of a state, the same wherever it shows. */
   .badge-info,
   .message-info {
-    background: var(--selection);
-    color: var(--link);
+    background: var(--info-bg);
+    color: var(--info);
   }
 
   .badge-success,
@@ -2954,9 +2956,9 @@
     box-shadow: inset 3px 0 0 var(--link);
   }
 
-  /* Its own tint is the one of the row. */
+  /* Its own tint may be the one of the row. */
   .table tbody tr:has(.table-select :enabled:checked) .badge-info {
-    background: color-mix(in srgb, var(--selection), var(--link) 14%);
+    background: color-mix(in srgb, var(--info-bg), var(--info) 14%);
   }
 
   .table tbody tr:has(.table-select :enabled:checked) + .table-detail .facts > div {
@@ -3827,7 +3829,7 @@
 
   /* Read from the badge, so that the colour and the word cannot diverge. */
   .timeline li:has(.badge-info)::before {
-    border-color: var(--link);
+    border-color: var(--info);
   }
 
   .timeline li:has(.badge-success)::before {

@@ -229,6 +229,7 @@ const PAIRS = [
   ["link", "pill", 4.5],
   ["on-accent", "accent", 4.5],
   ["on-accent", "danger-solid", 4.5],
+  ["info", "info-bg", 4.5],
   ["success", "success-bg", 4.5],
   ["warning", "warning-bg", 4.5],
   ["danger", "danger-bg", 4.5],
