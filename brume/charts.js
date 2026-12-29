@@ -569,6 +569,21 @@
     if (list) list.hidden = true;
   }
 
+  // ---- Trends: a line beside a figure that is written anyway.
+
+  function drawTrend(node) {
+    const values = node.dataset.trend.split(" ").map(Number);
+    const [width, height] = [96, 28];
+    const low = min(...values);
+    const span = max(...values) - low || 1;
+    const x = (i) => 3 + (i * (width - 7)) / max(1, values.length - 1);
+    const y = (value) => height - 4 - ((value - low) / span) * (height - 8);
+    const points = values.map((value, i) => `${x(i).toFixed(1)} ${y(value).toFixed(1)}`);
+    const line = svg("path", { class: "line", d: `M${points.join("L")}` });
+    const dot = svg("circle", { class: "dot", cx: x(values.length - 1), cy: y(values.at(-1)), r: 3 });
+    node.append(svg("svg", { width, height, "aria-hidden": "true" }, line, dot));
+  }
+
   // ---- Setting up, for what the page holds and for what htmx brings later.
 
   const sizes = new ResizeObserver((entries) => {
@@ -585,6 +600,7 @@
     ["table.ranking:has(td[data-value]):not(:has(.ranking-bar))", drawRanking],
     ["table.share:not(.share-bar + *)", drawShare],
     [".uptime > li:not(:has(.plot))", setUpUptime],
+    ["[data-trend]:empty", drawTrend],
   ];
 
   function setUp() {

@@ -3598,6 +3598,131 @@
     }
   }
 
+  /* The few figures that say where things stand, in ruled cells. */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(50%, 170px), 1fr));
+    overflow: clip;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  /* The outer lines fall under the edge, whatever the number of cells in a row. */
+  .figures > * {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    margin: 0 -1px -1px 0;
+    padding: 14px 20px 13px;
+    border: solid var(--line);
+    border-width: 0 1px 1px 0;
+    color: inherit;
+    text-decoration: none;
+    container-type: inline-size;
+  }
+
+  .figures > * > * {
+    grid-column: 1 / -1;
+  }
+
+  .figures > a:hover {
+    background: var(--ground-muted);
+  }
+
+  .figures > a:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .figures > * > :first-child {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .figures strong {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+    font-variant-numeric: proportional-nums;
+  }
+
+  .figures small {
+    color: var(--ink-muted);
+  }
+
+  .figures b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .figures .figures-bad {
+    color: var(--danger);
+  }
+
+  .figures strong:has(+ [data-trend]) {
+    grid-column: 1;
+  }
+
+  .figures strong + [data-trend] {
+    grid-column: 2;
+    align-self: center;
+  }
+
+  /* The figure comes first: short of room, its trend goes. */
+  @container (max-width: 180px) {
+    .figures [data-trend] {
+      display: none;
+    }
+  }
+
+  @container (max-width: 120px) {
+    .figures strong {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+
+  :is([aria-busy="true"], .htmx-request) .figures strong {
+    color: var(--ink-muted);
+    transition: color 0s 1s;
+  }
+
+  /* A line in the room of a word. */
+  [data-trend] {
+    display: inline-block;
+    width: 96px;
+    height: 28px;
+    vertical-align: middle;
+  }
+
+  [data-trend] > svg {
+    display: block;
+  }
+
+  [data-trend] .line {
+    fill: none;
+    stroke: var(--control);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  [data-trend] .dot {
+    fill: var(--chart);
+  }
+
+  @media (max-width: 760px) {
+    .figures > * {
+      padding-inline: 14px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-trend] > svg {
+      forced-color-adjust: none;
+    }
+  }
+
   /* For what only serves without a script. */
   @media (scripting: enabled) {
     .no-script {
