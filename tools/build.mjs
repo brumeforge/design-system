@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { sprite } from "./icons.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const KIT = join(ROOT, "brume");
@@ -73,13 +74,6 @@ const COPIES = {
   "licenses/tabler-icons.txt": "@tabler/icons/LICENSE",
 };
 
-function symbol(name) {
-  const svg = readFileSync(join(MODULES, `@tabler/icons/icons/outline/${name}.svg`), "utf8");
-  // The first path of a Tabler icon is an invisible bounding box.
-  const shapes = svg.match(/<(path|circle|rect|line)\b[^>]*>/g).filter((shape) => !shape.includes('stroke="none"'));
-  return `<symbol id="${name}" viewBox="0 0 24 24">${shapes.join("")}</symbol>`;
-}
-
 for (const [target, source] of Object.entries(COPIES)) {
   mkdirSync(join(KIT, target, ".."), { recursive: true });
   copyFileSync(join(MODULES, source), join(KIT, target));
@@ -87,8 +81,7 @@ for (const [target, source] of Object.entries(COPIES)) {
 
 copyFileSync(join(ROOT, "LICENSE"), join(KIT, "licenses/brume.txt"));
 
-const symbols = ICONS.map(symbol).join("\n");
-writeFileSync(join(KIT, "icons.svg"), `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols}\n</svg>\n`);
+writeFileSync(join(KIT, "icons.svg"), sprite(ICONS));
 
 const sums = readdirSync(KIT, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name !== "SHA256SUMS")

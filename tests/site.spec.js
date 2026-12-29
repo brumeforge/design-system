@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
@@ -56,3 +56,23 @@ for (const path of PAGES) {
     }
   });
 }
+
+test("the menu puts every component under its family, with an icon", async ({ page, request }) => {
+  await page.goto("/_site/index.html");
+  const menu = page.getByRole("navigation", { name: "Documentation" });
+  const cards = CARDS.filter((path) => !path.endsWith("/index.html"));
+  await expect(menu.locator('a[href^="docs/composants/"]:not([href$="/index.html"])')).toHaveCount(cards.length);
+
+  const inventory = readFileSync(join(import.meta.dirname, "../docs/composants/README.md"), "utf8");
+  for (const [, family, rows] of inventory.matchAll(/^## \d+\. (.*)\n([^#]*)/gm)) {
+    const files = [...rows.matchAll(/^\| \[.*?\]\((.*?)\.md\)/gm)].map(([, name]) => `docs/composants/${name}.html`);
+    const links = menu.getByRole("list", { name: family, exact: true }).getByRole("link");
+    expect(await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")))).toEqual(files);
+  }
+
+  const icons = await menu.getByRole("link").evaluateAll((links) => links.map((link) => link.querySelector("use")?.href.baseVal));
+  for (const icon of new Set(icons)) {
+    const [file, name] = icon.split("#");
+    expect(await (await request.get(`/_site/${file}`)).text()).toContain(`id="${name}"`);
+  }
+});
