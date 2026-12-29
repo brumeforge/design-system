@@ -15,7 +15,7 @@ const play = async (page) => {
 const pauseAtSecondCaption = async (page) => {
   await button(page, "Mettre en pause").press("Enter");
   await expect(button(page, "Lire")).toBeVisible();
-  await player(page).getByRole("slider").press("ArrowRight");
+  await player(page).getByRole("slider", { name: "Position" }).press("ArrowRight");
 };
 
 test.beforeEach(async ({ page }) => {
@@ -47,10 +47,10 @@ test("the bar leaves after three seconds, but not in pause nor under the keyboar
   await video(page).hover({ position: { x: 100, y: 60 } });
   await expect(bar(page)).toHaveCSS("opacity", "0", { timeout: 4500 });
   await page.keyboard.press("Tab");
-  await player(page).getByRole("slider").focus();
+  await player(page).getByRole("slider", { name: "Position" }).focus();
   await expect(bar(page)).toHaveCSS("opacity", "1");
 
-  await player(page).getByRole("slider").blur();
+  await player(page).getByRole("slider", { name: "Position" }).blur();
   await video(page).click({ position: { x: 100, y: 60 } });
   await page.waitForTimeout(3300);
   await expect(bar(page)).toHaveCSS("opacity", "1");
@@ -72,6 +72,15 @@ test("the bar leaves after a speed chosen with the mouse", async ({ page }) => {
   await player(page).getByLabel("Vitesse").selectOption("0.75");
   await video(page).hover({ position: { x: 100, y: 60 } });
   await expect(bar(page)).toHaveCSS("opacity", "0", { timeout: 4500 });
+});
+
+test("sets the volume, and keeps its bar under the hand", async ({ page }) => {
+  await play(page);
+  const volume = player(page).getByRole("slider", { name: "Volume" });
+  await volume.press("ArrowLeft");
+  expect(await state(page, "volume")).toBeCloseTo(0.95);
+  await page.waitForTimeout(3300);
+  await expect(bar(page)).toHaveCSS("opacity", "1");
 });
 
 test("keeps its caption, or its absence, through an answer of htmx", async ({ page }) => {
@@ -99,7 +108,7 @@ test("writes whole captions above the bar, until they are turned off", async ({ 
     await expect(captions(page)).toHaveText(/^Au-dessus des montagnes, .* ne bouge presque pas\.$/);
     const text = await captions(page).boundingBox();
     const picture = await player(page).locator(".player-screen").boundingBox();
-    const slider = await player(page).getByRole("slider").boundingBox();
+    const slider = await player(page).getByRole("slider", { name: "Position" }).boundingBox();
     expect(text.y).toBeGreaterThanOrEqual(picture.y);
     expect(text.x).toBeGreaterThanOrEqual(picture.x);
     expect(text.x + text.width).toBeLessThanOrEqual(picture.x + picture.width);
@@ -116,7 +125,7 @@ test("keeps its captions clear of the slider in forced colours", async ({ browse
   await play(page);
   await button(page, "Mettre en pause").click();
   await expect(captions(page)).toBeVisible();
-  const [text, slider] = [await captions(page).boundingBox(), await player(page).getByRole("slider").boundingBox()];
+  const [text, slider] = [await captions(page).boundingBox(), await player(page).getByRole("slider", { name: "Position" }).boundingBox()];
   expect(text.y + text.height).toBeLessThanOrEqual(slider.y + 1);
 });
 
@@ -147,11 +156,11 @@ test("keeps its place when the file cannot be read, and offers it", async ({ pag
   await expect(player(page).getByRole("link")).toBeHidden();
 });
 
-test("holds its bar in two rows on every phone, with whole speeds", async ({ page }) => {
+test("holds its bar in two rows at every width, with whole speeds", async ({ page }) => {
   await play(page);
-  for (const width of [430, 414, 390, 375, 360, 320]) {
+  for (const width of [640, 520, 500, 480, 430, 414, 390, 375, 360, 320]) {
     await page.setViewportSize({ width, height: 700 });
-    const tops = await player(page).locator(".player-bar :is(.btn, select)").evaluateAll((all) =>
+    const tops = await player(page).locator(".player-bar :is(.btn, select, [data-player='volume'])").evaluateAll((all) =>
       all.filter((control) => control.offsetWidth).map((control) => control.getBoundingClientRect()).map((box) => box.top + box.height / 2),
     );
     expect(Math.max(...tops) - Math.min(...tops), `${width} px`).toBeLessThan(1);
@@ -163,6 +172,24 @@ test("holds its bar in two rows on every phone, with whole speeds", async ({ pag
     return select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - context.measureText("1,25×").width;
   });
   expect(room).toBeGreaterThanOrEqual(0);
+});
+
+test("holds its bar in two rows for a video of several hours", async ({ page }) => {
+  await play(page);
+  await video(page).evaluate((video) => {
+    video.pause();
+    Object.defineProperty(video, "duration", { value: 7449 });
+    Object.defineProperty(video, "currentTime", { value: 4360 });
+    video.dispatchEvent(new Event("durationchange"));
+  });
+  await expect(player(page).locator(".player-time")).toHaveText("1:12:40 / 2:04:09");
+  for (let width = 440; width <= 640; width += 10) {
+    await page.setViewportSize({ width, height: 700 });
+    const [time, options] = await Promise.all(
+      [".player-time", ".player-options"].map((part) => player(page).locator(part).boundingBox()),
+    );
+    expect(time.y, `${width} px`).toBeGreaterThan(options.y);
+  }
 });
 
 test.describe("on a touch screen", () => {

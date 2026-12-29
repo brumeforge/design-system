@@ -7,7 +7,7 @@
 
 ## Exemple
 
-La forme du son montre les silences, et on y saute d'un clic. La transcription se déplie dessous.
+La forme du son montre les silences, et on y saute d'un clic. Les réglages sont dessous, puis la transcription, qui se déplie.
 
 ```html demo
 <figure class="player">
@@ -32,6 +32,7 @@ La forme du son montre les silences, et on y saute d'un clic. La transcription s
         <option value="2">2×</option>
       </select>
       <button class="btn btn-quiet btn-icon" type="button" data-player="mute" data-label="Remettre le son" aria-label="Couper le son"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#volume"/></svg></button>
+      <input type="range" min="0" max="100" step="5" value="100" aria-label="Volume" data-player="volume">
     </div>
   </div>
   <div class="message message-danger player-error" hidden>
@@ -73,6 +74,7 @@ La forme du son montre les silences, et on y saute d'un clic. La transcription s
         <option value="2">2×</option>
       </select>
       <button class="btn btn-quiet btn-icon" type="button" data-player="mute" data-label="Remettre le son" aria-label="Couper le son"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#volume"/></svg></button>
+      <input type="range" min="0" max="100" step="5" value="100" aria-label="Volume" data-player="volume">
     </div>
   </div>
   <div class="message message-danger player-error" hidden>
@@ -97,8 +99,9 @@ La forme du son montre les silences, et on y saute d'un clic. La transcription s
 | `<audio controls preload="metadata" src="…">` | Obligatoire. `controls` sert sans script, `brume.js` le retire. |
 | `player-bar`, `hidden` | Obligatoires. La barre ne s'affiche que si elle peut servir. |
 | `data-player` | Sur un bouton à icône : `play`, obligatoire, avec `player-play`, ou `mute` avec `volume`. |
+| `<input type="range" data-player="volume">` | Facultatif : le volume, de 0 à 100, juste après le bouton `mute`. Les attributs sont ceux de l'exemple. |
 | `aria-label`, `data-label` | Sur ces boutons : l'action, puis celle qui la remplace une fois faite. La première s'affiche aussi au survol et au clavier. |
-| `data-position` | Obligatoire, sur le curseur : la phrase lue à chaque déplacement. `{at}` et `{duration}` prennent leur valeur. |
+| `data-position` | Obligatoire, sur le curseur de lecture : la phrase lue à chaque déplacement. `{at}` et `{duration}` prennent leur valeur. |
 | `player-time` | Obligatoire, vide : `brume.js` y écrit le temps passé et la durée. |
 | `player-wave` | Facultatif. Autour du curseur, avec la forme du son dans un `<svg>`. |
 | `<select class="input">` | Facultatif : la vitesse. Les valeurs sont celles de l'exemple. |
@@ -134,12 +137,13 @@ def wave(path, bars=96):
 | **AUD-04** | Chaque icône dit son nom au survol et au clavier. Échap le retire. | test |
 | **AUD-05** | La ligne et la forme du son ont la même hauteur : rien ne bouge quand la seconde arrive. | test |
 | **AUD-06** | Le fichier à télécharger annonce son format et son poids (LIE-04). | relecture |
+| **AUD-07** | À zéro, le son est coupé. Le bouton du son rend le volume d'avant le dernier geste. | test |
 
 ## Clavier et lecteurs d'écran
 
-Sur le curseur, les flèches avancent ou reculent de cinq secondes, Début et Fin vont aux extrémités. Tab passe de la lecture au curseur, à la vitesse, puis au son.
+Sur le curseur de lecture, les flèches avancent ou reculent de cinq secondes, Début et Fin vont aux extrémités. Sur celui du volume, elles changent le niveau de 5 %. Tab passe de la lecture à son curseur, à la vitesse, au bouton du son, puis au volume.
 
-Il n'y a pas de réglage du volume : c'est celui de l'appareil. Le bouton qui coupe le son disparaît quand la place manque.
+Le bouton du son et le volume disparaissent quand la place manque : un téléphone a ses touches. Sur un iPhone, une page ne peut pas changer le volume, et `brume.js` cache son curseur.
 
 ## Sans JavaScript, avec htmx
 
