@@ -130,6 +130,66 @@
   addEventListener("pagehide", () => document.querySelectorAll("[data-busy]").forEach(stop));
 })();
 
+// Lists that htmx fills. `data-busy`, on what counts them, is the sentence to show when the answer takes more than a
+// second; `data-failed` marks what to show instead of the list when none comes.
+(() => {
+  const waits = new Map();
+
+  document.addEventListener("htmx:before:request", ({ detail: { ctx } }) => {
+    const count = ctx.target?.querySelector("[data-busy]:not(.btn)");
+    if (!count) return;
+    // `hx-sync="this:replace"`: the new request takes over the wait of the one it cancels.
+    const running = waits.get(count);
+    if (running) {
+      running.ctx = ctx;
+      return;
+    }
+
+    const { role } = count;
+    // A second ahead of its new text: a zone that appears together with its text is often not announced.
+    count.role = "status";
+    const spinner = document.createElement("span");
+    spinner.className = "spinner";
+    spinner.textContent = count.dataset.busy;
+    const wait = { ctx, role, spinner };
+    wait.timer = setTimeout(() => {
+      wait.content = [...count.childNodes];
+      count.replaceChildren(spinner);
+    }, 1000);
+    waits.set(count, wait);
+  });
+
+  document.addEventListener("htmx:finally:request", ({ detail }) => {
+    for (const [count, { ctx, role, spinner, timer, content }] of waits) {
+      if (ctx !== detail.ctx) continue;
+      clearTimeout(timer);
+      waits.delete(count);
+      // Without a zone again: the count that comes back is not news.
+      count.role = role;
+      // A morph may have made the new count out of the element of the sentence, less its class.
+      if (count.contains(spinner) && spinner.className) count.replaceChildren(...content);
+    }
+  });
+
+  function fail(target) {
+    // A child only: the failure of a whole page is not that of one of its lists.
+    const failed = target?.querySelector(":scope > [data-failed]");
+    if (!failed) return false;
+    const focused = target.contains(document.activeElement);
+    failed.hidden = false;
+    target.replaceChildren(failed);
+    if (focused) failed.querySelector("a, button").focus();
+    return true;
+  }
+
+  // The network failed, or the server took too long.
+  document.addEventListener("htmx:error", ({ detail }) => fail(detail.ctx?.target));
+  // The page of a server that crashed must not land in the list.
+  document.addEventListener("htmx:response:error", ({ detail: { ctx } }) => {
+    if (ctx.response.status >= 500 && !ctx.hx.retarget && fail(ctx.target)) ctx.swap = "none";
+  });
+})();
+
 // Tables: the box of the header chooses the rows of the page, and the bar counts them.
 (() => {
   const SELECTABLE = ".table:has([data-select-all])";
@@ -143,6 +203,7 @@
     all.indeterminate = chosen > 0 && chosen < rows.length;
 
     const status = table.querySelector("[data-other]");
+    if (status.querySelector(".spinner")) return;
     status.dataset.rest ??= status.textContent;
     const { rest, one, other } = status.dataset;
     const text = chosen === 0 ? rest : (chosen === 1 ? one : other).replace("{n}", chosen);

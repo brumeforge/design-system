@@ -50,7 +50,8 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 
 | Composant | Classe | État |
 |---|---|---|
-| Indicateur d'attente, progression, silhouette | `spinner`, `progress`, `skeleton` | Maquette validée |
+| [Attente](spinner.md) | `spinner` | Livré |
+| Progression, silhouette | `progress`, `skeleton` | Maquette validée |
 | Graphique en barres | `chart` | Maquette validée |
 
 ## 5. Lire un texte

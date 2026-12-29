@@ -163,7 +163,7 @@ L'exemple ne montre que quatre des vingt lignes de la page.
 
 L'exemple ne montre qu'une des 39 lignes de novembre.
 
-**En attente.** Les lignes passent en gris et l'en-tête reste net. Quand l'attente démarre sur une page déjà affichée, le gris n'apparaît qu'après une seconde, ou aussitôt si les animations sont réduites.
+**En attente.** Les lignes passent en gris et l'en-tête reste net. Quand l'attente démarre sur une page déjà affichée, le gris n'apparaît qu'après une seconde, ou aussitôt si les animations sont réduites. Le gris seul ne suffit pas : une phrase prend la place du compte, voir l'[attente](spinner.md).
 
 ```html demo
 <div class="table" aria-busy="true">
@@ -246,4 +246,4 @@ Sans script, le tri et les pages sont des liens, les cases et les actions marche
 
 Entrée sur une case envoie alors la première action : une action gênante passe toujours par une confirmation.
 
-Avec htmx, remplacer tout l'élément `table`, jamais les lignes seules : le compte serait faux. Garder les `id` des liens de tri et de page, sinon le focus est perdu. Pour montrer l'attente, viser l'élément `table` avec `hx-indicator`. L'assemblage complet, avec les filtres et l'état vide, est dans la fiche des [filtres](filters.md#sans-javascript-avec-htmx).
+Avec htmx, remplacer tout l'élément `table`, jamais les lignes seules : le compte serait faux. Garder les `id` des liens de tri et de page, sinon le focus est perdu. Pour montrer l'attente, viser l'élément `table` avec `hx-indicator`, et poser `data-busy` sur le compte. Le compte et l'échec sont dans la partie visée par `hx-target` : voir l'[attente](spinner.md#sans-javascript-avec-htmx). L'assemblage complet, avec les filtres et l'état vide, est dans la fiche des [filtres](filters.md#sans-javascript-avec-htmx).

@@ -949,7 +949,8 @@
     display: none;
   }
 
-  .btn[aria-busy="true"]::before {
+  .btn[aria-busy="true"]::before,
+  .spinner::before {
     box-sizing: border-box;
     flex: none;
     width: 18px;
@@ -969,7 +970,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn[aria-busy="true"]::before {
+    .btn[aria-busy="true"]::before,
+    .spinner::before {
       animation-duration: 4s;
     }
   }
@@ -999,6 +1001,44 @@
       border-color: GrayText;
       background: ButtonFace;
       color: GrayText;
+    }
+  }
+
+  /* What is under way, in a sentence. Nothing shows for the first second, but the room is taken. */
+  .spinner {
+    display: flex;
+    gap: 8px;
+    color: var(--ink-muted);
+    font-weight: 400;
+    animation: brume-wait 0s 1s backwards;
+  }
+
+  .spinner::before {
+    margin-block: 1px;
+  }
+
+  /* `brume.js` has already waited. */
+  [role="status"] > .spinner {
+    animation: none;
+  }
+
+  @keyframes brume-wait {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  /* What a script was to bring will not come. */
+  @media (scripting: none) {
+    .spinner {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .spinner::before {
+      border-color: CanvasText;
+      border-right-color: transparent;
     }
   }
 
@@ -2448,7 +2488,7 @@
     color: var(--ink-muted);
   }
 
-  .results > [role="status"] > span {
+  .results > p > span:not(.spinner) {
     margin-inline-start: 12px;
   }
 
@@ -2482,7 +2522,7 @@
   }
 
   @media (max-width: 760px) {
-    .results > [role="status"] {
+    .results > p {
       flex: 1 1 100%;
     }
 

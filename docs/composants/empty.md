@@ -29,7 +29,7 @@ Rien encore : expliquer à quoi cela sert, et proposer de commencer.
 </div>
 ```
 
-**Échec** : dire ce qui s'est passé et ce qui est sauf.
+**Échec** : dire ce qui s'est passé et ce qui est sauf. Avec htmx, il est prêt d'avance dans la page : voir l'[attente](spinner.md#variantes-et-états).
 
 ```html demo
 <div class="empty">

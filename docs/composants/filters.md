@@ -287,7 +287,7 @@ Avec htmx, la liste se met à jour à chaque choix. Trois éléments restent en 
 ```html
 <form class="filters" id="spending-filters" method="get" role="search" aria-label="Dépenses"
       hx-get="/spending" hx-trigger="submit, input delay:300ms" hx-sync="this:replace"
-      hx-target="#spending" hx-push-url="true">
+      hx-target="#spending" hx-indicator="#spending .table" hx-push-url="true">
   <!-- La recherche, la période, les critères, le panneau -->
 </form>
 <p class="visually-hidden" role="status" id="spending-count"></p>
@@ -297,13 +297,21 @@ Avec htmx, la liste se met à jour à chaque choix. Trois éléments restent en 
 La réponse contient `results` et le tableau, ou l'état vide, puis les deux autres contenus :
 
 ```html
-<div class="results">…</div>
+<div class="results">
+  <p data-busy="Recherche en cours">116 dépenses sur 318</p>
+</div>
 <div class="table">…</div>
+<div class="empty" role="alert" data-failed hidden>
+  <h3>Les dépenses ne s’affichent pas</h3>
+  <p>Le serveur n’a pas répondu. Vos filtres sont gardés.</p>
+  <button class="btn" type="submit" form="spending-filters" data-busy="Nouvel essai">Réessayer</button>
+</div>
 <p id="spending-count" hx-swap-oob="innerHTML">116 dépenses sur 318</p>
 <button id="spending-see" hx-swap-oob="innerHTML">Voir 116 dépenses</button>
 ```
 
 - Dans `results`, le compte n'est alors qu'un `<p>` : c'est la zone d'annonce qui parle.
+- `data-busy` et `data-failed` disent l'[attente et l'échec](spinner.md). Quand rien ne correspond, `data-busy` va sur le `<p>` de l'état vide.
 - Ne jamais remplacer le formulaire : un panneau ouvert se fermerait.
 - Pour tenir à jour les `check-count`, donner un `id` à chacun et les renvoyer de la même façon.
 - Le regroupement et le nombre de lignes par page envoient ce même formulaire grâce à leur attribut `form`.
