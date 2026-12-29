@@ -3241,6 +3241,192 @@
     margin-block-start: auto;
   }
 
+  /* Where one stands in a task whose steps depend on each other: in a row above the form, or in a column beside it. */
+  .steps {
+    container-type: inline-size;
+  }
+
+  .steps > p {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .steps ol {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 12px;
+    counter-reset: step;
+  }
+
+  .steps li {
+    border-top: 3px solid var(--line);
+    color: var(--ink-muted);
+    counter-increment: step;
+  }
+
+  /* Done: all that comes before the current step. */
+  .steps li:has(~ [aria-current]) {
+    border-color: var(--control);
+  }
+
+  .steps li[aria-current] {
+    border-color: var(--link);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .steps li > * {
+    display: flex;
+    gap: 7px;
+    padding: 9px 0 4px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .steps li > :not(:has(> .icon))::before {
+    flex: none;
+    min-width: 15px;
+    content: counter(step);
+  }
+
+  .steps li[aria-current] > ::before {
+    color: var(--link);
+  }
+
+  .steps a {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .steps a:hover {
+    text-decoration: underline;
+  }
+
+  /* The drawing of the check starts 3 px inside its box: level with the line and the numbers. */
+  .steps .icon {
+    margin: 1px 0 0 -3px;
+    color: var(--ink-muted);
+  }
+
+  @container (min-width: 700px) {
+    .steps > p {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* No room for the names: the lines stay, and a link shows up under them when the keyboard reaches it. */
+  @container (max-width: 699.98px) {
+    .steps ol {
+      position: relative;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .steps li > * {
+      position: absolute;
+    }
+
+    .steps li > :not(:focus) {
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .steps li > :focus {
+      top: calc(100% + 6px);
+      left: 0;
+      padding: 8px 14px;
+      border: 1px solid var(--control);
+      border-radius: var(--radius);
+      background: var(--ground);
+    }
+  }
+
+  .steps:focus-within {
+    position: relative;
+    z-index: 1;
+  }
+
+  .steps-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  h1 + .steps-layout {
+    margin-top: 16px;
+  }
+
+  @media (min-width: 760.02px) {
+    .steps-layout {
+      gap: 28px;
+    }
+
+    /* A menu on the left already takes a column: only a top menu leaves room for another one. */
+    .page-top > main > .steps-layout {
+      grid-template-columns: 208px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .page-top > main > .steps-layout > .steps {
+      container-type: normal;
+
+      > p {
+        padding: 0 11px 6px;
+        font-size: 13px;
+      }
+
+      ol {
+        grid-auto-flow: row;
+        gap: 2px;
+      }
+
+      li {
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+      }
+
+      li[aria-current] {
+        border-color: var(--line);
+        background: var(--ground-muted);
+      }
+
+      li > * {
+        padding: 8px 12px;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .steps li:not([aria-current], :has(~ [aria-current])) {
+      border-top-style: dotted;
+    }
+
+    .steps li[aria-current] {
+      border-color: Highlight;
+    }
+  }
+
+  /* A transparent border would be painted, and every step framed. */
+  @media (forced-colors: active) and (min-width: 760.02px) {
+    .page-top > main > .steps-layout > .steps li {
+      border: 1px solid Canvas;
+    }
+
+    .page-top > main > .steps-layout > .steps li[aria-current] {
+      border-color: Highlight;
+    }
+  }
+
   /* From a record up to its list. */
   .back {
     display: inline-flex;
