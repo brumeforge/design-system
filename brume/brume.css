@@ -105,6 +105,79 @@
     color-scheme: dark;
   }
 
+  /* The main colour of an app is the sky of its logo, darkened where white text asks for it. */
+  [data-accent="altocumulus"] {
+    --accent: light-dark(#19804f, #238655);
+    --link: light-dark(#00683c, #65c18c);
+    --selection: light-dark(#d5eddd, #05351d);
+  }
+
+  [data-accent="altostratus"] {
+    --accent: light-dark(#ac6305, #ac6406);
+    --link: light-dark(#854b02, #e4974c);
+    --selection: light-dark(#fae1cd, #422301);
+  }
+
+  [data-accent="cirrocumulus"] {
+    --accent: light-dark(#6a45c9, #7f5ee3);
+    --link: light-dark(#643dc1, #ab9bf6);
+    --selection: light-dark(#e6e2ff, #2c2153);
+  }
+
+  [data-accent="cirrostratus"] {
+    --accent: light-dark(#b93a6c, #c74777);
+    --link: light-dark(#a3235a, #ed86a7);
+    --selection: light-dark(#ffdce5, #4c1329);
+  }
+
+  [data-accent="cirrus"] {
+    --accent: light-dark(#0a7f8c, #10818e);
+    --link: light-dark(#03636e, #5cbbc9);
+    --selection: light-dark(#d4ebef, #023238);
+  }
+
+  [data-accent="cumulonimbus"] {
+    --accent: light-dark(#2b2f77, #6570be);
+    --link: light-dark(#2b2f77, #96a4f7);
+    --selection: light-dark(#dfe5fe, #23274c);
+  }
+
+  [data-accent="cumulus"] {
+    --accent: light-dark(#1668f5, #1b6cfa);
+    --link: light-dark(#004fcd, #7baafd);
+    --selection: light-dark(#d9e7fe, #102956);
+  }
+
+  [data-accent="lenticularis"] {
+    --accent: light-dark(#9a4526, #b55d3e);
+    --link: light-dark(#933f20, #ec8f6f);
+    --selection: light-dark(#fcdfd5, #461e0f);
+  }
+
+  [data-accent="nimbostratus"] {
+    --accent: light-dark(#42566b, #63788e);
+    --link: light-dark(#42566b, #97adc5);
+    --selection: light-dark(#e0e7ee, #232c37);
+  }
+
+  [data-accent="pileus"] {
+    --accent: light-dark(#cb492c, #cc4a2d);
+    --link: light-dark(#a82501, #f18b73);
+    --selection: light-dark(#ffded5, #4e1609);
+  }
+
+  [data-accent="stratocumulus"] {
+    --accent: light-dark(#83398a, #a459ab);
+    --link: light-dark(#83398a, #d38dd9);
+    --selection: light-dark(#f5ddf6, #3e1b41);
+  }
+
+  [data-accent="stratus"] {
+    --accent: light-dark(#6f6256, #807367);
+    --link: light-dark(#64584c, #b6a89b);
+    --selection: light-dark(#eae5e1, #302a24);
+  }
+
   /* Fingers need larger targets than a pointer. */
   @media (max-width: 760px) {
     :root {
@@ -3779,6 +3852,12 @@
     margin-top: 2px;
     color: var(--ink-muted);
     font-size: 13px;
+  }
+
+  /* Alone, a measure takes the accent. Beside another series or a state, it keeps the palette: a coral or a green logo
+     would pass for a failure or for the second series. */
+  [data-accent] :is(.chart:not(:has(thead th:nth-child(3))), .chart[data-chart="heat"], .ranking, [data-trend], .player) {
+    --chart: var(--accent);
   }
 
   /* The colour of a series follows what it stands for, never its rank. */

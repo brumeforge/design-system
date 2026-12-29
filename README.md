@@ -36,7 +36,15 @@ Une icône seule dans un bouton ne suffit pas : le bouton porte aussi un nom (`a
 
 ## Adapter
 
-Le CSS de l'application passe toujours devant celui de Brume, sans `!important`. Les applications Brumeforge gardent toutes le bleu de Brume. Si quelqu'un doit pourtant changer l'accent chez lui, il redéfinit ensemble `--accent`, `--on-accent`, `--link` et `--selection`, avec une valeur par thème :
+La couleur principale d'une application est celle de son logo. Elle se choisit une fois, sur la page :
+
+```html
+<html lang="fr" data-accent="cirrus">
+```
+
+La valeur est le nom d'un des [douze nuages](logos/README.md). Boutons, liens, sélection et graphiques à une seule série suivent. Sans cet attribut, l'accent est bleu.
+
+Le CSS de l'application passe toujours devant celui de Brume, sans `!important`. Pour une autre couleur, redéfinir ensemble `--accent`, `--on-accent`, `--link` et `--selection`, avec une valeur par thème :
 
 ```css
 :root {

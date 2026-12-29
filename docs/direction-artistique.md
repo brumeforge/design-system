@@ -10,7 +10,7 @@
 
 | Sujet | Choix |
 |---|---|
-| Couleur | Bleu franc, entre les essais « Ciel » et « Azur » (60 %). Emploi sobre. Le même dans toutes les applications : la couleur d'un logo reste sur le logo. |
+| Couleur | Celle du logo de l'application, à peine foncée quand le texte blanc le demande. Emploi sobre. Sans logo choisi, un bleu franc, entre les essais « Ciel » et « Azur » (60 %). |
 | États | Badges et messages teintés, toujours avec un mot |
 | Relief | Plat : un fond et un contour, aucune ombre, même sur une fenêtre |
 | Arrondi | 8 px |
@@ -25,7 +25,7 @@
 | Pied de page | Une ligne sous une application, sans fond à part. Sur un site public, des groupes de liens au-dessus, en colonnes. Liens gris, soulignés au survol. En bas de l'écran si la page est courte, jamais flottant. |
 | Page d'erreur | Une page à elle, sans en-tête ni menu : le texte à gauche, un dessin à droite, au-dessus sur téléphone. Un dessin par situation, fait de feuilles : une manque, une est verrouillée, une est déchirée, une attend. Seul endroit où le bleu plein sert aussi à dessiner. |
 | Tableau de bord | Quatre chiffres, puis des parties titrées : un graphique principal, et ce qui l'explique à côté. Tout est visible, sans onglet. « Grouper par » offre deux ou trois crans, de la minute à l'année selon les dates. |
-| Graphiques | Bleu quand il n'y a qu'une série, quatre couleurs au plus, puis « Autres » en gris. Rouge et orange pour les échecs et les alertes seulement. Chacun se lit aussi en tableau. |
+| Graphiques | La couleur de l'application quand il n'y a qu'une série. À partir de deux, ou à côté d'un échec, une palette fixe qui commence par le bleu : un logo corail passerait pour un échec, un logo vert pour la deuxième série. Quatre couleurs au plus, puis « Autres » en gris. Rouge et orange pour les échecs et les alertes seulement. Chacun se lit aussi en tableau. |
 | Avatars | Ronds pour une personne, carrés arrondis pour un groupe. Sans image, des initiales grises : aucune teinte tirée du nom. |
 | Date et heure | Deux champs, chacun avec son étiquette. Le jour s'écrit aussi en lettres, dans le champ. L'ordre et les 24 heures suivent la langue de la page et le pays, jamais la langue des menus du navigateur. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
@@ -115,7 +115,7 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `chart-third` | `#a27cea` | `#8c3cd3` | Troisième série |
 | `chart-fourth` | `#a8119a` | `#d659c5` | Quatrième série |
 
-Ces valeurs sont celles de [`brume/brume.css`](../brume/brume.css), qui fait foi. Un test vérifie leurs contrastes.
+`accent`, `link` et `selection` prennent une autre valeur avec chaque logo (`data-accent`). Ces valeurs sont celles de [`brume/brume.css`](../brume/brume.css), qui fait foi. Un test vérifie leurs contrastes.
 
 ## Règles d'usage
 
