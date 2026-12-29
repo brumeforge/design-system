@@ -121,17 +121,20 @@ test("can be paused while it waits for the network", async ({ page }) => {
   await expect(button(player(page), "Lire")).toHaveAttribute("aria-busy", "false");
 });
 
-test("shows every speed in full", async ({ page }) => {
+test("shows every speed in full, without spare room", async ({ page }) => {
   for (const width of [1200, 320]) {
     await page.setViewportSize({ width, height: 700 });
-    const room = await player(page).getByLabel("Vitesse").evaluate((select) => {
+    const [room, spare] = await player(page).getByLabel("Vitesse").evaluate((select) => {
       const style = getComputedStyle(select);
       const context = document.createElement("canvas").getContext("2d");
       context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
       const longest = Math.max(...[...select.options].map((option) => context.measureText(option.text).width));
-      return select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - longest;
+      const room = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - longest;
+      return [room, select.offsetWidth - longest];
     });
     expect(room).toBeGreaterThanOrEqual(0);
+    // The arrow and the margins.
+    expect(spare).toBeLessThan(42);
   }
 });
 
