@@ -13,7 +13,7 @@ for (const path of PAGES) {
     test("links only to pages, files and anchors that exist", async ({ page, request }) => {
       await page.goto(`/_site/${path}`);
       const urls = await page
-        .locator("a[href], img[src], audio[src], link[href], script[src]")
+        .locator("a[href], img[src], audio[src], video[src], track[src], link[href], script[src]")
         .evaluateAll((all) => all.map((element) => element.href || element.src));
       const broken = [];
       for (const url of new Set(urls.filter((url) => url.startsWith(new URL(page.url()).origin)))) {

@@ -18,7 +18,7 @@ La dépendance va dans un seul sens : une application copie Brume, et ce dépôt
 
    Le script se place dans `<head>`, sans `defer` : un thème forcé s'applique ainsi avant l'affichage.
 
-3. Si l'application a une politique de sécurité (CSP), autoriser `style-src`, `script-src`, `font-src` et `img-src` sur `'self'`. Ajouter `media-src` pour l'[audio](docs/composants/audio.md).
+3. Si l'application a une politique de sécurité (CSP), autoriser `style-src`, `script-src`, `font-src` et `img-src` sur `'self'`. Ajouter `media-src` pour l'[audio](docs/composants/audio.md) et la [vidéo](docs/composants/video.md).
 
 **Ne jamais modifier le dossier copié.** Pour mettre à jour, le remplacer en entier. Pour détecter une retouche : `cd brume && sha256sum -c SHA256SUMS`.
 

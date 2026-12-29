@@ -640,7 +640,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
 // Players: the page carries the controls of the browser. This bar takes their place once it can work.
 (() => {
-  const MEDIA = ".player > audio";
+  const MEDIA = ".player > audio, .player-screen > video";
   const rootOf = (element) => element.closest?.(".player[data-ready]");
   const part = (root, name) => root.querySelector(`[data-player="${name}"]`);
 
@@ -691,10 +691,18 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     else swap(mute, "volume-off", "volume");
   }
 
+  // Before the first play, one button over the picture is enough. When it fails, a sentence is.
   function reveal(media) {
     const root = rootOf(media);
-    root.querySelector(".player-error").hidden = !media.error;
-    root.querySelector(".player-bar").hidden = Boolean(media.error);
+    const first = part(root, "start");
+    const failed = Boolean(media.error);
+    const begun = !first || !media.paused || media.currentTime > 0;
+    root.querySelector(".player-error").hidden = !failed;
+    root.querySelector(".player-bar").hidden = failed || !begun;
+    if (!first) return;
+    const focused = first === document.activeElement;
+    first.hidden = failed || begun;
+    if (focused && begun) part(root, "play").focus();
   }
 
   function start(media) {
@@ -704,10 +712,42 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     media.controls = false;
     const wave = root.querySelector(".player-wave > svg");
     wave?.after(wave.cloneNode(true));
+    if (media.textTracks[0]) writeCaptions(media);
+    const whole = part(root, "fullscreen");
+    if (whole) whole.hidden = !document.fullscreenEnabled && !media.webkitEnterFullscreen;
     reveal(media);
     sync(media);
     show(media);
   }
+
+  // Browsers cut a long caption on a phone, or lay the bar over it: it is written here instead.
+  const silenced = new WeakSet();
+  function writeCaptions(media) {
+    const [track] = media.textTracks;
+    const line = document.createElement("p");
+    line.className = "player-captions";
+    line.ariaHidden = "true";
+    media.after(line);
+    track.mode = "hidden";
+    if (silenced.has(media)) part(rootOf(media), "captions")?.setAttribute("aria-pressed", false);
+    writeCaption(line, track);
+  }
+
+  function writeCaption(line, track) {
+    const text = document.createElement("span");
+    text.textContent = [...track.activeCues].map((cue) => cue.getCueAsHTML().textContent).join("\n");
+    line.replaceChildren(...(text.textContent ? [text] : []));
+  }
+
+  // Caught on the <track>, which an answer of the server may keep while it replaces the line.
+  document.addEventListener(
+    "cuechange",
+    ({ target }) => {
+      const line = rootOf(target)?.querySelector(".player-captions");
+      if (line) writeCaption(line, target.track);
+    },
+    true,
+  );
 
   const startAll = () => document.querySelectorAll(MEDIA).forEach(start);
   document.addEventListener("DOMContentLoaded", startAll);
@@ -735,16 +775,30 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   const mediaOf = (control) => rootOf(control)?.querySelector(MEDIA);
 
+  function toggle(media) {
+    // Refused when the file cannot be read: the error is shown by its own event.
+    if (media.paused) media.play().catch(() => {});
+    else media.pause();
+  }
+
   document.addEventListener("click", ({ target }) => {
     const button = target.closest?.("[data-player]");
     const media = button && mediaOf(button);
     if (!media) return;
-    if (button.dataset.player === "play") {
-      // Refused when the file cannot be read: the error is shown by its own event.
-      if (media.paused) media.play().catch(() => {});
-      else media.pause();
-    }
+    if (["play", "start"].includes(button.dataset.player)) toggle(media);
     if (button.dataset.player === "mute") media.muted = !media.muted;
+    if (button.dataset.player === "captions") {
+      const shown = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", !shown);
+      if (shown) silenced.add(media);
+      else silenced.delete(media);
+    }
+    if (button.dataset.player === "fullscreen") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (document.fullscreenEnabled) rootOf(media).requestFullscreen();
+      // An iPhone only gives the whole screen to its own player.
+      else media.webkitEnterFullscreen();
+    }
   });
 
   document.addEventListener("input", ({ target }) => {
@@ -775,6 +829,58 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   for (const name of ["pointerout", "focusout"]) {
     document.addEventListener(name, ({ target }) => delete target.closest?.("[data-quiet]")?.dataset.quiet);
   }
+
+  // The bar over a picture leaves after three seconds without a move, never under the pointer or the keyboard.
+  const timers = new WeakMap();
+  // Not `:focus-visible`, which a list opened with the mouse matches too.
+  let keyboard = false;
+  document.addEventListener("keydown", () => (keyboard = true), true);
+  document.addEventListener("pointerdown", () => (keyboard = false), true);
+  // On a phone, the hover of a finger would stay after the touch.
+  const hover = matchMedia("(hover: hover)");
+  function wake(media) {
+    if (!media.matches("video")) return;
+    const root = rootOf(media);
+    delete root.dataset.idle;
+    clearTimeout(timers.get(media));
+    const sleep = () => {
+      const bar = root.querySelector(".player-bar");
+      const used = (hover.matches && bar.matches(":hover")) || (keyboard && bar.contains(document.activeElement));
+      if (used) wake(media);
+      else if (!media.paused) root.dataset.idle = "";
+    };
+    timers.set(media, setTimeout(sleep, 3000));
+  }
+  on(["playing", "pause"], wake);
+
+  // A touch on the bare picture brings the bar back, the next one pauses.
+  let woken = false;
+  document.addEventListener("pointerdown", ({ target, pointerType }) => {
+    woken = pointerType === "touch" && rootOf(target)?.dataset.idle === "";
+  });
+  for (const name of ["pointermove", "pointerdown", "keydown", "focusin"]) {
+    document.addEventListener(name, ({ target }) => {
+      const media = mediaOf(target);
+      if (media) wake(media);
+    });
+  }
+  document.addEventListener("click", ({ target }) => {
+    if (!woken && target.matches("video") && target.matches(MEDIA) && !target.controls) toggle(target);
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    for (const button of document.querySelectorAll('[data-player="fullscreen"]')) {
+      if (document.fullscreenElement?.contains(button)) swap(button, "maximize", "minimize");
+      else swap(button, "minimize", "maximize");
+    }
+  });
+
+  // The player of an iPhone only knows the captions of the browser.
+  const nativeCaptions = (mode) => (media) => {
+    if (part(rootOf(media), "captions")?.getAttribute("aria-pressed") === "true") media.textTracks[0].mode = mode;
+  };
+  on(["webkitbeginfullscreen"], nativeCaptions("showing"));
+  on(["webkitendfullscreen"], nativeCaptions("hidden"));
 })();
 
 // Periods: two dates, set by shortcuts, by arrows, by hand or in a calendar drawn here.

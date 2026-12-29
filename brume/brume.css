@@ -4110,6 +4110,10 @@
     width: 100%;
   }
 
+  .player:has(.player-error:not([hidden])) > audio {
+    display: none;
+  }
+
   .player-bar:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
@@ -4180,7 +4184,7 @@
   }
 
   /* Solid: two hollow bars do not read as a pause. */
-  .player [data-player="play"] > .icon {
+  .player :is([data-player="play"], [data-player="start"]) > .icon {
     fill: currentColor;
   }
 
@@ -4359,6 +4363,193 @@
 
     .player-wave svg + svg {
       stroke: Highlight;
+    }
+  }
+
+  /* A video: the same bar, over the picture. All that lies on it is dark in both themes. */
+  .player-screen {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .player-screen > * {
+    grid-area: 1 / 1 / -1;
+  }
+
+  .player-screen > :not(.btn) {
+    color-scheme: dark;
+  }
+
+  .player-screen > video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 72dvh;
+    background: var(--canvas);
+  }
+
+  .player-screen > .btn {
+    place-self: center;
+    z-index: 1;
+  }
+
+  /* The captions, above the bar, then at the foot of the picture once it is gone. */
+  .player-captions {
+    position: absolute;
+    grid-row: 1 / 2;
+    inset: auto 12px -16px;
+    z-index: 2;
+    color: var(--ink);
+    font-size: clamp(14px, 3cqi, 28px);
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    white-space: pre-line;
+    pointer-events: none;
+  }
+
+  .player-captions span {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--canvas) 86%, transparent);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .player[data-idle] .player-captions {
+    grid-row: 1 / -1;
+    bottom: 12px;
+  }
+
+  .player:has([data-player="captions"][aria-pressed="false"]) .player-captions {
+    display: none;
+  }
+
+  .player:fullscreen {
+    background: var(--canvas);
+    color-scheme: dark;
+  }
+
+  .player:fullscreen > .player-screen {
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .player:fullscreen > :is(figcaption, details) {
+    display: none;
+  }
+
+  .player:fullscreen video {
+    height: 100%;
+    max-height: none;
+  }
+
+  /* The bar lies over the foot of the picture: the slider from edge to edge, then one row of buttons. */
+  .player-screen > .player-bar:not([hidden]) {
+    grid-row: 2;
+    z-index: 1;
+    gap: 0 4px;
+    padding: 28px 4px 2px;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--canvas) 80%, transparent) 40px);
+    color: var(--ink);
+    transition: opacity 0.2s;
+  }
+
+  .player-screen > .player-bar input[type="range"] {
+    --track: linear-gradient(to right, var(--chart) var(--at, 0%), color-mix(in srgb, var(--ink) 45%, transparent) 0);
+    flex: 1 0 calc(100% - 20px);
+    height: 24px;
+    margin-inline: 10px;
+  }
+
+  .player-screen > .player-bar > .btn {
+    border-color: transparent;
+    background: none;
+  }
+
+  .player-screen > .player-bar .btn:hover {
+    background: color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+
+  .player-screen .player-time {
+    color: var(--ink);
+  }
+
+  .player-screen > .player-bar .player-options {
+    margin-inline-end: 0;
+  }
+
+  /* While it plays and nobody moves, only the picture and its captions stay. */
+  .player[data-idle] .player-bar {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .player[data-idle] .player-screen {
+    cursor: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .player-screen > .player-bar:not([hidden]) {
+      transition: none;
+    }
+  }
+
+  /* In place of a picture that will not come. */
+  .player-screen > .player-error:not([hidden]) {
+    z-index: 1;
+    align-content: center;
+    padding: 24px max(24px, 50% - 210px);
+    background: var(--canvas);
+    color: var(--ink);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* On: a line under the icon, as under the current entry of the top menu. */
+  .player-options > .btn[aria-pressed="true"] > .icon {
+    padding-bottom: 0;
+    box-shadow: 0 5px 0 -3px var(--link);
+  }
+
+  /* The slider already shows how much is left. */
+  @container (max-width: 380px) {
+    .player-screen :is(.player-time > span, [data-player="mute"]) {
+      display: none;
+    }
+  }
+
+  @container (max-width: 300px) {
+    .player-screen > .player-bar .btn-icon {
+      width: 36px;
+    }
+
+    .player-screen .player-options > select.input {
+      width: calc(2.9em + 30px);
+      padding-inline: 6px 22px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .player-screen > .player-bar input[type="range"] {
+      --track: linear-gradient(to right, Highlight var(--at, 0%), CanvasText 0);
+    }
+
+    .player-options > .btn[aria-pressed="true"] {
+      border-color: Highlight;
+      outline: 1px solid Highlight;
+    }
+
+    .player-screen > .player-bar:not([hidden]) {
+      padding-top: 0;
+      background: Canvas;
+    }
+
+    .player:not([data-idle]) .player-captions {
+      bottom: 4px;
     }
   }
 

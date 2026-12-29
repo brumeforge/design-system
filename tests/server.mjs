@@ -19,6 +19,8 @@ const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
   ".mp3": "audio/mpeg",
+  ".vtt": "text/vtt",
+  ".webm": "video/webm",
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
