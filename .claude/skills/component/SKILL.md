@@ -182,11 +182,31 @@ Start any later edit from the published body, or the images are lost.
 
 Wait for CI in the three browsers, and mark the pull request ready only when green.
 
-## 7. Merge, on the user's go
+## 7. Merge and clean up, on the user's go
 
 Approving the look is not approving the merge. On an explicit go: fold the `fixup!` commits, check
 that the tree is unchanged, fast-forward `main`, and check that the card is online once the
-`pages` workflow is done. Then propose the next component of the inventory.
+`pages` workflow is done.
+
+The go covers the cleaning too, once everything is merged. Stop the servers you started, leave the
+worktree (`ExitWorktree`, action `keep`), then, from the main checkout:
+
+```bash
+git fetch origin
+git cherry origin/main <branch>       # no "+" line: everything landed
+git worktree remove <worktree>
+git branch -D <branch>
+git push origin --delete <branch>
+```
+
+- Several pull requests from one worktree: keep it until the last one is merged.
+- Check and delete the same way the other branches you created: `worktree-…`, copies, landing.
+- A `+` line, or a worktree that git refuses to remove: show what is left and ask. Never `--force`.
+- `_design/` goes with the worktree: the images that matter are in the pull request.
+- The artifact of the proposal goes too, once its images are in the pull request: delete it by its
+  title, the user confirms each one. Keep those that cover more than this component.
+
+Say what was deleted, then propose the next component of the inventory.
 
 ## Revising
 
