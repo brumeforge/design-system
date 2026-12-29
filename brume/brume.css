@@ -3081,7 +3081,7 @@
   .table .table-group > * {
     position: sticky;
     z-index: 1;
-    top: 0;
+    top: var(--page-top, 0px);
     border-block: 1px solid var(--line);
     background: var(--ground-muted);
     font-weight: 600;
@@ -3186,7 +3186,7 @@
   .table:has(tbody .table-select :enabled:checked) > .table-bar {
     position: sticky;
     z-index: 1;
-    top: 0;
+    top: var(--page-top, 0px);
   }
 
   .table:has(tbody .table-select :enabled:checked) > .table-bar > [role="status"] {
@@ -7627,6 +7627,8 @@
 
   @media (min-width: 760.02px) {
     .page-top:has(> .page-section) {
+      /* Where what sticks to the top of the page stops. */
+      --page-top: var(--bar);
       --gutter: 32px;
       --bar-gutter: 16px;
       display: grid;
@@ -7703,6 +7705,90 @@
       max-height: calc(100dvh - var(--top));
       padding: 12px 8px;
       border-block: 1px solid var(--control);
+    }
+  }
+
+  /* A long page to read: its text and components one under the other, and the list of its titles while there is room. */
+  .reading {
+    display: grid;
+    grid-template-columns: minmax(0, 860px);
+    gap: 48px;
+  }
+
+  .reading > article > * + * {
+    margin-top: 16px;
+  }
+
+  .reading > article > * + .prose {
+    margin-top: 32px;
+  }
+
+  .reading > article > .prose {
+    max-width: 720px;
+  }
+
+  .reading > article > .reading-next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .reading-next > a {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .reading-next small {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .reading-next > :last-child {
+    align-items: end;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .contents {
+    display: none;
+  }
+
+  .contents p {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .contents a {
+    display: block;
+    padding: 4px 0 4px 12px;
+    border-left: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .contents a:hover {
+    border-color: var(--control);
+    color: var(--ink);
+  }
+
+  @media (min-width: 1280px) {
+    .reading:has(> .contents) {
+      grid-template-columns: minmax(0, 860px) 180px;
+    }
+
+    .contents {
+      position: sticky;
+      top: calc(var(--page-top, 0px) + 24px);
+      display: block;
+      align-self: start;
+      max-height: calc(100dvh - var(--page-top, 0px) - 48px);
+      overflow-y: auto;
     }
   }
 }
