@@ -46,6 +46,18 @@ for (const name of PAGES) {
       await page.locator(".btn").last().scrollIntoViewIfNeeded();
       await expect(page.locator(".btn").last()).toBeInViewport({ ratio: 1 });
     });
+
+    // The smallest phones, and what the bars of the browser leave of a common one.
+    for (const [width, height] of [[844, 340], [667, 331], [568, 320]]) {
+      test(`shows its buttons without scrolling on a phone held sideways, ${width} × ${height}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.goto(url(name));
+        for (const button of await page.locator(".btn").all()) await expect(button).toBeInViewport({ ratio: 1 });
+        await expect(drawing(page)).toBeInViewport({ ratio: 1 });
+        const text = await page.locator("main > div").boundingBox();
+        expect(text.x + text.width).toBeLessThanOrEqual((await drawing(page).boundingBox()).x);
+      });
+    }
   });
 }
 
