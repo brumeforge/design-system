@@ -65,6 +65,8 @@
   // After a return with the Back button, a page kept in memory missed the choices made since,
   // and Chrome ticks the option of the last visit again.
   addEventListener("pageshow", follow);
+  // Another tab made a choice.
+  addEventListener("storage", follow);
 
   // Inside the menu of a phone, itself a popover, the browser forgets the focus when the panel closes.
   document.addEventListener(

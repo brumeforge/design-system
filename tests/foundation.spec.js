@@ -133,6 +133,22 @@ test.describe("theme", () => {
     await expect(page.getByRole("radio", { name: "Auto" })).toBeChecked();
   });
 
+  test("changes at once in the other tabs", async ({ page, context }) => {
+    const other = await context.newPage();
+    for (const tab of [page, other]) {
+      await tab.emulateMedia({ colorScheme: "light" });
+      await tab.goto(PAGE);
+    }
+
+    await choose(page, "Sombre");
+    await expect(other.getByRole("radio", { name: "Sombre" })).toBeChecked();
+    expect(await background(other)).toBe(DARK);
+
+    await choose(other, "Auto");
+    await expect(page.getByRole("radio", { name: "Auto" })).toBeChecked();
+    expect(await background(page)).toBe(LIGHT);
+  });
+
   test("keeps two switches of a page in agreement", async ({ page }) => {
     await page.goto(PAGE);
     await page.locator("[data-theme-switch]").evaluate((first) => {

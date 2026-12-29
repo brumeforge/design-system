@@ -69,7 +69,7 @@ Le choix est retenu dans le navigateur, sous la clé `brume-theme`. Il ne va pas
 | **THM-02** | Chaque option est écrite en toutes lettres : une icône seule ne dit pas « Auto ». | relecture |
 | **THM-03** | Le thème change aussitôt et le panneau reste ouvert, pour comparer. | test |
 | **THM-04** | Pas de bouton qui passe d'un thème à l'autre à chaque clic : les choix ne se voient pas, et le nouveau n'est pas annoncé de façon fiable. | relecture |
-| **THM-05** | Un choix vaut aussi pour une page retrouvée avec le bouton Précédent. | test |
+| **THM-05** | Un choix vaut aussitôt pour les autres onglets ouverts, et pour une page retrouvée avec le bouton Précédent. | test |
 
 ## Clavier et lecteurs d'écran
 
