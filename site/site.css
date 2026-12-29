@@ -43,35 +43,9 @@ body > header nav {
   width: 100%;
 }
 
-body > header nav h2 {
-  padding: 12px 10px 4px;
-  color: var(--ink-muted);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
-  letter-spacing: 0;
-}
-
+/* The menu of the site is longer than that of an app. */
 body > header nav a {
-  display: flex;
-  align-items: center;
   min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  color: var(--ink-muted);
-  text-decoration: none;
-}
-
-body > header nav a:hover {
-  background: var(--line);
-}
-
-body > header nav a[aria-current] {
-  border-color: var(--line);
-  background: var(--pill);
-  color: var(--ink);
-  font-weight: 500;
 }
 
 body > header .theme {

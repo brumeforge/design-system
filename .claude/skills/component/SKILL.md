@@ -119,7 +119,8 @@ it for a moment. A test that passes either way proves nothing.
 Without JavaScript the content stays reachable and the action possible. A control that would do
 nothing stays `hidden` until the script shows it.
 
-**Icons**: add the Tabler name to `ICONS` in `tools/build.mjs`.
+**Icons**: add the Tabler name to `ICONS` in `tools/build.mjs`. A new card also needs an icon for the menu
+of the site, in `CARD_ICONS` of `tools/site.mjs`; its family comes from the inventory.
 
 **Card**: `docs/composants/<name>.md`, from [card.md](card.md). `segmented.md` shows the expected
 length and tone. In the inventory, link the name to the card and set the state to `Livré`, or to

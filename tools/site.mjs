@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join, posix, relative } from "node:path";
 import { Marked, Renderer } from "marked";
 import { escape, highlight } from "./highlight.mjs";
+import { sprite } from "./icons.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const OUT = join(ROOT, "_site");
@@ -23,20 +24,73 @@ const PAGES = {
   ...Object.fromEntries(CARDS.map((card) => [card, html(card)])),
 };
 const COPIES = ["brume", "examples", "logos", "docs/maquettes", "site"];
+// The icon of each component in the menu of the site, any of Tabler: apps do not receive them.
+const CARD_ICONS = {
+  actions: "layout-distribute-vertical",
+  audio: "volume",
+  back: "arrow-left",
+  badge: "tag",
+  btn: "hand-click",
+  check: "checkbox",
+  code: "number-123",
+  codes: "key",
+  dialog: "app-window",
+  disclosure: "fold-down",
+  empty: "inbox",
+  errors: "alert-circle",
+  facts: "list-letters",
+  field: "forms",
+  filters: "filter",
+  form: "clipboard-text",
+  gallery: "layout-grid",
+  image: "photo",
+  link: "link",
+  menu: "dots",
+  message: "message",
+  nav: "menu-2",
+  page: "layout-sidebar",
+  password: "password",
+  period: "calendar",
+  progress: "progress",
+  prose: "article",
+  rows: "list-details",
+  search: "search",
+  segmented: "columns-3",
+  separator: "separator-horizontal",
+  skeleton: "background",
+  snippet: "code",
+  spinner: "loader-2",
+  steps: "list-numbers",
+  switch: "toggle-right",
+  table: "table",
+  text: "typography",
+  theme: "sun-moon",
+  timeline: "timeline-event",
+  video: "video",
+};
+const INVENTORY = readFileSync(join(ROOT, "docs/composants/README.md"), "utf8");
+const FAMILIES = [...INVENTORY.matchAll(/^## \d+\. (.*)\n([^#]*)/gm)].map(([, family, rows]) => {
+  const names = [...rows.matchAll(/^\| \[.*?\]\((.*?)\.md\)/gm)].map(([, name]) => name);
+  return [family, Object.fromEntries(names.map((name) => {
+    if (!CARD_ICONS[name]) throw new Error(`${name} has no icon in CARD_ICONS`);
+    return [`docs/composants/${name}.html`, [heading(`docs/composants/${name}.md`), CARD_ICONS[name]]];
+  }))];
+});
 const MENU = {
-  Commencer: { "index.html": "Intégrer Brume", "docs/technique.html": "Technique" },
+  Commencer: {
+    "index.html": ["Intégrer Brume", "package"],
+    "docs/technique.html": ["Technique", "tool"],
+    "docs/composants/index.html": ["Composants", "list-check"],
+  },
   Fondations: {
-    "docs/direction-artistique.html": "Direction artistique",
-    "examples/foundation.html": "Couleurs, texte, icônes",
-    "logos/index.html": "Logos",
+    "docs/direction-artistique.html": ["Direction artistique", "palette"],
+    "examples/foundation.html": ["Couleurs, texte, icônes", "color-swatch"],
+    "logos/index.html": ["Logos", "cloud"],
   },
-  Composants: {
-    "docs/composants/index.html": "Inventaire",
-    ...Object.fromEntries(CARDS.map((card) => [html(card), heading(card)])),
-  },
+  ...Object.fromEntries(FAMILIES),
   Maquettes: {
-    "docs/maquettes/composants.html": "Tous les composants",
-    "docs/maquettes/journal-connexions.html": "Écran complet",
+    "docs/maquettes/composants.html": ["Tous les composants", "components"],
+    "docs/maquettes/journal-connexions.html": ["Écran complet", "device-desktop"],
   },
 };
 
@@ -51,7 +105,6 @@ const PURPOSES = {
   "docs/maquettes/composants.html": "L’apparence validée, avant les fiches.",
   "docs/maquettes/journal-connexions.html": "Un journal des connexions, avec ses filtres et son graphique.",
 };
-const INVENTORY = readFileSync(join(ROOT, "docs/composants/README.md"), "utf8");
 const COMPONENTS = CARDS.map((card) => {
   const [, purpose, names] = readFileSync(join(ROOT, card), "utf8").split("\n\n");
   const classes = INVENTORY.split("\n").find((line) => line.includes(`(${posix.basename(card)})`)).split("|")[2];
@@ -141,13 +194,17 @@ ${folded ? `<details><summary>${icon("chevron-right")}Code HTML</summary>${code}
   return marked.parse(readFileSync(join(ROOT, source), "utf8"));
 }
 
-function menu(page) {
-  const link = ([target, label]) => {
+function menu(page, root) {
+  const link = ([target, [label, icon]]) => {
     const current = target === page ? ' aria-current="page"' : "";
-    return `<li><a href="${posix.relative(posix.dirname(page), target)}"${current}>${label}</a></li>`;
+    const drawing = `<svg class="icon" aria-hidden="true"><use href="${root}/site/icons.svg#${icon}"/></svg>`;
+    return `<li><a href="${posix.relative(posix.dirname(page), target)}"${current}>${drawing}${label}</a></li>`;
   };
   return Object.entries(MENU)
-    .map(([title, links]) => `<h2>${title}</h2>\n<ul>${Object.entries(links).map(link).join("")}</ul>`)
+    .map(([title, links], index) => {
+      const id = `site-menu-${index + 1}`;
+      return `<p id="${id}">${title}</p>\n<ul aria-labelledby="${id}">${Object.entries(links).map(link).join("")}</ul>`;
+    })
     .join("\n");
 }
 
@@ -162,7 +219,7 @@ function search(page, root) {
   const pages = Object.values(MENU)
     .flatMap(Object.entries)
     .filter(([target]) => PURPOSES[target])
-    .map(([target, name]) => `<a role="option" href="${href(target)}">${icon("file-text")}${text(name, PURPOSES[target])}</a>`);
+    .map(([target, [name]]) => `<a role="option" href="${href(target)}">${icon("file-text")}${text(name, PURPOSES[target])}</a>`);
   return `<dialog class="dialog search" id="site-search" closedby="any" aria-label="Rechercher dans la documentation">
 <div class="search-field">
 ${icon("search")}
@@ -210,8 +267,8 @@ function layout(source, page) {
 Rechercher
 <kbd>Ctrl K</kbd>
 </button>
-<nav aria-label="Documentation">
-${menu(page)}
+<nav class="nav" aria-label="Documentation">
+${menu(page, root)}
 </nav>
 <div class="theme" data-theme-switch hidden>
 <button class="btn btn-quiet" type="button" popovertarget="site-theme">
@@ -240,6 +297,8 @@ ${search(page, root)}
 
 rmSync(OUT, { recursive: true, force: true });
 for (const copy of COPIES) cpSync(join(ROOT, copy), join(OUT, copy), { recursive: true });
+const menuIcons = Object.values(MENU).flatMap(Object.values).map(([, icon]) => icon);
+writeFileSync(join(OUT, "site/icons.svg"), sprite([...new Set(menuIcons)]));
 for (const [source, page] of Object.entries(PAGES)) {
   mkdirSync(dirname(join(OUT, page)), { recursive: true });
   writeFileSync(join(OUT, page), layout(source, page));
