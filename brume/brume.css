@@ -5191,13 +5191,15 @@
   }
 
   .player-bar input[type="range"] {
-    --track: linear-gradient(to right, var(--chart) var(--at, 0%), var(--control) 0);
-    flex: 1 1 200px;
+    --track: linear-gradient(to right, currentColor var(--at, 0%), var(--control) 0);
+    /* All the room beside the play button: the time and the options go under it. */
+    flex: 1 1 calc(100% - 64px);
     min-width: 0;
     height: var(--control-size);
     margin: 0;
     border-radius: 4px;
     background: none;
+    color: var(--chart);
     appearance: none;
     cursor: pointer;
   }
@@ -5220,7 +5222,7 @@
     margin-top: -5px;
     border: 0;
     border-radius: 50%;
-    background: var(--chart);
+    background: currentColor;
     appearance: none;
   }
 
@@ -5229,7 +5231,7 @@
     height: 14px;
     border: 0;
     border-radius: 50%;
-    background: var(--chart);
+    background: currentColor;
   }
 
   /* The last icon is level with the edge of the bar, not its invisible button. */
@@ -5247,6 +5249,14 @@
     border-color: transparent;
     background-color: transparent;
     text-align-last: end;
+  }
+
+  /* The volume: quieter than the line of time. */
+  .player-options > input[type="range"] {
+    flex: none;
+    width: 72px;
+    margin-inline: 2px 9px;
+    color: var(--ink-muted);
   }
 
   .player-options > :is(select.input, .btn):hover {
@@ -5294,7 +5304,8 @@
     }
   }
 
-  .player .btn-icon:last-child::after {
+  /* Also when the control after it is hidden: a name past the edge would let the page scroll sideways. */
+  .player .btn-icon:is(:last-child, :has(+ [hidden]))::after {
     inset-inline-end: 0;
     translate: none;
   }
@@ -5341,16 +5352,9 @@
     padding-block: 4px 8px;
   }
 
-  /* On a narrow place, the options go under the line of time. */
-  @container (max-width: 560px) {
-    .player-bar input[type="range"] {
-      flex-basis: calc(100% - 64px);
-    }
-  }
-
   /* A phone has keys for the volume. */
   @container (max-width: 340px) {
-    .player-options > [data-player="mute"] {
+    .player-options > :is([data-player="mute"], [data-player="volume"]) {
       display: none;
     }
   }
@@ -5358,7 +5362,7 @@
   /* The shape of the sound, once the server knows it. The slider lies over it, and a twin shows what was played. */
   .player-wave {
     display: grid;
-    flex: 1 1 200px;
+    flex: 1 1 calc(100% - 64px);
     min-width: 0;
     height: var(--control-size);
   }
@@ -5395,12 +5399,6 @@
     width: 2px;
     height: var(--control-size);
     border-radius: 0;
-  }
-
-  @container (max-width: 560px) {
-    .player-wave {
-      flex-basis: calc(100% - 64px);
-    }
   }
 
   @media (forced-colors: active) {
@@ -5528,8 +5526,11 @@
     transition: opacity 0.2s;
   }
 
-  .player-screen > .player-bar input[type="range"] {
-    --track: linear-gradient(to right, var(--chart) var(--at, 0%), color-mix(in srgb, var(--ink) 45%, transparent) 0);
+  .player-screen input[type="range"] {
+    --track: linear-gradient(to right, currentColor var(--at, 0%), color-mix(in srgb, var(--ink) 45%, transparent) 0);
+  }
+
+  .player-screen > .player-bar > input[type="range"] {
     flex: 1 0 calc(100% - 20px);
     height: 24px;
     margin-inline: 10px;
@@ -5544,7 +5545,7 @@
     background: color-mix(in srgb, var(--ink) 14%, transparent);
   }
 
-  .player-screen .player-time {
+  .player-screen :is(.player-time, .player-options > input) {
     color: var(--ink);
   }
 
@@ -5585,6 +5586,19 @@
     box-shadow: 0 5px 0 -3px var(--link);
   }
 
+  @container (max-width: 480px) {
+    .player-screen [data-player="volume"] {
+      display: none;
+    }
+  }
+
+  /* Hours in the time: the buttons give it a little room. */
+  @container (max-width: 400px) {
+    .player-screen > .player-bar .btn-icon {
+      max-width: 40px;
+    }
+  }
+
   /* The slider already shows how much is left. */
   @container (max-width: 380px) {
     .player-screen :is(.player-time > span, [data-player="mute"]) {
@@ -5604,7 +5618,7 @@
   }
 
   @media (forced-colors: active) {
-    .player-screen > .player-bar input[type="range"] {
+    .player-screen input[type="range"] {
       --track: linear-gradient(to right, Highlight var(--at, 0%), CanvasText 0);
     }
 

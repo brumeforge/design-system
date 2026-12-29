@@ -677,7 +677,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   function show(media) {
     const root = rootOf(media);
-    const range = root.querySelector('input[type="range"]');
+    const range = root.querySelector("[data-position]");
     // A live sound has no end, nor does a recording whose file does not tell it.
     const endless = media.duration === Infinity;
     const duration = endless ? 0 : media.duration || 0;
@@ -696,9 +696,13 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   // The buttons follow the sound, whoever changed it: a person, the browser or an answer of the server.
   function sync(media) {
-    const [play, mute] = [part(rootOf(media), "play"), part(rootOf(media), "mute")];
+    const [play, mute, volume] = ["play", "mute", "volume"].map((name) => part(rootOf(media), name));
     if (media.paused) swap(play, "player-pause", "player-play");
     else swap(play, "player-play", "player-pause");
+    if (volume) {
+      volume.value = media.muted ? 0 : media.volume * 100;
+      volume.style.setProperty("--at", `${volume.value}%`);
+    }
     if (!mute) return;
     if (media.muted) swap(mute, "volume", "volume-off");
     else swap(mute, "volume-off", "volume");
@@ -718,6 +722,13 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     if (focused && begun) part(root, "play").focus();
   }
 
+  // An iPhone leaves the volume to its own keys: what is asked here is not kept.
+  function adjustable() {
+    const probe = new Audio();
+    probe.volume = 0.5;
+    return probe.volume === 0.5;
+  }
+
   function start(media) {
     const root = media.closest(".player");
     if ("ready" in root.dataset) return;
@@ -728,6 +739,8 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     if (media.textTracks[0]) writeCaptions(media);
     const whole = part(root, "fullscreen");
     if (whole) whole.hidden = !document.fullscreenEnabled && !media.webkitEnterFullscreen;
+    const volume = part(root, "volume");
+    if (volume) volume.hidden = !adjustable();
     reveal(media);
     sync(media);
     show(media);
@@ -814,14 +827,36 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     }
   });
 
+  // Down to nothing, the sound is cut: its button then gives back the volume from before the gesture.
+  // A key held down is one gesture, though `change` comes at every step.
+  let before = null;
+  let held = false;
+  document.addEventListener("keydown", () => (held = true), true);
+  for (const name of ["keyup", "pointerdown"]) {
+    document.addEventListener(name, () => {
+      held = false;
+      before = null;
+    }, true);
+  }
+  function setVolume(media, volume) {
+    before ??= media.volume;
+    media.muted = volume === 0;
+    media.volume = volume / 100 || before;
+  }
+
   document.addEventListener("input", ({ target }) => {
     const media = target.type === "range" && mediaOf(target);
     if (!media) return;
+    if (target.dataset.player === "volume") {
+      setVolume(media, target.valueAsNumber);
+      return;
+    }
     media.currentTime = target.value;
     show(media);
   });
 
   document.addEventListener("change", ({ target }) => {
+    if (target.dataset.player === "volume" && !held) before = null;
     const media = target.matches("select") && mediaOf(target);
     if (media) media.playbackRate = target.value;
   });
@@ -833,7 +868,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     }
     // The browser would move by a hundredth of the file: seconds here, minutes there.
     const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[event.key];
-    const media = step && event.target.type === "range" && mediaOf(event.target);
+    const media = step && event.target.matches("[data-position]") && mediaOf(event.target);
     // With another key held, an arrow belongs to the browser: Alt and left go back.
     if (!media || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();

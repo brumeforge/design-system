@@ -30,6 +30,7 @@ Un seul bouton au départ. Ensuite, la barre est posée sur l'image et s'efface 
           <option value="2">2×</option>
         </select>
         <button class="btn btn-quiet btn-icon" type="button" data-player="mute" data-label="Remettre le son" aria-label="Couper le son"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#volume"/></svg></button>
+        <input type="range" min="0" max="100" step="5" value="100" aria-label="Volume" data-player="volume">
         <button class="btn btn-quiet btn-icon" type="button" data-player="captions" aria-pressed="true" aria-label="Sous-titres"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#badge-cc"/></svg></button>
         <button class="btn btn-quiet btn-icon" type="button" data-player="fullscreen" data-label="Quitter le plein écran" aria-label="Plein écran"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#maximize"/></svg></button>
       </div>
@@ -52,7 +53,7 @@ Un seul bouton au départ. Ensuite, la barre est posée sur l'image et s'efface 
 
 **En pause.** La barre reste.
 
-**Au téléphone.** La durée totale et le bouton du son laissent leur place, pour que la barre tienne sur une ligne.
+**Au téléphone.** Le volume, puis la durée totale et le bouton du son laissent leur place, pour que les boutons tiennent sur une ligne.
 
 **Vidéo en hauteur.** L'image est entière, sur un fond sombre, sans dépasser les trois quarts de l'écran.
 
@@ -62,7 +63,7 @@ Un seul bouton au départ. Ensuite, la barre est posée sur l'image et s'efface 
 
 ## Contrat
 
-La barre est celle de l'[audio](audio.md#contrat), le curseur en premier. En plus :
+La barre est celle de l'[audio](audio.md#contrat), le curseur de lecture en premier. En plus :
 
 | Élément, classe ou attribut | Rôle |
 |---|---|
