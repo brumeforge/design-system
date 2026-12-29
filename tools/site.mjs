@@ -59,6 +59,7 @@ const CARD_ICONS = {
   search: "search",
   segmented: "columns-3",
   separator: "separator-horizontal",
+  share: "chart-donut",
   skeleton: "background",
   snippet: "code",
   spinner: "loader-2",

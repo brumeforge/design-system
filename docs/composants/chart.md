@@ -268,7 +268,7 @@ Des barres : combien, à chaque période. Les parties d'un même total s'empilen
 | **GRA-04** | L'échelle part toujours de zéro. Une seule échelle par graphique. | test |
 | **GRA-05** | Une mesure absente n'est pas un zéro : la case reste vide. | test |
 | **GRA-06** | Les barres montrent des totaux, les courbes des moyennes sur les seuls jours complets. | relecture |
-| **GRA-07** | Pas de camembert : deux parts proches ne s'y comparent pas. | relecture |
+| **GRA-07** | Pas de camembert : deux parts proches ne s'y comparent pas. Prendre une [répartition](share.md). | relecture |
 | **GRA-08** | Le tableau contient tout ce que dit le dessin. | test |
 
 ## Clavier et lecteurs d'écran

@@ -5,7 +5,7 @@ Dire ce qui pèse le plus, dans l'ordre.
 <!-- Autres noms : ranking top palmarès barres horizontales podium -->
 
 - **À employer** pour les cinq à huit premiers d'une liste : les pages les plus lentes, les plus gros dossiers.
-- **Prendre plutôt** une répartition quand les parts font un tout, un [tableau](table.md) pour trier, chercher ou agir.
+- **Prendre plutôt** une [répartition](share.md) quand les parts font un tout, un [tableau](table.md) pour trier, chercher ou agir.
 
 Les barres sont dessinées par `charts.js`, à charger comme pour un [graphique](chart.md).
 

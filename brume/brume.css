@@ -3379,6 +3379,66 @@
     }
   }
 
+  /* One whole and its parts, in the order of the rows. */
+  .share {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .share :is(th, td) {
+    height: 34px;
+    padding: 0;
+    font-weight: 400;
+    text-align: start;
+  }
+
+  .share td {
+    padding-inline-start: 14px;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .share td:last-child:not([data-value]) {
+    width: 5em;
+    color: var(--ink-muted);
+  }
+
+  .share tr:hover {
+    background: var(--ground-muted);
+  }
+
+  .share th::before {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-inline-end: 8px;
+    border-radius: 3px;
+    background: var(--series);
+    content: "";
+  }
+
+  .share-bar {
+    display: flex;
+    gap: 2px;
+    height: 14px;
+    margin-block: 6px 10px;
+    border-radius: 4px;
+    overflow: clip;
+  }
+
+  .share-bar > i {
+    flex: 1 1 0;
+    min-width: 2px;
+    background: var(--series);
+  }
+
+  @media (forced-colors: active) {
+    .share th::before,
+    .share-bar > i {
+      forced-color-adjust: none;
+    }
+  }
+
   /* For what only serves without a script. */
   @media (scripting: enabled) {
     .no-script {

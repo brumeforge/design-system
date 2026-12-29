@@ -57,6 +57,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Timeline](timeline.md) | `timeline` | Livré |
 | [Graphique](chart.md) : barres, courbes, distribution, grille | `chart` | Livré |
 | [Classement](ranking.md) | `ranking` | Livré |
+| [Répartition](share.md) | `share` | Livré |
 
 ## 5. Lire un texte
 

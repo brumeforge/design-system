@@ -499,6 +499,17 @@
     }
   }
 
+  // ---- Shares: one strip above the table, cut like its rows.
+
+  function drawShare(table) {
+    const parts = [...table.tBodies[0].rows].map((row) => {
+      const part = html("i", { "data-series": row.dataset.series });
+      part.style.flexGrow = row.querySelector("[data-value]").dataset.value;
+      return part;
+    });
+    table.before(html("div", { class: "share-bar", "aria-hidden": "true" }, ...parts));
+  }
+
   // ---- Setting up, for what the page holds and for what htmx brings later.
 
   const sizes = new ResizeObserver((entries) => {
@@ -513,6 +524,7 @@
   const KINDS = [
     ["figure[data-chart]:has(tbody tr):not(:has(.plot))", setUpChart],
     ["table.ranking:has(td[data-value]):not(:has(.ranking-bar))", drawRanking],
+    ["table.share:not(.share-bar + *)", drawShare],
   ];
 
   function setUp() {
