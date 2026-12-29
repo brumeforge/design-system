@@ -4665,8 +4665,8 @@
 
   /* The outer lines fall under the edge, whatever the number of cells in a row. */
   .figures > * {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
     align-content: start;
     margin: 0 -1px -1px 0;
     padding: 14px 20px 13px;
@@ -4678,7 +4678,7 @@
   }
 
   .figures > * > * {
-    grid-column: 1 / -1;
+    flex: 0 0 100%;
   }
 
   .figures > a > :first-child {
@@ -4719,17 +4719,24 @@
   }
 
   .figures strong:has(+ [data-trend]) {
-    grid-column: 1;
+    flex: 0 1 auto;
+    max-width: 100%;
   }
 
+  /* What the figure leaves of its line. */
   .figures strong + [data-trend] {
-    grid-column: 2;
+    flex: 1 1 0;
     align-self: center;
+    container-type: inline-size;
+  }
+
+  .figures [data-trend] > svg {
+    margin-inline-start: auto;
   }
 
   /* The figure comes first: short of room, its trend goes. */
-  @container (max-width: 180px) {
-    .figures [data-trend] {
+  @container (max-width: 107.98px) {
+    .figures [data-trend] > svg {
       display: none;
     }
   }
