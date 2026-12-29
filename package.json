@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
+    "release": "node tools/release.mjs",
     "site": "node tools/site.mjs",
     "test": "playwright test"
   },
