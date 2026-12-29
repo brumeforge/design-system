@@ -26,7 +26,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 
 | Composant | Classe | État |
 |---|---|---|
-| [Mise en page](page.md), lien d'évitement | `page-top`, `page-side`, `skip-link` | Livré |
+| [Mise en page](page.md), lien d'évitement | `page-top`, `page-side`, `page-section`, `skip-link` | Livré |
 | [Menu](nav.md) en haut, à gauche, sur téléphone | `nav` | Livré |
 | [Lien de retour](back.md) | `back` | Livré |
 | [Fil d'Ariane](breadcrumb.md) | `breadcrumb` | Livré |

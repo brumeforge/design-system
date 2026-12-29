@@ -20,6 +20,7 @@
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre. Il tient dans un bouton, qui ouvre les trois choix écrits en toutes lettres. |
 | Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. Sur téléphone, les deux s'ouvrent avec un bouton « Menu ». Un niveau sous le menu, un lien de retour ; plus bas, un fil d'Ariane, qui s'arrête au parent. |
 | Menu actif | Texte en encre, icône en bleu. Dans la barre du haut, un trait bleu ; dans le menu à gauche et sur téléphone, une pastille claire. |
+| Barre du haut et menu à gauche ensemble | Trois gris qui descendent d'un cran : la barre (`line`), le menu (`ground-muted`), la page (blanche en clair, `canvas` en sombre). Seulement sur un site à deux menus, comme la documentation. Une barre à la couleur du logo plaisait aussi : elle concurrence les boutons des exemples. |
 | Titres du menu | En encre, graisse 600, sans icône. Les entrées sont en gris, avec une icône. |
 | Étapes d'un parcours | Avec un menu en haut : en colonne, à gauche du formulaire. Avec un menu à gauche : en ligne, au-dessus. Sur téléphone : « Étape 3 sur 4 » et un trait par étape. |
 | Pied de page | Une ligne sous une application, sans fond à part. Sur un site public, des groupes de liens au-dessus, en colonnes. Liens gris, soulignés au survol. En bas de l'écran si la page est courte, jamais flottant. |

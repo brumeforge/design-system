@@ -6920,7 +6920,7 @@
     background: var(--ground-muted);
   }
 
-  .page-header + main {
+  .page-header ~ main {
     padding: 24px var(--gutter) 48px;
   }
 
@@ -7013,35 +7013,35 @@
       margin-left: auto;
     }
 
-    .page-top .nav {
+    .page-top .page-menu .nav {
       align-self: stretch;
     }
 
-    .page-top .nav ul {
+    .page-top .page-menu .nav ul {
       display: flex;
       gap: 4px;
       height: 100%;
     }
 
-    .page-top .nav li {
+    .page-top .page-menu .nav li {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .page-top .nav a {
+    .page-top .page-menu .nav a {
       gap: 8px;
       padding-inline: 11px;
       overflow-wrap: break-word;
     }
 
-    .page-top .nav a[aria-current] {
+    .page-top .page-menu .nav a[aria-current] {
       border-color: transparent;
       background: none;
     }
 
     /* On the edge of the bar, over its own line. */
-    .page-top .nav a[aria-current]::after {
+    .page-top .page-menu .nav a[aria-current]::after {
       position: absolute;
       inset: auto 12px -1px;
       border-bottom: 2px solid var(--link);
@@ -7117,7 +7117,7 @@
 
   /* Room for five entries and a name. */
   @media (min-width: 760.02px) and (max-width: 960px) {
-    .page-top .nav .icon {
+    .page-top .page-menu .nav .icon {
       display: none;
     }
   }
@@ -7136,11 +7136,11 @@
       padding: 8px;
     }
 
-    .page-header:has(> :popover-open) > [popovertarget] {
+    :is(.page-header, .page-section):has(> :popover-open) > [popovertarget] {
       background: var(--line);
     }
 
-    .page-header + main {
+    .page-header ~ main {
       padding-top: 16px;
     }
 
@@ -7154,12 +7154,17 @@
     }
 
     /* Behind the opened menu, the page neither scrolls nor takes the focus. */
-    :root:has(.page-menu:popover-open) {
+    :root:has(:is(.page-menu, .page-section > *):popover-open) {
       overflow: hidden;
     }
 
-    .page-header:has(> :popover-open) ~ :is(main, .page-footer) {
+    :is(.page-header, .page-section):has(> :popover-open) ~ :is(.page-section, main, .page-footer) {
       visibility: hidden;
+    }
+
+    .page-menu > .search-open {
+      max-width: none;
+      margin-top: 12px;
     }
 
     .page-menu > .account {
@@ -7176,7 +7181,7 @@
     }
 
     .nav a[aria-current],
-    .page-top .nav a[aria-current] {
+    .page-top .page-menu .nav a[aria-current] {
       background: SelectedItem;
       color: SelectedItemText;
       forced-color-adjust: none;
@@ -7594,6 +7599,110 @@
 
     .page-footer > div > p {
       width: 100%;
+    }
+  }
+  /* Under the top bar, the pages of one section: a column on the left, or a button that opens them on a phone.
+     Three greys, one step at a time: the bar, the menu, the page. */
+  .page-top:has(> .page-section) {
+    --bar-ground: var(--line);
+    background: light-dark(var(--ground), var(--canvas));
+  }
+
+  /* Its lines and what lies under the pointer go one step further too, or they would not show. */
+  .page-top:has(> .page-section) > .page-header {
+    --line: var(--edge);
+    background: var(--bar-ground);
+  }
+
+  .page-top:has(> .page-section) > .page-header .avatar {
+    background: var(--ground);
+  }
+
+  .page-section > [popover] {
+    margin: 0;
+    border: 0;
+    background: var(--ground-muted);
+    color: inherit;
+  }
+
+  @media (min-width: 760.02px) {
+    .page-top:has(> .page-section) {
+      --gutter: 32px;
+      --bar-gutter: 16px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      grid-template-columns: 232px minmax(0, 1fr);
+    }
+
+    .page-top:has(> .page-section) > .page-header {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      grid-column: 1 / -1;
+    }
+
+    .page-section {
+      position: sticky;
+      top: var(--bar);
+      grid-row: 2 / span 2;
+      height: calc(100dvh - var(--bar));
+      padding: 20px 10px;
+      overflow-y: auto;
+      background: var(--ground-muted);
+      border-right: 1px solid var(--line);
+    }
+
+    .page-section > [popovertarget] {
+      display: none;
+    }
+
+    .page-section > [popover] {
+      position: static;
+      display: block;
+      width: auto;
+      padding: 0;
+      overflow: visible;
+    }
+
+    /* Left open while the screen widens, as the main menu. */
+    .page-section > :popover-open {
+      position: fixed;
+      inset: calc(var(--bar) + 20px) auto auto 10px;
+      width: 211px;
+    }
+
+    /* A place of the page, or what the keyboard reaches, stops under the bar. The root does not know --bar. */
+    :root:has(.page-section) {
+      scroll-padding-top: calc(var(--control-size) + 19px + 24px);
+    }
+
+    .page-section ~ main {
+      max-width: 1200px;
+      margin-inline: 0;
+    }
+
+    .page-section ~ .page-footer {
+      grid-column: 2;
+      align-self: end;
+      padding-inline: var(--gutter);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .page-section > [popovertarget] {
+      justify-content: space-between;
+      width: calc(100% - 2 * var(--gutter));
+      margin: 12px var(--gutter) 0;
+    }
+
+    .page-section > :popover-open {
+      --top: calc(var(--bar) + var(--control-size) + 24px);
+      position: absolute;
+      inset: var(--top) 0 auto;
+      width: auto;
+      max-height: calc(100dvh - var(--top));
+      padding: 12px 8px;
+      border-block: 1px solid var(--control);
     }
   }
 }
