@@ -55,7 +55,7 @@ Sous 760 px, les deux se ressemblent : le [menu](nav.md) attend derrière un bou
         </div>
       </div>
       <a class="account" href="#account">
-        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>
+        <span class="avatar" aria-hidden="true">CR</span>
         Camille Roussel
       </a>
     </div>
@@ -124,7 +124,7 @@ Le même HTML, avec une autre classe et des titres dans le menu.
         </div>
       </div>
       <a class="account" href="#account">
-        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>
+        <span class="avatar" aria-hidden="true">CR</span>
         Camille Roussel
       </a>
     </div>
@@ -151,7 +151,7 @@ Le même HTML, avec une autre classe et des titres dans le menu.
 | `<button class="btn" popovertarget="menu">` | Obligatoire. Visible sur téléphone seulement, il ouvre `page-menu`. L'icône est toujours suivie du mot « Menu ». |
 | `<div class="page-menu" id="menu" popover>` | Obligatoire. `id` et `popovertarget` ont la même valeur. |
 | `theme` | Facultatif, dans `page-menu`, entre le `<nav>` et le compte. Le [réglage du thème](theme.md) : une icône dans la barre du haut, une ligne ailleurs. |
-| `account` | Obligatoire. Lien vers le compte de la personne, en dernier dans `page-menu`. |
+| `account` | Obligatoire. Lien vers le compte de la personne, en dernier dans `page-menu` : son [avatar](avatar.md), puis son nom. Sans avatar, l'icône `user-circle` prend sa place. |
 | `<main id="content">` | Obligatoire, juste après l'en-tête. Un seul par page. |
 
 ## Règles

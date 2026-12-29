@@ -40,6 +40,7 @@ Montrer quelques éléments, chacun avec ses actions.
 |---|---|
 | `<ul class="rows">` | Obligatoire. Un `<li>` par élément. |
 | `<div>`, premier enfant | Obligatoire. Le texte de la ligne. |
+| `avatar` | Facultatif, avant le nom. L'[avatar](avatar.md) d'une personne ou d'un groupe. |
 | `<strong>` | Obligatoire. Le nom, qui peut contenir un lien vers la fiche. Un [badge](badge.md) peut le suivre. |
 | `<p>` | Facultatif. Le détail, en gris. |
 | `actions` | Facultatif. Le [groupe d'actions](actions.md) de la ligne. Il passe sous le texte quand la place manque. |

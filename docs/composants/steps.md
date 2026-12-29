@@ -32,7 +32,7 @@ Un écran complet, avec le menu en haut : les étapes se rangent en colonne, à 
         </ul>
       </nav>
       <a class="account" href="#account">
-        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>
+        <span class="avatar" aria-hidden="true">CR</span>
         Camille Roussel
       </a>
     </div>

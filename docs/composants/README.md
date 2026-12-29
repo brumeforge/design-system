@@ -38,6 +38,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Composant | Classe | État |
 |---|---|---|
 | [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré |
+| [Avatar](avatar.md) d'une personne ou d'un groupe | `avatar` | Livré |
 | [Liste de lignes avec actions](rows.md) | `rows` | Livré |
 | [Tableau : tri, sélection, pagination, groupes](table.md) | `table` | Livré |
 | Ligne de tableau qui se déplie | `table` | Maquette validée |

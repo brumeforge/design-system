@@ -315,6 +315,9 @@ document.addEventListener("input", ({ target }) => {
   });
 })();
 
+// An image that never comes gives its place back to the initials of the avatar. This event does not bubble.
+document.addEventListener("error", ({ target }) => target.matches?.(".avatar > img") && target.remove(), true);
+
 // The browser may keep the page as it is and show it again with the Back button: not with its menu open.
 addEventListener("pagehide", () => document.querySelector(":is(.page-menu, .menu):popover-open")?.hidePopover());
 

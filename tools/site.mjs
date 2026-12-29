@@ -28,6 +28,7 @@ const COPIES = ["brume", "examples", "logos", "docs/maquettes", "site"];
 const CARD_ICONS = {
   actions: "layout-distribute-vertical",
   audio: "volume",
+  avatar: "user-circle",
   back: "arrow-left",
   badge: "tag",
   board: "layout-dashboard",
