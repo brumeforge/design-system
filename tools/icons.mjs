@@ -4,11 +4,15 @@ import { join } from "node:path";
 
 const OUTLINE = join(import.meta.dirname, "../node_modules/@tabler/icons/icons/outline");
 
-function symbol(name) {
+function symbol(name, id = name) {
   const svg = readFileSync(join(OUTLINE, `${name}.svg`), "utf8");
   // The first path of a Tabler icon is an invisible bounding box.
   const shapes = svg.match(/<(path|circle|rect|line)\b[^>]*>/g).filter((shape) => !shape.includes('stroke="none"'));
-  return `<symbol id="${name}" viewBox="0 0 24 24">${shapes.join("")}</symbol>`;
+  return `<symbol id="${id}" viewBox="0 0 24 24">${shapes.join("")}</symbol>`;
 }
 
-export const sprite = (names) => `<svg xmlns="http://www.w3.org/2000/svg">\n${names.map(symbol).join("\n")}\n</svg>\n`;
+export const sprite = (names) =>
+  `<svg xmlns="http://www.w3.org/2000/svg">\n${names.map((name) => symbol(name)).join("\n")}\n</svg>\n`;
+
+// In the page itself, where an id may already be a word of the content: each one starts with `icon-`.
+export const inlineSprite = (names) => `<svg hidden>${names.map((name) => symbol(name, `icon-${name}`)).join("")}</svg>`;
