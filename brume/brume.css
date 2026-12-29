@@ -440,6 +440,18 @@
     outline-offset: 2px;
   }
 
+  /* WebKit makes Tab skip what a press on the text or the icon of a button opened: the button itself takes the press. */
+  [popovertarget] {
+    position: relative;
+
+    /* The ring of a button that waits is its own `::before`. */
+    &:not([aria-busy="true"])::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+  }
+
   [hidden] {
     display: none !important;
   }

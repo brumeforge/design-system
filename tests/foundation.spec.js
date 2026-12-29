@@ -291,3 +291,46 @@ test("lets the app override a colour without !important", async ({ page }) => {
   const accent = page.locator('[data-color="accent"] .swatch');
   await expect(accent).toHaveCSS("background-color", "rgb(1, 2, 3)");
 });
+
+const PHONE = { width: 320, height: 640 };
+const WIDE = { width: 1100, height: 700 };
+const OPENERS = {
+  "the menu of a phone": ["page-top.html", PHONE, ".page-header > .btn"],
+  "a filter": ["filters.html", WIDE, ".filter > [popovertarget='people-group']"],
+  "the period": ["period.html", WIDE, ".period > [popovertarget='spending-period']"],
+  "the switch of the theme": ["page-top.html", WIDE, ".theme > .btn"],
+};
+
+for (const [name, [card, viewport, selector]] of Object.entries(OPENERS)) {
+  test.describe(`a press on the text or the icon that opens ${name}`, () => {
+    // Without a script, except for the theme, which needs one to show.
+    test.use({ viewport, javaScriptEnabled: selector.startsWith(".theme") });
+
+    test("lets Tab enter what it opened", async ({ page }) => {
+      await page.goto(`/_site/docs/composants/${card}`);
+      const button = page.locator(selector);
+      const positions = await button.evaluate((element) => {
+        const outer = element.getBoundingClientRect();
+        const range = document.createRange();
+        const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const parts = [...element.querySelectorAll("svg")].map((icon) => icon.getBoundingClientRect());
+        while (texts.nextNode()) {
+          range.selectNodeContents(texts.currentNode);
+          if (texts.currentNode.data.trim()) parts.push(range.getBoundingClientRect());
+        }
+        // An icon that is not shown has an empty box.
+        return parts
+          .filter(({ width }) => width > 0)
+          .map(({ x, y, width, height }) => ({ x: x + width / 2 - outer.x, y: y + height / 2 - outer.y }));
+      });
+      expect(positions.length).toBeGreaterThan(0);
+
+      for (const position of positions) {
+        await button.click({ position });
+        await page.keyboard.press("Tab");
+        await expect(page.locator(`${selector} ~ :popover-open :focus`)).toBeVisible();
+        await page.keyboard.press("Escape");
+      }
+    });
+  });
+}

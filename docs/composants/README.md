@@ -25,7 +25,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Composant | Classe | État |
 |---|---|---|
 | [Mise en page](page.md), lien d'évitement | `page-top`, `page-side`, `skip-link` | Livré |
-| [Menu](nav.md) en haut, à gauche, sur téléphone | `nav` | Livré, à corriger |
+| [Menu](nav.md) en haut, à gauche, sur téléphone | `nav` | Livré |
 | [Lien de retour](back.md) | `back` | Livré |
 | [Fil d'Ariane](breadcrumb.md) | `breadcrumb` | Livré |
 | [Étapes d'un parcours](steps.md) | `steps` | Livré |
@@ -87,8 +87,3 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Vidéo](video.md) | `player`, `player-screen` | Livré |
 
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.
-
-## À corriger
-
-**Menu sur téléphone**
-- Dans WebKit, le moteur de Safari, un menu ouvert au doigt ou à la souris est sauté par la touche Tab. Ouvert au clavier, tout va bien.

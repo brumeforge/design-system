@@ -167,7 +167,7 @@ Le même HTML, avec une autre classe et des titres dans le menu.
 
 Le premier appui sur Tab montre « Aller au contenu ». Entrée y mène, sans traverser le menu.
 
-Sur téléphone, le bouton annonce si le menu est ouvert. Ouvert au clavier, l'appui suivant sur Tab entre dans le menu. Échap ou un appui à côté le ferme ; Échap rend aussi le focus au bouton. Tant qu'il est ouvert, le contenu est masqué : le focus ne peut pas passer derrière.
+Sur téléphone, le bouton annonce si le menu est ouvert. Une fois le menu ouvert, au doigt, à la souris ou au clavier, Tab y entre. Échap ou un appui à côté le ferme ; Échap rend aussi le focus au bouton. Tant qu'il est ouvert, le contenu est masqué : le focus ne peut pas passer derrière.
 
 ## Sans JavaScript, avec htmx
 

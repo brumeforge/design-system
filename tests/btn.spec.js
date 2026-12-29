@@ -45,6 +45,14 @@ test("an unavailable button takes the focus, gives its reason and does nothing",
   expect(await page.evaluate(() => window.acted)).toBeUndefined();
 });
 
+test("the ring of a button that opens a panel keeps its place", async ({ page }) => {
+  const button = create(page);
+  await button.evaluate((element) => element.setAttribute("aria-busy", "true"));
+  const { width } = await button.boundingBox();
+  await button.evaluate((element) => element.setAttribute("popovertarget", "panel"));
+  expect((await button.boundingBox()).width).toBe(width);
+});
+
 // WebKit drops the orders given to the clock while a form is being sent: here the time flows.
 test.describe("a form sent without htmx", () => {
   test.beforeEach(({ page }) => page.clock.resume());
