@@ -567,6 +567,69 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   }
 })();
 
+// Images: a link under `data-viewer` opens its file in the window of that id, among the other links of the same block.
+(() => {
+  // Not the links of a caption.
+  const LINK = "[data-viewer] a:has(> img)";
+  let links = [];
+  let index;
+
+  function show(viewer, to) {
+    index = Math.min(Math.max(to, 0), links.length - 1);
+    const link = links[index];
+    const small = link.querySelector("img");
+    const figure = link.closest(".image");
+    const name = figure ? figure.querySelector("figcaption") : link.querySelector("span");
+    // A new element each time: the old image would stay under the new title until the next one is there.
+    const image = new Image();
+    image.src = link.href;
+    image.alt = small.alt;
+    viewer.querySelector(":scope > img")?.remove();
+    viewer.querySelector("header").after(image);
+    viewer.querySelector("h2").textContent = name?.textContent ?? small.alt;
+    const count = viewer.querySelector("[data-viewer-count]");
+    const values = { index: index + 1, total: links.length };
+    count.textContent = links.length > 1 ? count.dataset.viewerCount.replace(/{(\w+)}/g, (_, name) => values[name]) : "";
+    const file = viewer.querySelector("[data-viewer-file]");
+    file.href = link.href;
+    file.lastChild.data = file.dataset.viewerFile.replace("{file}", link.dataset.file);
+    viewer.querySelector("footer").hidden = links.length === 1;
+    for (const button of viewer.querySelectorAll("[data-viewer-step]")) {
+      button.setAttribute("aria-disabled", !links[index + Number(button.dataset.viewerStep)]);
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    const step = event.target.closest?.("[data-viewer-step]");
+    if (step) return show(step.closest("dialog"), index + Number(step.dataset.viewerStep));
+    const link = event.target.closest?.(LINK);
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const block = link.closest("[data-viewer]");
+    const viewer = document.getElementById(block.dataset.viewer);
+    if (!viewer) return;
+    event.preventDefault();
+    links = [...block.querySelectorAll(LINK)];
+    show(viewer, links.indexOf(link));
+    viewer.showModal();
+  });
+
+  // Back to the image one was looking at, which is not always the one that opened the window.
+  // An answer of the server may have replaced it: its twin leads to the same file.
+  document.addEventListener(
+    "close",
+    ({ target }) => {
+      if (!target.matches(".viewer") || !links[index]) return;
+      const { href, isConnected } = links[index];
+      const link = isConnected ? links[index] : [...document.querySelectorAll(LINK)].find((other) => other.href === href);
+      link?.focus();
+    },
+    true,
+  );
+
+  // `hx-boost` would put the file itself in the page.
+  document.addEventListener("htmx:before:init", (event) => event.target.matches(LINK) && event.preventDefault());
+})();
+
 // Periods: two dates, set by shortcuts, by arrows, by hand or in a calendar drawn here.
 (() => {
   const { min, max } = Math;

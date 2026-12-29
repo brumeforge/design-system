@@ -83,6 +83,8 @@ Mettre en forme un texte venu de Markdown ou d'un éditeur, avec une seule class
 
 Les éléments ne portent aucune classe : titres, paragraphes, listes, citations, codes, tableaux, images, définitions et filets ont tous leur dessin. La source d'une citation va dans un `<figure>`, avec `<figcaption>` après `<blockquote>`.
 
+Pour qu'une image s'ouvre en grand, employer le composant [image](image.md), qui a sa place dans ce bloc.
+
 Un lien déjà visité devient violet.
 
 ## Règles

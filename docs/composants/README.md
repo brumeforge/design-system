@@ -67,6 +67,12 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Extrait de code](snippet.md), avec son résultat ou en plusieurs fichiers | `snippet`, `snippets` | Livré |
 | [Long texte, venu de Markdown ou d'un éditeur](prose.md) | `prose` | Livré |
 
+## 6. Regarder et écouter
+
+| Composant | Classe | État |
+|---|---|---|
+| [Image](image.md), et son affichage en grand | `image`, `viewer` | Livré |
+
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 ## À corriger

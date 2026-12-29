@@ -15,6 +15,7 @@ const ICONS = [
   "apps",
   "arrow-down",
   "arrow-left",
+  "arrow-right",
   "arrow-up",
   "arrows-sort",
   "calendar",
@@ -51,6 +52,7 @@ const ICONS = [
   "users",
   "users-group",
   "x",
+  "zoom-in",
 ];
 
 const COPIES = {
