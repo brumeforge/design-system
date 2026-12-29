@@ -17,7 +17,7 @@ test("each bar is as long as its figure says, in one colour", async ({ page }) =
   );
   for (const { width, value, color } of drawn) {
     expect(Math.abs(width / drawn[0].width - value / 1840)).toBeLessThan(0.01);
-    expect(color).toBe("rgb(111, 98, 86)");
+    expect(color).toBe("rgb(22, 104, 245)");
   }
 });
 

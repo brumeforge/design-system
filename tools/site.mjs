@@ -149,7 +149,7 @@ function resolve(href, source) {
 }
 
 const assets = (html, kit) =>
-  html.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/stratus.svg`);
+  html.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/cumulus.svg`);
 
 // A whole screen does not fit in a card: it gets a page of its own, made from the HTML of the card.
 function standalone(body, kit) {
@@ -268,12 +268,12 @@ function layout(source, page) {
   const title = body.match(/<h1[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
   const root = relative(dirname(page), ".") || ".";
   const html = `<!DOCTYPE html>
-<html lang="fr" data-accent="stratus">
+<html lang="fr" data-accent="cumulus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title === "Brume" ? "Brume, le design system de Brumeforge" : `${title} | Brume`}</title>
-<link rel="icon" href="${root}/logos/stratus.svg">
+<link rel="icon" href="${root}/logos/cumulus.svg">
 <link rel="stylesheet" href="${root}/brume/brume.css">
 <link rel="stylesheet" href="${root}/site/site.css">
 <script src="${root}/brume/brume.js"></script>
@@ -282,7 +282,7 @@ function layout(source, page) {
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header>
-<a class="brand" href="${root}/index.html"><img src="${root}/logos/stratus.svg" width="28" height="28" alt="">Brume</a>
+<a class="brand" href="${root}/index.html"><img src="${root}/logos/cumulus.svg" width="28" height="28" alt="">Brume</a>
 <button class="btn search-open" type="button" command="show-modal" commandfor="site-search">
 ${icon("search")}
 Rechercher
