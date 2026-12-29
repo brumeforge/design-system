@@ -86,6 +86,10 @@
     /* Charts */
     --chart: light-dark(#005ce9, #3d83ff);
     --chart-fail: light-dark(#d41a35, #f0465e);
+    --chart-warning: light-dark(#c27800, #f5a524);
+    --chart-second: light-dark(#098c6f, #219b81);
+    --chart-third: light-dark(#a27cea, #8c3cd3);
+    --chart-fourth: light-dark(#a8119a, #d659c5);
 
     --font: Geist, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -2866,6 +2870,407 @@
     margin-top: 2px;
     color: var(--ink-muted);
     font-size: 13px;
+  }
+
+  /* The colour of a series follows what it stands for, never its rank. */
+  [data-series] {
+    --series: var(--chart);
+  }
+
+  [data-series="2"] {
+    --series: var(--chart-second);
+  }
+
+  [data-series="3"] {
+    --series: var(--chart-third);
+  }
+
+  [data-series="4"] {
+    --series: var(--chart-fourth);
+  }
+
+  [data-series="other"],
+  [data-series="previous"] {
+    --series: var(--control);
+  }
+
+  [data-series="warning"] {
+    --series: var(--chart-warning);
+  }
+
+  [data-series="fail"] {
+    --series: var(--chart-fail);
+  }
+
+  /* A chart, and the table that `charts.js` draws it from. Both take the same room, so that nothing moves. */
+  .chart {
+    --plot-height: 196px;
+    min-width: 0;
+  }
+
+  .chart-tall {
+    --plot-height: 260px;
+  }
+
+  .chart > figcaption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    margin-block-end: 10px;
+  }
+
+  .chart > figcaption > :is(h2, h3, h4) {
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+
+  .chart > figcaption > :is(p, .legend) {
+    grid-column: 1 / -1;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .chart > figcaption > button {
+    grid-row: 1;
+    grid-column: 2;
+    margin-inline-end: -4px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: calc(var(--radius) - 2px);
+    background: none;
+    color: var(--link);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .chart > figcaption > button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+  }
+
+  .legend > li {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .legend > li::before {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--series);
+    content: "";
+  }
+
+  .legend-lines > li::before {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+  }
+
+  .legend > [data-series="previous"]::before {
+    width: 14px;
+    height: 2px;
+    border-radius: 0;
+    background: var(--ink);
+  }
+
+  .legend-lines > [data-series="previous"]::before {
+    height: 0;
+    border-top: 2px dashed var(--series);
+    background: none;
+  }
+
+  .legend-scale {
+    gap: 3px;
+    align-items: center;
+    margin-top: 8px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .legend-scale > .cell {
+    width: 14px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--heat);
+  }
+
+  .legend-scale > .cell:first-of-type {
+    margin-inline-start: 4px;
+  }
+
+  .legend-scale > .cell:last-of-type {
+    margin-inline-end: 4px;
+  }
+
+  .plot {
+    position: relative;
+    height: var(--plot-height);
+    border-radius: 4px;
+    touch-action: pan-y;
+  }
+
+  .plot:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .plot-links {
+    cursor: pointer;
+  }
+
+  .plot > svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .plot text {
+    fill: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .plot .grid {
+    stroke: var(--line);
+  }
+
+  .plot .axis {
+    stroke: var(--edge);
+  }
+
+  .plot :is(text.peak, text.note) {
+    fill: var(--ink);
+    font-weight: 500;
+  }
+
+  .plot line.note {
+    stroke: var(--control);
+  }
+
+  .plot line.limit {
+    stroke: var(--ink-muted);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+  }
+
+  /* A text stays readable over what it crosses. */
+  .plot text:is(.limit, .note, .peak) {
+    paint-order: stroke;
+    stroke: var(--ground);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+
+  .plot .mark {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .plot .bar {
+    fill: var(--series);
+  }
+
+  .plot .bar.partial {
+    opacity: 0.45;
+  }
+
+  .plot .line {
+    fill: none;
+    stroke: var(--series);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .plot .line.partial {
+    stroke-dasharray: 1 5;
+  }
+
+  .plot .line[data-series="previous"] {
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+    stroke-linecap: butt;
+  }
+
+  .plot .wash {
+    fill: var(--series);
+    opacity: 0.1;
+  }
+
+  .plot .dot {
+    fill: var(--series);
+    stroke: var(--ground);
+    stroke-width: 2;
+  }
+
+  /* The place that is read. */
+  .plot .here {
+    fill: color-mix(in oklab, var(--ink) 7%, transparent);
+  }
+
+  .plot .here.hair {
+    fill: var(--control);
+  }
+
+  .plot .lit {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .cell {
+    --heat: color-mix(in oklab, var(--chart) var(--level), var(--ground-muted));
+    fill: var(--heat);
+  }
+
+  .cell[data-level="0"] {
+    --level: 0%;
+  }
+
+  .cell[data-level="1"] {
+    --level: 18%;
+  }
+
+  .cell[data-level="2"] {
+    --level: 38%;
+  }
+
+  .cell[data-level="3"] {
+    --level: 58%;
+  }
+
+  .cell[data-level="4"] {
+    --level: 78%;
+  }
+
+  .cell[data-level="5"] {
+    --level: 100%;
+  }
+
+  .plot-tip {
+    position: absolute;
+    z-index: 1;
+    top: 4px;
+    width: max-content;
+    max-width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+    font-size: 13px;
+    line-height: 18px;
+    pointer-events: none;
+  }
+
+  .plot-tip b {
+    font-weight: 500;
+  }
+
+  .plot-tip > p {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .plot-tip > p > span {
+    color: var(--ink-muted);
+  }
+
+  .plot-tip > [data-series]::before {
+    flex: none;
+    width: 12px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--series);
+    content: "";
+  }
+
+  .chart-table {
+    height: var(--plot-height);
+    overflow: auto;
+  }
+
+  .chart-table > table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .chart-table :is(th, td) {
+    padding: 5px 12px 5px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .chart-table :is(th, td) + :is(th, td) {
+    text-align: end;
+  }
+
+  .chart-table tr > :last-child {
+    padding-inline-end: 2px;
+  }
+
+  .chart-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--ground);
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .chart-table th > small {
+    margin-inline-start: 8px;
+    color: var(--ink-muted);
+  }
+
+  /* The sentence that takes the place of a drawing. */
+  .chart > :is(.spinner, .empty) {
+    align-items: center;
+    justify-content: center;
+    min-height: var(--plot-height);
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: center;
+  }
+
+  .chart > .empty > .btn {
+    margin-block-start: 0;
+  }
+
+  /* The old drawing steps back while the new one is on its way. */
+  :is([aria-busy="true"], .htmx-request) .plot > svg {
+    opacity: 0.45;
+    transition: opacity 0s 1s;
+  }
+
+  @media (max-width: 760px) {
+    .chart > figcaption > button {
+      min-height: 44px;
+    }
+  }
+
+  /* A drawing keeps its colours: they are what tells its parts apart. */
+  @media (forced-colors: active) {
+    .plot > svg,
+    .legend > li::before,
+    .legend-scale > .cell,
+    .plot-tip > [data-series]::before {
+      forced-color-adjust: none;
+    }
   }
 
   /* For what only serves without a script. */

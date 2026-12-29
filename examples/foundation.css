@@ -164,3 +164,19 @@ main {
 [data-color="chart-fail"] .swatch {
   background: var(--chart-fail);
 }
+
+[data-color="chart-warning"] .swatch {
+  background: var(--chart-warning);
+}
+
+[data-color="chart-second"] .swatch {
+  background: var(--chart-second);
+}
+
+[data-color="chart-third"] .swatch {
+  background: var(--chart-third);
+}
+
+[data-color="chart-fourth"] .swatch {
+  background: var(--chart-fourth);
+}
