@@ -4039,6 +4039,57 @@
     }
   }
 
+  /* Images to look through: equal tiles, each with its name, that open in large. */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(168px, 100%), 1fr));
+    gap: 20px 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery > li {
+    margin: 0;
+  }
+
+  .gallery a {
+    display: block;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .gallery a:hover span {
+    text-decoration: underline;
+  }
+
+  .gallery a:focus-visible {
+    border-radius: var(--radius);
+    outline-offset: 4px;
+  }
+
+  /* The ground shows until the image is there, and under the text of one that never comes. */
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 8px;
+    border-radius: var(--radius);
+    background: var(--ground-muted);
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+    object-fit: cover;
+  }
+
+  @media (max-width: 760px) {
+    .gallery {
+      grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+      gap: 16px 12px;
+    }
+  }
+
   /* From a record up to its list. */
   .back {
     display: inline-flex;

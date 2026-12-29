@@ -72,6 +72,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Composant | Classe | État |
 |---|---|---|
 | [Image](image.md), et son affichage en grand | `image`, `viewer` | Livré |
+| [Galerie](gallery.md) | `gallery` | Livré |
 
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 

@@ -613,6 +613,13 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     viewer.showModal();
   });
 
+  // With another key held, an arrow belongs to the browser: Alt and left go back.
+  document.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    const viewer = document.querySelector(".viewer[open]");
+    if (step && viewer && !event.altKey && !event.ctrlKey && !event.metaKey) show(viewer, index + step);
+  });
+
   // Back to the image one was looking at, which is not always the one that opened the window.
   // An answer of the server may have replaced it: its twin leads to the same file.
   document.addEventListener(

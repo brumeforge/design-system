@@ -3,7 +3,7 @@
 Montrer une image dans un texte ou une page, avec sa légende, et l'ouvrir en grand.
 
 - **À employer** pour une capture, un schéma ou une photo que l'on regarde pour elle-même.
-- **Prendre plutôt** un simple `<figure>` dans un [long texte](prose.md) venu de Markdown, un [état vide](empty.md) quand il n'y a rien à montrer.
+- **Prendre plutôt** une [galerie](gallery.md) pour plusieurs images à parcourir, un simple `<figure>` dans un [long texte](prose.md) venu de Markdown, un [état vide](empty.md) quand il n'y a rien à montrer.
 
 ## Exemple
 
@@ -79,7 +79,7 @@ Un clic ouvre l'image sur toute la fenêtre. La visionneuse n'est écrite qu'une
 | `<span>` | Obligatoire dans le lien : l'icône `zoom-in`, puis « Agrandir ». |
 | `<figcaption>` | La légende. C'est aussi le titre de l'image en grand ; sans légende, l'`alt` le remplace. |
 
-La visionneuse sert à toutes les images de la page. Elle se place hors du long texte.
+La visionneuse sert à toutes les images de la page, [galeries](gallery.md) comprises. Elle se place hors du long texte.
 
 | Élément ou attribut | Rôle |
 |---|---|
