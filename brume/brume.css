@@ -2991,6 +2991,18 @@
     text-align: end;
   }
 
+  /* In a column, a figure stays whole: the other cells give way. A block has room for it. */
+  @container brume-table (min-width: 660.02px) {
+    .table td.number {
+      white-space: nowrap;
+    }
+
+    .table td.number > small {
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+  }
+
   .table .table-select {
     width: 42px;
     padding-inline-end: 0;
@@ -3300,8 +3312,13 @@
       margin: 0;
     }
 
-    .table td.number:last-child {
-      margin-inline-start: auto;
+    .table td.number {
+      text-align: start;
+    }
+
+    /* At the end of the line it shares, at the start of a line of its own. */
+    .table tr > :has(+ td.number:last-child) {
+      flex-grow: 1;
     }
 
     .table td[data-label]::before {

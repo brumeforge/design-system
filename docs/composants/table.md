@@ -429,6 +429,8 @@ L'icône du tri dit l'état présent : `arrows-sort` pour une colonne à trier, 
 
 Sous 660 px de large, mesurés sur le tableau et non sur l'écran, chaque ligne devient un bloc : le nom, puis les autres cellules à la suite. L'en-tête ne montre plus que la case et les colonnes qui se trient, et le bas que les flèches et la page en cours. Sous 480 px, le choix du nombre de lignes disparaît : la place manque. Il n'y a rien à ajouter au HTML, sauf `data-label`.
 
+Au-dessus de 660 px, une cellule `number` ne passe jamais à la ligne : les autres colonnes lui laissent la place. Y écrire un nombre et son unité, pas une phrase ; un `<small>` sous le nombre, lui, passe à la ligne. En bloc, la dernière cellule `number` se place au bout de la ligne qu'elle partage, ou au début de la sienne.
+
 Quand une ligne est choisie, le compte reste en haut et les actions s'affichent en bas de l'écran, sous le pouce.
 
 ## Règles
