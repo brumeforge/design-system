@@ -4343,8 +4343,11 @@
     overflow-wrap: anywhere;
   }
 
+  /* Wider for a long word, which breaks only past the limit. */
   .ranking:has(.ranking-bar) tbody th {
     width: 34%;
+    max-width: 50cqi;
+    overflow-wrap: break-word;
   }
 
   .ranking th > a {
@@ -4416,6 +4419,7 @@
     .ranking:has(.ranking-bar) tbody th {
       grid-column: 1 / -1;
       width: auto;
+      max-width: none;
     }
 
     .ranking:has(.ranking-bar) tbody .ranking-note {

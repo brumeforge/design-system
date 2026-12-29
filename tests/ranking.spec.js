@@ -66,3 +66,30 @@ test("in a narrow column, a name has the whole width", async ({ page }) => {
   const [cell, row] = await Promise.all([name, page.locator("tr", { has: name })].map((part) => part.boundingBox()));
   expect(Math.abs(cell.width - row.width)).toBeLessThan(1);
 });
+
+// Two names of code, one long, with or without a note, in a column of the given width.
+async function routes(page, width, name, note = "") {
+  await page.goto(CARD);
+  const row = (name, value) => `<tr><th scope="row"><a href="?page">${name}</a></th><td data-value="${value}">${value} ms</td>${note}</tr>`;
+  const block = await insert(page, `<table class="ranking"><caption>Essai</caption><tbody>${row(name, 123456)}${row("GET /", 96)}</tbody></table>`);
+  // The size of a screen: the text of a card is larger.
+  await block.evaluate((element, width) => (element.style.cssText = `width: ${width}px; font-size: 14px`), width);
+  return block;
+}
+
+for (const width of [410, 440, 480]) {
+  test(`a long name of code is not cut, ${width} px wide`, async ({ page }) => {
+    const block = await routes(page, width, "create_image_thumbnails");
+    const lines = await block.locator("tbody a").first().evaluate((link) => link.getClientRects().length);
+    expect(lines).toBe(1);
+    expect((await block.locator(".ranking-bar > i").first().boundingBox()).width).toBeGreaterThan(90);
+  });
+}
+
+for (const width of [288, 401, 440]) {
+  test(`a name that never breaks stays in its column, ${width} px wide`, async ({ page }) => {
+    const name = "com.exemple.facturation.RenouvellementAutomatiqueDesAbonnementsAnnuels";
+    const block = await routes(page, width, name, '<td class="ranking-note">+38 %</td>');
+    expect(await block.evaluate(({ scrollWidth, clientWidth }) => scrollWidth - clientWidth)).toBeLessThanOrEqual(0);
+  });
+}
