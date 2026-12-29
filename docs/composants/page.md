@@ -6,7 +6,7 @@ Le cadre de chaque écran une fois connecté : le menu, le compte et le contenu.
 
 - **Menu en haut**, `page-top` : jusqu'à cinq entrées courtes. Le contenu est centré sur 1 000 px.
 - **Menu à gauche**, `page-side` : au-delà, ou quand le contenu demande toute la largeur. Les entrées sont rangées sous des titres.
-- **Ne pas l'employer** pour une page sans compte, comme la connexion : elle n'a pas de menu.
+- **Ne pas l'employer** pour une page sans compte, comme la connexion, ni pour une [page d'erreur](error-page.md) : elles n'ont pas de menu.
 
 Sous 760 px, les deux se ressemblent : le [menu](nav.md) attend derrière un bouton « Menu ».
 

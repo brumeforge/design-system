@@ -22,6 +22,7 @@
 | Menu actif | Texte en encre, icône en bleu. Dans la barre du haut, un trait bleu ; dans le menu à gauche et sur téléphone, une pastille claire. |
 | Titres du menu | En encre, graisse 600, sans icône. Les entrées sont en gris, avec une icône. |
 | Étapes d'un parcours | Avec un menu en haut : en colonne, à gauche du formulaire. Avec un menu à gauche : en ligne, au-dessus. Sur téléphone : « Étape 3 sur 4 » et un trait par étape. |
+| Page d'erreur | Une page à elle, sans en-tête ni menu : le texte à gauche, un dessin à droite, au-dessus sur téléphone. Un dessin par situation, fait de feuilles : une manque, une est verrouillée, une est déchirée, une attend. Seul endroit où le bleu plein sert aussi à dessiner. |
 | Tableau de bord | Quatre chiffres, puis des parties titrées : un graphique principal, et ce qui l'explique à côté. Tout est visible, sans onglet. « Grouper par » offre deux ou trois crans, de la minute à l'année selon les dates. |
 | Graphiques | Bleu quand il n'y a qu'une série, quatre couleurs au plus, puis « Autres » en gris. Rouge et orange pour les échecs et les alertes seulement. Chacun se lit aussi en tableau. |
 | Avatars | Ronds pour une personne, carrés arrondis pour un groupe. Sans image, des initiales grises : aucune teinte tirée du nom. |
@@ -71,6 +72,8 @@
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |
+| Page d'erreur dans la mise en page habituelle : un titre, une phrase, un bouton | Beaucoup trop dépouillée, et un en-tête de trop |
+| Page d'erreur centrée, au-dessus d'un nuage et de bandes de brume | Un dessin par situation lui a été préféré |
 
 ## Couleurs
 
