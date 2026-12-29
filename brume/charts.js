@@ -487,6 +487,18 @@
     if (i !== null) plots.get(plot).reader.follow?.(i);
   });
 
+  // ---- Rankings: each row gets its bar, on the scale of the longest.
+
+  function drawRanking(table) {
+    const cells = [...table.querySelectorAll("td[data-value]")];
+    const high = max(...cells.map(({ dataset }) => Number(dataset.value))) || 1;
+    for (const cell of cells) {
+      const bar = html("i");
+      bar.style.inlineSize = `${(100 * Number(cell.dataset.value)) / high}%`;
+      cell.prepend(html("span", { class: "ranking-bar" }, bar));
+    }
+  }
+
   // ---- Setting up, for what the page holds and for what htmx brings later.
 
   const sizes = new ResizeObserver((entries) => {
@@ -498,7 +510,10 @@
   });
 
   // What to draw, and what shows that it is done.
-  const KINDS = [["figure[data-chart]:has(tbody tr):not(:has(.plot))", setUpChart]];
+  const KINDS = [
+    ["figure[data-chart]:has(tbody tr):not(:has(.plot))", setUpChart],
+    ["table.ranking:has(td[data-value]):not(:has(.ranking-bar))", drawRanking],
+  ];
 
   function setUp() {
     for (const [selector, draw] of KINDS) document.querySelectorAll(selector).forEach(draw);
