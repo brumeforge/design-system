@@ -5,7 +5,7 @@ Saisir un texte ou choisir dans une liste, avec une étiquette, une aide et une 
 <!-- Autres noms : input textarea select formulaire saisie -->
 
 - **À employer** pour un texte court, un texte long, ou un choix parmi cinq options ou plus.
-- **Prendre plutôt** le [mot de passe](password.md), le [code à usage unique](code.md), des [boutons radio](check.md) jusqu'à quatre options, le [champ avec suggestions](suggest.md) au-delà d'une vingtaine, un [choix segmenté](segmented.md) pour changer une vue.
+- **Prendre plutôt** le [mot de passe](password.md), le [code à usage unique](code.md), la [date ou l'heure](date.md), des [boutons radio](check.md) jusqu'à quatre options, le [champ avec suggestions](suggest.md) au-delà d'une vingtaine, un [choix segmenté](segmented.md) pour changer une vue.
 
 ## Exemple
 

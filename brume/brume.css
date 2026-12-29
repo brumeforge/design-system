@@ -4678,7 +4678,7 @@
     background: var(--ground);
   }
 
-  .period button:not(.btn) {
+  :is(.period, .date) button:not(.btn) {
     padding: 0;
     border: 0;
     border-radius: calc(var(--radius) - 2px);
@@ -4687,7 +4687,7 @@
     cursor: pointer;
   }
 
-  .period button:not(.btn):hover {
+  :is(.period, .date) button:not(.btn):hover {
     background: var(--ground-muted);
   }
 
@@ -4705,20 +4705,20 @@
     padding-inline: 8px;
   }
 
-  .period .icon {
+  :is(.period, .date) .icon {
     flex: none;
     width: 16px;
     height: 16px;
     color: var(--ink-muted);
   }
 
-  .period button[aria-disabled="true"] {
+  :is(.period, .date) button[aria-disabled="true"] {
     background: none;
     color: var(--control);
     cursor: not-allowed;
   }
 
-  .period button[aria-disabled="true"] > .icon {
+  :is(.period, .date) button[aria-disabled="true"] > .icon {
     color: var(--edge);
   }
 
@@ -4886,7 +4886,7 @@
       min-height: 44px;
     }
 
-    .calendar > table:first-of-type {
+    .calendar > table:has(~ table) {
       display: none;
     }
 
@@ -4924,9 +4924,214 @@
       border-block: 1px solid Highlight;
     }
 
-    .period button[aria-disabled="true"],
-    .period button[aria-disabled="true"] > .icon {
+    :is(.period, .date) button[aria-disabled="true"],
+    :is(.period, .date) button[aria-disabled="true"] > .icon {
       color: GrayText;
+    }
+  }
+
+  /* A date in a form: the field, the day in words, and the button of the calendar in one frame. */
+  .date {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    /* Its content no longer gives it a width: next to a button, it would vanish. */
+    contain-intrinsic-inline-size: 240px;
+    container-type: inline-size;
+    padding-inline-end: 38px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .date:has([aria-invalid="true"]) {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 1px var(--danger);
+  }
+
+  .date:has(> .input:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .date > .input {
+    flex: none;
+    width: auto;
+    min-height: calc(var(--control-size) - 2px);
+    border: 0;
+    background: none;
+    box-shadow: none;
+    outline: 0;
+  }
+
+  .date > .input[type="text"] {
+    width: calc(10ch + 26px);
+  }
+
+  /* As many words as fit: the others would be on a second line, out of sight. */
+  .date-words {
+    display: flex;
+    flex: 1 1 145px;
+    flex-wrap: wrap;
+    height: 18px;
+    padding-inline: 4px 6px;
+    overflow: hidden;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+    white-space: pre;
+    cursor: text;
+  }
+
+  .date-words:empty {
+    display: none;
+  }
+
+  @container (max-width: 262px) {
+    .date-words {
+      flex-basis: 100%;
+      margin-block-end: 7px;
+      padding-inline: 10px 0;
+    }
+  }
+
+  .date > button:not(.btn) {
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-end: 3px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 30px;
+  }
+
+  .date > button:not(.btn):is(:hover, :has(+ :popover-open)) {
+    background: var(--ground-muted);
+  }
+
+  .date > button > .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .date:has(> .input:disabled) {
+    border: 1px dashed var(--control);
+    background: var(--ground-muted);
+  }
+
+  .date:has(> .input[readonly]) {
+    border-color: var(--line);
+    background: var(--ground-muted);
+  }
+
+  .date:has(> .input:is(:disabled, [readonly])) > button {
+    display: none;
+  }
+
+  .date-panel {
+    padding: 10px 12px 12px;
+  }
+
+  @supports (position-area: bottom) {
+    .date-panel[popover] {
+      position-area: bottom span-left;
+      position-try-fallbacks: bottom span-right, top span-left;
+    }
+  }
+
+  /* Its button is there for that. */
+  @media (scripting: enabled) {
+    .date ::-webkit-calendar-picker-indicator {
+      display: none;
+    }
+  }
+
+  .input-time {
+    width: 104px;
+  }
+
+  .date-time {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .date-time > :first-child {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  /* A date known by heart: a short field for each part. */
+  .date-parts {
+    display: flex;
+    gap: 10px;
+  }
+
+  :is(.date-time, .date-parts) label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .date-parts .input {
+    width: 56px;
+  }
+
+  .date-parts > :last-child > .input {
+    width: 76px;
+  }
+
+  @media (max-width: 760px) {
+    .date {
+      padding-inline-end: 46px;
+    }
+
+    .date > button:not(.btn) {
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      width: 44px;
+      height: calc(var(--control-size) - 2px);
+    }
+
+    .date-panel[popover] {
+      position-area: none;
+    }
+
+    .date-parts .input {
+      width: 64px;
+    }
+
+    .date-parts > :last-child > .input {
+      width: 88px;
+    }
+  }
+
+  @media (scripting: none) {
+    .date {
+      padding-inline-end: 0;
+    }
+
+    .date > .input {
+      width: 100%;
+    }
+
+    .date-words,
+    .date > button:not(.btn) {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .date:has([aria-invalid="true"]):not(:has(> .input:focus-visible)) {
+      outline: 2px solid;
+    }
+
+    .date > .input[aria-invalid="true"] {
+      outline: 0;
     }
   }
 

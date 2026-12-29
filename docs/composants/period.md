@@ -5,7 +5,7 @@ Choisir les dates entre lesquelles une liste ou un graphique regarde.
 <!-- Autres noms : date calendrier -->
 
 - **À employer** au-dessus d'une liste datée, d'un journal ou d'un graphique, seule ou parmi les [filtres](filters.md).
-- **Prendre plutôt** un [choix segmenté](segmented.md) pour deux à quatre durées fixes, un [champ](field.md) de type `date` pour une seule date.
+- **Prendre plutôt** un [choix segmenté](segmented.md) pour deux à quatre durées fixes, une [date](date.md) pour une valeur à enregistrer dans un formulaire, même avec un début et une fin.
 
 ## Exemple
 

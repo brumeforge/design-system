@@ -15,6 +15,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Mot de passe avec « Afficher »](password.md) | `password` | Livré |
 | [Code à usage unique](code.md) | `input-code` | Livré |
 | [Case, bouton radio](check.md) | `check` | Livré |
+| [Date et heure](date.md) | `date`, `date-parts`, `input-time` | Livré |
 | [Envoi de fichiers](file.md) | `file` | Livré |
 | [Récapitulatif d'erreurs](errors.md) | `errors` | Livré |
 | [Formulaire](form.md) | `form` | Livré |
@@ -46,7 +47,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | Ligne de tableau qui se déplie | `table` | Maquette validée |
 | [Bloc dépliable](disclosure.md) | `disclosure` | Livré |
 | [Filtres : boutons, panneau, barre pour experts](filters.md) | `filters`, `query` | Livré |
-| [Période](period.md) | `period` | Livré |
+| [Période](period.md) | `period` | Livré, à corriger |
 | [État vide](empty.md) | `empty` | Livré |
 | [Fenêtre](dialog.md) | `dialog` | Livré |
 | [Menu d'actions](menu.md) | `menu` | Livré |
@@ -90,3 +91,8 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Vidéo](video.md) | `player`, `player-screen` | Livré |
 
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.
+
+## À corriger
+
+**Période**
+- Ses deux dates suivent la langue des menus du navigateur : « 01/15/2027 » sur une page en français, dans un Chrome en anglais. Le champ de [date](date.md) n'a pas ce défaut.

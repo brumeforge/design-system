@@ -38,6 +38,7 @@ const CARD_ICONS = {
   check: "checkbox",
   code: "number-123",
   codes: "key",
+  date: "calendar-event",
   dialog: "app-window",
   disclosure: "fold-down",
   empty: "inbox",

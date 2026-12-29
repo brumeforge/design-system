@@ -1656,10 +1656,12 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   on(["webkitendfullscreen"], nativeCaptions("hidden"));
 })();
 
-// Periods: two dates, set by shortcuts, by arrows, by hand or in a calendar drawn here. A shortcut may add hours.
+// Periods and dates. A period is two dates, set by shortcuts, by arrows, by hand or in a calendar drawn here;
+// a shortcut may add hours. A date in a form shares this calendar.
 (() => {
   const { min, max } = Math;
-  const views = new WeakMap(); // For each period: the last month shown, the day in focus, the first day chosen.
+  const HOST = ":is(.period, .date)";
+  const views = new WeakMap(); // For each of them: the last month shown, the day in focus, the first day chosen.
 
   const at = (year, month, day) => new Date(year, month, day);
   const monthOf = (date) => at(date.getFullYear(), date.getMonth(), 1);
@@ -1678,8 +1680,17 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   const inputs = (period) => period.querySelectorAll('[type="date"]');
   const range = (period) => [...inputs(period)].map((input) => read(input.value));
-  const limit = (period) => read(period.dataset.max);
+  const isDate = (host) => host.matches(".date");
+  const chosen = (host) => (isDate(host) ? read(inputOf(host).value) : range(host)[1]);
+  const start = (host) => (isDate(host) ? read(inputOf(host).min) : null);
+  const limit = (host) => read(isDate(host) ? inputOf(host).max : host.dataset.max);
+  const isBefore = (date, first) => first !== null && date < first;
   const isAfter = (date, last) => last !== null && date > last;
+  const isOutside = (host, date) => isBefore(date, start(host)) || isAfter(date, limit(host));
+  function clamp(host, date) {
+    if (isBefore(date, start(host))) return start(host);
+    return isAfter(date, limit(host)) ? limit(host) : date;
+  }
 
   // "13:00-14:00" when a shortcut has chosen hours, otherwise nothing.
   const hours = (period) => period.querySelector("[data-period-hours]")?.value ?? "";
@@ -1761,9 +1772,8 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     return node;
   }
 
-  function monthTable(period, month) {
-    const { focus } = views.get(period);
-    const last = limit(period);
+  function monthTable(host, month) {
+    const { focus } = views.get(host);
     const long = format({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const today = write(new Date());
 
@@ -1776,7 +1786,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
       const date = move(month, 0, i);
       const day = element("button", { type: "button", "data-day": write(date), "aria-label": long.format(date) }, i + 1);
       day.tabIndex = +date === +focus ? 0 : -1;
-      if (isAfter(date, last)) day.setAttribute("aria-disabled", "true");
+      if (isOutside(host, date)) day.setAttribute("aria-disabled", "true");
       if (write(date) === today) day.setAttribute("aria-current", "date");
       return element("td", {}, day);
     });
@@ -1793,13 +1803,13 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   }
 
   // The chosen days, or those between the first one and `over` while the second is awaited.
-  function paint(period, over) {
-    const { pending } = views.get(period);
-    let [from, to] = range(period);
+  function paint(host, over) {
+    const { pending } = views.get(host);
+    let [from, to] = isDate(host) ? [chosen(host), chosen(host)] : range(host);
     if (pending) [from, to] = [new Date(min(pending, over ?? pending)), new Date(max(pending, over ?? pending))];
     // This month runs to its last day, but the calendar stops with the days that can be chosen.
-    if (to && isAfter(to, limit(period))) to = limit(period);
-    for (const day of period.querySelectorAll("[data-day]")) {
+    if (to && isAfter(to, limit(host))) to = limit(host);
+    for (const day of host.querySelectorAll("[data-day]")) {
       const date = read(day.dataset.day);
       const inside = from && to && date >= from && date <= to;
       const ends = inside ? [+date === +from && "first", +date === +to && "last"].filter(Boolean) : [];
@@ -1809,27 +1819,29 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     }
   }
 
-  function draw(period) {
-    const calendar = period.querySelector(".calendar");
-    const view = views.get(period);
-    const first = move(view.month, -1, 0);
-    if (view.focus < first || view.focus > endOfMonth(view.month)) view.focus = view.month;
+  // Two months for a period, one for a date.
+  const firstMonth = (host) => move(views.get(host).month, isDate(host) ? 0 : -1, 0);
+
+  function draw(host) {
+    const calendar = host.querySelector(".calendar");
+    const view = views.get(host);
+    const first = firstMonth(host);
+    if (view.focus < first || view.focus > endOfMonth(view.month)) view.focus = clamp(host, view.month);
     for (const table of calendar.querySelectorAll("table")) table.remove();
-    calendar.append(monthTable(period, first), monthTable(period, view.month));
-    calendar
-      .querySelector('[data-month-step="1"]')
-      .setAttribute("aria-disabled", isAfter(move(view.month, 1, 0), limit(period)));
-    paint(period);
+    if (!isDate(host)) calendar.append(monthTable(host, first));
+    calendar.append(monthTable(host, view.month));
+    const [previous, next] = calendar.querySelectorAll("[data-month-step]");
+    previous.setAttribute("aria-disabled", isBefore(move(first, 0, -1), start(host)));
+    next.setAttribute("aria-disabled", isAfter(move(view.month, 1, 0), limit(host)));
+    paint(host);
   }
 
-  function open(period) {
-    const last = limit(period);
-    const [, to] = range(period);
+  function open(host) {
     const now = new Date();
-    let focus = to ?? last ?? at(now.getFullYear(), now.getMonth(), now.getDate());
-    if (isAfter(focus, last)) focus = last;
-    views.set(period, { month: monthOf(focus), focus, pending: null });
-    draw(period);
+    const today = at(now.getFullYear(), now.getMonth(), now.getDate());
+    const focus = clamp(host, chosen(host) ?? (isDate(host) ? null : limit(host)) ?? today);
+    views.set(host, { month: monthOf(focus), focus, pending: null });
+    draw(host);
   }
 
   // The first day shows in the dates but is not a choice yet: nothing hears of it, and closing undoes it.
@@ -1855,7 +1867,13 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     refresh(period);
   }
 
-  const focusDay = (period) => period.querySelector('[data-day][tabindex="0"]').focus();
+  const focusDay = (host) => host.querySelector('[data-day][tabindex="0"]').focus();
+
+  function pick(host, date) {
+    inputOf(host).value = write(date);
+    host.querySelector(".date-panel").hidePopover();
+    for (const type of ["input", "change"]) inputOf(host).dispatchEvent(new Event(type, { bubbles: true }));
+  }
 
   // The hours end with those of the shortcut, the days with the last one that can be chosen.
   function isLast(period, from, to) {
@@ -1918,19 +1936,19 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("change", check, true);
 
   document.addEventListener("click", ({ target }) => {
-    const button = target.closest?.(".period button");
+    const button = target.closest?.(`${HOST} button`);
     if (!button || button.ariaDisabled === "true") return;
-    const period = button.closest(".period");
+    const host = button.closest(HOST);
     const { periodStep, monthStep, day, from, to, hours: times } = button.dataset;
-    if (periodStep) shift(period, Number(periodStep));
-    if (day) choose(period, read(day));
+    if (periodStep) shift(host, Number(periodStep));
+    if (day) (isDate(host) ? pick : choose)(host, read(day));
     if (monthStep) {
-      const view = views.get(period);
+      const view = views.get(host);
       view.month = move(view.month, Number(monthStep), 0);
-      draw(period);
+      draw(host);
     }
     if (from !== undefined) {
-      set(period, read(from), read(to), times);
+      set(host, read(from), read(to), times);
       button.closest("[popover]").hidePopover();
     }
   });
@@ -1939,42 +1957,262 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const day = event.target.closest?.(".calendar [data-day]");
     if (!day || !STEPS[event.key]) return;
     event.preventDefault();
-    const period = day.closest(".period");
-    const view = views.get(period);
+    const host = day.closest(HOST);
+    const view = views.get(host);
     const date = read(day.dataset.day);
-    view.focus = move(date, ...STEPS[event.key]((date.getDay() + 6) % 7));
-    if (isAfter(view.focus, limit(period))) view.focus = limit(period);
+    view.focus = clamp(host, move(date, ...STEPS[event.key]((date.getDay() + 6) % 7)));
     // One month only shows on a phone: the one of the day in focus.
-    const alone = !period.querySelector(".calendar table").checkVisibility();
-    if (alone || view.focus > endOfMonth(view.month) || view.focus < move(view.month, -1, 0)) {
+    const alone = !host.querySelector(".calendar table").checkVisibility();
+    if (alone || view.focus > endOfMonth(view.month) || view.focus < firstMonth(host)) {
       view.month = monthOf(view.focus);
     }
-    draw(period);
-    if (view.pending) paint(period, view.focus);
-    focusDay(period);
+    draw(host);
+    if (view.pending) paint(host, view.focus);
+    focusDay(host);
   });
 
   document.addEventListener("pointerover", ({ target }) => {
     const day = target.closest?.(".calendar [data-day]");
-    const period = day?.closest(".period");
-    if (day && views.get(period).pending) paint(period, read(day.dataset.day));
+    const host = day?.closest(HOST);
+    if (day && views.get(host).pending) paint(host, read(day.dataset.day));
   });
 
   // Before the panel shows, so that the calendar is in it from the first frame.
   document.addEventListener(
     "beforetoggle",
     ({ target, newState }) => {
-      if (!target.matches(".period-panel")) return;
-      const period = target.closest(".period");
-      if (newState === "open") open(period);
-      else undo(period);
+      if (!target.matches(".period-panel, .date-panel")) return;
+      const host = target.closest(HOST);
+      if (newState === "open") open(host);
+      else undo(host);
     },
     true,
   );
 
+  // The calendar of a date is all its panel holds: the focus goes straight to the day.
+  document.addEventListener(
+    "toggle",
+    ({ target, newState }) => {
+      if (newState === "open" && target.matches(".date-panel")) focusDay(target.closest(".date"));
+    },
+    true,
+  );
+
+  const inputOf = (host) => host.querySelector('[type="date"]');
+
+  // The day in words: a date misunderstood shows at once.
+  function spell(host) {
+    const words = host.querySelector(".date-words");
+    const date = chosen(host);
+    if (!date) return words.replaceChildren();
+    const now = new Date();
+    const distance = Math.round((date - at(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    const parts = [format({ weekday: "long", day: "numeric", month: "long" }).format(date)];
+    if (Math.abs(distance) <= 60) {
+      const relative = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined, { numeric: "auto" });
+      parts.push(`, ${relative.format(distance, "day")}`);
+    }
+    words.replaceChildren(...parts.map((part) => element("span", {}, part)));
+  }
+
+  /* The browser writes a date and an hour in the language of its menus, whatever the page. On a computer, a text field
+     takes the place of its own, in the language of the page and for the country the browser is set to. The field of the
+     browser stays under it, hidden: it holds what the form sends. A phone follows its own settings. */
+
+  const precise = matchMedia("(pointer: fine)");
+  const SOURCE = ':is(.date > [type="date"], .input-time[type="time"])';
+  const COPIED = ["disabled", "readonly", "required", "aria-invalid", "aria-describedby"];
+  const texts = new WeakMap(); // For each field of the browser: the text field over it.
+  const sources = new WeakMap(); // The other way round.
+  let writing; // The text field being typed in: what it says is not to be written again.
+  let held; // What had the focus before htmx changed the page.
+  let ids = 0;
+
+  function locale() {
+    const { lang } = document.documentElement;
+    return navigator.languages.find((language) => language.split("-")[0] === lang) ?? (lang || undefined);
+  }
+  const DIGITS = { calendar: "gregory", numberingSystem: "latn" };
+  const numeric = (options) => new Intl.DateTimeFormat(locale(), { ...options, ...DIGITS });
+  const days = () => numeric({ day: "2-digit", month: "2-digit", year: "numeric" });
+  const LENGTHS = { day: 2, month: 2, year: 4 };
+
+  // `read` gives the value the browser expects, or nothing when the text is not a date or an hour.
+  const KINDS = {
+    date: {
+      // « jj/mm/aaaa »: the initial of each part, in the languages where they tell the parts apart.
+      pattern() {
+        const names = new Intl.DisplayNames(locale(), { type: "dateTimeField" });
+        const initials = Object.keys(LENGTHS).map((type) => names.of(type)[0].toLowerCase());
+        if (new Set(initials).size < 3 || !/^\p{Script=Latin}+$/u.test(initials.join(""))) return "";
+        const letters = Object.fromEntries(Object.keys(LENGTHS).map((type, i) => [type, initials[i]]));
+        const parts = days().formatToParts(new Date());
+        return parts.map(({ type, value }) => letters[type]?.repeat(LENGTHS[type]) ?? value).join("");
+      },
+      show: (value) => (value ? days().format(read(value)) : ""),
+      read(text) {
+        const order = days().formatToParts(new Date()).flatMap(({ type }) => (LENGTHS[type] ? type : []));
+        let numbers = text.match(/\d+/g) ?? [];
+        if (/^\d{8}$/.test(text)) {
+          let from = 0;
+          numbers = order.map((type) => text.slice(from, (from += LENGTHS[type])));
+        }
+        if (numbers.length !== 3) return "";
+        const types = numbers[0].length === 4 ? ["year", "month", "day"] : order;
+        const { day, month, year } = Object.fromEntries(types.map((type, i) => [type, numbers[i]]));
+        if (![2, 4].includes(year.length)) return "";
+        const date = at(year.length === 2 ? 2000 + Number(year) : Number(year), month - 1, Number(day));
+        return date.getMonth() === month - 1 && date.getDate() === Number(day) ? write(date) : "";
+      },
+    },
+    time: {
+      pattern: () => "hh:mm",
+      show: (value) => value.replace(/^(\d\d:\d\d):00(\.0+)?$/, "$1"),
+      read(text) {
+        const parts = /^(\d{1,2})\s*[:h.]?\s*(?:(\d{2})(?::(\d{2}))?)?$/i.exec(text.trim()) ?? [];
+        const [, hour, minute = "00", second] = parts;
+        if (!(hour < 24 && minute < 60) || second > 59) return "";
+        return `${pad(hour)}:${minute}${second ? `:${second}` : ""}`;
+      },
+    },
+  };
+  const kindOf = (source) => KINDS[source.type];
+
+  // The browser cannot show what it refuses in a hidden field: the text field says it, in the words of the browser.
+  function judge(source) {
+    const text = texts.get(source);
+    const unread = text.value.trim() && !source.value;
+    const model = text.placeholder || kindOf(source).show(write(new Date()));
+    text.setCustomValidity(unread ? model : source.validationMessage);
+  }
+
+  function rewrite(source) {
+    texts.get(source).value = kindOf(source).show(source.value);
+    judge(source);
+  }
+
+  function create(source) {
+    // Copied by a script of the page together with its field: this one knows nothing of the copy.
+    if (source.nextElementSibling?.matches(".date-text")) source.nextElementSibling.remove();
+    const text = element("input", { type: "text", class: source.className, autocomplete: "off" });
+    text.classList.remove("visually-hidden");
+    text.classList.add("date-text");
+    text.placeholder = kindOf(source).pattern();
+    texts.set(source, text);
+    sources.set(text, source);
+    if (source.hasAttribute("form")) text.setAttribute("form", source.getAttribute("form"));
+    rewrite(source);
+    // The browser empties its own field of a value it cannot read: the one the server refused is in the attribute.
+    if (!source.value && !kindOf(source).read(source.defaultValue)) text.value = source.defaultValue;
+    watcher.observe(source, { attributeFilter: [...COPIED, "min", "max", "step"] });
+  }
+
+  // Also after a morph of htmx, which takes the text field away and undoes what is set here.
+  function follow(source) {
+    if (!texts.has(source)) create(source);
+    const text = texts.get(source);
+    if (source.nextElementSibling !== text) source.after(text);
+    source.classList.add("visually-hidden");
+    source.tabIndex = -1;
+    source.ariaHidden = "true";
+    for (const name of COPIED) {
+      if (source.hasAttribute(name)) text.setAttribute(name, source.getAttribute(name));
+      else text.removeAttribute(name);
+    }
+    for (const label of source.labels) label.id ||= `date-label-${++ids}`;
+    text.setAttribute("aria-labelledby", [...source.labels].map(({ id }) => id).join(" "));
+    // Something half typed says nothing yet, and stays.
+    if (source.value && kindOf(source).read(text.value) !== source.value) rewrite(source);
+    else judge(source);
+  }
+
+  const watcher = new MutationObserver((records) => new Set(records.map(({ target }) => target)).forEach(follow));
+
+  function followAll() {
+    const isShort = !numeric({ hour: "numeric" }).resolvedOptions().hour12;
+    for (const source of document.querySelectorAll(SOURCE)) {
+      if (precise.matches && (isShort || source.type === "date")) follow(source);
+    }
+    document.querySelectorAll(".date:has(> .date-words)").forEach(spell);
+    if (sources.has(held) && document.activeElement === document.body) held.focus();
+  }
+
+  // The page hears of the hidden field only, and of a date once it is whole: « 20/01/20 » may be on its way to 2027.
+  function type(event) {
+    const { target: text } = event;
+    const source = sources.get(text);
+    if (!source) return;
+    event.stopPropagation();
+    const done = event.type === "change";
+    const value = kindOf(source).read(text.value);
+    const next = done || kindOf(source).show(value) === text.value ? value : "";
+    const changed = next !== source.value;
+    source.value = next;
+    if (done && value) text.value = kindOf(source).show(value);
+    judge(source);
+    writing = source;
+    if (changed) source.dispatchEvent(new Event("input", { bubbles: true }));
+    if (done) source.dispatchEvent(new Event("change", { bubbles: true }));
+    writing = null;
+  }
+
+  // Capture: before what the page does of it.
+  for (const name of ["input", "change"]) {
+    document.addEventListener(name, type, true);
+    document.addEventListener(
+      name,
+      ({ target }) => {
+        if (texts.has(target) && target !== writing) rewrite(target);
+        if (target.matches('.date > [type="date"]')) spell(target.parentElement);
+      },
+      true,
+    );
+  }
+
+  // The label, a link or a script gives the focus to the field of the browser. Safari has no `focusin` for a date.
+  document.addEventListener("focus", ({ target }) => texts.get(target)?.focus(), true);
+  // Firefox follows a link to a date without giving it the focus.
+  document.addEventListener("click", ({ target }) => {
+    const link = target.closest?.('a[href^="#"]');
+    const text = link && texts.get(document.getElementById(link.hash.slice(1)));
+    if (text) setTimeout(() => text.focus());
+  });
+  document.addEventListener("invalid", (event) => texts.has(event.target) && event.preventDefault(), true);
+
+  // A text that says nothing goes as it is, in the place of the empty value: the server refuses it and gives it back.
+  document.addEventListener("formdata", ({ target, formData }) => {
+    for (const source of target.elements) {
+      const text = texts.get(source)?.value.trim();
+      if (!text || source.value || !source.name || source.matches(":disabled")) continue;
+      const values = formData.getAll(source.name);
+      values[values.indexOf("")] = kindOf(source).read(text) || text;
+      formData.delete(source.name);
+      for (const value of values) formData.append(source.name, value);
+    }
+  });
+
+  // The fields take their first values after this event.
+  document.addEventListener("reset", () => setTimeout(followAll));
+
+  document.addEventListener("click", (event) => {
+    const host = event.target.closest?.(".date");
+    if (!host) return;
+    if (event.target.closest(".date-words")) inputOf(host).focus();
+    // The phone has its own calendar.
+    if (event.target.closest("[popovertarget]") && !texts.has(inputOf(host))) {
+      event.preventDefault();
+      inputOf(host).showPicker();
+    }
+  });
+
   const refreshAll = () => document.querySelectorAll(".period:has(.period-value)").forEach(refresh);
   addEventListener("pageshow", refreshAll);
   document.addEventListener("htmx:after:swap", refreshAll);
+
+  document.addEventListener("DOMContentLoaded", followAll);
+  addEventListener("pageshow", followAll);
+  document.addEventListener("htmx:before:swap", () => (held = document.activeElement));
+  document.addEventListener("htmx:after:swap", followAll);
 })();
 
 // Filters: the button of each one says what is chosen. A drawer gathers them all; a bar lets experts type them.

@@ -26,6 +26,7 @@
 | Tableau de bord | Quatre chiffres, puis des parties titrées : un graphique principal, et ce qui l'explique à côté. Tout est visible, sans onglet. « Grouper par » offre deux ou trois crans, de la minute à l'année selon les dates. |
 | Graphiques | Bleu quand il n'y a qu'une série, quatre couleurs au plus, puis « Autres » en gris. Rouge et orange pour les échecs et les alertes seulement. Chacun se lit aussi en tableau. |
 | Avatars | Ronds pour une personne, carrés arrondis pour un groupe. Sans image, des initiales grises : aucune teinte tirée du nom. |
+| Date et heure | Deux champs, chacun avec son étiquette. Le jour s'écrit aussi en lettres, dans le champ. L'ordre et les 24 heures suivent la langue de la page et le pays, jamais la langue des menus du navigateur. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. |
 | Envoi de fichiers | Une zone dessinée, avec des feuilles qui citent les formats. Une image montre son aperçu, un document son format. L'avancement se lit sur la ligne de chaque fichier. |
@@ -69,6 +70,7 @@
 | Tableau sur téléphone : place gardée en haut pour les actions | Un vide de 27 px au repos. Les actions s'affichent en bas de l'écran. |
 | Avatars carrés pour tous | Rond et carré distinguent une personne d'un groupe sans lire |
 | Envoi de fichiers avec un bouton et un texte gris, en champ ou en cadre | Très simple, un peu vieillot |
+| Date et heure dans un seul cadre, avec les heures à côté du calendrier | Les étiquettes « Jour » et « Heure » disparaissent, et une erreur ne désigne plus l'un des deux |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |
