@@ -5180,7 +5180,12 @@
     }
   }
 
+  /* As wide as the browser writes it: « 02:30 PM » in one, « 14:30 » in another. */
   .input-time {
+    width: max-content;
+  }
+
+  .input-time.date-text {
     width: 104px;
   }
 
