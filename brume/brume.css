@@ -4722,7 +4722,6 @@
   }
 
   :is(h2, h3):has(+ .board) {
-    margin-block: 28px 10px;
     font-size: 16px;
     line-height: 24px;
     letter-spacing: 0;
@@ -6844,9 +6843,15 @@
     margin-inline: auto;
   }
 
-  /* The blocks of a page. In <main> or a plain <div> or <section> of it, where margins merge: elsewhere, a gap does this. */
+  /* The blocks of a page, and the titles of its parts. In <main> or a plain <div> or <section> of it, where margins merge:
+     elsewhere, a gap does this. */
   :where(main, main > :is(div, section):not([class])) > :is(.message, .figures):not(main > :last-child) {
     margin-block-end: 16px;
+  }
+
+  :is(h2, h3):has(+ .board),
+  :where(main, main > :is(div, section):not([class])) > :is(h2, h3):has(+ :is(.figures, .filters, .table)) {
+    margin-block: 28px 10px;
   }
 
   .page-header :is(.brand, .account) {
