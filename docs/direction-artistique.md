@@ -51,6 +51,7 @@
 | Filtres en listes déroulantes côte à côte | Trop basiques : un bouton par critère, un panneau, une barre pour les experts |
 | Trois mots pour le thème, toujours visibles dans la barre | 197 px, plus que le compte, pour un choix rare. Le bouton en prend 38. |
 | Thème qui change à chaque clic, sans panneau | Moins accessible : les choix ne se voient pas, et passer d'Auto à Clair peut sembler sans effet |
+| Timeline : heure après le titre, ou grosse pastille pour un échec | Heures mal alignées, fil irrégulier. Le badge suffit à signaler l'échec. |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |
@@ -84,7 +85,7 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `danger` | `#950b23` | `#ffa7b4` | Texte danger, erreur de champ |
 | `danger-solid` | `#d41a35` | `#d41a35` | Bouton destructif |
 | `chart` | `#005ce9` | `#3d83ff` | Barres et courbes |
-| `chart-fail` | `#d41a35` | `#f0465e` | Échecs dans un graphique |
+| `chart-fail` | `#d41a35` | `#f0465e` | Échecs dans un graphique, point d'un échec dans une timeline |
 
 Ces valeurs sont celles de [`brume/brume.css`](../brume/brume.css), qui fait foi. Un test vérifie leurs contrastes.
 
