@@ -2085,6 +2085,10 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+
+  .fields,
+  .form-section .errors {
     max-width: 480px;
   }
 
