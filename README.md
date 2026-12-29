@@ -8,7 +8,7 @@ La dépendance va dans un seul sens : une application copie Brume, et ce dépôt
 
 ## Intégrer Brume
 
-1. Copier le dossier `brume/` dans les fichiers statiques de l'application.
+1. Copier le dossier `brume/` de la dernière [version](https://github.com/brumeforge/design-system/tags) dans les fichiers statiques de l'application.
 2. Le charger dans chaque page :
 
    ```html
@@ -20,7 +20,7 @@ La dépendance va dans un seul sens : une application copie Brume, et ce dépôt
 
 3. Si l'application a une politique de sécurité (CSP), autoriser `style-src`, `script-src`, `font-src` et `img-src` sur `'self'`. Ajouter `media-src` pour l'[audio](docs/composants/audio.md) et la [vidéo](docs/composants/video.md).
 
-**Ne jamais modifier le dossier copié.** Pour mettre à jour, le remplacer en entier. Pour détecter une retouche : `cd brume && sha256sum -c SHA256SUMS`.
+**Ne jamais modifier le dossier copié.** Pour mettre à jour, le remplacer en entier. Pour détecter une retouche : `cd brume && sha256sum -c SHA256SUMS`. Les empreintes ne sont justes que dans une version : entre deux, celles de `main` ne correspondent pas aux fichiers.
 
 ## Thème
 
@@ -73,7 +73,9 @@ npm test
 
 Pour concevoir, ajouter ou réviser un composant avec Claude Code : `/component <nom>`.
 
-Après toute modification dans `brume/`, lancer `npm run build` : il remet à jour les icônes, les polices et `SHA256SUMS`.
+Après avoir ajouté une icône ou mis à jour une dépendance, lancer `npm run build` : il remet à jour les icônes, les polices et les licences.
+
+`brume/VERSION` et `brume/SHA256SUMS` ne changent que lors d'une version, jamais dans une branche. Depuis un `main` à jour, `npm run release -- <patch|minor|major>` les met à jour, crée le commit et son tag, puis affiche la commande qui les publie.
 
 ## Licence
 

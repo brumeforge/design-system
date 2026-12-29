@@ -128,8 +128,8 @@ length and tone. In the inventory, link the name to the card and set the state t
 Numbered rules keep the identifiers of the mockup (`BTN-02`); a new family takes three letters,
 and a retired number is never used again, because reviews and agents quote them.
 
-**Version**, only when a file of `brume/` changed: bump `brume/VERSION` (new component: minor;
-correction that asks nothing of apps: patch), then `npm run build`, which refreshes the checksums.
+**Version**: leave `brume/VERSION` and `brume/SHA256SUMS` alone, only a release changes them. After adding
+an icon, run `npm run build`.
 
 ## 5. Check
 
@@ -184,24 +184,27 @@ Wait for CI in the three browsers, and mark the pull request ready only when gre
 
 ## 7. Merge and clean up, on the user's go
 
-Approving the look is not approving the merge. On an explicit go: fold the `fixup!` commits, check
-that the tree is unchanged, fast-forward `main`, and check that the card is online once the
-`pages` workflow is done.
+Approving the look is not approving the merge. On an explicit go: fold the `fixup!` commits
+(`git rebase --autosquash --keep-base origin/main`), check that the tree is unchanged, wait for CI,
+then `gh pr merge <n> --rebase`. A pull request behind `main` but without conflict is merged as it
+is: rebase only to solve a conflict. Then check that the tests of `main` pass, and that the card is
+online once the `pages` workflow is done.
 
 The go covers the cleaning too, once everything is merged. Stop the servers you started, leave the
 worktree (`ExitWorktree`, action `keep`), then, from the main checkout:
 
 ```bash
 git fetch origin
-git cherry origin/main <branch>       # no "+" line: everything landed
+gh pr view <n> --json state,headRefOid  # MERGED, and the SHA of <branch>: everything landed
 git worktree remove <worktree>
 git branch -D <branch>
 git push origin --delete <branch>
 ```
 
 - Several pull requests from one worktree: keep it until the last one is merged.
-- Check and delete the same way the other branches you created: `worktree-…`, copies, landing.
-- A `+` line, or a worktree that git refuses to remove: show what is left and ask. Never `--force`.
+- The other branches you created (`worktree-…`, copies, landing) go too, once
+  `git cherry origin/main <branch>` shows no `+` line.
+- A pull request not merged, another SHA, a `+` line, or a worktree that git refuses to remove: show what is left and ask. Never `--force`.
 - `_design/` goes with the worktree: the images that matter are in the pull request.
 - The artifact of the proposal goes too, once its images are in the pull request: delete it by its
   title, the user confirms each one. Keep those that cover more than this component.
@@ -214,10 +217,10 @@ Establish what the change costs the apps that already copied the component:
 
 | Change | Consequence |
 |---|---|
-| card or tests only | nothing to do, no new version |
-| look only, same HTML | nothing to do; patch version |
-| something added, old HTML still valid | nothing to do; minor version |
-| old HTML breaks or loses something | minor version before 1.0, major after; an entry in `CHANGELOG.md` (create it the first time) with the HTML before and after |
+| card or tests only | nothing to do |
+| look only, same HTML | nothing to do; patch at the next release |
+| something added, old HTML still valid | nothing to do; minor at the next release |
+| old HTML breaks or loses something | minor at the next release before 1.0, major after; an entry in `CHANGELOG.md`, under `## À venir`, with the HTML before and after |
 
 Prefer the first three. When the last is justified, say it to the user in step 3, together with the
 look: it is part of the choice. Show **before and after side by side**, on the same content.

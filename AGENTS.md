@@ -11,7 +11,7 @@ folder as is and write the HTML themselves. No package, no build step on their s
 ```sh
 npm ci && npx playwright install
 npm run site     # builds the documentation in _site/
-npm run build    # after ANY change in brume/: refreshes icons.svg, fonts and SHA256SUMS
+npm run build    # after a change of icon or of dependency: refreshes icons.svg, fonts and licences
 npm test         # builds the site, serves it, runs Playwright in Chromium, Firefox and WebKit
 
 # One file, one browser, one test
@@ -66,9 +66,26 @@ page, and only pages with charts load it.
 - **Read `docs/direction-artistique.md` before drawing anything.** It lists the decisions and what was already turned
   down. Do not propose a rejected direction again.
 - **Designing, adding or changing a component goes through `.claude/skills/component/SKILL.md`**: proposal shown first,
-  version bump, checks, review.
-- Any change in `brume/` that apps receive bumps `brume/VERSION`. If their HTML must change, add the HTML before and after
-  to `CHANGELOG.md`.
+  checks, review.
+- **Never touch `brume/VERSION` or `brume/SHA256SUMS` in a branch**: every pull request would conflict with the others.
+  Only a release changes them.
+- If the HTML of apps must change, add the HTML before and after to `CHANGELOG.md`, under `## À venir`, at the top. The
+  release gives that section its number.
+
+## Merging and releasing
+
+Several pull requests are often open at once. One that has no conflict is merged as it is, even behind `main`:
+`gh pr merge <n> --rebase`. Rebase only to solve a conflict. The tests of `main` check the result: if they fail, fix that
+first.
+
+A release is made on the user's request, from an up-to-date `main`:
+
+```sh
+npm run release -- minor    # or patch, major: version, checksums, changelog, commit and tag; pushes nothing
+```
+
+Corrections only: `patch`. Something new: `minor`. HTML that apps must change: `minor` before 1.0, `major` after. The command
+prints the push to run.
 
 ## Documentation
 

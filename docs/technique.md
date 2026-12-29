@@ -18,16 +18,16 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | Fichier | Rôle |
 |---|---|
 | `brume.css` | Couleurs, base et composants |
-| `brume.js` | Thème, erreurs des champs, affichage du mot de passe, liste et envoi des fichiers, attente et échec des boutons et des listes, sélection dans les tableaux, période, dates et heures, filtres, champ avec suggestions, recherche rapide, copie, fermeture des menus, nom des icônes seules, images en grand, initiales à la place d'un avatar introuvable, lecture audio et vidéo, fenêtres dans les anciens navigateurs |
+| `brume.js` | Thème et comportements des [composants](composants/README.md) |
 | `charts.js` | Les graphiques, dessinés à partir des tableaux de la page. À charger seulement là où il y en a. |
 | `icons.svg` | Les icônes Tabler retenues, dans un seul fichier |
 | `drawings.svg` | Les dessins des pages d'erreur, aux couleurs du thème |
 | `fonts/` | Geist et JetBrains Mono |
 | `licenses/` | Licences des polices et des icônes |
 | `vendor/` (à venir) | htmx et Alpine.js, dans la version testée avec Brume |
-| `VERSION`, `SHA256SUMS` | Version, et empreinte de chaque fichier |
+| `VERSION`, `SHA256SUMS` | Version, et empreinte de chaque fichier. Mises à jour par une version, jamais dans une branche. |
 
-Ce dossier **ne se modifie jamais dans une application**. Pour mettre à jour, on le remplace en entier. L'intégration continue de l'application lance `sha256sum -c SHA256SUMS` et signale toute retouche.
+Ce dossier **ne se modifie jamais dans une application**. Pour mettre à jour, on le remplace en entier par celui du tag d'une version. L'intégration continue de l'application lance `sha256sum -c SHA256SUMS` et signale toute retouche.
 
 ### Le HTML est le contrat
 
