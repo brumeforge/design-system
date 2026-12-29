@@ -5241,11 +5241,12 @@
   }
 
   .player-options > select.input {
-    /* The longest speed, "1,25×", whatever the size of the text. */
-    width: calc(2.9em + 44px);
-    padding-inline-start: 10px;
+    /* The longest speed, "0,75×", whatever the size of the text. A shorter one stays by its arrow. */
+    width: calc(2.6em + 36px);
+    padding-inline: 8px 26px;
     border-color: transparent;
     background-color: transparent;
+    text-align-last: end;
   }
 
   .player-options > :is(select.input, .btn):hover {
