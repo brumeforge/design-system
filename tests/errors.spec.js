@@ -43,3 +43,20 @@ test("takes the focus when the server sends the page back", async ({ page }) => 
   await page.goto(CARD);
   await expect(summary(page)).toBeFocused();
 });
+
+test("in the section of a long form, the summary is as wide as the fields", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(CARD);
+  // The column of the site is too narrow to tell them apart.
+  await page.locator("main").evaluate((main) => (main.style.maxWidth = "none"));
+  // Settings: each section has a form of its own.
+  await page.locator(".demo .form").evaluate((form) => {
+    const settings = document.createElement("div");
+    settings.className = "form";
+    settings.innerHTML = '<section class="form-section"><header><h2>Invitations</h2></header></section>';
+    form.replaceWith(settings);
+    settings.firstChild.append(form);
+  });
+  const width = async (locator) => (await locator.boundingBox()).width;
+  expect(await width(summary(page))).toBe(await width(page.locator(".demo .fields")));
+});
