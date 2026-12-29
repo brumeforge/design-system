@@ -29,6 +29,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Étapes d'un parcours](steps.md) | `steps` | Livré |
 | [Réglage du thème](theme.md) | `theme` | Livré, à corriger |
 | [Choix segmenté](segmented.md) | `segmented` | Livré |
+| [Recherche rapide, ou palette de commandes](search.md) | `search` | Livré |
 
 ## 3. Lire et agir
 
@@ -51,7 +52,6 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 |---|---|---|
 | Indicateur d'attente, progression, silhouette | `spinner`, `progress`, `skeleton` | Maquette validée |
 | Graphique en barres | `chart` | Maquette validée |
-| Recherche rapide | `search` | Maquette validée |
 
 ## 5. Lire un texte
 
