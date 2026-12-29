@@ -57,7 +57,7 @@ for (const path of PAGES) {
   });
 }
 
-test("the menu puts every component under its family, with an icon", async ({ page, request }) => {
+test("the menu puts every component under its family", async ({ page }) => {
   await page.goto("/_site/index.html");
   const menu = page.getByRole("navigation", { name: "Documentation" });
   const cards = CARDS.filter((path) => !path.endsWith("/index.html"));
@@ -69,10 +69,13 @@ test("the menu puts every component under its family, with an icon", async ({ pa
     const links = menu.getByRole("list", { name: family, exact: true }).getByRole("link");
     expect(await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")))).toEqual(files);
   }
+});
 
-  const icons = await menu.getByRole("link").evaluateAll((links) => links.map((link) => link.querySelector("use")?.href.baseVal));
-  for (const icon of new Set(icons)) {
-    const [file, name] = icon.split("#");
-    expect(await (await request.get(`/_site/${file}`)).text()).toContain(`id="${name}"`);
-  }
+// In a file apart, they would show after the text, and blink each time the page is reloaded.
+test("the icons around the page are there with its text", async ({ page }) => {
+  await page.route("**/icons.svg", (route) => route.abort());
+  await page.goto("/_site/index.html");
+  const icons = page.locator("body > header .icon:visible");
+  expect(await icons.count()).toBeGreaterThan(CARDS.length);
+  expect(await icons.evaluateAll((all) => all.filter((icon) => !icon.getBBox().width).length)).toBe(0);
 });

@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join, posix, relative } from "node:path";
 import { Marked, Renderer } from "marked";
 import { escape, highlight } from "./highlight.mjs";
-import { sprite } from "./icons.mjs";
+import { inlineSprite } from "./icons.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const OUT = join(ROOT, "_site");
@@ -209,11 +209,13 @@ ${folded ? `<details><summary>${icon("chevron-right")}Code HTML</summary>${code}
   return marked.parse(readFileSync(join(ROOT, source), "utf8"));
 }
 
-function menu(page, root) {
-  const link = ([target, [label, icon]]) => {
+// What the site draws around the content. The icon is in the page: from a file, it would blink at each reload.
+const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
+
+function menu(page) {
+  const link = ([target, [label, drawing]]) => {
     const current = target === page ? ' aria-current="page"' : "";
-    const drawing = `<svg class="icon" aria-hidden="true"><use href="${root}/site/icons.svg#${icon}"/></svg>`;
-    return `<li><a href="${posix.relative(posix.dirname(page), target)}"${current}>${drawing}${label}</a></li>`;
+    return `<li><a href="${posix.relative(posix.dirname(page), target)}"${current}>${icon(drawing)}${label}</a></li>`;
   };
   return Object.entries(MENU)
     .map(([title, links], index) => {
@@ -223,8 +225,7 @@ function menu(page, root) {
     .join("\n");
 }
 
-function search(page, root) {
-  const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#${name}"/></svg>`;
+function search(page) {
   const text = (name, purpose) => `<span><strong>${escape(name)}</strong><small>${escape(purpose)}</small></span>`;
   const href = (target) => posix.relative(posix.dirname(page), target);
   const components = COMPONENTS.map(
@@ -262,7 +263,7 @@ function layout(source, page) {
   const body = render(source);
   const title = body.match(/<h1[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
   const root = relative(dirname(page), ".") || ".";
-  return `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -279,42 +280,42 @@ function layout(source, page) {
 <header>
 <a class="brand" href="${root}/index.html"><img src="${root}/logos/stratus.svg" width="28" height="28" alt="">Brume</a>
 <button class="btn search-open" type="button" command="show-modal" commandfor="site-search">
-<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#search"/></svg>
+${icon("search")}
 Rechercher
 <kbd>Ctrl K</kbd>
 </button>
 <nav class="nav" aria-label="Documentation">
-${menu(page, root)}
+${menu(page)}
 </nav>
 <div class="theme" data-theme-switch hidden>
 <button class="btn btn-quiet" type="button" popovertarget="site-theme">
-<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#device-desktop"/></svg>
-<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#sun"/></svg>
-<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#moon"/></svg>
+${icon("device-desktop")}
+${icon("sun")}
+${icon("moon")}
 <span>Thème</span>
 </button>
 <div id="site-theme" popover>
 <fieldset>
 <legend class="visually-hidden">Thème</legend>
-<label><input type="radio" name="site-theme" value="auto"><svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Suit votre appareil</small></span></label>
-<label><input type="radio" name="site-theme" value="light"><svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#sun"/></svg>Clair</label>
-<label><input type="radio" name="site-theme" value="dark"><svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#moon"/></svg>Sombre</label>
+<label><input type="radio" name="site-theme" value="auto">${icon("device-desktop")}<span>Auto<small>Suit votre appareil</small></span></label>
+<label><input type="radio" name="site-theme" value="light">${icon("sun")}Clair</label>
+<label><input type="radio" name="site-theme" value="dark">${icon("moon")}Sombre</label>
 </fieldset>
 </div>
 </div>
 </header>
 <main id="contenu" tabindex="-1">
 ${body}</main>
-${search(page, root)}
+${search(page)}
 </body>
 </html>
 `;
+  const icons = new Set([...html.matchAll(/<use href="#icon-([\w-]+)"/g)].map(([, name]) => name));
+  return html.replace("<body>", `<body>\n${inlineSprite([...icons])}`);
 }
 
 rmSync(OUT, { recursive: true, force: true });
 for (const copy of COPIES) cpSync(join(ROOT, copy), join(OUT, copy), { recursive: true });
-const menuIcons = Object.values(MENU).flatMap(Object.values).map(([, icon]) => icon);
-writeFileSync(join(OUT, "site/icons.svg"), sprite([...new Set(menuIcons)]));
 for (const [source, page] of Object.entries(PAGES)) {
   mkdirSync(dirname(join(OUT, page)), { recursive: true });
   writeFileSync(join(OUT, page), layout(source, page));
