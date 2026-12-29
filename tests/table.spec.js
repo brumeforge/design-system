@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { insert } from "./insert.mjs";
 
 const CARD = "/_site/docs/composants/table.html";
 const table = (page) => page.locator(".demo form.table:not(:has(.table-detail))");
@@ -176,6 +177,60 @@ test("without a frame, the text lines up with the page around it", async ({ page
     const { x } = await plain.boundingBox();
     expect((await plain.getByRole("link", { name: "Photos" }).boundingBox()).x).toBeCloseTo(x, 0);
   }
+});
+
+// Services with their state and three figures, in a table of the given width.
+async function services(page, width, { state = "Active", time = "3 min 12 s" } = {}) {
+  await page.goto(CARD);
+  const block = await insert(
+    page,
+    `<div class="table"><table>
+      <thead><tr><th scope="col">Service</th><th scope="col">État</th><th scope="col" class="number">Requêtes</th><th scope="col" class="number">Reste</th><th scope="col" class="number">Durée</th></tr></thead>
+      <tbody><tr>
+        <th scope="row">Synchronisation des calendriers partagés</th>
+        <td>${state}</td>
+        <td class="number" data-label="Requêtes :">18 852 028</td>
+        <td class="number" data-label="Reste :">1 164,50 €<small>764,50 € à payer avant la fin du mois</small></td>
+        <td class="number" data-label="Durée :">${time}</td>
+      </tr></tbody>
+    </table></div>`,
+  );
+  await block.evaluate((element, width) => (element.style.width = `${width}px`), width);
+  return block.locator(".table");
+}
+
+// How many lines the first text of an element takes.
+const lines = (element) =>
+  element.evaluate(({ firstChild }) => {
+    const text = document.createRange();
+    text.selectNodeContents(firstChild);
+    return new Set([...text.getClientRects()].map(({ top }) => Math.round(top))).size;
+  });
+const overflow = (element) => element.evaluate(({ scrollWidth, clientWidth }) => scrollWidth - clientWidth);
+
+test("a figure never breaks in its column", async ({ page }) => {
+  const block = await services(page, 680);
+  for (const cell of await block.locator("td.number").all()) expect(await lines(cell)).toBe(1);
+  expect(await overflow(block)).toBeLessThanOrEqual(0);
+});
+
+test("in a block, a figure ends the line it shares and starts its own", async ({ page }) => {
+  const block = await services(page, 440);
+  const edges = async (name) => {
+    const [row, cell] = [block.locator("tbody tr"), block.getByRole("cell", { name })];
+    const [outer, inner] = [await row.boundingBox(), await cell.boundingBox()];
+    return { start: inner.x - outer.x, end: outer.x + outer.width - inner.x - inner.width };
+  };
+  expect((await edges("3 min 12 s")).end).toBeCloseTo(12, 0);
+  await block.locator("td.number").last().evaluate((cell) => (cell.textContent = "3 jours 14 heures 12 minutes"));
+  expect((await edges("3 jours")).start).toBeCloseTo(12, 0);
+});
+
+test("a long text in the place of a figure stays on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  const block = await services(page, 288, { time: "Suspendue jusqu’à la prochaine mise à jour du serveur" });
+  expect(await overflow(block)).toBeLessThanOrEqual(0);
+  expect(await overflow(page.locator("html"))).toBeLessThanOrEqual(0);
 });
 
 const grouped = (page) => page.locator(".demo .table:has(.table-group):not(:has(.table-detail))");
