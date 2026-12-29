@@ -682,6 +682,13 @@ document.addEventListener("error", ({ target }) => target.matches?.(".avatar > i
 // The browser may keep the page as it is and show it again with the Back button: not with its menu open.
 addEventListener("pagehide", () => document.querySelector(":is(.page-menu, .menu):popover-open")?.hidePopover());
 
+// Same page, same menu: an entry that leads to a place of the page would leave it open over that place.
+document.addEventListener("click", ({ target }) => {
+  const link = target.closest?.(".page-menu:popover-open a[href]");
+  const [page, place] = link?.href.split("#") ?? [];
+  if (place !== undefined && page === location.href.split("#")[0]) link.closest(".page-menu").hidePopover();
+});
+
 // Menus of actions, opened and closed by the browser.
 (() => {
   let pressed = false;

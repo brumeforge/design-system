@@ -174,4 +174,4 @@ Sur téléphone, le bouton annonce si le menu est ouvert. Une fois le menu ouver
 
 ## Sans JavaScript, avec htmx
 
-L'ouverture du menu vient du navigateur (`popover`) : elle marche sans script, et rien n'est à initialiser. `brume.js` ferme seulement le menu quand on quitte la page, pour ne pas le retrouver ouvert avec le bouton Retour.
+L'ouverture du menu vient du navigateur (`popover`) : elle marche sans script, et rien n'est à initialiser. `brume.js` ferme seulement le menu dans deux cas : quand on quitte la page, pour ne pas le retrouver ouvert avec le bouton Retour, et quand une entrée mène à un endroit de la même page, qu'il cacherait. Sans script, Échap ou un appui à côté le ferme.

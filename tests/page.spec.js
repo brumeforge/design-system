@@ -67,6 +67,42 @@ for (const layout of ["page-top", "page-side"]) {
       await expect(nav(page)).toBeHidden();
     });
 
+    for (const press of ["click", "Enter"]) {
+      test(`an entry that leads further down the page closes the menu and shows the place, ${press}`, async ({ page }) => {
+        await page.setViewportSize(PHONE);
+        await page.evaluate(() => {
+          const place = document.createElement("section");
+          place.id = "groups";
+          place.style.marginTop = "2000px";
+          place.innerHTML = '<h2>Les groupes</h2><a href="#family">Famille</a>';
+          document.querySelector("main").append(place);
+        });
+        const entry = nav(page).getByRole("link", { name: /^Groupes/ });
+        // Twice: the second time, the address does not change.
+        for (let i = 0; i < 2; i++) {
+          await page.evaluate(() => scrollTo(0, 0));
+          await button(page).click();
+          await (press === "click" ? entry.click() : entry.press(press));
+          await expect(nav(page)).toBeHidden();
+          await expect(page.getByRole("heading", { name: "Les groupes" })).toBeInViewport({ ratio: 1 });
+          await page.keyboard.press("Tab");
+          await expect(page.getByRole("link", { name: "Famille" })).toBeFocused();
+        }
+      });
+    }
+
+    test("an entry that leads to another page leaves the menu open until that page comes", async ({ page }) => {
+      await page.setViewportSize(PHONE);
+      await button(page).click();
+      const entry = nav(page).getByRole("link", { name: /^Groupes/ });
+      await entry.evaluate((link) => {
+        link.href = "nav.html#groups";
+        addEventListener("click", (event) => event.preventDefault());
+      });
+      await entry.click();
+      await expect(nav(page)).toBeVisible();
+    });
+
     test("a long name stays inside the bar of a phone", async ({ page }) => {
       await page.setViewportSize(PHONE);
       const brand = page.getByRole("link", { name: "Exemple" });
