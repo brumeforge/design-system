@@ -64,7 +64,7 @@ La **page en cours** porte un trait bleu dans la barre du haut, une pastille cla
 
 | Règle | | Vérification |
 |---|---|---|
-| **NAV-01** | Un seul niveau de menu, toujours visible sur grand écran. En haut : cinq entrées courtes au plus, sans titre. À gauche : huit entrées au plus, sous trois titres au maximum. | relecture |
+| **NAV-01** | Un seul niveau de menu, toujours visible sur grand écran. En haut : cinq entrées courtes au plus, sans titre. À gauche : huit entrées au plus, sous trois titres au maximum. Seul un site de plusieurs dizaines de pages, comme une documentation, en a deux : les [rubriques en haut, leurs pages à gauche](page.md#menu-en-haut-et-rubrique-à-gauche). | relecture |
 | **NAV-03** | Une seule entrée porte `aria-current`, et l'on voit laquelle dans les deux thèmes et en contraste élevé. | test |
 | **NAV-04** | Un libellé est un nom, d'un ou deux mots, le même que le titre de l'écran. | relecture |
 | **NAV-05** | Les entrées gardent le même ordre sur toutes les pages. | relecture |

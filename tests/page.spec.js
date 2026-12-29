@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 const PHONE = { width: 320, height: 640 };
 const WIDE = { width: 1100, height: 700 };
 
-const nav = (page) => page.getByRole("navigation", { name: "Principal" });
+const nav = (page, name = "Principal") => page.getByRole("navigation", { name });
 const button = (page) => page.getByRole("button", { name: "Menu" });
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
@@ -300,4 +300,129 @@ test("a title keeps its place in a cell and in a window", async ({ page }) => {
   expect(await gap(page, `<div class="board"><section><h3>Services</h3>${TABLE}</section></div>`, "h3", ".table")).toBe(0);
   const window = `<dialog class="dialog" open><form><h2>Services</h2>${TABLE}</form></dialog>`;
   expect(await gap(page, window, "h2", ".table")).toBe(16);
+});
+
+test.describe("page-section", () => {
+  const section = (page) => page.getByRole("navigation", { name: "Guide" });
+
+  test.beforeEach(({ page }) => page.goto("/_site/docs/composants/page-section.html"));
+
+  test("on a wide screen, the pages of the section stay in sight on the left of the text", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    await expect(page.getByRole("button", { name: "Guide" })).toBeHidden();
+    const [menu, main, header] = await Promise.all(
+      [section(page), page.getByRole("main"), page.locator(".page-header")].map((part) => part.boundingBox()),
+    );
+    expect(menu.x + menu.width).toBeLessThanOrEqual(main.x);
+    expect(menu.y).toBeGreaterThanOrEqual(header.y + header.height);
+    expect(header.width).toBe(WIDE.width);
+
+    await page.evaluate(() => {
+      for (let i = 0; i < 80; i++) document.querySelector("main").append(document.createElement("p"), "Ligne");
+      scrollTo(0, 900);
+    });
+    await expect(section(page).getByRole("link").first()).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("link", { name: "Outils" })).toBeInViewport({ ratio: 1 });
+  });
+
+  test("each menu marks its own entry: a line in the bar, a pill on the left", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    const line = (link) => link.evaluate((element) => getComputedStyle(element, "::after").borderBottomWidth);
+    expect(await line(nav(page, "Rubriques").getByRole("link", { name: "Guide" }))).toBe("2px");
+    const entry = section(page).getByRole("link", { name: "Premier prêt" });
+    expect(await entry.evaluate((element) => getComputedStyle(element, "::after").content)).toBe("none");
+    await expect(entry).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  });
+
+  test("a link to a place of the page shows it under the bar, not behind it", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    await page.evaluate(() => {
+      const place = '<div class="tall"></div><h2 id="group">À plusieurs</h2><div class="tall"></div>';
+      document.querySelector("main").insertAdjacentHTML("beforeend", place);
+      for (const tall of document.querySelectorAll(".tall")) tall.style.height = "2000px";
+    });
+    await section(page).getByRole("link", { name: "Partager un prêt" }).click();
+    const [title, header] = await Promise.all([page.locator("#group"), page.locator(".page-header")].map((part) => part.boundingBox()));
+    expect(title.y).toBeGreaterThan(header.y + header.height);
+    expect(title.y).toBeLessThan(WIDE.height / 2);
+  });
+
+  for (const colorScheme of ["light", "dark"]) {
+    test(`the bar, the menu and the page are three greys, one step at a time, ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize(WIDE);
+      const light = (selector) =>
+        page.locator(selector).evaluate((element) => {
+          const [red, green, blue] = getComputedStyle(element).backgroundColor.match(/\d+/g).map(Number);
+          return red + green + blue;
+        });
+      const [bar, menu, ground] = await Promise.all([".page-header", ".page-section", "body"].map(light));
+      const step = colorScheme === "light" ? 1 : -1;
+      expect((menu - bar) * step).toBeGreaterThan(10);
+      expect((ground - menu) * step).toBeGreaterThan(10);
+    });
+  }
+
+  test("an entry of the bar changes ground under the pointer", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    const entry = nav(page, "Rubriques").getByRole("link", { name: "Outils" });
+    await entry.hover();
+    // The tint without its transparency: on a bar of the same grey, it would not show.
+    const tint = await entry.evaluate((link) => {
+      const [, red, green, blue] = getComputedStyle(link).backgroundColor.match(/srgb ([\d.]+) ([\d.]+) ([\d.]+)/);
+      return `rgb(${[red, green, blue].map((part) => Math.round(part * 255)).join(", ")})`;
+    });
+    await expect(page.locator(".page-header")).not.toHaveCSS("background-color", tint);
+  });
+
+  test("the foot of a short page rests at the bottom, under the text", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    await page.evaluate(() => document.querySelector("main").insertAdjacentHTML("afterend", '<footer class="page-footer"><p>Pied</p></footer>'));
+    const [main, footer] = await Promise.all([page.getByRole("main"), page.locator(".page-footer")].map((part) => part.boundingBox()));
+    expect(footer.x).toBe(main.x);
+    expect(footer.y + footer.height).toBe(WIDE.height);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(WIDE.height);
+  });
+
+  test.describe("on a phone, without JavaScript", () => {
+    test.use({ viewport: PHONE, javaScriptEnabled: false });
+
+    test("a button named after the section opens its pages, and Escape gives the focus back", async ({ page }) => {
+      const open = page.getByRole("button", { name: "Guide" });
+      await expect(section(page)).toBeHidden();
+      await open.press("Enter");
+      await expect(section(page)).toBeVisible();
+      await page.keyboard.press("Tab");
+      await expect(section(page).getByRole("link").first()).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(section(page)).toBeHidden();
+      await expect(open).toBeFocused();
+    });
+  });
+
+  test("on a phone, an entry that leads further down the page closes the menu", async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.getByRole("button", { name: "Guide" }).click();
+    await section(page).getByRole("link", { name: "Partager un prêt" }).click();
+    await expect(section(page)).toBeHidden();
+  });
+
+  for (const colorScheme of ["light", "dark"]) {
+    for (const viewport of [WIDE, PHONE]) {
+      test(`has no defect that axe can find, ${viewport.width} px, ${colorScheme}`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme });
+        await page.setViewportSize(viewport);
+        if (viewport === PHONE) await page.getByRole("button", { name: "Guide" }).click();
+        // As above: the opened menu hides the content on purpose.
+        const content = { enabled: viewport !== PHONE };
+        const { violations } = await new AxeBuilder({ page })
+          .options({
+            rules: { "target-size": { enabled: true }, "landmark-one-main": content, "page-has-heading-one": content },
+          })
+          .analyze();
+        expect(violations.map(({ id }) => id)).toEqual([]);
+        expect(await overflow(page)).toBeLessThanOrEqual(0);
+      });
+    }
+  }
 });
