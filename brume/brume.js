@@ -191,7 +191,7 @@
       ({ target }) => {
         const form = target.closest?.("form");
         // Forgotten even if the form is refused: the panel that opens again must be able to close.
-        if (!isOpen(form) && changed.delete(form)) form.requestSubmit();
+        if (form && !isOpen(form) && changed.delete(form)) form.requestSubmit();
       },
       true,
     );
