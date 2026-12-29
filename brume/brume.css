@@ -2871,7 +2871,8 @@
     background: var(--ground-muted);
   }
 
-  .table tbody tr:has(.table-select :enabled:checked) {
+  .table tbody tr:has(.table-select :enabled:checked),
+  .table tbody tr:has(.table-select :enabled:checked) + .table-detail {
     background: var(--selection);
     box-shadow: inset 3px 0 0 var(--link);
   }
@@ -2879,6 +2880,10 @@
   /* Its own tint is the one of the row. */
   .table tbody tr:has(.table-select :enabled:checked) .badge-info {
     background: color-mix(in srgb, var(--selection), var(--link) 14%);
+  }
+
+  .table tbody tr:has(.table-select :enabled:checked) + .table-detail .facts > div {
+    border-color: color-mix(in srgb, var(--selection), var(--link) 22%);
   }
 
   .table tbody :is(th, td) {
@@ -2894,6 +2899,7 @@
     display: block;
     color: var(--ink-muted);
     font-size: 13px;
+    font-weight: 400;
     line-height: 18px;
   }
 
@@ -2920,13 +2926,69 @@
     color: var(--ink-muted);
   }
 
+  /* A name that opens its row fills its cell. What it shares with `disclosure` is written there. */
+  .table th > details > summary {
+    margin: -6px -12px;
+    padding: 14px 12px;
+  }
+
+  .table th > details > summary:has(small) {
+    padding-block: 8px 7px;
+  }
+
+  /* The table would clip the ring. */
+  .table:not(.table-plain) th > details > summary:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .table summary > .icon {
+    color: var(--link);
+  }
+
+  /* What an open row shows, level with its name. */
+  .table .table-detail {
+    height: auto;
+  }
+
+  .table tr:not(:has(> th > details[open])) + .table-detail {
+    display: none;
+  }
+
+  .table .table-detail:hover {
+    background: none;
+  }
+
+  .table .table-detail > td {
+    padding: 4px 12px 18px 31px;
+    border: 0;
+  }
+
+  .table tr:has(> .table-select) + .table-detail > td {
+    padding-inline-start: 73px;
+  }
+
+  .table-detail > td > * {
+    max-width: 640px;
+  }
+
+  .table-detail > td > * + * {
+    margin-block-start: 10px;
+  }
+
+  /* A row with nothing more to show: no arrow, but its name keeps the same edge. */
+  .table:has(.table-detail) tbody th[scope="row"]:not(:has(> details)) {
+    padding-inline-start: 31px;
+    font-weight: 500;
+  }
+
   /* Cells give way before short words do. */
   .table :is(.tag, .badge) {
     overflow-wrap: break-word;
   }
 
   /* The rows step back while others are on their way. */
-  .table:is([aria-busy="true"], .htmx-request) tbody :is(th, td, a) {
+  .table:is([aria-busy="true"], .htmx-request) tbody :is(th, td, a),
+  .table:is([aria-busy="true"], .htmx-request) summary > .icon {
     color: var(--ink-muted);
     transition: color 0s 1s;
   }
@@ -3052,7 +3114,7 @@
   }
 
   /* The bar above must not cover what the keyboard reaches. */
-  .table table :is(a, button, input) {
+  .table table :is(a, button, input, summary) {
     scroll-margin-block-start: calc(4 * var(--control-size));
   }
 
@@ -3072,7 +3134,12 @@
       outline-offset: -2px;
     }
 
+    .table summary > .icon {
+      color: inherit;
+    }
+
     .table:is([aria-busy="true"], .htmx-request) tbody :is(th, td, a),
+    .table:is([aria-busy="true"], .htmx-request) summary > .icon,
     .pages > [aria-disabled="true"] {
       color: GrayText;
     }
@@ -3228,6 +3295,37 @@
       width: auto;
     }
 
+    /* Every line of an opening row is level with its name, the arrow before it. */
+    .table:has(.table-detail) tbody tr:not(.table-group) {
+      padding-inline-start: 31px;
+    }
+
+    .table:has(.table-detail) tbody tr:is(:has(> .table-select), :has(> .table-select) + .table-detail) {
+      padding-inline-start: 63px;
+    }
+
+    .table th > details > summary,
+    .table th > details > summary:has(small) {
+      margin: -12px -12px -8px -19px;
+      padding: 12px 12px 12px 0;
+    }
+
+    .table:has(.table-detail) tbody th[scope="row"]:not(:has(> details)) {
+      padding: 0;
+    }
+
+    .table .table-detail {
+      padding-block: 0 14px;
+      border: 0;
+    }
+
+    .table .table-detail > td,
+    .table tr:has(> .table-select) + .table-detail > td {
+      flex: 1 1 100%;
+      min-width: 0;
+      padding: 0;
+    }
+
     /* The count stays above the rows, the actions go below: choosing a row moves nothing under the finger. */
     .table-bar {
       display: contents;
@@ -3257,7 +3355,7 @@
       border-block-start: 1px solid var(--line);
     }
 
-    .table :is(table, .table-pages) :is(a, button, input, select) {
+    .table :is(table, .table-pages) :is(a, button, input, select, summary) {
       scroll-margin-block-end: calc(3 * var(--control-size));
     }
 
@@ -3373,6 +3471,16 @@
     padding-inline-end: 0;
   }
 
+  .table-plain th:first-child > details > summary {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .table-plain .table-detail > td,
+  .table-plain:has(.table-detail) tbody th[scope="row"]:not(:has(> details)) {
+    padding-inline-start: 19px;
+  }
+
   .table-plain > .table-pages {
     padding-inline: 0;
   }
@@ -3380,6 +3488,19 @@
   @container brume-table (max-width: 660px) {
     .table-plain tr {
       padding-inline: 0;
+    }
+
+    .table-plain:has(.table-detail) tbody tr:not(.table-group) {
+      padding-inline-start: 19px;
+    }
+
+    .table-plain th:first-child > details > summary {
+      margin-inline-start: -19px;
+    }
+
+    .table-plain .table-detail > td,
+    .table-plain:has(.table-detail) tbody th[scope="row"]:not(:has(> details)) {
+      padding-inline-start: 0;
     }
   }
 
@@ -3419,44 +3540,49 @@
     line-height: 18px;
   }
 
-  /* Secondary content under a title that shows it. Several in a row make a list. */
-  .disclosure > summary {
+  /* Secondary content under a title that shows it. Several in a row make a list. The rows of a table open the same way. */
+  :is(.disclosure, .table th > details) > summary {
     display: flex;
     gap: 6px;
     align-items: flex-start;
-    width: fit-content;
-    min-height: var(--control-size);
-    padding-block: calc((var(--control-size) - 20px) / 2);
-    color: var(--link);
     font-weight: 500;
     list-style: none;
     overflow-wrap: anywhere;
     cursor: pointer;
   }
 
-  .disclosure > summary::-webkit-details-marker {
+  .disclosure > summary {
+    width: fit-content;
+    min-height: var(--control-size);
+    padding-block: calc((var(--control-size) - 20px) / 2);
+    color: var(--link);
+  }
+
+  :is(.disclosure, .table th > details) > summary::-webkit-details-marker {
     display: none;
   }
 
   /* Its drawing starts 6 px inside its box: level with the edge of the page. */
-  .disclosure > summary > .icon {
+  :is(.disclosure, .table th > details) > summary > .icon {
     margin: 1px 0 0 -5px;
     transition: rotate 0.12s;
   }
 
-  .disclosure[open] > summary > .icon {
+  :is(.disclosure, .table th > details)[open] > summary > .icon {
     rotate: 90deg;
   }
 
-  .disclosure > summary:hover {
+  :is(.disclosure, .table th > details) > summary:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
   /* An inline block, so that it stays out of the underline. */
-  .disclosure > summary .hint {
+  .disclosure > summary .hint,
+  .table summary small {
     display: inline-block;
     width: 100%;
+    vertical-align: top;
     font-weight: 400;
   }
 

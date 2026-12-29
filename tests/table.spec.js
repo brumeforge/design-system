@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/table.html";
-const table = (page) => page.locator(".demo form.table");
+const table = (page) => page.locator(".demo form.table:not(:has(.table-detail))");
 const box = (page, name) => table(page).getByRole("checkbox", { name });
 const all = (page) => box(page, "Tout sélectionner sur cette page");
 const status = (page) => table(page).getByRole("status");
@@ -170,7 +170,7 @@ test("the current page is the only one with a frame, in forced colours too", asy
 
 test("without a frame, the text lines up with the page around it", async ({ page }) => {
   await page.goto(CARD);
-  const plain = page.locator(".demo .table-plain");
+  const plain = page.locator(".demo .table-plain:not(:has(.table-detail))");
   for (const width of [1000, 320]) {
     await page.setViewportSize({ width, height: 640 });
     const { x } = await plain.boundingBox();
@@ -178,7 +178,7 @@ test("without a frame, the text lines up with the page around it", async ({ page
   }
 });
 
-const grouped = (page) => page.locator(".demo .table:has(.table-group)");
+const grouped = (page) => page.locator(".demo .table:has(.table-group):not(:has(.table-detail))");
 
 test("a group keeps its name in sight while its rows go by", async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 500 });
@@ -312,5 +312,152 @@ test.describe("without JavaScript", () => {
     await expect(table(page).getByRole("combobox")).toBeHidden();
     await box(page, "Choisir Sacha Morel").check();
     await expect(suspend(page)).toBeVisible();
+  });
+});
+
+test("the rows step back while others are on their way, in forced colours too", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto(CARD);
+  await page.locator(".demo .table:has(.table-detail)").first().evaluate((table) => (table.ariaBusy = "true"));
+  const grey = await page.evaluate(() => {
+    document.body.style.color = "GrayText";
+    return getComputedStyle(document.body).color;
+  });
+  for (const text of ["Vacances", "Copie hors site"]) {
+    const row = page.locator('.demo [aria-busy="true"] th[scope="row"]', { hasText: text });
+    await expect(row).toHaveCSS("color", grey);
+    await expect(row.locator("a, summary > .icon")).toHaveCSS("color", grey);
+  }
+});
+
+const opening = (page, example) => page.locator(".demo .table:has(.table-detail)").nth(example);
+const name = (page, text) => page.locator(".demo summary", { hasText: text });
+const detail = (page, text) => page.locator(".demo tr", { has: page.locator("summary", { hasText: text }) }).locator("+ .table-detail");
+const left = (locator) =>
+  locator.evaluate((element) => {
+    const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, (node) =>
+      node.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+    );
+    const range = document.createRange();
+    range.selectNodeContents(text.nextNode());
+    return Math.round(range.getBoundingClientRect().left);
+  });
+
+test.describe("a row that opens, without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the keyboard opens and closes it, and the others stay as they were", async ({ page }) => {
+    await page.goto(CARD);
+    const title = name(page, "Sauvegarde des photos");
+    const arrow = title.locator(".icon");
+    await expect(detail(page, "Copie hors site")).toBeVisible();
+    await expect(detail(page, "Sauvegarde des photos")).toBeHidden();
+    await expect(arrow).toHaveCSS("rotate", "none");
+
+    await title.press("Enter");
+    await expect(detail(page, "Sauvegarde des photos")).toBeVisible();
+    await expect(detail(page, "Copie hors site")).toBeVisible();
+    await expect(arrow).toHaveCSS("rotate", "90deg");
+
+    await title.press("Space");
+    await expect(detail(page, "Sauvegarde des photos")).toBeHidden();
+  });
+});
+
+for (const width of [1200, 320]) {
+  test(`the names, with or without an arrow, and the details share one edge at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto(CARD);
+    const edges = [name(page, "Copie hors site"), detail(page, "Copie hors site")];
+    edges.push(opening(page, 0).getByRole("rowheader", { name: /Nettoyage/ }));
+    const [first, ...others] = await Promise.all(edges.map(left));
+    expect(others).toEqual([first, first]);
+
+    for (const text of ["Copie des documents", "Vers le bureau"]) {
+      expect(await left(detail(page, text))).toBe(await left(name(page, text)));
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+
+  test(`a finger has room to open a row at ${width} px, which keeps its height`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto(CARD);
+    const title = name(page, "Sauvegarde des photos");
+    expect((await title.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    if (width === 320) return;
+    const height = (row) => row.evaluate((element) => element.getBoundingClientRect().height);
+    const row = title.locator("xpath=ancestor::tr");
+    expect(Math.abs((await height(row)) - 56)).toBeLessThanOrEqual(1);
+  });
+}
+
+test("choosing a row tints its detail too, and opens nothing", async ({ page }) => {
+  await page.goto(CARD);
+  const color = (locator) => locator.evaluate((element) => getComputedStyle(element).backgroundColor);
+  const chosen = opening(page, 1).getByRole("row", { name: "Choisir Copie des documents" });
+  await page.mouse.move(0, 0);
+  expect(await color(detail(page, "Copie des documents"))).toBe(await color(chosen));
+
+  await opening(page, 1).getByRole("checkbox", { name: "Choisir Copie des documents" }).uncheck();
+  await page.mouse.move(0, 0);
+  await expect(detail(page, "Copie des documents")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+
+  await opening(page, 1).getByRole("checkbox", { name: "Choisir Sauvegarde de la musique" }).check();
+  await expect(detail(page, "Sauvegarde de la musique")).toBeHidden();
+  await expect(opening(page, 1).getByRole("status")).toHaveText("1 exécution choisie");
+});
+
+// Firefox gives no name to a header whose text is inside `<details>`.
+test("every row that opens has the name that is seen", async ({ page }) => {
+  await page.goto(CARD);
+  const names = await page.locator(".demo th:has(> details)").evaluateAll((headers) =>
+    headers.map((header) => [header.ariaLabel, header.querySelector("summary > span").firstChild.data]),
+  );
+  expect(names.length).toBeGreaterThan(0);
+  for (const [label, seen] of names) expect(label).toBe(seen);
+});
+
+test.describe("a detail that htmx brings", () => {
+  // The HTML of the card, which is shown there as code only.
+  async function load(page) {
+    await page.goto(CARD);
+    await page.addScriptTag({ url: "/node_modules/htmx.org/dist/htmx.js" });
+    const requests = [];
+    await page.route("**/runs/42/detail", (route) => void requests.push(route));
+    await page.evaluate(() => {
+      const code = [...document.querySelectorAll("main pre")].find((pre) => pre.textContent.includes('hx-trigger="toggle once"'));
+      const block = document.createElement("div");
+      block.id = "loaded";
+      block.innerHTML = `<div class="table"><table><tbody>${code.textContent.replaceAll("…", "Copie")}</tbody></table></div>`;
+      document.querySelector("main").prepend(block);
+      window.htmx.process(block);
+    });
+    const row = page.locator("#loaded");
+    await row.locator("summary").click();
+    await expect.poll(() => requests.length).toBe(1);
+    return { requests, row, title: row.locator("summary"), cell: row.locator(".table-detail > td") };
+  }
+
+  test("is asked for once, at the first opening", async ({ page }) => {
+    const { requests, cell, title } = await load(page);
+    await expect(cell.getByText("Chargement du détail")).toBeVisible();
+    await expect(cell.getByRole("alert")).toBeHidden();
+    await requests[0].fulfill({ contentType: "text/html", body: "<p>214 fichiers modifiés</p>" });
+    await expect(cell).toHaveText("214 fichiers modifiés");
+
+    await title.click();
+    await expect(cell).toBeHidden();
+    await title.click();
+    await expect(cell).toHaveText("214 fichiers modifiés");
+    expect(requests).toHaveLength(1);
+  });
+
+  test("says that it failed, with a way to try again", async ({ page }) => {
+    const { requests, cell, title } = await load(page);
+    await requests[0].fulfill({ status: 500, contentType: "text/html", body: "<h1>Erreur</h1>" });
+    await expect(cell.getByRole("alert")).toBeVisible();
+    await expect(cell.getByRole("link", { name: "Réessayer" })).toHaveAttribute("href", /open=42$/);
+    await expect(cell.getByText("Chargement du détail")).toHaveCount(0);
+    await expect(title).toBeFocused();
   });
 });

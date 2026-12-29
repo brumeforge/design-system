@@ -5,7 +5,7 @@ Cacher un contenu secondaire sous un titre, seul ou en liste.
 <!-- Autres noms : accordéon accordion disclosure details replier plier afficher plus FAQ -->
 
 - **À employer** pour ce que peu de personnes cherchent et dont on peut se passer : des réglages avancés, un détail technique, les réponses d'une page d'aide.
-- **Prendre plutôt** le texte affiché tel quel s'il tient en deux lignes ou si presque tout le monde l'ouvrira, un [choix segmenté](segmented.md) pour passer d'une vue à l'autre, un [menu](menu.md) pour des actions, un [extrait de code](snippet.md) pour du code.
+- **Prendre plutôt** le texte affiché tel quel s'il tient en deux lignes ou si presque tout le monde l'ouvrira, un [choix segmenté](segmented.md) pour passer d'une vue à l'autre, un [menu](menu.md) pour des actions, la ligne qui se déplie d'un [tableau](table.md#variantes-et-états) pour le détail d'une ligne, un [extrait de code](snippet.md) pour du code.
 
 **Ne jamais cacher** ce qu'il faut lire pour agir : une conséquence, un prix, une erreur, un champ obligatoire. Un contenu caché derrière ce qui ne ressemble pas à une commande est perdu : garder la flèche et le titre, et ne rien cacher derrière un chiffre, une image ou une icône seule.
 

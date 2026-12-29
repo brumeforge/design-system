@@ -90,7 +90,7 @@ test("leaves the name of a group in sight above its rows", async ({ page }) => {
 test("on a phone, is level with the box of its row, with or without a detail", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/_site/docs/composants/table.html");
-  const rows = page.locator(".table:has([data-select-all]) tbody tr");
+  const rows = page.locator(".table:has([data-select-all]):not(:has(.table-detail)) tbody tr");
   await rows.evaluateAll((all) => {
     for (const row of all) row.querySelector("th").insertAdjacentHTML("afterbegin", '<span class="avatar" aria-hidden="true">CR</span>');
     all[0].querySelector("small").remove();

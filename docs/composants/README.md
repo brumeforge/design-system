@@ -44,8 +44,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré |
 | [Avatar](avatar.md) d'une personne ou d'un groupe | `avatar` | Livré |
 | [Liste de lignes avec actions](rows.md) | `rows` | Livré |
-| [Tableau : tri, sélection, pagination, groupes](table.md) | `table` | Livré |
-| Ligne de tableau qui se déplie | `table` | Maquette validée |
+| [Tableau : tri, sélection, pagination, groupes, ligne qui se déplie](table.md) | `table` | Livré |
 | [Bloc dépliable](disclosure.md) | `disclosure` | Livré |
 | [Filtres : boutons, panneau, barre pour experts](filters.md) | `filters`, `query` | Livré |
 | [Période](period.md) | `period` | Livré |
