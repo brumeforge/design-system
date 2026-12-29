@@ -35,7 +35,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 
 | Composant | Classe | État |
 |---|---|---|
-| [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré, à corriger |
+| [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré |
 | [Liste de lignes avec actions](rows.md) | `rows` | Livré |
 | [Tableau : tri, sélection, pagination, groupes](table.md) | `table` | Livré |
 | Ligne de tableau qui se déplie | `table` | Maquette validée |
@@ -86,9 +86,6 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 Les noms de classe sont indicatifs tant que le composant n'est pas livré.
 
 ## À corriger
-
-**Badge d'état**
-- Sur une ligne choisie, le fond du badge d'information se confond avec celui de la ligne. Le mot reste lisible.
 
 **Menu sur téléphone**
 - Dans WebKit, le moteur de Safari, un menu ouvert au doigt ou à la souris est sauté par la touche Tab. Ouvert au clavier, tout va bien.

@@ -2213,6 +2213,11 @@
     box-shadow: inset 3px 0 0 var(--link);
   }
 
+  /* Its own tint is the one of the row. */
+  .table tbody tr:has(.table-select :enabled:checked) .badge-info {
+    background: color-mix(in srgb, var(--selection), var(--link) 14%);
+  }
+
   .table tbody :is(th, td) {
     overflow-wrap: anywhere;
   }

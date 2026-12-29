@@ -43,7 +43,7 @@ Un groupe ou une catégorie, toujours neutre.
 | `badge-info` | En cours, à venir. |
 | `tag` | Étiquette. Ne se combine pas avec `badge`. |
 
-Un texte trop long passe à la ligne, sans être coupé.
+Un texte trop long passe à la ligne, sans être coupé. Sur la ligne choisie d'un [tableau](table.md), le bleu de `badge-info` devient plus soutenu, pour rester visible.
 
 ## Règles
 

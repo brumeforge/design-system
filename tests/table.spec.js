@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/table.html";
@@ -101,6 +102,19 @@ test("shows a chosen row, in forced colours too", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
   await expect(row).toHaveCSS("outline-style", "solid");
 });
+
+for (const colorScheme of ["light", "dark"]) {
+  test(`the information badge stands out on a chosen row, in the ${colorScheme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto(CARD);
+    await box(page, "Choisir Jeanne Petit").check();
+    const row = table(page).getByRole("row", { name: "Jeanne Petit" });
+    const background = await row.evaluate((element) => getComputedStyle(element).backgroundColor);
+    await expect(row.locator(".badge-info")).not.toHaveCSS("background-color", background);
+    const { violations } = await new AxeBuilder({ page }).include("form.table tbody").analyze();
+    expect(violations).toEqual([]);
+  });
+}
 
 for (const width of [320, 640]) {
   test(`what follows the rows never covers the focus at ${width} px`, async ({ page }) => {
