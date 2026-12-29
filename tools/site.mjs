@@ -31,6 +31,7 @@ const CARD_ICONS = {
   back: "arrow-left",
   badge: "tag",
   board: "layout-dashboard",
+  breadcrumb: "sitemap",
   btn: "hand-click",
   chart: "chart-bar",
   check: "checkbox",
