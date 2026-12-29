@@ -235,3 +235,11 @@ test("a message at the end of a page adds nothing to the bottom of it", async ({
   const [main, message] = [await page.locator("main").boundingBox(), await page.locator(".message").boundingBox()];
   await expect(page.locator("main")).toHaveCSS("padding-bottom", `${Math.round(main.y + main.height - message.y - message.height)}px`);
 });
+
+const FIGURES = '<div class="figures"><div><span>Sauvegardes</span><strong>412</strong><small>ce mois-ci</small></div></div>';
+
+test("the figures of a page keep their distance from what follows them", async ({ page }) => {
+  expect(await gap(page, `${FIGURES}<p>Depuis lundi</p>`, ".figures", "p")).toBe(16);
+  expect(await gap(page, `<div id="overview">${FIGURES}</div><p>Depuis lundi</p>`, ".figures", "p")).toBe(16);
+  expect(await gap(page, `<div class="board"><section>${FIGURES}<p>Depuis lundi</p></section></div>`, ".figures", "p")).toBe(0);
+});

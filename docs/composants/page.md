@@ -155,7 +155,7 @@ Le même HTML, avec une autre classe et des titres dans le menu.
 | `<main id="content">` | Obligatoire, juste après l'en-tête. Un seul par page. |
 | `<footer class="page-footer">` | Facultatif, juste après `<main>`. Le [pied de page](footer.md). |
 
-**Les espaces.** Dans `<main>`, un [message](message.md) garde 16 px avec ce qui le suit. Rien à ajouter dans l'application. C'est aussi vrai dans un `<div>` ou une `<section>` sans classe, enfant direct de `<main>`. Ailleurs (formulaire, case d'un tableau de bord, fenêtre), l'espace vient de ce qui contient le bloc.
+**Les espaces.** Dans `<main>`, un [message](message.md) et des [chiffres clés](figures.md) gardent 16 px avec ce qui les suit. Rien à ajouter dans l'application. C'est aussi vrai dans un `<div>` ou une `<section>` sans classe, enfant direct de `<main>`. Ailleurs (formulaire, case d'un tableau de bord, fenêtre), l'espace vient de ce qui contient le bloc.
 
 ## Règles
 
