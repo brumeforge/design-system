@@ -50,6 +50,8 @@ Choisir les dates entre lesquelles une liste ou un graphique regarde.
 
 Le script dessine le calendrier et tient à jour le texte du bouton : le nom du raccourci, sinon le mois ou l'année, sinon les deux dates.
 
+Sur un ordinateur, les deux dates s'écrivent dans la langue de la page et pour le pays du navigateur, comme dans le champ de [date](date.md) : « 31/12/2026 » en français, même dans un navigateur en anglais. Le serveur reçoit toujours `2026-12-31`. Un téléphone suit ses propres réglages.
+
 ## Variante
 
 **La dernière heure.** Pour des mesures prises chaque minute. Un raccourci porte des heures en plus de ses dates, et un champ caché les envoie. Les flèches passent alors d'une heure à l'autre, même à minuit. Tout autre choix rend des jours entiers.
@@ -122,6 +124,7 @@ Un mois ou une année en cours va jusqu'à son dernier jour, même à venir : la
 | **PER-05** | Une fin avant le début n'est jamais envoyée. | test |
 | **PER-06** | L'adresse porte les dates, pas le nom du raccourci : le lien partagé montre la même chose demain. | relecture |
 | **PER-07** | Une heure s'arrête à la dernière minute entière : une mesure en cours ferait croire à une chute. | relecture |
+| **PER-08** | Une date à moitié tapée ne change pas la période. En quittant le champ, ce qui n'est pas une date laisse place à la précédente. | test |
 
 ## Clavier et lecteurs d'écran
 

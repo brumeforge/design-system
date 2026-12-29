@@ -6,6 +6,7 @@ const button = (page) => form(page).locator("[popovertarget]").first();
 const panel = (page) => form(page).getByRole("dialog", { name: "Choisir une période" });
 const value = (page) => form(page).locator(".period-value");
 const day = (page, name) => panel(page).getByRole("button", { name, exact: true });
+const typed = (page, name) => panel(page).getByRole("textbox", { name, exact: true });
 const dates = (page) => form(page).evaluate((element) => Object.values(Object.fromEntries(new FormData(element))));
 
 test.beforeEach(({ page }) => page.goto(CARD));
@@ -70,7 +71,7 @@ test("a period left half chosen comes back to the previous one", async ({ page }
 
   await button(page).click();
   await day(page, "mardi 15 décembre 2026").click();
-  await panel(page).getByLabel("Au").fill("2026-12-20");
+  await typed(page, "Au").fill("20/12/2026");
   await page.keyboard.press("Escape");
   expect(await dates(page)).toEqual(["2026-12-15", "2026-12-20"]);
 });
@@ -117,20 +118,20 @@ test("typed dates count, except an end before the start", async ({ page }) => {
     element.addEventListener("input", () => window.heard++);
   });
   await button(page).click();
-  await panel(page).getByLabel("Du").fill("2026-03-02");
-  await panel(page).getByLabel("Au").fill("2026-03-08");
+  await typed(page, "Du").fill("02/03/2026");
+  await typed(page, "Au").fill("08/03/2026");
   await expect(value(page)).toHaveText(/^2\s?–\s?8 mars 2026$/);
   const heard = await page.evaluate(() => window.heard);
 
-  await panel(page).getByLabel("Au").fill("2026-02-01");
+  await typed(page, "Au").fill("01/02/2026");
   await expect(panel(page).getByRole("alert")).toHaveText("La date de fin précède la date de début");
-  await expect(panel(page).getByLabel("Au")).toHaveAttribute("aria-invalid", "true");
+  await expect(typed(page, "Au")).toHaveAttribute("aria-invalid", "true");
   await expect(value(page)).toHaveText(/mars 2026$/);
   expect(await page.evaluate(() => window.heard)).toBe(heard);
 
-  await panel(page).getByLabel("Au").fill("2026-03-31");
+  await typed(page, "Au").fill("31/03/2026");
   await expect(panel(page).getByText("La date de fin précède")).toBeHidden();
-  await expect(panel(page).getByLabel("Au")).not.toHaveAttribute("aria-invalid", "true");
+  await expect(typed(page, "Au")).not.toHaveAttribute("aria-invalid", "true");
 });
 
 test("the form goes by itself, once the choice is over", async ({ page }) => {
@@ -148,8 +149,8 @@ test("an end before the start is never sent, and the panel opens once to say why
   await button(page).click();
   await day(page, "mardi 1 décembre 2026").click();
   await day(page, "mardi 8 décembre 2026").click();
-  await panel(page).getByLabel("Au").fill("2025-01-01");
-  await panel(page).getByLabel("Au").press("Enter");
+  await typed(page, "Au").fill("01/01/2025");
+  await typed(page, "Au").press("Enter");
   await expect(panel(page)).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(panel(page).getByText("La date de fin précède")).toBeVisible();
@@ -168,13 +169,73 @@ test("a year half typed is not heard", async ({ page }) => {
     element.addEventListener("input", ({ target }) => window.heard.push(target.value));
   });
   await button(page).click();
-  for (const year of ["0002", "0020", "0202", "2025"]) await panel(page).getByLabel("Du").fill(`${year}-02-03`);
+  for (const year of ["", "2", "20", "202", "0202", "2025"]) await typed(page, "Du").fill(`03/02/${year}`);
   expect(await page.evaluate(() => window.heard)).toEqual(["2025-02-03"]);
+});
+
+test.describe("in a browser in English", () => {
+  test.use({ locale: "en-US" });
+
+  test("the dates are written the French way, whatever sets them", async ({ page }) => {
+    const shows = async (from, to) => {
+      await expect(typed(page, "Du")).toHaveValue(from);
+      await expect(typed(page, "Au")).toHaveValue(to);
+    };
+    await button(page).click();
+    await shows("01/01/2026", "31/12/2026");
+    await expect(typed(page, "Du")).toHaveAttribute("placeholder", "jj/mm/aaaa");
+    await day(page, "mardi 15 décembre 2026").click();
+    await shows("15/12/2026", "");
+    await page.keyboard.press("Escape");
+    await button(page).click();
+    await shows("01/01/2026", "31/12/2026");
+    await panel(page).getByRole("button", { name: "Le mois dernier" }).click();
+    await form(page).getByRole("button", { name: "Période précédente" }).click();
+    await button(page).click();
+    await shows("01/10/2026", "31/10/2026");
+    await typed(page, "Du").fill("5/10/26");
+    await typed(page, "Du").press("Tab");
+    await shows("05/10/2026", "31/10/2026");
+    expect(await dates(page)).toEqual(["2026-10-05", "2026-10-31"]);
+  });
+});
+
+test("what is not a date leaves the period as it was", async ({ page }) => {
+  await page.getByRole("form", { name: "Période des mesures" }).locator("[popovertarget]").first().click();
+  const metrics = page.getByRole("form", { name: "Période des mesures" });
+  const from = metrics.getByRole("textbox", { name: "Du" });
+  await metrics.evaluate((element) => {
+    window.heard = [];
+    for (const type of ["input", "change"]) element.addEventListener(type, () => window.heard.push(type));
+  });
+  await from.fill("31/02/2026");
+  await from.press("Tab");
+  await expect(from).toHaveValue("28/12/2026");
+  await expect(metrics.locator(".period-value")).toHaveText("Dernière heure");
+  expect(await page.evaluate(() => window.heard)).toEqual([]);
+
+  await from.fill("20/12/2026");
+  await from.fill("20/12/");
+  await from.press("Tab");
+  await expect(from).toHaveValue("20/12/2026");
+  expect(await page.evaluate(() => window.heard)).toEqual(["input", "change"]);
+});
+
+test("on a phone, the dates stay those of the phone", async ({ page }) => {
+  await page.addInitScript(() => {
+    const { matchMedia } = window;
+    window.matchMedia = (query) => (query === "(pointer: fine)" ? { matches: false } : matchMedia.call(window, query));
+  });
+  await page.reload();
+  await button(page).click();
+  await expect(form(page).locator('[type="text"]')).toHaveCount(0);
+  await panel(page).getByLabel("Du").fill("2026-12-01");
+  await expect(value(page)).toHaveText("Ce mois-ci");
 });
 
 test("a month away from the 31st is the neighbouring month", async ({ page }) => {
   await button(page).click();
-  await panel(page).getByLabel("Au").fill("2026-10-31");
+  await typed(page, "Au").fill("31/10/2026");
   await page.keyboard.press("Escape");
   await button(page).click();
   await day(page, "samedi 31 octobre 2026").focus();
@@ -220,6 +281,7 @@ for (const width of [1000, 320]) {
     expect(x).toBeGreaterThanOrEqual(0);
     expect(x + across).toBeLessThanOrEqual(width);
     expect(y + height).toBeLessThanOrEqual(760);
+    expect(await panel(page).evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
     await expect(panel(page).locator("table:visible")).toHaveCount(width === 320 ? 1 : 2);
     await expect(panel(page).getByRole("button", { name: "Voir les dépenses" })).toBeVisible({ visible: width === 320 });
   });
@@ -280,7 +342,7 @@ test.describe("with the last hour", () => {
     expect(await sent(page)).toEqual(["2026-12-28", "2026-12-28", "13:00-14:00"]);
 
     await metrics(page).locator("[popovertarget]").first().click();
-    await metrics(page).getByLabel("Du").fill("2026-12-20");
+    await metrics(page).getByRole("textbox", { name: "Du" }).fill("20/12/2026");
     expect(await sent(page)).toEqual(["2026-12-20", "2026-12-28", ""]);
   });
 
