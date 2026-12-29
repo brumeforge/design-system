@@ -1,0 +1,104 @@
+# AGENTS.md
+
+This file provides guidance to coding agents (Claude Code, Codex…) working in this repository.
+
+Brume is a design system for web apps: plain CSS, a little JavaScript, fonts and icons, in `brume/`. Apps copy that
+folder as is and write the HTML themselves. No package, no build step on their side. To use Brume in an app, read
+`README.md`; this file is about working on Brume itself.
+
+## Commands
+
+```sh
+npm ci && npx playwright install
+npm run site     # builds the documentation in _site/
+npm run build    # after ANY change in brume/: refreshes icons.svg, fonts and SHA256SUMS
+npm test         # builds the site, serves it, runs Playwright in Chromium, Firefox and WebKit
+
+# One file, one browser, one test
+PORT=8931 npx playwright test tests/btn.spec.js --project=chromium -g "part of the test name"
+
+# Contact sheets of a card: light, dark and forced colours, at 1200 and 320 px
+PORT=8931 node .claude/skills/component/scripts/shots.mjs _site/docs/composants/btn.html
+```
+
+- There is no linter. CI (`.github/workflows/test.yml`) runs `npm run build && git diff --exit-code`, then the tests in
+  each browser.
+- Several worktrees often run at once: give each its own `PORT` (default 8930), or the tests fail to start.
+- The site is deployed to GitHub Pages on every push to `main`.
+
+## How it fits together
+
+A component is three things that must agree:
+
+1. **the look**, one block in `@layer brume.components` of `brume/brume.css`;
+2. **the HTML contract**, its card `docs/composants/<name>.md`: example, contract, numbered rules (`BTN-02`);
+3. **the proof**, `tests/<name>.spec.js`, which runs on the examples of the card.
+
+`tools/site.mjs` links them. It turns the Markdown into `_site/`, with the same paths as the repository, and each
+` ```html demo ` block into a live example with its code folded under it. So an example is at once documentation, test
+fixture and the code people copy. A ` ```html page <name> ` block, a whole screen, becomes a page of its own.
+`tests/site.spec.js` checks every page: links, strict security policy, 320 px, axe in both themes.
+
+The menu of the site comes from the tables of `docs/composants/README.md` (families, order) and from `CARD_ICONS` in
+`tools/site.mjs`. A new card needs both, or the build fails.
+
+The CSS has three layers: `brume.tokens`, `brume.base` (bare elements and `.prose`), `brume.components`. An app's own CSS
+always wins without `!important`.
+
+`brume.js` loads in `<head>` without `defer`, so that a forced theme applies before the first paint. It listens on
+`document` and is switched on by `data-…` attributes: HTML inserted later by htmx works without setup. It holds no
+visible text: words come from the HTML, so the kit has no language. `charts.js` draws the charts from the tables of the
+page, and only pages with charts load it.
+
+## Rules
+
+- **Apps depend on Brume, never the reverse.** No app name, data or business rule in the code, the cards, the tests, the
+  commits or the pull requests. Restate a need that comes from an app in general terms.
+- **Strict security policy.** No inline script, inline style, `style` attribute or `data:` font, anywhere. The test
+  server enforces it.
+- **Works without JavaScript** wherever the platform allows it. State lives in HTML attributes (`aria-current`,
+  `aria-busy`…), not in classes.
+- **Colours only through tokens**, chosen by role. A missing token is a design decision: ask first.
+- **Read `docs/direction-artistique.md` before drawing anything.** It lists the decisions and what was already turned
+  down. Do not propose a rejected direction again.
+- **Designing, adding or changing a component goes through `.claude/skills/component/SKILL.md`**: proposal shown first,
+  version bump, checks, review.
+- Any change in `brume/` that apps receive bumps `brume/VERSION`. If their HTML must change, add the HTML before and after
+  to `CHANGELOG.md`.
+
+## Documentation
+
+The site is the first user of Brume. If a page cannot be built with Brume, Brume is what lacks something.
+
+- **Only Brume.** No CSS of its own, no `<style>`, no throwaway class. When something is missing, in this order: use an
+  existing component, drop the effect, or add the component to Brume through the skill. `site/site.css` and
+  `examples/foundation.css` are older than this rule and on their way out: never add a line to them.
+- **Its own rules apply to it.** The site follows the numbered rules of the cards it publishes: page layout, menu,
+  heading order, waiting states.
+- **Nothing leaves the documentation.** Every page has the header, the menu and the search. No standalone HTML page:
+  colours, type and icons are ordinary pages. A full screen that cannot fit in a card is shown inside a page of the
+  site.
+- **Written for the reader, not as a log.** A page says how things are. What was tried, turned down or is still to do
+  belongs in `docs/direction-artistique.md`, `docs/recherche/`, `CHANGELOG.md` or an issue.
+- **Every variant is visible.** A card shows all the variants and states of its component, live. A class or a state that
+  exists in `brume.css` and appears in no example is a gap in the card.
+- **One way to write the HTML.** Examples are minimal, complete, and use delivered components only. `id`s and radio
+  `name`s are unique in the page.
+- **One source for each fact.** Generate a list (icons, tokens, components) from the files that define it; never copy it
+  by hand.
+
+### Images, sound and video in examples
+
+Use the works that other documentations use, never something generated for the project: no synthetic voice, no drawn
+stand-in, no screenshot of Brume as a "photo".
+
+| Need | Source | Licence |
+|---|---|---|
+| Video | *Big Buck Bunny*, a short excerpt | CC BY 3.0, credit « © 2008, Blender Foundation / www.bigbuckbunny.org » |
+| Sound | *The Open Goldberg Variations*, Kimiko Ishizaka | CC0 |
+| Photos, portraits | A public domain or CC0 collection | To check for each file |
+
+- Files live in the repository, cut and compressed (a few hundred KB each): the strict policy and the tests allow no
+  other host.
+- Read the licence at the source before adding a file, and record title, author, licence and URL next to it.
+- Captions and alternative texts describe what is really seen and heard.
