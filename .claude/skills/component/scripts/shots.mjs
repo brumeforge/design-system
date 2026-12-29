@@ -40,6 +40,10 @@ async function shoot(media, width) {
   if (!response.ok()) throw new Error(`${path}: ${response.status()}`);
   await page.evaluate(keepExamples);
   await page.evaluate(() => document.fonts.ready);
+  // What waits for a second before it shows.
+  await page.evaluate(() => {
+    for (const wait of document.getAnimations()) if (wait.animationName === "brume-wait") wait.finish();
+  });
   // Not `fullPage`: in Chromium it silently turns forced colours off.
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   await page.setViewportSize({ width, height });
