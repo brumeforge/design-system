@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/period.html";
-const form = (page) => page.locator(".demo form");
+const form = (page) => page.locator(".demo form").first();
 const button = (page) => form(page).locator("[popovertarget]").first();
-const panel = (page) => page.getByRole("dialog", { name: "Choisir une période" });
+const panel = (page) => form(page).getByRole("dialog", { name: "Choisir une période" });
 const value = (page) => form(page).locator(".period-value");
 const day = (page, name) => panel(page).getByRole("button", { name, exact: true });
 const dates = (page) => form(page).evaluate((element) => Object.values(Object.fromEntries(new FormData(element))));
@@ -245,4 +245,74 @@ test.describe("without JavaScript", () => {
     await form(page).getByRole("button", { name: "Appliquer" }).click();
     await expect(page).toHaveURL(/\?from=2026-02-01&to=2026-12-31$/);
   });
+});
+
+test.describe("with the last hour", () => {
+  test.use({ timezoneId: "Europe/Paris" });
+  const metrics = (page) => page.getByRole("form", { name: "Période des mesures" });
+  const shown = (page) => metrics(page).locator(".period-value");
+  const step = (page, name) => metrics(page).getByRole("button", { name });
+  const sent = (page) =>
+    metrics(page).evaluate((element) => ["from", "to", "hours"].map((name) => new FormData(element).get(name)));
+  const choose = async (page, name) => {
+    await metrics(page).locator("[popovertarget]").first().click();
+    await metrics(page).getByRole("button", { name, exact: true }).click();
+  };
+
+  test("the arrows move by one hour, across midnight, and stop at the last one", async ({ page }) => {
+    await expect(shown(page)).toHaveText("Dernière heure");
+    await expect(step(page, "Période suivante")).toHaveAttribute("aria-disabled", "true");
+    await step(page, "Période précédente").click();
+    expect(await sent(page)).toEqual(["2026-12-28", "2026-12-28", "12:00-13:00"]);
+    await expect(shown(page)).toHaveText(/^28 déc\.\D+12:00\s–\s13:00$/);
+    for (let i = 0; i < 13; i++) await step(page, "Période précédente").click();
+    expect(await sent(page)).toEqual(["2026-12-27", "2026-12-28", "23:00-00:00"]);
+    for (let i = 0; i < 14; i++) await step(page, "Période suivante").click();
+    await expect(shown(page)).toHaveText("Dernière heure");
+    await expect(step(page, "Période suivante")).toHaveAttribute("aria-disabled", "true");
+  });
+
+  test("any other choice brings whole days back", async ({ page }) => {
+    await choose(page, "Aujourd’hui");
+    expect(await sent(page)).toEqual(["2026-12-28", "2026-12-28", ""]);
+    await expect(shown(page)).toHaveText("Aujourd’hui");
+    await choose(page, "Dernière heure");
+    expect(await sent(page)).toEqual(["2026-12-28", "2026-12-28", "13:00-14:00"]);
+
+    await metrics(page).locator("[popovertarget]").first().click();
+    await metrics(page).getByLabel("Du").fill("2026-12-20");
+    expect(await sent(page)).toEqual(["2026-12-20", "2026-12-28", ""]);
+  });
+
+  test("a period left half chosen gives the hour back", async ({ page }) => {
+    await metrics(page).locator("[popovertarget]").first().click();
+    await metrics(page).getByRole("button", { name: "mardi 15 décembre 2026", exact: true }).click();
+    expect(await sent(page)).toEqual(["2026-12-15", "", ""]);
+    await page.keyboard.press("Escape");
+    expect(await sent(page)).toEqual(["2026-12-28", "2026-12-28", "13:00-14:00"]);
+    await expect(shown(page)).toHaveText("Dernière heure");
+  });
+
+  test("the night when the clocks change is not an end", async ({ page }) => {
+    await metrics(page).evaluate((element) => {
+      for (const date of element.querySelectorAll('[type="date"]')) date.value = "2026-10-25";
+      element.querySelector("[data-period-hours]").value = "00:00-01:00";
+      document.dispatchEvent(new CustomEvent("htmx:after:swap"));
+    });
+    for (let i = 0; i < 4; i++) await step(page, "Période suivante").click();
+    expect(await sent(page)).toEqual(["2026-10-25", "2026-10-25", "04:00-05:00"]);
+  });
+});
+
+test("a hidden input of the app is left alone", async ({ page }) => {
+  await page.route("**/period.html", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/(<div class="period"[^>]*>)/, '$1<input type="hidden" name="view" value="list">');
+    return route.fulfill({ response, body });
+  });
+  await page.reload();
+  await button(page).click();
+  await panel(page).getByRole("button", { name: "Le mois dernier" }).click();
+  await expect(value(page)).toHaveText("Le mois dernier");
+  expect(await form(page).evaluate((element) => new FormData(element).get("view"))).toBe("list");
 });
