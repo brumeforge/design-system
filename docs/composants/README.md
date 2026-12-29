@@ -53,6 +53,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Attente](spinner.md) | `spinner` | Livré |
 | [Progression](progress.md) | `progress` | Livré |
 | [Silhouette](skeleton.md) | `skeleton` | Livré |
+| [Timeline](timeline.md) | `timeline` | Livré |
 | Graphique en barres | `chart` | Maquette validée |
 
 ## 5. Lire un texte
