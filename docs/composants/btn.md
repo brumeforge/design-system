@@ -2,6 +2,8 @@
 
 Déclencher une action, ou mener à une page avec le même poids visuel.
 
+<!-- Autres noms : button cta -->
+
 - **À employer** pour enregistrer, créer, exporter, supprimer, et pour le lien principal d'un écran.
 - **Prendre plutôt** un lien ordinaire dans une phrase ou une liste, un [choix segmenté](segmented.md) pour changer une vue. Plusieurs boutons ensemble forment un [groupe d'actions](actions.md).
 

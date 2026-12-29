@@ -2,7 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
 import { Marked, Renderer } from "marked";
-import { highlight } from "./highlight.mjs";
+import { escape, highlight } from "./highlight.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const OUT = join(ROOT, "_site");
@@ -39,6 +39,26 @@ const MENU = {
     "docs/maquettes/journal-connexions.html": "Écran complet",
   },
 };
+
+// What the quick search offers besides the components: these pages have no line that says what they are for.
+const PURPOSES = {
+  "index.html": "Copier le dossier, charger la feuille de style et le script.",
+  "docs/technique.html": "JavaScript, htmx, politique de sécurité.",
+  "docs/direction-artistique.html": "Ce qui est décidé, essayé, écarté.",
+  "examples/foundation.html": "Le socle, en clair et en sombre.",
+  "logos/index.html": "Les nuages, un par application.",
+  "docs/composants/index.html": "Les composants livrés, prévus et à corriger.",
+  "docs/maquettes/composants.html": "L’apparence validée, avant les fiches.",
+  "docs/maquettes/journal-connexions.html": "Un journal des connexions, avec ses filtres et son graphique.",
+};
+const INVENTORY = readFileSync(join(ROOT, "docs/composants/README.md"), "utf8");
+const COMPONENTS = CARDS.map((card) => {
+  const [, purpose, names] = readFileSync(join(ROOT, card), "utf8").split("\n\n");
+  const classes = INVENTORY.split("\n").find((line) => line.includes(`(${posix.basename(card)})`)).split("|")[2];
+  const [main, ...others] = classes.match(/[\w-]+/g);
+  const words = [...others, names.match(/^<!-- Autres noms : (.*) -->$/)?.[1]].filter(Boolean).join(" ");
+  return { page: html(card), name: heading(card), purpose, main, words };
+}).sort((a, b) => a.name.localeCompare(b.name, "fr"));
 
 const slug = (text) =>
   text
@@ -131,6 +151,41 @@ function menu(page) {
     .join("\n");
 }
 
+function search(page, root) {
+  const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#${name}"/></svg>`;
+  const text = (name, purpose) => `<span><strong>${escape(name)}</strong><small>${escape(purpose)}</small></span>`;
+  const href = (target) => posix.relative(posix.dirname(page), target);
+  const components = COMPONENTS.map(
+    ({ page, name, purpose, main, words }) =>
+      `<a role="option" href="${href(page)}" data-words="${words}">${icon("category")}${text(name, purpose)}<code>${main}</code></a>`,
+  );
+  const pages = Object.values(MENU)
+    .flatMap(Object.entries)
+    .filter(([target]) => PURPOSES[target])
+    .map(([target, name]) => `<a role="option" href="${href(target)}">${icon("file-text")}${text(name, PURPOSES[target])}</a>`);
+  return `<dialog class="dialog search" id="site-search" closedby="any" aria-label="Rechercher dans la documentation">
+<div class="search-field">
+${icon("search")}
+<input type="text" role="combobox" aria-expanded="false" aria-controls="site-search-list" aria-autocomplete="list" aria-label="Composant, page ou action" placeholder="Rechercher" autocomplete="off" spellcheck="false" autofocus>
+<button class="btn btn-quiet" type="button" command="close" commandfor="site-search">Fermer</button>
+</div>
+<div role="listbox" id="site-search-list" aria-label="Résultats">
+<div role="group" aria-label="Composants">
+${components.join("\n")}
+</div>
+<div role="group" aria-label="Pages">
+${pages.join("\n")}
+</div>
+<div role="group" aria-label="Actions">
+<button role="option" type="button" data-set-theme="light" data-words="jour light">${icon("sun")}<span><strong>Passer au thème clair</strong></span></button>
+<button role="option" type="button" data-set-theme="dark" data-words="nuit dark">${icon("moon")}<span><strong>Passer au thème sombre</strong></span></button>
+<button role="option" type="button" data-set-theme="auto" data-words="auto système">${icon("device-desktop")}<span><strong>Suivre le thème de l’appareil</strong></span></button>
+</div>
+</div>
+<div class="search-none" role="status"><p hidden><strong>Rien pour « <span></span> »</strong> Essayez un autre mot, ou parcourez l’inventaire des composants.</p></div>
+</dialog>`;
+}
+
 function layout(source, page) {
   const body = render(source);
   const title = body.match(/<h1[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
@@ -150,6 +205,11 @@ function layout(source, page) {
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header>
 <a class="brand" href="${root}/index.html"><img src="${root}/logos/stratus.svg" width="28" height="28" alt="">Brume</a>
+<button class="btn search-open" type="button" command="show-modal" commandfor="site-search">
+<svg class="icon" aria-hidden="true"><use href="${root}/brume/icons.svg#search"/></svg>
+Rechercher
+<kbd>Ctrl K</kbd>
+</button>
 <nav aria-label="Documentation">
 ${menu(page)}
 </nav>
@@ -172,6 +232,7 @@ ${menu(page)}
 </header>
 <main id="contenu" tabindex="-1">
 ${body}</main>
+${search(page, root)}
 </body>
 </html>
 `;

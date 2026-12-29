@@ -2,6 +2,8 @@
 
 Réduire une liste à ce qu'on cherche.
 
+<!-- Autres noms : tri recherche -->
+
 - **À employer** au-dessus d'un [tableau](table.md), avec une [période](period.md) si la liste est datée. Des boutons pour tout le monde. Une [barre](#barre-pour-experts) pour l'administration et les personnes qui filtrent toute la journée.
 - **Prendre plutôt** un [choix segmenté](segmented.md) pour deux à quatre options courtes, seul critère de la liste. Sous dix éléments, ne rien mettre.
 

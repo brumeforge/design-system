@@ -2,6 +2,8 @@
 
 Cocher une ou plusieurs options, ou en choisir une seule, dans un formulaire à enregistrer.
 
+<!-- Autres noms : checkbox coche -->
+
 - **À employer** : la case pour accepter ou choisir plusieurs options, le bouton radio pour une seule parmi deux à quatre.
 - **Prendre plutôt** un [interrupteur](switch.md) quand l'effet est immédiat, une liste ([champ](field.md)) à partir de cinq options, un [choix segmenté](segmented.md) pour changer une vue.
 

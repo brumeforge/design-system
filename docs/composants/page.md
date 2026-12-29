@@ -2,6 +2,8 @@
 
 Le cadre de chaque écran une fois connecté : le menu, le compte et le contenu.
 
+<!-- Autres noms : layout gabarit -->
+
 - **Menu en haut**, `page-top` : jusqu'à cinq entrées courtes. Le contenu est centré sur 1 000 px.
 - **Menu à gauche**, `page-side` : au-delà, ou quand le contenu demande toute la largeur. Les entrées sont rangées sous des titres.
 - **Ne pas l'employer** pour une page sans compte, comme la connexion : elle n'a pas de menu.

@@ -14,7 +14,9 @@ example uses delivered components only; what needs another one is described in w
 
 # Nom
 
-Une phrase : à quoi il sert.
+Une phrase : à quoi il sert. La recherche de la documentation la montre sous le nom.
+
+<!-- Autres noms : ce que les gens tapent sans connaître le nom, séparé par des espaces -->
 
 - **À employer** pour…
 - **Prendre plutôt** un autre composant quand…

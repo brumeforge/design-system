@@ -2,6 +2,8 @@
 
 Le badge dit dans quel état est une chose. L'étiquette dit à quel groupe elle appartient.
 
+<!-- Autres noms : statut pastille chip -->
+
 - **À employer** à côté d'un nom, dans une ligne de liste ou de tableau, dans l'en-tête d'une fiche.
 - **Prendre plutôt** du texte simple pour l'état normal, un [message](message.md) quand il faut expliquer ou faire agir.
 
