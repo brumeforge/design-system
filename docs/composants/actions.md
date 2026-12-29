@@ -3,7 +3,7 @@
 Ranger ensemble les boutons qui portent sur la même chose.
 
 - **À employer** à la fin d'un formulaire, dans l'en-tête d'une fiche, sous une section.
-- **Prendre plutôt** un [bouton](btn.md) seul quand il n'y a qu'une action sans explication, un [choix segmenté](segmented.md) quand une seule option s'applique à la fois.
+- **Prendre plutôt** un [bouton](btn.md) seul quand il n'y a qu'une action sans explication, un [choix segmenté](segmented.md) quand une seule option s'applique à la fois, un [menu d'actions](menu.md) pour les actions peu fréquentes.
 
 ## Exemple
 

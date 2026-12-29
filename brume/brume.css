@@ -1376,6 +1376,110 @@
     }
   }
 
+  /* A short list of actions that a button opens. */
+  .menu {
+    width: max-content;
+    max-width: min(300px, 100vw - 32px);
+    max-height: calc(100dvh - 16px);
+    padding: 6px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  /* Without anchors, the browser puts it in the middle of the screen. */
+  @supports (position-area: bottom) {
+    .menu {
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+      inset: auto;
+      min-width: anchor-size(width, 0px);
+      margin: 6px 0;
+    }
+
+    .table-menu > .menu {
+      position-area: bottom span-left;
+    }
+  }
+
+  .menu ul + ul {
+    margin-block-start: 6px;
+    padding-block-start: 6px;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .menu :is(a, button) {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    overflow-wrap: anywhere;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .menu :is(a, button):hover {
+    background: var(--ground-muted);
+  }
+
+  .menu :is(a, button):active {
+    background: var(--line);
+  }
+
+  .menu :is(a, button):focus-visible {
+    outline-offset: -2px;
+  }
+
+  .menu :is(.icon, small) {
+    color: var(--ink-muted);
+  }
+
+  .menu small {
+    grid-column: 2;
+  }
+
+  .menu .menu-danger:not([aria-disabled="true"]),
+  .menu .menu-danger:not([aria-disabled="true"]) > .icon {
+    color: var(--danger);
+  }
+
+  .menu [aria-disabled="true"],
+  .menu [aria-disabled="true"]:is(:hover, :active) {
+    background: none;
+    color: var(--ink-muted);
+    cursor: not-allowed;
+  }
+
+  .btn:has(+ .menu:popover-open) {
+    background: var(--line);
+  }
+
+  @media (max-width: 760px) {
+    .menu :is(a, button) {
+      padding-block: 12px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* The colours of a drawing are not forced. */
+    .menu .icon {
+      color: inherit;
+    }
+
+    .menu [aria-disabled="true"],
+    .menu [aria-disabled="true"] > * {
+      color: GrayText;
+    }
+  }
+
   /* The state of a thing, in one to three words. */
   .badge,
   .tag {
@@ -1521,7 +1625,7 @@
     height: 48px;
   }
 
-  .table tbody tr:has(small) {
+  .table tbody tr:has(> * > small) {
     height: 56px;
   }
 
@@ -1565,6 +1669,16 @@
   .table .table-select {
     width: 42px;
     padding-inline-end: 0;
+  }
+
+  /* The button of the menu of a row. */
+  .table .table-menu {
+    width: 50px;
+    padding: 0 6px;
+  }
+
+  .table-menu > .btn:not(:hover, :has(+ .menu:popover-open)) {
+    color: var(--ink-muted);
   }
 
   /* Cells give way before short words do. */
@@ -1718,7 +1832,7 @@
       padding: 12px;
     }
 
-    .table tbody :is(tr, tr:has(small)) {
+    .table tbody :is(tr, tr:has(> * > small)) {
       height: auto;
     }
 
@@ -1794,6 +1908,17 @@
     .table thead .table-select > label {
       align-items: center;
       padding-block: 0;
+    }
+
+    .table tbody tr:has(> .table-menu) {
+      padding-inline-end: 56px;
+    }
+
+    .table tbody tr > .table-menu {
+      position: absolute;
+      inset-block-start: 5px;
+      inset-inline-end: 6px;
+      width: auto;
     }
 
     .table-bar > .actions {

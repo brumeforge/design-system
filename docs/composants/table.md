@@ -148,6 +148,7 @@ L'exemple ne montre que quatre des vingt lignes de la page.
 | `role="status"`, `data-one`, `data-other` | Le compte au repos, puis ses deux formes quand des lignes sont choisies. `{n}` y est remplacé par le nombre. Le serveur écrit toujours le compte au repos, même s'il renvoie des lignes déjà choisies. |
 | `actions` | [Groupe d'actions](actions.md). Dans la barre, il reste caché tant qu'aucune ligne n'est choisie. |
 | `table-select` | Première cellule de chaque ligne, en-tête compris. Elle contient la case et son libellé, rien d'autre. |
+| `table-menu` | Facultatif. Dernière cellule de chaque ligne, en-tête compris. Elle contient le bouton « ⋯ » et son [menu d'actions](menu.md). |
 | `data-select-all` | Obligatoire avec une sélection, sur la case de l'en-tête. `brume.js` coche les lignes et tient le compte. |
 | `aria-sort` | Sur l'en-tête de la colonne triée, et sur lui seul : `ascending` ou `descending`. |
 | `table-pages` | Barre du bas : la position, le nombre de lignes par page s'il se choisit, puis les pages. |
@@ -176,7 +177,7 @@ Sous 660 px de large, mesurés sur le tableau et non sur l'écran, chaque ligne 
 | **TAB-07** | Trier ou filtrer ramène à la première page, et porte sur toute la liste. | relecture |
 | **TAB-08** | L'état normal s'écrit en texte simple. Seule une exception porte un [badge](badge.md). | relecture |
 | **TAB-09** | Une cellule sans valeur dit un mot : « Jamais », « Aucun ». | relecture |
-| **TAB-10** | Cinq colonnes au plus, case non comprise. Le reste est dans la fiche. | relecture |
+| **TAB-10** | Cinq colonnes au plus, case et menu non compris. Le reste est dans la fiche. | relecture |
 | **TAB-11** | Deux actions au plus dans la barre. Sur un téléphone, elle suit les lignes et ne doit pas remplir l'écran. | relecture |
 | **TAB-12** | Sept places au plus entre les flèches : la première page, la dernière, celle en cours et ses voisines, les sauts. Au-delà de sept pages, toujours sept places, pour que les flèches ne bougent pas. | relecture |
 | **TAB-13** | Une seule page : pas de barre du bas. | relecture |

@@ -173,7 +173,39 @@ document.addEventListener("input", ({ target }) => {
 })();
 
 // The browser may keep the page as it is and show it again with the Back button: not with its menu open.
-addEventListener("pagehide", () => document.querySelector(".page-menu:popover-open")?.hidePopover());
+addEventListener("pagehide", () => document.querySelector(":is(.page-menu, .menu):popover-open")?.hidePopover());
+
+// Menus of actions, opened and closed by the browser.
+(() => {
+  let pressed = false;
+
+  // Before the action itself, so that a window it opens gives the focus back to the button of the menu.
+  document.addEventListener(
+    "click",
+    ({ target, detail }) => {
+      pressed = detail > 0;
+      const element = target.closest?.("a, button");
+      if (element?.matches(".menu :not([aria-disabled])")) element.closest(".menu:popover-open")?.hidePopover();
+    },
+    true,
+  );
+
+  // WebKit draws the ring of the keyboard on the first action, even after a press: focus it again, without.
+  document.addEventListener("focusin", ({ target }) => {
+    if (!pressed || !target.matches(".menu [autofocus]")) return;
+    pressed = false;
+    target.blur();
+    target.focus({ focusVisible: false });
+  });
+
+  // Out with Tab, the focus would go behind the menu. Around it, it comes from a press on something that takes no focus.
+  document.addEventListener("focusin", ({ target }) => {
+    const menu = document.querySelector(".menu:popover-open");
+    if (menu && !menu.contains(target) && !target.contains(menu) && target.popoverTargetElement !== menu) {
+      menu.hidePopover();
+    }
+  });
+})();
 
 // Copy: `data-copy` is the id of what to copy, `data-copied` the label once it is done, announced by the next element.
 document.addEventListener("click", async ({ target }) => {

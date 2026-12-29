@@ -18,7 +18,7 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | Fichier | Rôle |
 |---|---|
 | `brume.css` | Couleurs, base et composants |
-| `brume.js` | Thème, erreurs des champs, affichage du mot de passe, attente des boutons, sélection dans les tableaux, copie, fenêtres dans les anciens navigateurs ; menus à venir |
+| `brume.js` | Thème, erreurs des champs, affichage du mot de passe, attente des boutons, sélection dans les tableaux, copie, fermeture des menus, fenêtres dans les anciens navigateurs |
 | `icons.svg` | Les icônes Tabler retenues, dans un seul fichier |
 | `fonts/` | Geist et JetBrains Mono |
 | `licenses/` | Licences des polices et des icônes |

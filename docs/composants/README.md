@@ -39,7 +39,7 @@ L'ordre est celui des familles : chacune permet de construire un écran de plus.
 | [Filtres](filters.md) | `filters` | Livré |
 | [État vide](empty.md) | `empty` | Livré |
 | [Fenêtre](dialog.md) | `dialog` | Livré |
-| Menu d'actions | `menu` | Maquette validée |
+| [Menu d'actions](menu.md) | `menu` | Livré |
 | [Interrupteur](switch.md) | `switch` | Livré |
 
 ## 4. Suivre
