@@ -5365,7 +5365,11 @@
       }
 
       > .filter-name::after {
-        content: " :";
+        content: ":";
+      }
+
+      > .filter-name:lang(fr)::after {
+        content: "\a0:";
       }
 
       > .icon:last-child {
@@ -5681,8 +5685,12 @@
       outline-offset: -1px;
     }
 
-    .query > .filter[data-editing]:has(> button > .filter-value:empty) > [popovertarget]::after {
+    .query > .filter[data-editing]:has(> button > .filter-value:empty) > [popovertarget] > .filter-name::after {
       content: ": …";
+    }
+
+    .query > .filter[data-editing]:has(> button > .filter-value:empty) > [popovertarget] > .filter-name:lang(fr)::after {
+      content: "\a0: …";
     }
 
     .query > .filter[data-editing] > [popovertarget] > .icon:last-child {
