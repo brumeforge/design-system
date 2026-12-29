@@ -2,6 +2,8 @@
 
 Montrer du code et le copier d'un geste, seul ou sous le résultat qu'il produit.
 
+<!-- Autres noms : pre exemple bloc -->
+
 - **À employer** dans une documentation ou une aide : un exemple et son code, une commande à lancer, un fichier à recopier.
 - **Prendre plutôt** un [code dans le texte](text.md#codes-et-touches) pour un mot ou une valeur, un simple `<pre>` dans un [long texte](prose.md) venu de Markdown, des [codes à garder](codes.md) pour un secret affiché une seule fois.
 

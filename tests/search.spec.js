@@ -281,6 +281,19 @@ for (const colorScheme of ["light", "dark"]) {
   });
 }
 
+test.describe("on the documentation", () => {
+  test("finds a component by its use, by another name or by its class, and opens its card", async ({ page }) => {
+    await page.goto("/_site/index.html");
+    for (const [typed, name] of Object.entries({ modale: "Fenêtre", toast: "Message", "input-code": "Code à usage unique" })) {
+      await page.keyboard.press("ControlOrMeta+k");
+      await page.keyboard.type(typed);
+      await expect(page.getByRole("option", { selected: true }).locator("strong")).toHaveText(name);
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+    }
+  });
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

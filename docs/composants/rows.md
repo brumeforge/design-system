@@ -2,6 +2,8 @@
 
 Montrer quelques éléments, chacun avec ses actions.
 
+<!-- Autres noms : list éléments -->
+
 - **À employer** pour ce qu'une personne possède ou règle : clés d'accès, appareils, adresses.
 - **Prendre plutôt** un [tableau](table.md) dès qu'il faut comparer, trier, choisir plusieurs éléments ou changer de page.
 

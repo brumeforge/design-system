@@ -2,6 +2,8 @@
 
 Choisir une option parmi deux à quatre, toutes visibles, avec un effet immédiat.
 
+<!-- Autres noms : onglets tabs -->
+
 - **À employer** pour changer une vue ou un filtre : une période, un résultat, le thème.
 - **Prendre plutôt** des boutons radio dans un formulaire à enregistrer, une liste déroulante à partir de cinq options ou si les libellés sont longs, un interrupteur pour activer ou couper un réglage, des liens pour changer de page.
 

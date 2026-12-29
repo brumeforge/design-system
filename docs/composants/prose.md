@@ -2,6 +2,8 @@
 
 Mettre en forme un texte venu de Markdown ou d'un éditeur, avec une seule classe sur le bloc qui le contient.
 
+<!-- Autres noms : markdown article -->
+
 - **À employer** pour un article, une aide, des notes de version, un commentaire.
 - **Prendre plutôt** les éléments de [texte](text.md) pour l'interface. Un bouton, un tableau de données ou un message se placent avant ou après le bloc, pas dedans.
 

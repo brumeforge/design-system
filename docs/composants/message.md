@@ -2,6 +2,8 @@
 
 Dire ce qui s'est passé, ou ce qui ne va pas, puis quoi faire.
 
+<!-- Autres noms : alerte notification toast bandeau -->
+
 - **À employer** pour le résultat d'une action qui ne se voit pas à l'écran, une panne, une situation qui demande une décision.
 - **Prendre plutôt** un [badge](badge.md) pour l'état d'une ligne, le texte d'erreur du champ pour une erreur de saisie, une [fenêtre](dialog.md) pour confirmer une action. Rien du tout quand le résultat se voit déjà.
 

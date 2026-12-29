@@ -2,6 +2,8 @@
 
 Dire qu'un formulaire n'est pas parti, et mener à chaque champ à corriger.
 
+<!-- Autres noms : validation -->
+
 - **À employer** en tête d'un formulaire que le serveur a refusé, même pour une seule erreur.
 - **Prendre plutôt** un [message](message.md) quand la cause n'est pas un champ : panne, session expirée, identifiants refusés. Dans une [fenêtre](dialog.md), l'erreur sous le champ suffit.
 

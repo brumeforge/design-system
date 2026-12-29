@@ -2,6 +2,8 @@
 
 Aller d'un écran à l'autre de l'application, et voir où l'on est.
 
+<!-- Autres noms : navigation sidebar -->
+
 - **À employer** une fois par page, dans l'en-tête de la [mise en page](page.md), qui décide s'il se place en haut ou à gauche.
 - **Prendre plutôt** un [choix segmenté](segmented.md) pour changer une vue dans la page, un [lien de retour](back.md) pour remonter d'une fiche à sa liste.
 

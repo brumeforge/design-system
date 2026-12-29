@@ -2,6 +2,8 @@
 
 Comparer des éléments de même nature, les trier, en choisir plusieurs pour agir.
 
+<!-- Autres noms : grille liste datagrid -->
+
 - **À employer** quand on cherche dans une liste ou qu'on compare ses colonnes : personnes, groupes, connexions.
 - **Prendre plutôt** une [liste de lignes](rows.md) pour quelques éléments qui ont chacun leurs actions, un [état vide](empty.md) quand il n'y a rien à montrer. Les [filtres](filters.md) se placent au-dessus.
 

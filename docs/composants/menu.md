@@ -2,6 +2,8 @@
 
 Ranger derrière un bouton les actions peu fréquentes sur une même chose.
 
+<!-- Autres noms : dropdown déroulant contextuel -->
+
 - **À employer** au bout d'une ligne de tableau, ou dans une fiche dont les boutons ne tiennent plus côte à côte.
 - **Prendre plutôt** un [groupe d'actions](actions.md) pour une ou deux actions, un [choix segmenté](segmented.md) ou une [liste](field.md) pour choisir une valeur, le [menu de navigation](nav.md) pour aller d'une page à l'autre.
 

@@ -43,7 +43,7 @@ test("a window that fits its content gives the form a width", async ({ page }) =
   ]) {
     await page.setViewportSize({ width: screen, height: 800 });
     expect((await form.boundingBox()).width).toBeGreaterThan(least);
-    expect(await page.locator("dialog").evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0);
+    expect(await page.locator("dialog[open]").evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0);
   }
 });
 

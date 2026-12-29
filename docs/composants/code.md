@@ -2,6 +2,8 @@
 
 Saisir ou coller le code court d'une application d'authentification ou d'un message.
 
+<!-- Autres noms : otp 2fa -->
+
 - **À employer** pour un second facteur, ou pour confirmer une adresse.
 - **Prendre plutôt** un [champ](field.md) pour un code de secours avec des lettres.
 

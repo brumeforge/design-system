@@ -2,6 +2,8 @@
 
 Montrer ce que l'on sait d'une chose : des noms et leurs valeurs.
 
+<!-- Autres noms : description définition -->
+
 - **À employer** dans une fiche ou un récapitulatif, pour lire.
 - **Prendre plutôt** un [tableau](table.md) pour comparer plusieurs choses, des champs pour modifier.
 

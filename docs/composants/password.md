@@ -2,6 +2,8 @@
 
 Saisir un mot de passe, avec la possibilité de le relire.
 
+<!-- Autres noms : mdp -->
+
 - **À employer** pour se connecter, choisir ou changer un mot de passe.
 - **Prendre plutôt** un [code à usage unique](code.md) pour un second facteur, un [champ](field.md) pour une clé que l'on doit pouvoir relire à tout moment.
 

@@ -2,6 +2,8 @@
 
 Activer ou couper un réglage, avec un effet immédiat.
 
+<!-- Autres noms : toggle bascule -->
+
 - **À employer** pour un réglage indépendant, appliqué et enregistré dès qu'on le bascule.
 - **Prendre plutôt** une [case](check.md) dès qu'il y a un bouton d'enregistrement, un [choix segmenté](segmented.md) pour choisir entre deux options qui ont chacune un nom.
 
