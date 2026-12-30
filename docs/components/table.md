@@ -136,6 +136,30 @@ The example shows only four of the twenty rows of the page.
 </div>
 ```
 
+**With sums.** In a `<tfoot>`, under the lines they add up. `table-sum` marks the rows that count: the total, what is left to pay.
+
+```html demo
+<div class="table table-plain">
+  <table>
+    <caption class="visually-hidden">Lines of order 2417</caption>
+    <thead>
+      <tr><th scope="col">Item</th><th scope="col" class="number">Quantity</th><th scope="col" class="number">Unit price</th><th scope="col" class="number">Amount</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Oak board<small>Planed, 8 ft</small></th><td class="number" data-label="Quantity">6</td><td class="number" data-label="Each">$41.00</td><td class="number">$246.00</td></tr>
+      <tr><th scope="row">Workshop labor</th><td class="number" data-label="Quantity">3 h</td><td class="number" data-label="Each">$52.00</td><td class="number">$156.00</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th scope="row" colspan="3">Subtotal</th><td class="number">$402.00</td></tr>
+      <tr><th scope="row" colspan="3">Sales tax, 5%</th><td class="number">$20.10</td></tr>
+      <tr class="table-sum"><th scope="row" colspan="3">Total</th><td class="number">$422.10</td></tr>
+      <tr><th scope="row" colspan="3">Deposit paid</th><td class="number">−$120.00</td></tr>
+      <tr class="table-sum"><th scope="row" colspan="3">Left to pay</th><td class="number">$302.10</td></tr>
+    </tfoot>
+  </table>
+</div>
+```
+
 **Filtered, in the middle of a long list.** Above the table, `results` carries the count and the link that removes the [filters](filters.md). Below, both arrows lead somewhere, and a `<span>` takes the place of the skipped pages.
 
 ```html demo
@@ -477,6 +501,8 @@ A row that has nothing more to show has no arrow: its name stays in line with th
 | `open` | On this `<details>`: the row arrives open. |
 | `table-detail` | Required with `<details>`, on the `<tr>` that follows the row. It holds a single `<td>`, whose `colspan` counts all the columns, checkbox and menu included. Inside: a `<p>`, a [fact list](facts.md), a [link](link.md). No table. |
 | `number` | Column of numbers, aligned to the right. Inside, a `<data class="number">` writes the [number or the amount](number.md) the way of the person. |
+| `<tfoot>` | Optional. The sums, one per row: a `<th scope="row" colspan="…">` that covers all the columns but the last, then the amount. Without `colspan`, the row sums each column, and its cells line up like the others. |
+| `table-sum` | On the `<tr>` of a total, in `<tfoot>`. |
 | `table-bar` | Bar at the top: the count, then the actions. Required with a selection. |
 | `<tbody>` and `table-group` | One `<tbody>` per group, and its first row. It holds a `<th scope="rowgroup" colspan="…">`, with the number in a `<span>`, then the cell of the subtotal if there is one. |
 | `results` | Optional, above the table: the count in a `role="status"`, the link that removes the filters, the choice of the grouping. With a selection, the count stays in the bar of the table. |

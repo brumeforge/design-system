@@ -3031,6 +3031,50 @@
     }
   }
 
+  /* The sums under a table of lines, their names against the amounts. A last row that sums each column keeps its cells. */
+  @container brume-table (min-width: 660.02px) {
+    .table tfoot > tr:has(> [colspan]) > * {
+      height: 32px;
+      color: var(--ink-muted);
+      text-align: end;
+    }
+
+    .table tfoot > tr:first-child:has(> [colspan]) > * {
+      border-block-start: 1px solid var(--edge);
+    }
+
+    .table tfoot > .table-sum:has(> [colspan]) > * {
+      height: 40px;
+      border-block-start: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 600;
+    }
+  }
+
+  @container brume-table (max-width: 660px) {
+    .table tfoot:has([colspan]) {
+      display: block;
+      padding-block: 6px;
+      border-block-start: 1px solid var(--edge);
+    }
+
+    .table tfoot > tr:has(> [colspan]) {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      padding-block: 4px;
+      color: var(--ink-muted);
+    }
+
+    .table tfoot > .table-sum:has(> [colspan]) {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .table tfoot > tr > [colspan] {
+      font-weight: inherit;
+    }
+  }
+
   .table .table-select {
     width: 42px;
     padding-inline-end: 0;
