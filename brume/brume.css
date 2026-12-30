@@ -7436,6 +7436,25 @@
     column-gap: 40px;
   }
 
+  /* A narrow side that follows the reading. */
+  @media (min-width: 900.02px) and (min-height: 700px) {
+    .split-follow > :last-child {
+      position: sticky;
+      top: calc(var(--page-top, 0px) + 24px);
+    }
+  }
+
+  /* A title beside what it opens. */
+  .split-aside {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  /* A sentence and its action. */
+  .split-end {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
   .split > *,
   .split > div > section {
     display: grid;
@@ -7443,7 +7462,7 @@
     min-width: 0;
   }
 
-  .split > div {
+  .split > div:has(> section) {
     gap: 40px;
   }
 
@@ -7467,6 +7486,11 @@
     .split {
       grid-template-columns: minmax(0, 1fr);
       row-gap: 40px;
+    }
+
+    /* The list of the parts is of no use after them. */
+    .split-follow > :last-child > nav {
+      display: none;
     }
 
     .split-rail > div:last-child {
@@ -8148,6 +8172,686 @@
     /* The colours of a drawing are not forced. */
     .theme .icon {
       color: inherit;
+    }
+  }
+
+  /* A word longer than the screen breaks, in the grids too. */
+  :is(.front, .story-head, .pager, .site, .procedure) {
+    overflow-wrap: anywhere;
+  }
+
+  /* The title of a story, larger than the one of a screen. */
+  .headline {
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 600px) {
+    .headline {
+      font-size: 30px;
+      line-height: 35px;
+    }
+  }
+
+  /* A title that leads to its story, in ink. */
+  .title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .title-link:hover {
+    text-decoration: underline;
+  }
+
+  /* The sentences that sum a story up, under its title. */
+  .standfirst {
+    max-width: 640px;
+    color: var(--ink-muted);
+    font-size: 18px;
+    line-height: 28px;
+    text-wrap: pretty;
+  }
+
+  /* A title held by a rule in ink, which opens a part of a page to read. */
+  .section-head {
+    margin-bottom: 8px;
+    padding-top: 10px;
+    border-top: 2px solid var(--ink);
+  }
+
+  .section-head + p {
+    margin-bottom: 12px;
+  }
+
+  /* The front page of a publication: its parts, one under the other. */
+  .front {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  /* What a publication is about, on the first line of its front page. */
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* A photograph that is part of a page, neither a figure nor something to open. */
+  .lead > img,
+  .stories > li > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+    background: var(--ground-muted);
+    object-fit: cover;
+  }
+
+  /* The first story, its words beside a large photograph. */
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: end;
+  }
+
+  .lead > div {
+    display: grid;
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .lead {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .lead > img {
+      order: -1;
+    }
+  }
+
+  /* A ruled list of stories, their date in the margin and their picture at the end. */
+  .stories > li {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 144px;
+    grid-template-areas: "when what picture";
+    gap: 8px 16px;
+    align-items: start;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stories > li > p {
+    display: grid;
+    grid-area: when;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .stories > li > p > time {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .stories > li > div {
+    display: grid;
+    grid-area: what;
+    gap: 6px;
+  }
+
+  /* Without a picture, the words take its room. */
+  .stories > li > div:last-child {
+    grid-column: what-start / picture-end;
+  }
+
+  .stories h3 {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .stories > li > img {
+    grid-area: picture;
+    aspect-ratio: 4 / 3;
+  }
+
+  .stories + p {
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .stories > li {
+      grid-template-columns: minmax(0, 1fr) 88px;
+      grid-template-areas: "when when" "what picture";
+    }
+
+    .stories > li > p {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stories > li > div:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .stories > li > img {
+      aspect-ratio: 1;
+    }
+  }
+
+  /* Names and their counts, one per ruled line. */
+  .index-list > li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--control-size);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .index-list a {
+    flex: 1;
+    padding-block: 6px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .index-list a:hover {
+    text-decoration: underline;
+  }
+
+  /* The people who write. */
+  .bylines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin-top: 20px;
+  }
+
+  /* The opening of a story, before its photograph and its text. */
+  .story-head {
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+    margin-block: 16px 24px;
+  }
+
+  .story-head + .image {
+    margin-bottom: 40px;
+  }
+
+  /* A larger long text, for a page that is only read. */
+  .prose-reading {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .prose-reading {
+      font-size: 17px;
+    }
+  }
+
+  /* The marks of the notes keep the lines even. The notes and sources come under a long text. */
+  .prose sup {
+    line-height: 0;
+  }
+
+  .footnotes {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-muted);
+  }
+
+  .footnotes h2 {
+    color: var(--ink);
+  }
+
+  /* The story before and the one after. */
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    max-width: 640px;
+    margin-top: 40px;
+  }
+
+  .pager > a {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding-top: 12px;
+    border-top: 2px solid var(--ink);
+    color: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22px;
+    text-decoration: none;
+    text-wrap: balance;
+  }
+
+  .pager > a:hover {
+    text-decoration: underline;
+  }
+
+  .pager > a[rel="next"] {
+    justify-items: end;
+    text-align: end;
+    grid-column: 2;
+  }
+
+  .pager span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pager > a[rel="next"] {
+      justify-items: start;
+      text-align: start;
+      grid-column: 1;
+    }
+  }
+
+  /* The page of a site: strips that reach both edges, their content on the width of the page. */
+  .page-top > main.site {
+    max-width: none;
+    padding: 0;
+  }
+
+  .band {
+    padding: 56px max(var(--gutter), (100% - 1000px) / 2);
+    scroll-margin-top: 8px;
+  }
+
+  .band > * + * {
+    margin-top: 24px;
+  }
+
+  .band + .band:not(.band-accent, .band-lift) {
+    border-top: 1px solid var(--line);
+  }
+
+  .band h2 {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .band h3 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .band-intro > p {
+    max-width: 560px;
+    margin-top: 6px;
+    color: var(--ink-muted);
+    font-size: 16px;
+    line-height: 24px;
+    text-wrap: pretty;
+  }
+
+  /* In the main color. */
+  .band-accent {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .band-accent a:not(.btn) {
+    color: var(--on-accent);
+  }
+
+  .band-accent :focus-visible {
+    outline-color: var(--on-accent);
+  }
+
+  .band-accent .band-intro > p {
+    color: inherit;
+  }
+
+  /* The opening of a site: its title and what it says side by side. */
+  .hero {
+    padding-block: 56px 128px;
+  }
+
+  .hero > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px 56px;
+    align-items: end;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    line-height: 52px;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .hero p {
+    margin-bottom: 20px;
+    font-size: 17px;
+    line-height: 26px;
+    text-wrap: pretty;
+  }
+
+  .hero .actions {
+    gap: 8px 20px;
+  }
+
+  /* What follows the opening rises over it. */
+  .band-lift {
+    margin-top: -88px;
+    padding-top: 0;
+  }
+
+  /* A piece of a product shown in a page, with its title bar. */
+  .frame {
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .frame > header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .frame > header h2 {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+
+  .frame > header p {
+    color: var(--ink-muted);
+  }
+
+  .frame > .split {
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .frame > .split > * {
+    align-content: start;
+    padding: 16px 20px 12px;
+  }
+
+  .frame > .split > * + * {
+    border-left: 1px solid var(--line);
+  }
+
+  .frame h3 {
+    margin-bottom: 4px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .frame h3 + p {
+    margin-top: 0;
+    color: var(--ink-muted);
+  }
+
+  .frame .message {
+    margin: 16px 20px 0;
+  }
+
+  .frame .quota {
+    margin-top: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 900px) {
+    .hero > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .frame > .split > * + * {
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .band {
+      padding-block: 40px;
+    }
+
+    .band h2 {
+      font-size: 24px;
+      line-height: 30px;
+    }
+
+    .hero {
+      padding-block: 28px 80px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      line-height: 38px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .band-lift {
+      margin-top: -56px;
+      padding-top: 0;
+    }
+
+    .frame > header,
+    .frame > .split > * {
+      padding-inline: 14px;
+    }
+
+    .frame .message {
+      margin-inline: 14px;
+    }
+  }
+
+  /* Instructions to follow in order, each with what it needs. */
+  .procedure {
+    display: grid;
+    gap: 28px;
+    counter-reset: step;
+  }
+
+  .procedure > li {
+    position: relative;
+    min-width: 0;
+    padding-left: 44px;
+    counter-increment: step;
+  }
+
+  .procedure > li::before {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground);
+    font-weight: 600;
+    content: counter(step);
+  }
+
+  .procedure p {
+    margin-top: 4px;
+    color: var(--ink-muted);
+  }
+
+  .procedure .snippet {
+    margin-top: 10px;
+  }
+
+  /* Plans side by side, which keep their columns on a phone. */
+  .plans {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+  }
+
+  .plans :is(th, td) {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .plans tr > :first-child {
+    padding-inline-start: 0;
+  }
+
+  .plans thead > tr > * {
+    position: sticky;
+    z-index: 1;
+    top: var(--page-top, 0px);
+    border-bottom-color: var(--control);
+    background: var(--canvas);
+    vertical-align: bottom;
+  }
+
+  .plans thead th > * {
+    display: block;
+  }
+
+  .plans thead strong {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.02em;
+  }
+
+  .plans thead small {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .plans tbody th {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .plans tfoot > tr > * {
+    border-bottom: 0;
+  }
+
+  /* Clear of the names that stay on top. */
+  .plans tfoot .btn {
+    width: 100%;
+    scroll-margin-top: 140px;
+  }
+
+  /* The plan put forward. */
+  .plans .plans-best {
+    background: var(--selection);
+  }
+
+  .plans thead .plans-best {
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .plans thead .plans-best small {
+    color: var(--ink);
+  }
+
+  .plans tfoot .plans-best {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  @media (max-width: 760px) {
+    /* The name of a row takes a line of its own, the plans stay side by side under it. */
+    .plans,
+    .plans :is(thead, tbody, tfoot) {
+      display: block;
+    }
+
+    .plans tr {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .plans thead {
+      position: sticky;
+      z-index: 1;
+      top: var(--page-top, 0px);
+    }
+
+    .plans thead td,
+    .plans tfoot td:first-child {
+      display: none;
+    }
+
+    .plans tr > :is(th, td) {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 8px;
+      overflow-wrap: break-word;
+    }
+
+    .plans thead strong {
+      font-size: 24px;
+      line-height: 30px;
+    }
+
+    .plans tbody > tr > th {
+      flex-basis: 100%;
+      padding-block: 10px 0;
+      border-bottom: 0;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .plans tbody td {
+      padding-top: 4px;
+    }
+
+    /* The name of a row crosses the tinted column. */
+    .plans tbody th {
+      background: none;
+    }
+
+    .plans tfoot .btn {
+      padding-inline: 4px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .plans .plans-best {
+      border-inline: 1px solid CanvasText;
     }
   }
 

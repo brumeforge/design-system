@@ -38,3 +38,39 @@ test("leaves no hole in the main column when the side is the tallest", async ({ 
   const [first, , last] = await boxes(parts(page, "To review"));
   expect(last.top - first.bottom).toBeLessThan(60);
 });
+
+test("keeps a title close to its text, and two sections apart", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const gap = async (name, selector) => {
+    const [first, second] = await boxes(parts(page, name).first().locator(selector));
+    return second.top - first.bottom;
+  };
+  expect(await gap("Questions", "> *")).toBe(12);
+  expect(await gap("Details", "> section")).toBe(40);
+});
+
+test("leaves the list of the parts out once the side is under the text", async ({ page }) => {
+  const list = page.locator(".split-follow nav");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(list).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(list).toBeHidden();
+  await expect(page.getByRole("heading", { name: "In short" })).toBeVisible();
+});
+
+test("follows the reading, unless the screen is too low", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const follow = page.locator(".split-follow");
+  await follow.locator("> div").evaluate((main) => {
+    for (let i = 0; i < 60; i++) main.append(main.firstElementChild.cloneNode(true));
+  });
+  const last = follow.locator("> div > p").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(page.getByRole("heading", { name: "In short" })).toBeInViewport({ ratio: 1 });
+  // Under the header of the page, which stays too.
+  const top = await follow.locator("> aside").evaluate((side) => side.getBoundingClientRect().top - document.querySelector(".page-header").getBoundingClientRect().bottom);
+  expect(top).toBe(24);
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await last.scrollIntoViewIfNeeded();
+  await expect(page.getByRole("heading", { name: "In short" })).not.toBeInViewport();
+});
