@@ -126,6 +126,15 @@ test("keeps its place until it loads", async ({ page }) => {
   expect(await sizes()).toEqual(loaded);
 });
 
+test("has the exact proportions of its file, without a border that changes them", async ({ page }) => {
+  await page.goto(CARD);
+  const [height, expected] = await figure(page).locator("img").evaluate((img) => {
+    const box = img.getBoundingClientRect();
+    return [box.height, (box.width * img.getAttribute("height")) / img.getAttribute("width")];
+  });
+  expect(height).toBeCloseTo(expected, 1);
+});
+
 test("is never stretched nor wider than its text", async ({ page }) => {
   await page.goto(CARD);
   const [first, tall, small] = await page.locator(".demo .image img").evaluateAll((all) => all.map((img) => [img.offsetWidth, img.offsetHeight]));
