@@ -10823,7 +10823,7 @@
       background: var(--on-accent);
     }
 
-    .page-header .nav a[aria-current]::after {
+    .page-top .page-menu .nav a[aria-current]::after {
       border-color: var(--on-accent);
     }
 
