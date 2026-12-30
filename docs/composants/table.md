@@ -1,279 +1,337 @@
-# Tableau
+# Table
 
-Comparer des éléments de même nature, les trier, en choisir plusieurs pour agir.
+Compare similar items, sort them, and select several to act on.
 
-<!-- Autres noms : grille liste datagrid déplier dépliable expandable détail journal -->
+<!-- Also called: grid data grid datagrid list expandable collapsible rows detail log pagination -->
 
-- **À employer** quand on cherche dans une liste ou qu'on compare ses colonnes : personnes, groupes, connexions.
-- **Prendre plutôt** une [liste de lignes](rows.md) pour quelques éléments qui ont chacun leurs actions, un [état vide](empty.md) quand il n'y a rien à montrer. Les [filtres](filters.md) se placent au-dessus.
+- **Use it** when one searches a list or compares its columns: people, groups, sign-ins.
+- **Use something else** for a few items that each have their own actions ([row list](rows.md)), or when there is nothing to show ([empty state](empty.md)). The [filters](filters.md) go above.
 
-## Exemple
+## Example
 
 ```html demo
 <form id="people-filters" method="get"></form>
 <form class="table" method="post">
   <div class="table-bar">
-    <p role="status" data-one="1 personne choisie" data-other="{n} personnes choisies">93 personnes</p>
+    <p role="status" data-one="1 person selected" data-other="{n} people selected">93 people</p>
     <div class="actions">
-      <button class="btn" type="submit" name="action" value="groups">Modifier les groupes</button>
-      <button class="btn" type="submit" name="action" value="suspend">Suspendre</button>
+      <button class="btn" type="submit" name="action" value="groups">Edit groups</button>
+      <button class="btn" type="submit" name="action" value="suspend">Suspend</button>
     </div>
   </div>
   <table>
-    <caption class="visually-hidden">Personnes</caption>
+    <caption class="visually-hidden">People</caption>
     <thead>
       <tr>
-        <th scope="col" class="table-select"><label class="check"><input type="checkbox" data-select-all><span class="visually-hidden">Tout sélectionner sur cette page</span></label></th>
-        <th scope="col"><a id="sort-name" href="?sort=name">Nom<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrows-sort"/></svg></a></th>
-        <th scope="col">Groupes</th>
-        <th scope="col" aria-sort="descending"><a id="sort-seen" href="?sort=seen">Dernière connexion<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-down"/></svg></a></th>
-        <th scope="col">État</th>
+        <th scope="col" class="table-select"><label class="check"><input type="checkbox" data-select-all><span class="visually-hidden">Select all on this page</span></label></th>
+        <th scope="col"><a id="sort-name" href="?sort=name">Name<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrows-sort"/></svg></a></th>
+        <th scope="col">Groups</th>
+        <th scope="col" aria-sort="descending"><a id="sort-seen" href="?sort=seen">Last sign-in<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-down"/></svg></a></th>
+        <th scope="col">Status</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td class="table-select"><label class="check"><input type="checkbox" name="person" value="camille"><span class="visually-hidden">Choisir Camille Roussel</span></label></td>
-        <th scope="row"><a href="#exemple">Camille Roussel</a><small>camille@maison.example</small></th>
-        <td><span class="tag">Famille</span> <span class="tag">Administration</span></td>
-        <td data-label="Vue :"><time datetime="2026-12-28T09:12">Aujourd’hui, 09:12</time></td>
+        <td class="table-select"><label class="check"><input type="checkbox" name="person" value="camille"><span class="visually-hidden">Select Camille Roussel</span></label></td>
+        <th scope="row"><a href="#example">Camille Roussel</a><small>camille@example.org</small></th>
+        <td><span class="tag">Family</span> <span class="tag">Administration</span></td>
+        <td data-label="Seen:"><time datetime="2026-12-28T09:12">Today, 9:12 AM</time></td>
         <td>Active</td>
       </tr>
       <tr>
-        <td class="table-select"><label class="check"><input type="checkbox" name="person" value="sacha"><span class="visually-hidden">Choisir Sacha Morel</span></label></td>
-        <th scope="row"><a href="#exemple">Sacha Morel</a><small>sacha@maison.example</small></th>
-        <td><span class="tag">Amis</span></td>
-        <td data-label="Vue :"><time datetime="2026-12-12">12 déc. 2026</time></td>
-        <td><span class="badge badge-warning">Sans second facteur</span></td>
+        <td class="table-select"><label class="check"><input type="checkbox" name="person" value="sacha"><span class="visually-hidden">Select Sacha Morel</span></label></td>
+        <th scope="row"><a href="#example">Sacha Morel</a><small>sacha@example.org</small></th>
+        <td><span class="tag">Friends</span></td>
+        <td data-label="Seen:"><time datetime="2026-12-12">Dec 12, 2026</time></td>
+        <td><span class="badge badge-warning">No second factor</span></td>
       </tr>
       <tr>
-        <td class="table-select"><label class="check"><input type="checkbox" name="person" value="anne-sophie"><span class="visually-hidden">Choisir Anne-Sophie Vandenbroucke-Delacourt</span></label></td>
-        <th scope="row"><a href="#exemple">Anne-Sophie Vandenbroucke-Delacourt</a><small>anne-sophie@maison.example</small></th>
-        <td><span class="tag">Famille</span> <span class="tag">Médias</span></td>
-        <td data-label="Vue :"><time datetime="2026-12-10">10 déc. 2026</time></td>
+        <td class="table-select"><label class="check"><input type="checkbox" name="person" value="anne-sophie"><span class="visually-hidden">Select Anne-Sophie Vandenbroucke-Delacourt</span></label></td>
+        <th scope="row"><a href="#example">Anne-Sophie Vandenbroucke-Delacourt</a><small>anne-sophie@example.org</small></th>
+        <td><span class="tag">Family</span> <span class="tag">Media</span></td>
+        <td data-label="Seen:"><time datetime="2026-12-10">Dec 10, 2026</time></td>
         <td>Active</td>
       </tr>
       <tr>
-        <td class="table-select"><label class="check"><input type="checkbox" name="person" value="jeanne"><span class="visually-hidden">Choisir Jeanne Petit</span></label></td>
-        <th scope="row"><a href="#exemple">Jeanne Petit</a><small>jeanne@maison.example</small></th>
-        <td><span class="tag">Amis</span></td>
-        <td data-label="Vue :">Jamais</td>
-        <td><span class="badge badge-info">Invitée</span></td>
+        <td class="table-select"><label class="check"><input type="checkbox" name="person" value="jeanne"><span class="visually-hidden">Select Jeanne Petit</span></label></td>
+        <th scope="row"><a href="#example">Jeanne Petit</a><small>jeanne@example.org</small></th>
+        <td><span class="tag">Friends</span></td>
+        <td data-label="Seen:">Never</td>
+        <td><span class="badge badge-info">Invited</span></td>
       </tr>
     </tbody>
   </table>
   <nav class="table-pages" aria-label="Pages">
-    <p>1 à 20 sur 93</p>
-    <select class="input" id="people-size" name="size" form="people-filters" data-submit aria-label="Lignes par page">
-      <option value="20">20 par page</option>
-      <option value="50">50 par page</option>
-      <option value="100">100 par page</option>
+    <p>1 to 20 of 93</p>
+    <select class="input" id="people-size" name="size" form="people-filters" data-submit aria-label="Rows per page">
+      <option value="20">20 per page</option>
+      <option value="50">50 per page</option>
+      <option value="100">100 per page</option>
     </select>
     <div class="pages">
-      <button type="button" id="page-previous" aria-disabled="true" aria-label="Page précédente"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+      <button type="button" id="page-previous" aria-disabled="true" aria-label="Previous page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
       <a id="page-1" href="?page=1" aria-current="page" aria-label="Page 1">1</a>
       <a id="page-2" href="?page=2" aria-label="Page 2">2</a>
       <a id="page-3" href="?page=3" aria-label="Page 3">3</a>
       <a id="page-4" href="?page=4" aria-label="Page 4">4</a>
       <a id="page-5" href="?page=5" aria-label="Page 5">5</a>
-      <a id="page-next" href="?page=2" rel="next" aria-label="Page suivante"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></a>
+      <a id="page-next" href="?page=2" rel="next" aria-label="Next page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></a>
     </div>
   </nav>
 </form>
 ```
 
-L'exemple ne montre que quatre des vingt lignes de la page.
+The example shows only four of the twenty rows of the page.
 
-## Variantes et états
+## Variants and states
 
-**Simple.** Sans sélection ni pages, le tableau suffit, dans un `<div>`. Une colonne de nombres porte `number`, sur l'en-tête et sur chaque cellule.
+**Simple.** Without selection or pages, the table is enough, in a `<div>`. A column of numbers carries `number`, on the header and on each cell.
 
 ```html demo
 <div class="table">
   <table>
-    <caption class="visually-hidden">Groupes</caption>
+    <caption class="visually-hidden">Groups</caption>
     <thead>
-      <tr><th scope="col">Nom</th><th scope="col" class="number">Personnes</th><th scope="col">Créé</th></tr>
+      <tr><th scope="col">Name</th><th scope="col" class="number">People</th><th scope="col">Created</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><a href="#exemple">Amis</a></th><td class="number" data-label="Personnes :">11</td><td data-label="Créé le"><time datetime="2025-01-12">12 janv. 2025</time></td></tr>
-      <tr><th scope="row"><a href="#exemple">Médias</a></th><td class="number" data-label="Personnes :">8</td><td data-label="Créé le"><time datetime="2026-06-19">19 juin 2026</time></td></tr>
+      <tr><th scope="row"><a href="#example">Friends</a></th><td class="number" data-label="People:">11</td><td data-label="Created on"><time datetime="2025-01-12">Jan 12, 2025</time></td></tr>
+      <tr><th scope="row"><a href="#example">Media</a></th><td class="number" data-label="People:">8</td><td data-label="Created on"><time datetime="2026-06-19">Jun 19, 2026</time></td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-**Sans cadre.** `table-plain` retire le cadre et le fond de l'en-tête, et aligne le texte sur le titre de la page. Pour lire dans une fiche, surtout quand plusieurs tableaux se suivent.
+**With an avatar.** Before the name, to recognize a person or a group at a glance.
+
+```html demo
+<div class="table">
+  <table>
+    <caption class="visually-hidden">People of the Friends group</caption>
+    <thead>
+      <tr><th scope="col">Name</th><th scope="col">Last sign-in</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><span class="avatar" aria-hidden="true">SM</span><a href="#example">Sacha Morel</a><small>sacha@example.org</small></th><td data-label="Seen:"><time datetime="2026-12-12">Dec 12, 2026</time></td></tr>
+      <tr><th scope="row"><span class="avatar" aria-hidden="true">JP</span><a href="#example">Jeanne Petit</a><small>jeanne@example.org</small></th><td data-label="Seen:">Never</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+**Without a frame.** `table-plain` removes the frame and the ground of the header, and lines the text up with the title of the page. For reading on the page of an item, above all when several tables follow each other.
 
 ```html demo
 <div class="table table-plain">
   <table>
-    <caption class="visually-hidden">Dernières connexions</caption>
+    <caption class="visually-hidden">Last sign-ins</caption>
     <thead>
-      <tr><th scope="col">Application</th><th scope="col">Appareil</th><th scope="col">Date</th></tr>
+      <tr><th scope="col">Application</th><th scope="col">Device</th><th scope="col">Date</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><a href="#exemple">Photos</a></th><td>Ordinateur du bureau</td><td><time datetime="2026-12-28T09:12">Aujourd’hui, 09:12</time></td></tr>
-      <tr><th scope="row"><a href="#exemple">Documents partagés</a></th><td>Téléphone</td><td><time datetime="2026-12-27T21:03">Hier, 21:03</time></td></tr>
+      <tr><th scope="row"><a href="#example">Photos</a></th><td>Office computer</td><td><time datetime="2026-12-28T09:12">Today, 9:12 AM</time></td></tr>
+      <tr><th scope="row"><a href="#example">Shared documents</a></th><td>Phone</td><td><time datetime="2026-12-27T21:03">Yesterday, 9:03 PM</time></td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-**Groupé.** Un `<tbody>` par groupe, ouvert par une ligne qui le nomme, dit combien il contient et, si la colonne s'additionne, son sous-total. La ligne reste en haut de l'écran tant que le groupe défile. Au-dessus du tableau, `results` porte le compte, le total et le choix du regroupement.
+**Filtered, in the middle of a long list.** Above the table, `results` carries the count and the link that removes the [filters](filters.md). Below, both arrows lead somewhere, and a `<span>` takes the place of the skipped pages.
+
+```html demo
+<div class="results">
+  <p role="status">371 of 1,208 sign-ins</p>
+  <a class="link" href="?sort=date">Remove the filters</a>
+</div>
+<div class="table">
+  <table>
+    <caption class="visually-hidden">Sign-ins</caption>
+    <thead>
+      <tr>
+        <th scope="col">Person</th>
+        <th scope="col">Application</th>
+        <th scope="col" aria-sort="ascending"><a id="sort-date" href="?application=photos&amp;sort=-date">Date<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-up"/></svg></a></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><a href="#example">Noé Lambert</a></th><td>Photos</td><td><time datetime="2026-03-02">Mar 2, 2026</time></td></tr>
+      <tr><th scope="row"><a href="#example">Camille Roussel</a></th><td>Photos</td><td><time datetime="2026-03-04">Mar 4, 2026</time></td></tr>
+    </tbody>
+  </table>
+  <nav class="table-pages" aria-label="Pages of sign-ins">
+    <p>101 to 120 of 371</p>
+    <div class="pages">
+      <a id="signins-previous" href="?application=photos&amp;sort=date&amp;page=5" rel="prev" aria-label="Previous page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></a>
+      <a id="signins-1" href="?application=photos&amp;sort=date&amp;page=1" aria-label="Page 1">1</a>
+      <span>…</span>
+      <a id="signins-5" href="?application=photos&amp;sort=date&amp;page=5" aria-label="Page 5">5</a>
+      <a id="signins-6" href="?application=photos&amp;sort=date&amp;page=6" aria-current="page" aria-label="Page 6">6</a>
+      <a id="signins-7" href="?application=photos&amp;sort=date&amp;page=7" aria-label="Page 7">7</a>
+      <span>…</span>
+      <a id="signins-19" href="?application=photos&amp;sort=date&amp;page=19" aria-label="Page 19">19</a>
+      <a id="signins-next" href="?application=photos&amp;sort=date&amp;page=7" rel="next" aria-label="Next page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></a>
+    </div>
+  </nav>
+</div>
+```
+
+The example shows only two of the twenty rows of the page.
+
+**Grouped.** One `<tbody>` per group, opened by a row that names it, says how many it holds and, if the column adds up, its subtotal. The row stays at the top of the screen while the group goes by. Above the table, `results` carries the count, the total and the choice of the grouping.
 
 ```html demo
 <form id="spending-filters" method="get"></form>
 <div class="results">
-  <p role="status">41 dépenses <span>Total : <strong>1 284,30 €</strong></span></p>
-  <label class="results-group">Grouper par
+  <p role="status">41 expenses <span>Total: <strong>€1,284.30</strong></span></p>
+  <label class="results-group">Group by
     <select class="input" id="spending-group" name="group" form="spending-filters" data-submit>
-      <option value="">Aucun</option>
-      <optgroup label="Par date">
-        <option value="day">Jour</option>
-        <option value="week">Semaine</option>
-        <option value="month" selected>Mois</option>
-        <option value="quarter">Trimestre</option>
-        <option value="year">Année</option>
+      <option value="">None</option>
+      <optgroup label="By date">
+        <option value="day">Day</option>
+        <option value="week">Week</option>
+        <option value="month" selected>Month</option>
+        <option value="quarter">Quarter</option>
+        <option value="year">Year</option>
       </optgroup>
-      <optgroup label="Par critère">
-        <option value="category">Catégorie</option>
-        <option value="payer">Payé par</option>
+      <optgroup label="By criterion">
+        <option value="category">Category</option>
+        <option value="payer">Paid by</option>
       </optgroup>
     </select>
   </label>
 </div>
 <div class="table">
   <table>
-    <caption class="visually-hidden">Dépenses par mois</caption>
+    <caption class="visually-hidden">Expenses by month</caption>
     <thead>
-      <tr><th scope="col">Dépense</th><th scope="col">Payé par</th><th scope="col">Date</th><th scope="col" class="number">Montant</th></tr>
+      <tr><th scope="col">Expense</th><th scope="col">Paid by</th><th scope="col">Date</th><th scope="col" class="number">Amount</th></tr>
     </thead>
     <tbody>
-      <tr class="table-group"><th scope="rowgroup" colspan="3">Décembre 2026 <span>2 dépenses</span></th><td class="number">71,88 €</td></tr>
-      <tr><th scope="row"><a href="#exemple">Épicerie Lenoir</a><small>Courses</small></th><td>Théo</td><td><time datetime="2026-12-26">26 déc. 2026</time></td><td class="number">29,64 €</td></tr>
-      <tr><th scope="row"><a href="#exemple">Supermarché des Halles</a><small>Courses</small></th><td>Louis</td><td><time datetime="2026-12-26">26 déc. 2026</time></td><td class="number">42,24 €</td></tr>
+      <tr class="table-group"><th scope="rowgroup" colspan="3">December 2026 <span>2 expenses</span></th><td class="number">€71.88</td></tr>
+      <tr><th scope="row"><a href="#example">Lenoir Grocery</a><small>Groceries</small></th><td>Théo</td><td><time datetime="2026-12-26">Dec 26, 2026</time></td><td class="number">€29.64</td></tr>
+      <tr><th scope="row"><a href="#example">Halles Market</a><small>Groceries</small></th><td>Louis</td><td><time datetime="2026-12-26">Dec 26, 2026</time></td><td class="number">€42.24</td></tr>
     </tbody>
     <tbody>
-      <tr class="table-group"><th scope="rowgroup" colspan="3">Novembre 2026 <span>39 dépenses</span></th><td class="number">1 212,42 €</td></tr>
-      <tr><th scope="row"><a href="#exemple">Menuiserie Vasseur et fils</a><small>Travaux</small></th><td>Camille</td><td><time datetime="2026-11-29">29 nov. 2026</time></td><td class="number">480,00 €</td></tr>
+      <tr class="table-group"><th scope="rowgroup" colspan="3">November 2026 <span>39 expenses</span></th><td class="number">€1,212.42</td></tr>
+      <tr><th scope="row"><a href="#example">Vasseur &amp; Sons Joinery</a><small>Renovation</small></th><td>Camille</td><td><time datetime="2026-11-29">Nov 29, 2026</time></td><td class="number">€480.00</td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-L'exemple ne montre qu'une des 39 lignes de novembre.
+The example shows only one of the 39 rows of November.
 
-**Qui se déplie.** Le nom ouvre la ligne sur place : son détail est dans la rangée suivante. Pour quelques faits à lire d'une ligne à l'autre, sans perdre la liste : un journal, des exécutions, des envois. Prendre plutôt la fiche de la ligne pour ce qui se modifie, se partage par une adresse ou dépasse un écran, et le [bloc dépliable](disclosure.md) hors d'un tableau.
+**With rows that open.** The name opens the row in place: its details are in the row that follows. For a few facts to read from one row to the next, without losing the list: a log, runs, mailings. Use the page of the item instead for what can be changed, is shared by an address or is longer than a screen, and the [disclosure](disclosure.md) outside a table.
 
 ```html demo
 <div class="table">
   <table>
-    <caption class="visually-hidden">Exécutions</caption>
+    <caption class="visually-hidden">Runs</caption>
     <thead>
-      <tr><th scope="col">Tâche</th><th scope="col">Démarrée</th><th scope="col">Durée</th><th scope="col">Résultat</th></tr>
+      <tr><th scope="col">Task</th><th scope="col">Started</th><th scope="col">Duration</th><th scope="col">Result</th></tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row" aria-label="Copie hors site"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Copie hors site<small>Toutes les nuits</small></span></summary></details></th>
-        <td><time datetime="2026-12-29T03:30">Aujourd’hui, 03:30</time></td>
-        <td data-label="Durée :">2 min</td>
-        <td><span class="badge badge-danger">Échouée</span></td>
+        <th scope="row" aria-label="Off-site copy"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Off-site copy<small>Every night</small></span></summary></details></th>
+        <td><time datetime="2026-12-29T03:30">Today, 3:30 AM</time></td>
+        <td data-label="Duration:">2 min</td>
+        <td><span class="badge badge-danger">Failed</span></td>
       </tr>
       <tr class="table-detail">
         <td colspan="4">
-          <p>La destination est pleine : il manque 3,2&nbsp;Go. Les fichiers déjà copiés sont gardés.</p>
+          <p>The destination is full: 3.2&nbsp;GB more is needed. The files already copied are kept.</p>
           <dl class="facts">
-            <div><dt>Destination</dt><dd><code>sftp://coffre.exemple.fr/maison</code></dd></div>
-            <div><dt>Copié avant l’arrêt</dt><dd>11&nbsp;208 fichiers sur 18&nbsp;204</dd></div>
-            <div><dt>Prochain essai</dt><dd>Demain à 03:30</dd></div>
+            <div><dt>Destination</dt><dd><code>sftp://vault.example.org/home</code></dd></div>
+            <div><dt>Copied before it stopped</dt><dd>11,208 of 18,204 files</dd></div>
+            <div><dt>Next try</dt><dd>Tomorrow at 3:30 AM</dd></div>
           </dl>
-          <a class="link" href="#exemple">Ouvrir le journal complet</a>
+          <a class="link" href="#example">Open the full log</a>
         </td>
       </tr>
       <tr>
-        <th scope="row" aria-label="Sauvegarde des photos"><details><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Sauvegarde des photos<small>Toutes les nuits</small></span></summary></details></th>
-        <td><time datetime="2026-12-29T02:00">Aujourd’hui, 02:00</time></td>
-        <td data-label="Durée :">14 min</td>
-        <td>Réussie</td>
+        <th scope="row" aria-label="Photo backup"><details><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Photo backup<small>Every night</small></span></summary></details></th>
+        <td><time datetime="2026-12-29T02:00">Today, 2:00 AM</time></td>
+        <td data-label="Duration:">14 min</td>
+        <td>Successful</td>
       </tr>
       <tr class="table-detail">
         <td colspan="4">
           <dl class="facts">
-            <div><dt>Contenu</dt><dd>214 fichiers modifiés, 1,8&nbsp;Go</dd></div>
-            <div><dt>Lancée par</dt><dd>Le programme de la nuit</dd></div>
+            <div><dt>Content</dt><dd>214 changed files, 1.8&nbsp;GB</dd></div>
+            <div><dt>Started by</dt><dd>The nightly schedule</dd></div>
           </dl>
         </td>
       </tr>
       <tr>
-        <th scope="row">Nettoyage des anciennes versions<small>Le lundi</small></th>
-        <td><time datetime="2026-12-28T04:00">Hier, 04:00</time></td>
-        <td data-label="Durée :">Aucune</td>
-        <td>Ignorée</td>
+        <th scope="row">Cleanup of old versions<small>Every Monday</small></th>
+        <td><time datetime="2026-12-28T04:00">Yesterday, 4:00 AM</time></td>
+        <td data-label="Duration:">None</td>
+        <td>Skipped</td>
       </tr>
     </tbody>
   </table>
 </div>
 ```
 
-Une ligne qui n'a rien de plus à montrer n'a pas de flèche : son nom reste aligné sur les autres. Plusieurs lignes peuvent rester ouvertes.
+A row that has nothing more to show has no arrow: its name stays in line with the others. Several rows can stay open.
 
-**Qui se déplie, avec une sélection, des groupes et un menu.** Choisir une ligne teinte aussi son détail.
+**With rows that open, a selection, groups and a menu.** Selecting a row tints its details too.
 
 ```html demo
 <form class="table" method="post">
   <div class="table-bar">
-    <p role="status" data-one="1 exécution choisie" data-other="{n} exécutions choisies">2 exécutions</p>
+    <p role="status" data-one="1 run selected" data-other="{n} runs selected">2 runs</p>
     <div class="actions">
-      <button class="btn" type="submit">Relancer</button>
+      <button class="btn" type="submit">Run again</button>
     </div>
   </div>
   <table>
-    <caption class="visually-hidden">Exécutions par jour</caption>
+    <caption class="visually-hidden">Runs by day</caption>
     <thead>
       <tr>
-        <th scope="col" class="table-select"><label class="check"><input type="checkbox" data-select-all><span class="visually-hidden">Tout sélectionner sur cette page</span></label></th>
-        <th scope="col">Tâche</th>
-        <th scope="col" aria-sort="descending"><a id="sort-started" href="?sort=started">Démarrée<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-down"/></svg></a></th>
-        <th scope="col">Résultat</th>
+        <th scope="col" class="table-select"><label class="check"><input type="checkbox" data-select-all><span class="visually-hidden">Select all on this page</span></label></th>
+        <th scope="col">Task</th>
+        <th scope="col" aria-sort="descending"><a id="sort-started" href="?sort=started">Started<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-down"/></svg></a></th>
+        <th scope="col">Result</th>
         <th scope="col" class="table-menu"><span class="visually-hidden">Actions</span></th>
       </tr>
     </thead>
     <tbody>
-      <tr class="table-group"><th scope="rowgroup" colspan="5">Aujourd’hui <span>1 exécution</span></th></tr>
+      <tr class="table-group"><th scope="rowgroup" colspan="5">Today <span>1 run</span></th></tr>
       <tr>
-        <td class="table-select"><label class="check"><input type="checkbox" name="run" value="documents" checked><span class="visually-hidden">Choisir Copie des documents</span></label></td>
-        <th scope="row" aria-label="Copie des documents"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Copie des documents<small>Toutes les nuits</small></span></summary></details></th>
-        <td><time datetime="2026-12-29T03:30">03:30</time></td>
-        <td><span class="badge badge-danger">Échouée</span></td>
+        <td class="table-select"><label class="check"><input type="checkbox" name="run" value="documents" checked><span class="visually-hidden">Select Document copy</span></label></td>
+        <th scope="row" aria-label="Document copy"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Document copy<small>Every night</small></span></summary></details></th>
+        <td><time datetime="2026-12-29T03:30">3:30 AM</time></td>
+        <td><span class="badge badge-danger">Failed</span></td>
         <td class="table-menu">
-          <button class="btn btn-quiet btn-icon" type="button" popovertarget="run-documents" aria-label="Actions sur Copie des documents"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+          <button class="btn btn-quiet btn-icon" type="button" popovertarget="run-documents" aria-label="Actions for Document copy"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
           <div class="menu" id="run-documents" popover>
             <ul>
-              <li><button type="button" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Relancer la tâche</button></li>
-              <li><button type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-pause"/></svg>Suspendre la tâche</button></li>
+              <li><button type="button" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Run the task again</button></li>
+              <li><button type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-pause"/></svg>Pause the task</button></li>
             </ul>
           </div>
         </td>
       </tr>
       <tr class="table-detail">
         <td colspan="5">
-          <p>La destination n’a pas répondu après trois essais.</p>
+          <p>The destination did not respond after three tries.</p>
         </td>
       </tr>
     </tbody>
     <tbody>
-      <tr class="table-group"><th scope="rowgroup" colspan="5">Hier <span>1 exécution</span></th></tr>
+      <tr class="table-group"><th scope="rowgroup" colspan="5">Yesterday <span>1 run</span></th></tr>
       <tr>
-        <td class="table-select"><label class="check"><input type="checkbox" name="run" value="music"><span class="visually-hidden">Choisir Sauvegarde de la musique</span></label></td>
-        <th scope="row" aria-label="Sauvegarde de la musique"><details><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Sauvegarde de la musique<small>Toutes les nuits</small></span></summary></details></th>
-        <td><time datetime="2026-12-28T02:00">02:00</time></td>
-        <td>Réussie</td>
+        <td class="table-select"><label class="check"><input type="checkbox" name="run" value="music"><span class="visually-hidden">Select Music backup</span></label></td>
+        <th scope="row" aria-label="Music backup"><details><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Music backup<small>Every night</small></span></summary></details></th>
+        <td><time datetime="2026-12-28T02:00">2:00 AM</time></td>
+        <td>Successful</td>
         <td class="table-menu">
-          <button class="btn btn-quiet btn-icon" type="button" popovertarget="run-music" aria-label="Actions sur Sauvegarde de la musique"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+          <button class="btn btn-quiet btn-icon" type="button" popovertarget="run-music" aria-label="Actions for Music backup"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
           <div class="menu" id="run-music" popover>
             <ul>
-              <li><button type="button" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Relancer la tâche</button></li>
-              <li><button type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-pause"/></svg>Suspendre la tâche</button></li>
+              <li><button type="button" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Run the task again</button></li>
+              <li><button type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-pause"/></svg>Pause the task</button></li>
             </ul>
           </div>
         </td>
@@ -281,8 +339,8 @@ Une ligne qui n'a rien de plus à montrer n'a pas de flèche : son nom reste ali
       <tr class="table-detail">
         <td colspan="5">
           <dl class="facts">
-            <div><dt>Contenu</dt><dd>214 fichiers modifiés, 1,8&nbsp;Go</dd></div>
-            <div><dt>Lancée par</dt><dd>Le programme de la nuit</dd></div>
+            <div><dt>Content</dt><dd>214 changed files, 1.8&nbsp;GB</dd></div>
+            <div><dt>Started by</dt><dd>The nightly schedule</dd></div>
           </dl>
         </td>
       </tr>
@@ -291,42 +349,42 @@ Une ligne qui n'a rien de plus à montrer n'a pas de flèche : son nom reste ali
 </form>
 ```
 
-**Qui se déplie, avec un détail chargé à l'ouverture.** Trois états, écrits dans la rangée de détail : l'attente, l'échec, un détail vide. Le HTML qui charge le détail est [plus bas](#sans-javascript-avec-htmx).
+**With rows that open, and details loaded on opening.** Three states, written in the row of the details: the wait, the failure, nothing to show. The HTML that loads the details is [below](#without-javascript-with-htmx).
 
 ```html demo
 <div class="table">
   <table>
-    <caption class="visually-hidden">Envois</caption>
+    <caption class="visually-hidden">Mailings</caption>
     <thead>
-      <tr><th scope="col">Envoi</th><th scope="col">Date</th></tr>
+      <tr><th scope="col">Mailing</th><th scope="col">Date</th></tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row" aria-label="Rappel de décembre"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Rappel de décembre<small>Par mail</small></span></summary></details></th>
-        <td><time datetime="2026-12-29">29 déc. 2026</time></td>
+        <th scope="row" aria-label="December reminder"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>December reminder<small>By email</small></span></summary></details></th>
+        <td><time datetime="2026-12-29">Dec 29, 2026</time></td>
       </tr>
       <tr class="table-detail">
         <td colspan="2">
-          <p class="spinner" role="status">Chargement du détail</p>
-          <a class="link no-script" href="?open=december">Voir le détail</a>
+          <p class="spinner" role="status">Loading the details</p>
+          <a class="link no-script" href="?open=december">See the details</a>
         </td>
       </tr>
       <tr>
-        <th scope="row" aria-label="Rappel de novembre"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Rappel de novembre<small>Par mail</small></span></summary></details></th>
-        <td><time datetime="2026-11-29">29 nov. 2026</time></td>
+        <th scope="row" aria-label="November reminder"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>November reminder<small>By email</small></span></summary></details></th>
+        <td><time datetime="2026-11-29">Nov 29, 2026</time></td>
       </tr>
       <tr class="table-detail">
         <td colspan="2">
-          <p role="alert" data-failed>Le détail ne s’affiche pas : le serveur n’a pas répondu. <a href="?open=november">Réessayer</a></p>
+          <p role="alert" data-failed>The details cannot be shown: the server did not respond. <a href="?open=november">Try again</a></p>
         </td>
       </tr>
       <tr>
-        <th scope="row" aria-label="Rappel d’octobre"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Rappel d’octobre<small>Par mail</small></span></summary></details></th>
-        <td><time datetime="2026-10-29">29 oct. 2026</time></td>
+        <th scope="row" aria-label="October reminder"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>October reminder<small>By email</small></span></summary></details></th>
+        <td><time datetime="2026-10-29">Oct 29, 2026</time></td>
       </tr>
       <tr class="table-detail">
         <td colspan="2">
-          <p class="muted">Aucune réponse reçue.</p>
+          <p class="muted">No reply received.</p>
         </td>
       </tr>
     </tbody>
@@ -334,37 +392,37 @@ Une ligne qui n'a rien de plus à montrer n'a pas de flèche : son nom reste ali
 </div>
 ```
 
-**Qui se déplie, sans cadre.**
+**With rows that open, without a frame.**
 
 ```html demo
 <div class="table table-plain">
   <table>
-    <caption class="visually-hidden">Dernières copies</caption>
+    <caption class="visually-hidden">Latest copies</caption>
     <thead>
-      <tr><th scope="col">Copie</th><th scope="col">Date</th></tr>
+      <tr><th scope="col">Copy</th><th scope="col">Date</th></tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row" aria-label="Vers le bureau"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Vers le bureau<small>Une fois par mois</small></span></summary></details></th>
-        <td><time datetime="2026-12-01">1 déc. 2026</time></td>
+        <th scope="row" aria-label="To the office"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>To the office<small>Once a month</small></span></summary></details></th>
+        <td><time datetime="2026-12-01">Dec 1, 2026</time></td>
       </tr>
       <tr class="table-detail">
         <td colspan="2">
           <dl class="facts">
-            <div><dt>Contenu</dt><dd>214 fichiers modifiés, 1,8&nbsp;Go</dd></div>
-            <div><dt>Lancée par</dt><dd>Le programme de la nuit</dd></div>
+            <div><dt>Content</dt><dd>214 changed files, 1.8&nbsp;GB</dd></div>
+            <div><dt>Started by</dt><dd>The nightly schedule</dd></div>
           </dl>
         </td>
       </tr>
       <tr>
-        <th scope="row" aria-label="Vers le grenier"><details><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Vers le grenier<small>Une fois par an</small></span></summary></details></th>
-        <td><time datetime="2026-01-04">4 janv. 2026</time></td>
+        <th scope="row" aria-label="To the attic"><details><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>To the attic<small>Once a year</small></span></summary></details></th>
+        <td><time datetime="2026-01-04">Jan 4, 2026</time></td>
       </tr>
       <tr class="table-detail">
         <td colspan="2">
           <dl class="facts">
-            <div><dt>Contenu</dt><dd>214 fichiers modifiés, 1,8&nbsp;Go</dd></div>
-            <div><dt>Lancée par</dt><dd>Le programme de la nuit</dd></div>
+            <div><dt>Content</dt><dd>214 changed files, 1.8&nbsp;GB</dd></div>
+            <div><dt>Started by</dt><dd>The nightly schedule</dd></div>
           </dl>
         </td>
       </tr>
@@ -373,126 +431,126 @@ Une ligne qui n'a rien de plus à montrer n'a pas de flèche : son nom reste ali
 </div>
 ```
 
-**En attente.** Les lignes passent en gris et l'en-tête reste net. Quand l'attente démarre sur une page déjà affichée, le gris n'apparaît qu'après une seconde, ou aussitôt si les animations sont réduites. Le gris seul ne suffit pas : une phrase prend la place du compte, voir l'[attente](spinner.md).
+**Waiting.** The rows turn gray and the header stays sharp. When the wait starts on a page already shown, the gray only appears after one second, or at once if animations are reduced. Gray alone is not enough: a sentence takes the place of the count, see the [spinner](spinner.md).
 
 ```html demo
 <div class="table" aria-busy="true">
   <table>
     <caption class="visually-hidden">Albums</caption>
     <thead>
-      <tr><th scope="col">Nom</th><th scope="col">Ajouté</th></tr>
+      <tr><th scope="col">Name</th><th scope="col">Added</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><a href="#exemple">Vacances</a></th><td data-label="Ajouté le"><time datetime="2026-08-24">24 août 2026</time></td></tr>
+      <tr><th scope="row"><a href="#example">Vacation</a></th><td data-label="Added on"><time datetime="2026-08-24">Aug 24, 2026</time></td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `table` | Obligatoire, autour du tableau. Sur le `<form>` qui envoie la sélection, sinon sur un `<div>`. |
-| `table-plain` | Facultatif, avec `table`. Sans cadre. Jamais avec une sélection. |
-| `<caption class="visually-hidden">` | Obligatoire. Nomme le tableau. |
-| `<th scope="col">`, `<th scope="row">` | Obligatoires. Le second est la cellule qui nomme la ligne. |
-| `avatar` | Facultatif, premier enfant de la cellule qui nomme la ligne. Voir l'[avatar](avatar.md). Jamais dans un tableau qui se déplie. |
-| `<small>` | Facultatif, après le nom : un second niveau de texte. |
-| `data-label` | Sur une cellule qui ne se comprend pas sans son en-tête. Le texte s'affiche tel quel devant la valeur sur un écran étroit, ponctuation comprise : « Vue : », « Créé le ». |
-| `<details>` | Facultatif, seul dans la cellule qui nomme la ligne : la ligne se déplie. Il ne contient que `<summary>` : l'icône `chevron-right`, puis un `<span>` avec le nom et, s'il y en a un, son `<small>`. Ni lien, ni bouton dedans. |
-| `aria-label` | Obligatoire avec `<details>`, sur son `<th>` : le nom de la ligne, sans le second niveau de texte. Sinon Firefox ne donne aucun nom à la ligne. |
-| `open` | Sur ce `<details>` : la ligne arrive ouverte. |
-| `table-detail` | Obligatoire avec `<details>`, sur le `<tr>` qui suit la ligne. Il contient un seul `<td>`, dont le `colspan` compte toutes les colonnes, case et menu compris. Dedans : un `<p>`, une [liste de faits](facts.md), un [lien](link.md). Pas de tableau. |
-| `number` | Colonne de nombres, alignée à droite. |
-| `table-bar` | Barre du haut : le compte, puis les actions. Obligatoire avec une sélection. |
-| `<tbody>` et `table-group` | Un `<tbody>` par groupe, et sa première ligne. Elle contient un `<th scope="rowgroup" colspan="…">`, avec le nombre dans un `<span>`, puis la cellule du sous-total s'il y en a un. |
-| `results` | Facultatif, au-dessus du tableau : le compte dans un `role="status"`, le lien qui retire les filtres, le choix du regroupement. Avec une sélection, le compte reste dans la barre du tableau. |
-| `results-group` | Le `<label>` du choix du regroupement. Sa liste porte `form` et `data-submit`, comme celle du nombre de lignes. |
-| `role="status"`, `data-one`, `data-other` | Le compte au repos, puis ses deux formes quand des lignes sont choisies. `{n}` y est remplacé par le nombre. Le serveur écrit toujours le compte au repos, même s'il renvoie des lignes déjà choisies. |
-| `actions` | [Groupe d'actions](actions.md). Dans la barre, il reste caché tant qu'aucune ligne n'est choisie. |
-| `table-select` | Première cellule de chaque ligne, en-tête compris. Elle contient la case et son libellé, rien d'autre. |
-| `table-menu` | Facultatif. Dernière cellule de chaque ligne, en-tête compris. Elle contient le bouton « ⋯ » et son [menu d'actions](menu.md). |
-| `data-select-all` | Obligatoire avec une sélection, sur la case de l'en-tête. `brume.js` coche les lignes et tient le compte. |
-| `aria-sort` | Sur l'en-tête de la colonne triée, et sur lui seul : `ascending` ou `descending`. |
-| `table-pages` | Barre du bas : la position, le nombre de lignes par page s'il se choisit, puis les pages. |
-| `<select class="input" name="size">` | Facultatif. `form` porte l'`id` du formulaire des [filtres](filters.md), pour les garder ; sans filtres, celui d'un formulaire vide, placé hors du tableau comme dans l'exemple. |
-| `data-submit` | Obligatoire sur ce `<select>`. `brume.js` envoie le formulaire au changement. |
-| `pages` | Flèche, numéros, flèche. Chaque numéro est un lien, avec `aria-label="Page 5"`. Un `<span>…</span>` remplace les pages sautées : 1 … 5 6 7 … 19. |
-| `rel="prev"`, `rel="next"` | Obligatoires sur les flèches. Une flèche qui ne mène nulle part devient un `<button type="button" aria-disabled="true">`, avec le même `id`. |
-| `aria-current="page"` | Sur le numéro de la page affichée. |
-| `aria-busy="true"` | Dessine l'attente. Avec htmx, `hx-indicator` le remplace. |
+| `table` | Required, around the table. On the `<form>` that sends the selection, otherwise on a `<div>`. |
+| `table-plain` | Optional, with `table`. Without a frame. Never with a selection. |
+| `<caption class="visually-hidden">` | Required. Names the table. |
+| `<th scope="col">`, `<th scope="row">` | Required. The second one is the cell that names the row. |
+| `avatar` | Optional, first child of the cell that names the row. See the [avatar](avatar.md). Never in a table with rows that open. |
+| `<small>` | Optional, after the name: a second level of text. |
+| `data-label` | On a cell that makes no sense without its header. The text shows as it is before the value on a narrow screen, punctuation included: "Seen:", "Created on". |
+| `<details>` | Optional, alone in the cell that names the row: the row opens. It holds only `<summary>`: the `chevron-right` icon, then a `<span>` with the name and, if there is one, its `<small>`. No link or button inside. |
+| `aria-label` | Required with `<details>`, on its `<th>`: the name of the row, without the second level of text. Otherwise Firefox gives the row no name. |
+| `open` | On this `<details>`: the row arrives open. |
+| `table-detail` | Required with `<details>`, on the `<tr>` that follows the row. It holds a single `<td>`, whose `colspan` counts all the columns, checkbox and menu included. Inside: a `<p>`, a [fact list](facts.md), a [link](link.md). No table. |
+| `number` | Column of numbers, aligned to the right. |
+| `table-bar` | Bar at the top: the count, then the actions. Required with a selection. |
+| `<tbody>` and `table-group` | One `<tbody>` per group, and its first row. It holds a `<th scope="rowgroup" colspan="…">`, with the number in a `<span>`, then the cell of the subtotal if there is one. |
+| `results` | Optional, above the table: the count in a `role="status"`, the link that removes the filters, the choice of the grouping. With a selection, the count stays in the bar of the table. |
+| `results-group` | The `<label>` of the choice of the grouping. Its select carries `form` and `data-submit`, like the one for the number of rows. |
+| `role="status"`, `data-one`, `data-other` | The count at rest, then its two forms when rows are selected. `{n}` is replaced by the number. The server always writes the count at rest, even if it sends back rows already selected. |
+| `actions` | [Button group](actions.md). In the bar, it stays hidden as long as no row is selected. |
+| `table-select` | First cell of each row, header included. It holds the checkbox and its label, nothing else. |
+| `table-menu` | Optional. Last cell of each row, header included. It holds the "⋯" button and its [action menu](menu.md). |
+| `data-select-all` | Required with a selection, on the checkbox of the header. `brume.js` ticks the rows and keeps the count. |
+| `aria-sort` | On the header of the sorted column, and only there: `ascending` or `descending`. |
+| `table-pages` | Bar at the bottom: the position, the number of rows per page if it can be chosen, then the pages. |
+| `<select class="input" name="size">` | Optional. `form` carries the `id` of the form of the [filters](filters.md), to keep them; without filters, the one of an empty form, placed outside the table as in the example. |
+| `data-submit` | Required on this `<select>`. `brume.js` sends the form when it changes. |
+| `pages` | Arrow, numbers, arrow. Each number is a link, with `aria-label="Page 5"`. A `<span>…</span>` takes the place of the skipped pages: 1 … 5 6 7 … 19. |
+| `rel="prev"`, `rel="next"` | Required on the arrows. An arrow that leads nowhere becomes a `<button type="button" aria-disabled="true">`, with the same `id`. |
+| `aria-current="page"` | On the number of the page shown. |
+| `aria-busy="true"` | Draws the wait. With htmx, `hx-indicator` replaces it. |
 
-L'icône du tri dit l'état présent : `arrows-sort` pour une colonne à trier, `arrow-up` ou `arrow-down` pour la colonne triée. Le lien de la colonne triée inverse l'ordre.
+The icon of the sort says the present state: `arrows-sort` for a column that can be sorted, `arrow-up` or `arrow-down` for the sorted column. The link of the sorted column reverses the order.
 
-## Sur un écran étroit
+## On a narrow screen
 
-Sous 660 px de large, mesurés sur le tableau et non sur l'écran, chaque ligne devient un bloc : le nom, puis les autres cellules à la suite. L'en-tête ne montre plus que la case et les colonnes qui se trient, et le bas que les flèches et la page en cours. Sous 480 px, le choix du nombre de lignes disparaît : la place manque. Il n'y a rien à ajouter au HTML, sauf `data-label`.
+Under 660 px wide, measured on the table and not on the screen, each row becomes a block: the name, then the other cells one after the other. The header only shows the checkbox and the columns that can be sorted, and the bottom only the arrows and the current page. Under 480 px, the choice of the number of rows disappears: there is no room. Nothing has to be added to the HTML, except `data-label`.
 
-Au-dessus de 660 px, une cellule `number` ne passe jamais à la ligne : les autres colonnes lui laissent la place. Y écrire un nombre et son unité, pas une phrase ; un `<small>` sous le nombre, lui, passe à la ligne. En bloc, la dernière cellule `number` se place au bout de la ligne qu'elle partage, ou au début de la sienne.
+Above 660 px, a `number` cell never wraps: the other columns leave it the room. Write a number and its unit there, not a sentence; a `<small>` under the number does wrap. In a block, the last `number` cell goes at the end of the line it shares, or at the start of its own.
 
-Quand une ligne est choisie, le compte reste en haut et les actions s'affichent en bas de l'écran, sous le pouce.
+When a row is selected, the count stays at the top and the actions show at the bottom of the screen, under the thumb.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **TAB-01** | La première colonne nomme la ligne. Elle mène à sa fiche ou déplie la ligne, jamais les deux : dans un tableau qui se déplie, le lien vers la fiche est dans le détail. | relecture |
-| **TAB-02** | Tri, filtres et page sont dans l'URL. Les liens de tri et de page reprennent donc les filtres en cours et le nombre de lignes. | relecture |
-| **TAB-03** | « Tout sélectionner » porte sur la page affichée, et le nombre choisi est toujours visible. | test |
-| **TAB-05** | Lignes de 48 px, ou de 56 px quand la cellule porte deux niveaux de texte : le nom, puis le détail en gris. | relecture |
-| **TAB-06** | Changer de page, de tri ou de filtre vide la sélection. | relecture |
-| **TAB-07** | Trier ou filtrer ramène à la première page, et porte sur toute la liste. | relecture |
-| **TAB-08** | L'état normal s'écrit en texte simple. Seule une exception porte un [badge](badge.md). | relecture |
-| **TAB-09** | Une cellule sans valeur dit un mot : « Jamais », « Aucun ». | relecture |
-| **TAB-10** | Cinq colonnes au plus, case et menu non compris. Le reste est dans la fiche. | relecture |
-| **TAB-11** | Deux actions au plus dans la barre. Sur un téléphone, elles restent en bas de l'écran et ne doivent pas le remplir. | relecture |
-| **TAB-12** | Sept places au plus entre les flèches : la première page, la dernière, celle en cours et ses voisines, les sauts. Au-delà de sept pages, toujours sept places, pour que les flèches ne bougent pas. | relecture |
-| **TAB-13** | Une seule page : pas de barre du bas. | relecture |
-| **TAB-14** | Lignes par page : trois choix, 20, 50 et 100, 20 par défaut. Le changer ramène à la première page. Ne le proposer que si la liste dépasse 20 lignes. | relecture |
-| **TAB-15** | Avec cadre pour la liste qui occupe l'écran, sans cadre pour lire dans une fiche. | relecture |
-| **TAB-16** | Le nombre et le sous-total d'un groupe portent sur tout le groupe, même s'il continue sur une autre page. Son titre y est alors répété, suivi de « (suite) ». | relecture |
-| **TAB-17** | Regrouper trie d'abord par groupe, puis selon le tri choisi. Le choix est dans l'URL et ramène à la première page. | relecture |
-| **TAB-18** | Le premier choix est « Aucun ». Les dates viennent ensuite, de la plus courte à la plus longue, puis les critères. | relecture |
-| **TAB-19** | Choisir une ligne ne déplace rien : elle reste sous le doigt. | test |
-| **TAB-20** | Le détail complète la ligne : ce qu'il faut pour choisir ou agir reste dans les colonnes. Un échec se voit sans ouvrir. | relecture |
-| **TAB-21** | Une ligne sans détail n'a pas de flèche. Quand on ne le sait qu'à l'ouverture, une phrase le dit : « Aucune réponse reçue. » | relecture |
-| **TAB-22** | Ouvrir une ligne ne ferme pas les autres : pas d'attribut `name`. | test |
-| **TAB-23** | Le détail se lit, il ne se modifie pas. Au-delà d'une dizaine de faits, il donne l'essentiel et un lien vers la fiche. | relecture |
-| **TAB-24** | Le détail suit sa ligne dans le tri. Changer de tri, de filtre ou de page referme les lignes. | relecture |
+| **TAB-01** | The first column names the row. It leads to the page of the item or opens the row, never both: in a table with rows that open, the link to that page is in the details. | review |
+| **TAB-02** | Sort, filters and page are in the URL. The links of the sort and of the pages therefore carry the current filters and the number of rows. | review |
+| **TAB-03** | "Select all" covers the page shown, and the number selected is always visible. | test |
+| **TAB-05** | Rows of 48 px, or 56 px when the cell carries two levels of text: the name, then the detail in gray. | review |
+| **TAB-06** | Changing the page, the sort or a filter empties the selection. | review |
+| **TAB-07** | Sorting or filtering goes back to the first page, and covers the whole list. | review |
+| **TAB-08** | The normal state is written in plain text. Only an exception carries a [badge](badge.md). | review |
+| **TAB-09** | A cell without a value says a word: "Never", "None". | review |
+| **TAB-10** | Five columns at most, not counting checkbox and menu. The rest is on the page of the item. | review |
+| **TAB-11** | Two actions at most in the bar. On a phone, they stay at the bottom of the screen and must not fill it. | review |
+| **TAB-12** | Seven places at most between the arrows: the first page, the last one, the current one and its neighbors, the gaps. Beyond seven pages, always seven places, so that the arrows do not move. | review |
+| **TAB-13** | A single page: no bar at the bottom. | review |
+| **TAB-14** | Rows per page: three choices, 20, 50 and 100, 20 by default. Changing it goes back to the first page. Offer it only if the list is longer than 20 rows. | review |
+| **TAB-15** | With a frame for the list that fills the screen, without a frame for reading on the page of an item. | review |
+| **TAB-16** | The number and the subtotal of a group cover the whole group, even if it goes on over another page. Its title is then repeated there, followed by "(continued)". | review |
+| **TAB-17** | Grouping sorts by group first, then by the chosen sort. The choice is in the URL and goes back to the first page. | review |
+| **TAB-18** | The first choice is "None". The dates come next, from the shortest to the longest, then the criteria. | review |
+| **TAB-19** | Selecting a row moves nothing: it stays under the finger. | test |
+| **TAB-20** | The details complete the row: what is needed to choose or act stays in the columns. A failure can be seen without opening. | review |
+| **TAB-21** | A row without details has no arrow. When this is only known on opening, a sentence says so: "No reply received." | review |
+| **TAB-22** | Opening a row does not close the others: no `name` attribute. | test |
+| **TAB-23** | The details are for reading, not for editing. Beyond about ten facts, they give the essentials and a link to the page of the item. | review |
+| **TAB-24** | The details follow their row in the sort. Changing the sort, a filter or the page closes the rows. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab passe par les cases et les liens. Espace coche, Entrée ne fait rien sur une case. Le compte et les actions restent à l'écran tant que des lignes sont choisies, sans couvrir l'élément qui a le focus. Sur un écran étroit, les actions s'affichent sous les lignes, mais Tab les atteint avant. Le compte est annoncé à chaque changement. `aria-sort` annonce la colonne triée et son sens.
+Tab goes through the checkboxes and the links. Space ticks, Enter does nothing on a checkbox. The count and the actions stay on the screen as long as rows are selected, without covering the element that has the focus. On a narrow screen, the actions show below the rows, but Tab reaches them first. The count is announced at each change. `aria-sort` announces the sorted column and its direction.
 
-Sur un nom qui se déplie, Entrée ou Espace ouvre et ferme. Le focus reste sur le nom, et son état, ouvert ou fermé, vient du navigateur. Tab passe ensuite au menu de la ligne, puis au détail ; tant que la ligne est fermée, il saute le détail.
+On a name that opens its row, Enter or Space opens and closes. The focus stays on the name, and its state, open or closed, comes from the browser. Tab then goes to the menu of the row, then to the details; as long as the row is closed, it skips the details.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, le tri et les pages sont des liens, les cases et les actions marchent. « Tout sélectionner » et le nombre de lignes par page sont cachés, et le compte ne change pas. Le serveur vérifie toujours la liste reçue : elle peut être vide.
+Without a script, the sort and the pages are links, the checkboxes and the actions work. "Select all" and the number of rows per page are hidden, and the count does not change. The server always checks the list it receives: it can be empty.
 
-Entrée sur une case envoie alors la première action : une action gênante passe toujours par une confirmation.
+Enter on a checkbox then sends the first action: an action that can do harm always goes through a confirmation.
 
-Une ligne se déplie sans script.
+A row opens without a script.
 
-Avec htmx, remplacer tout l'élément `table`, jamais les lignes seules : le compte serait faux. Garder les `id` des liens de tri et de page, sinon le focus est perdu. Pour montrer l'attente, viser l'élément `table` avec `hx-indicator`, et poser `data-busy` sur le compte. Le compte et l'échec sont dans la partie visée par `hx-target` : voir l'[attente](spinner.md#sans-javascript-avec-htmx). L'assemblage complet, avec les filtres et l'état vide, est dans la fiche des [filtres](filters.md#sans-javascript-avec-htmx).
+With htmx, replace the whole `table` element, never the rows alone: the count would be wrong. Keep the `id`s of the links of the sort and of the pages, otherwise the focus is lost. To show the wait, target the `table` element with `hx-indicator`, and put `data-busy` on the count. The count and the failure are in the part that `hx-target` targets: see the [spinner](spinner.md#without-javascript-with-htmx). The complete assembly, with the filters and the empty state, is on the page of the [filters](filters.md#without-javascript-with-htmx).
 
-Un détail long à obtenir se charge à la première ouverture. `hx-target` vise la cellule de détail, qui contient d'avance l'attente et l'échec :
+Details that take long to get are loaded at the first opening. `hx-target` targets the cell of the details, which holds the wait and the failure in advance:
 
 ```html
 <tr>
   <th scope="row" aria-label="…"><details hx-get="/runs/42/detail" hx-trigger="toggle once" hx-target="#run-42"><summary>…</summary></details></th>
-  <td>Réussie</td>
+  <td>Successful</td>
 </tr>
 <tr class="table-detail">
   <td colspan="2" id="run-42">
-    <p class="spinner" role="status">Chargement du détail</p>
-    <p role="alert" data-failed hidden>Le détail ne s’affiche pas : le serveur n’a pas répondu. <a href="?sort=started&amp;page=2&amp;open=42">Réessayer</a></p>
-    <a class="link no-script" href="?sort=started&amp;page=2&amp;open=42">Voir le détail</a>
+    <p class="spinner" role="status">Loading the details</p>
+    <p role="alert" data-failed hidden>The details cannot be shown: the server did not respond. <a href="?sort=started&amp;page=2&amp;open=42">Try again</a></p>
+    <a class="link no-script" href="?sort=started&amp;page=2&amp;open=42">See the details</a>
   </td>
 </tr>
 ```
 
-La réponse ne contient que le détail, sans `<tr>` ni `<td>`, ou la phrase qui dit qu'il est vide. L'échec n'est pas à renvoyer : la demande ne part qu'une fois.
+The response holds only the details, without `<tr>` or `<td>`, or the sentence that says there are none. The failure does not have to be sent back: the request goes only once.
 
-Le serveur écrit l'adresse des deux liens : les filtres, le tri et la page en cours, puis `open`. Elle renvoie la liste avec cette ligne ouverte et son détail déjà écrit, sans `hx-get`.
+The server writes the address of the two links: the current filters, sort and page, then `open`. It sends back the list with this row open and its details already written, without `hx-get`.

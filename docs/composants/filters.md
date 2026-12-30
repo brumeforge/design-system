@@ -1,317 +1,341 @@
-# Filtres
+# Filters
 
-Réduire une liste à ce qu'on cherche.
+Narrow a list down to what one is looking for.
 
-<!-- Autres noms : tri recherche -->
+<!-- Also called: filter facet facets faceted search refine sort query token bar -->
 
-- **À employer** au-dessus d'un [tableau](table.md), avec une [période](period.md) si la liste est datée. Des boutons pour tout le monde. Une [barre](#barre-pour-experts) pour l'administration et les personnes qui filtrent toute la journée.
-- **Prendre plutôt** un [choix segmenté](segmented.md) pour deux à quatre options courtes, seul critère de la liste. Sous dix éléments, ne rien mettre.
+- **Use it** above a [table](table.md), with a [period](period.md) if the list has dates. Buttons for everyone. A [bar](#bar-for-experts) for administration and for people who filter all day.
+- **Use something else** for two to four short options, when they are the only filter of the list ([segmented control](segmented.md)). Under ten items, put nothing.
 
-## Exemple
+## Example
 
-Jusqu'à quatre critères : chacun a son bouton, qui dit ce qui est choisi.
+Up to four filters: each one has its button, which says what is chosen.
 
 ```html demo
-<form class="filters" method="get" role="search" aria-label="Personnes">
+<form class="filters" method="get" role="search" aria-label="People">
   <div class="filters-search">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
-    <input class="input" type="search" name="q" aria-label="Chercher une personne" placeholder="Nom ou adresse mail">
+    <input class="input" type="search" name="q" aria-label="Search for a person" placeholder="Name or email address">
   </div>
   <div class="filter">
-    <button type="button" popovertarget="people-group"><span class="filter-name">Groupe</span><span class="filter-value">Amis, Famille</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre Groupe"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="people-group" role="dialog" aria-label="Groupe">
+    <button type="button" popovertarget="people-group"><span class="filter-name">Group</span><span class="filter-value">Friends, Family</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Group filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="people-group" role="dialog" aria-label="Group">
       <fieldset>
-        <legend class="visually-hidden">Groupe</legend>
-        <label class="check"><input type="checkbox" name="group" value="friends" checked>Amis<span class="check-count">7</span></label>
-        <label class="check"><input type="checkbox" name="group" value="family" checked>Famille<span class="check-count">7</span></label>
-        <label class="check"><input type="checkbox" name="group" value="media">Médias<span class="check-count">5</span></label>
-        <label class="check"><input type="checkbox" name="group" value="neighbours">Voisins<span class="check-count">4</span></label>
+        <legend class="visually-hidden">Group</legend>
+        <label class="check"><input type="checkbox" name="group" value="friends" checked>Friends<span class="check-count">7</span></label>
+        <label class="check"><input type="checkbox" name="group" value="family" checked>Family<span class="check-count">7</span></label>
+        <label class="check"><input type="checkbox" name="group" value="media">Media<span class="check-count">5</span></label>
+        <label class="check"><input type="checkbox" name="group" value="neighbours">Neighbors<span class="check-count">4</span></label>
       </fieldset>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="people-group" popovertargetaction="hide">Voir les personnes</button>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="people-group" popovertargetaction="hide">See people</button>
     </div>
   </div>
   <div class="filter">
-    <button type="button" popovertarget="people-state"><span class="filter-name">État</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre État"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="people-state" role="dialog" aria-label="État">
+    <button type="button" popovertarget="people-state"><span class="filter-name">Status</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Status filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="people-state" role="dialog" aria-label="Status">
       <fieldset>
-        <legend class="visually-hidden">État</legend>
+        <legend class="visually-hidden">Status</legend>
         <label class="check"><input type="checkbox" name="state" value="active">Active<span class="check-count">15</span></label>
-        <label class="check"><input type="checkbox" name="state" value="invited">Invitée<span class="check-count">3</span></label>
-        <label class="check"><input type="checkbox" name="state" value="suspended">Suspendue<span class="check-count">3</span></label>
+        <label class="check"><input type="checkbox" name="state" value="invited">Invited<span class="check-count">3</span></label>
+        <label class="check"><input type="checkbox" name="state" value="suspended">Suspended<span class="check-count">3</span></label>
       </fieldset>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="people-state" popovertargetaction="hide">Voir les personnes</button>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="people-state" popovertargetaction="hide">See people</button>
     </div>
   </div>
-  <button class="btn no-script" type="submit">Filtrer</button>
+  <button class="btn no-script" type="submit">Filter</button>
 </form>
 ```
 
-Le script tient à jour le texte des boutons d'après les cases cochées : deux valeurs au plus, puis « Amis +2 ». L'espace avant les deux-points suit la langue de la page (`<html lang>`) : insécable en français, absente ailleurs.
+The script keeps the text of the buttons in line with the ticked boxes: two values at most, then "Friends +2". The colon follows the language of the page (`<html lang>`): a no-break space comes before it in French, nothing elsewhere.
 
-## Beaucoup de critères
+## Many filters
 
-À partir de cinq, les trois plus courants restent visibles et « Tous les filtres » les rassemble tous dans un panneau. Les autres portent `filter-more` : leur bouton n'apparaît que s'ils servent. Chaque critère ne s'écrit qu'une fois, le script déplace ses champs dans le panneau et les remet.
+From five on, the three most common stay visible and "All filters" gathers them all in a drawer. The others carry `filter-more`: their button only appears when they are in use. Each filter is written once: the script moves its fields into the drawer and puts them back.
 
 ```html demo
-<form class="filters" method="get" role="search" aria-label="Dépenses">
+<form class="filters" method="get" role="search" aria-label="Expenses">
   <div class="filters-search">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
-    <input class="input" type="search" name="q" aria-label="Chercher une dépense" placeholder="Commerçant ou note">
+    <input class="input" type="search" name="q" aria-label="Search for an expense" placeholder="Merchant or note">
   </div>
   <div class="filter">
-    <button type="button" popovertarget="spending-category"><span class="filter-name">Catégorie</span><span class="filter-value">Courses</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre Catégorie"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="spending-category" role="dialog" aria-label="Catégorie">
+    <button type="button" popovertarget="spending-category"><span class="filter-name">Category</span><span class="filter-value">Groceries</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Category filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="spending-category" role="dialog" aria-label="Category">
       <fieldset>
-        <legend class="visually-hidden">Catégorie</legend>
-        <label class="check"><input type="checkbox" name="category" value="groceries" checked>Courses<span class="check-count">103</span></label>
-        <label class="check"><input type="checkbox" name="category" value="housing">Logement<span class="check-count">48</span></label>
-        <label class="check"><input type="checkbox" name="category" value="health">Santé<span class="check-count">13</span></label>
-        <label class="check"><input type="checkbox" name="category" value="transport">Transports<span class="check-count">36</span></label>
+        <legend class="visually-hidden">Category</legend>
+        <label class="check"><input type="checkbox" name="category" value="groceries" checked>Groceries<span class="check-count">103</span></label>
+        <label class="check"><input type="checkbox" name="category" value="housing">Housing<span class="check-count">48</span></label>
+        <label class="check"><input type="checkbox" name="category" value="health">Health<span class="check-count">13</span></label>
+        <label class="check"><input type="checkbox" name="category" value="transport">Transportation<span class="check-count">36</span></label>
       </fieldset>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-category" popovertargetaction="hide">Voir les dépenses</button>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-category" popovertargetaction="hide">See expenses</button>
     </div>
   </div>
   <div class="filter">
-    <button type="button" popovertarget="spending-payer"><span class="filter-name">Payé par</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre Payé par"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="spending-payer" role="dialog" aria-label="Payé par">
+    <button type="button" popovertarget="spending-payer"><span class="filter-name">Paid by</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Paid by filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="spending-payer" role="dialog" aria-label="Paid by">
       <fieldset>
-        <legend class="visually-hidden">Payé par</legend>
+        <legend class="visually-hidden">Paid by</legend>
         <label class="check"><input type="checkbox" name="payer" value="camille">Camille<span class="check-count">61</span></label>
         <label class="check"><input type="checkbox" name="payer" value="louis">Louis<span class="check-count">28</span></label>
         <label class="check"><input type="checkbox" name="payer" value="mireille">Mireille<span class="check-count">27</span></label>
       </fieldset>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-payer" popovertargetaction="hide">Voir les dépenses</button>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-payer" popovertargetaction="hide">See expenses</button>
     </div>
   </div>
   <div class="filter">
-    <button type="button" popovertarget="spending-state"><span class="filter-name">État</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre État"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="spending-state" role="dialog" aria-label="État">
+    <button type="button" popovertarget="spending-state"><span class="filter-name">Status</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Status filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="spending-state" role="dialog" aria-label="Status">
       <fieldset>
-        <legend class="visually-hidden">État</legend>
-        <label class="check"><input type="checkbox" name="state" value="review">À vérifier<span class="check-count">9</span></label>
-        <label class="check"><input type="checkbox" name="state" value="refunded">Remboursée<span class="check-count">5</span></label>
-        <label class="check"><input type="checkbox" name="state" value="valid">Validée<span class="check-count">102</span></label>
+        <legend class="visually-hidden">Status</legend>
+        <label class="check"><input type="checkbox" name="state" value="review">To check<span class="check-count">9</span></label>
+        <label class="check"><input type="checkbox" name="state" value="refunded">Refunded<span class="check-count">5</span></label>
+        <label class="check"><input type="checkbox" name="state" value="valid">Approved<span class="check-count">102</span></label>
       </fieldset>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-state" popovertargetaction="hide">Voir les dépenses</button>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-state" popovertargetaction="hide">See expenses</button>
     </div>
   </div>
   <button class="btn btn-quiet" type="button" data-filters-all>
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#adjustments-horizontal"/></svg>
-    <span class="filters-wide">Tous les filtres</span><span class="filters-narrow">Filtres</span>
+    <span class="filters-wide">All filters</span><span class="filters-narrow">Filters</span>
     <span class="filters-count">1</span>
   </button>
   <div class="filter filter-more">
-    <button type="button" popovertarget="spending-shop"><span class="filter-name">Commerçant</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre Commerçant"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="spending-shop" role="dialog" aria-label="Commerçant">
-      <input class="input" type="search" data-filter-find aria-label="Chercher un commerçant" placeholder="Chercher">
+    <button type="button" popovertarget="spending-shop"><span class="filter-name">Merchant</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Merchant filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="spending-shop" role="dialog" aria-label="Merchant">
+      <input class="input" type="search" data-filter-find aria-label="Search for a merchant" placeholder="Search">
       <fieldset>
-        <legend class="visually-hidden">Commerçant</legend>
-        <label class="check"><input type="checkbox" name="shop" value="prunier">Boulangerie Prunier<span class="check-count">17</span></label>
-        <label class="check"><input type="checkbox" name="shop" value="dentist">Cabinet dentaire<span class="check-count">2</span></label>
-        <label class="check"><input type="checkbox" name="shop" value="rex">Cinéma Le Rex<span class="check-count">9</span></label>
-        <label class="check"><input type="checkbox" name="shop" value="lenoir">Épicerie Lenoir<span class="check-count">24</span></label>
-        <label class="check"><input type="checkbox" name="shop" value="morin">Garage Morin<span class="check-count">2</span></label>
-        <label class="check"><input type="checkbox" name="shop" value="bridge">Librairie du Pont<span class="check-count">8</span></label>
-        <label class="check"><input type="checkbox" name="shop" value="market">Marché de la gare<span class="check-count">41</span></label>
-        <label class="check"><input type="checkbox" name="shop" value="vasseur">Menuiserie Vasseur et fils<span class="check-count">3</span></label>
-        <label class="check"><input type="checkbox" name="shop" value="halles">Supermarché des Halles<span class="check-count">38</span></label>
+        <legend class="visually-hidden">Merchant</legend>
+        <label class="check"><input type="checkbox" name="shop" value="bridge">Bridge Bookstore<span class="check-count">8</span></label>
+        <label class="check"><input type="checkbox" name="shop" value="dentist">Dental office<span class="check-count">2</span></label>
+        <label class="check"><input type="checkbox" name="shop" value="halles">Halles Market<span class="check-count">38</span></label>
+        <label class="check"><input type="checkbox" name="shop" value="lenoir">Lenoir Grocery<span class="check-count">24</span></label>
+        <label class="check"><input type="checkbox" name="shop" value="morin">Morin Garage<span class="check-count">2</span></label>
+        <label class="check"><input type="checkbox" name="shop" value="prunier">Prunier Bakery<span class="check-count">17</span></label>
+        <label class="check"><input type="checkbox" name="shop" value="rex">Rex Cinema<span class="check-count">9</span></label>
+        <label class="check"><input type="checkbox" name="shop" value="market">Station Market<span class="check-count">41</span></label>
+        <label class="check"><input type="checkbox" name="shop" value="vasseur">Vasseur &amp; Sons Joinery<span class="check-count">3</span></label>
       </fieldset>
-      <p class="filter-none" hidden>Aucun commerçant à ce nom</p>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-shop" popovertargetaction="hide">Voir les dépenses</button>
+      <p class="filter-none" hidden>No merchant with this name</p>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-shop" popovertargetaction="hide">See expenses</button>
     </div>
   </div>
-  <div class="filter filter-more" data-between="{min} à {max} €" data-from="à partir de {min} €" data-up-to="jusqu’à {max} €">
-    <button type="button" popovertarget="spending-amount"><span class="filter-name">Montant</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre Montant"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="spending-amount" role="dialog" aria-label="Montant">
+  <div class="filter filter-more" data-between="€{min} to €{max}" data-from="from €{min}" data-up-to="up to €{max}">
+    <button type="button" popovertarget="spending-amount"><span class="filter-name">Amount</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Amount filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="spending-amount" role="dialog" aria-label="Amount">
       <div class="filter-range">
-        <div class="field"><label for="spending-min">De (€)</label><input class="input" type="number" id="spending-min" name="min" min="0" step="any" inputmode="decimal"></div>
-        <div class="field"><label for="spending-max">À (€)</label><input class="input" type="number" id="spending-max" name="max" min="0" step="any" inputmode="decimal" aria-describedby="spending-error"></div>
+        <div class="field"><label for="spending-min">From (€)</label><input class="input" type="number" id="spending-min" name="min" min="0" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="spending-max">To (€)</label><input class="input" type="number" id="spending-max" name="max" min="0" step="any" inputmode="decimal" aria-describedby="spending-error"></div>
       </div>
-      <p class="error" id="spending-error" role="alert"><span hidden>Le premier montant dépasse le second</span></p>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-amount" popovertargetaction="hide">Voir les dépenses</button>
+      <p class="error" id="spending-error" role="alert"><span hidden>The first amount is greater than the second</span></p>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-amount" popovertargetaction="hide">See expenses</button>
     </div>
   </div>
   <div class="filter filter-more">
-    <button type="button" popovertarget="spending-receipt"><span class="filter-name">Justificatif</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre Justificatif"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="spending-receipt" role="dialog" aria-label="Justificatif">
+    <button type="button" popovertarget="spending-receipt"><span class="filter-name">Receipt</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Receipt filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="spending-receipt" role="dialog" aria-label="Receipt">
       <fieldset>
-        <legend class="visually-hidden">Justificatif</legend>
-        <label class="check"><input type="radio" name="receipt" value="with">Avec justificatif<span class="check-count">58</span></label>
-        <label class="check"><input type="radio" name="receipt" value="without">Sans justificatif<span class="check-count">60</span></label>
+        <legend class="visually-hidden">Receipt</legend>
+        <label class="check"><input type="radio" name="receipt" value="with">With a receipt<span class="check-count">58</span></label>
+        <label class="check"><input type="radio" name="receipt" value="without">Without a receipt<span class="check-count">60</span></label>
       </fieldset>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-receipt" popovertargetaction="hide">Voir les dépenses</button>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="spending-receipt" popovertargetaction="hide">See expenses</button>
     </div>
   </div>
-  <button class="btn no-script" type="submit">Filtrer</button>
+  <button class="btn no-script" type="submit">Filter</button>
   <dialog class="drawer" aria-labelledby="spending-filters-title">
     <header>
-      <h2 id="spending-filters-title">Filtrer les dépenses</h2>
-      <button class="btn btn-quiet btn-icon" type="button" data-filters-close aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+      <h2 id="spending-filters-title">Filter expenses</h2>
+      <button class="btn btn-quiet btn-icon" type="button" data-filters-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
     </header>
     <div class="drawer-body"></div>
     <footer>
-      <button class="btn" type="button" data-filters-clear>Tout retirer</button>
-      <button class="btn btn-primary" type="button" data-filters-close>Voir 116 dépenses</button>
+      <button class="btn" type="button" data-filters-clear>Remove all</button>
+      <button class="btn btn-primary" type="button" data-filters-close>See 116 expenses</button>
     </footer>
   </dialog>
 </form>
 ```
 
-Sur un téléphone, un seul bouton « Filtres » ouvre ce même panneau depuis le bas, et seuls les critères employés restent affichés. Avec quatre critères ou moins, ajouter aussi ce bouton et le panneau : sans eux, un téléphone garde tous les boutons.
+On a phone, a single "Filters" button opens this same drawer from the bottom, and only the filters in use stay visible. With four filters or fewer, add this button and the drawer too: without them, a phone keeps all the buttons.
 
-## Barre pour experts
+## Sent without a button
 
-Les mêmes critères, dans `query`, suivis d'un champ et de sa liste. On tape une valeur, un critère ou un montant, et le filtre se range dans la barre.
+With `data-submit`, the form goes by itself when a panel closes, if a choice has changed. A hidden field keeps the sort of the list. A [period](period.md) can sit in the same form.
 
 ```html demo
-<form class="filters" method="get" role="search" aria-label="Journal des dépenses">
+<form class="filters" method="get" role="search" aria-label="Sign-ins" data-submit>
+  <input type="hidden" name="sort" value="date">
+  <div class="filter">
+    <button type="button" popovertarget="signins-application"><span class="filter-name">Application</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Application filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="signins-application" role="dialog" aria-label="Application">
+      <fieldset>
+        <legend class="visually-hidden">Application</legend>
+        <label class="check"><input type="checkbox" name="application" value="documents">Documents</label>
+        <label class="check"><input type="checkbox" name="application" value="mail">Mail</label>
+        <label class="check"><input type="checkbox" name="application" value="photos">Photos</label>
+      </fieldset>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="signins-application" popovertargetaction="hide">See sign-ins</button>
+    </div>
+  </div>
+  <button class="btn no-script" type="submit">Filter</button>
+</form>
+```
+
+## Bar for experts
+
+The same filters, in `query`, followed by a field and its list. One types a value, a filter or an amount, and the filter takes its place in the bar.
+
+```html demo
+<form class="filters" method="get" role="search" aria-label="Expense log">
   <div class="query">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
     <div class="filter">
-      <button type="button" popovertarget="log-category"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#category"/></svg><span class="filter-name">Catégorie</span><span class="filter-value">Courses, Santé</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-      <button type="button" data-filter-clear aria-label="Retirer le filtre Catégorie"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-      <div class="panel" popover id="log-category" role="dialog" aria-label="Catégorie">
+      <button type="button" popovertarget="log-category"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#category"/></svg><span class="filter-name">Category</span><span class="filter-value">Groceries, Health</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+      <button type="button" data-filter-clear aria-label="Remove the Category filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+      <div class="panel" popover id="log-category" role="dialog" aria-label="Category">
         <fieldset>
-          <legend class="visually-hidden">Catégorie</legend>
-          <label class="check"><input type="checkbox" name="category" value="groceries" checked>Courses<span class="check-count">103</span></label>
-          <label class="check"><input type="checkbox" name="category" value="housing">Logement<span class="check-count">48</span></label>
-          <label class="check"><input type="checkbox" name="category" value="health" checked>Santé<span class="check-count">13</span></label>
-          <label class="check"><input type="checkbox" name="category" value="transport">Transports<span class="check-count">36</span></label>
+          <legend class="visually-hidden">Category</legend>
+          <label class="check"><input type="checkbox" name="category" value="groceries" checked>Groceries<span class="check-count">103</span></label>
+          <label class="check"><input type="checkbox" name="category" value="housing">Housing<span class="check-count">48</span></label>
+          <label class="check"><input type="checkbox" name="category" value="health" checked>Health<span class="check-count">13</span></label>
+          <label class="check"><input type="checkbox" name="category" value="transport">Transportation<span class="check-count">36</span></label>
         </fieldset>
-        <button class="btn btn-primary panel-done" type="button" popovertarget="log-category" popovertargetaction="hide">Voir les dépenses</button>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="log-category" popovertargetaction="hide">See expenses</button>
       </div>
     </div>
     <div class="filter">
-      <button type="button" popovertarget="log-payer"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg><span class="filter-name">Payé par</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-      <button type="button" data-filter-clear aria-label="Retirer le filtre Payé par"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-      <div class="panel" popover id="log-payer" role="dialog" aria-label="Payé par">
+      <button type="button" popovertarget="log-payer"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg><span class="filter-name">Paid by</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+      <button type="button" data-filter-clear aria-label="Remove the Paid by filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+      <div class="panel" popover id="log-payer" role="dialog" aria-label="Paid by">
         <fieldset>
-          <legend class="visually-hidden">Payé par</legend>
+          <legend class="visually-hidden">Paid by</legend>
           <label class="check"><input type="checkbox" name="payer" value="camille">Camille<span class="check-count">61</span></label>
           <label class="check"><input type="checkbox" name="payer" value="louis">Louis<span class="check-count">28</span></label>
           <label class="check"><input type="checkbox" name="payer" value="mireille">Mireille<span class="check-count">27</span></label>
         </fieldset>
-        <button class="btn btn-primary panel-done" type="button" popovertarget="log-payer" popovertargetaction="hide">Voir les dépenses</button>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="log-payer" popovertargetaction="hide">See expenses</button>
       </div>
     </div>
-    <div class="filter" data-between="{min} à {max} €" data-from="à partir de {min} €" data-up-to="jusqu’à {max} €" data-hint="50, &gt;50, &lt;50 ou 50-200">
-      <button type="button" popovertarget="log-amount"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#currency-euro"/></svg><span class="filter-name">Montant</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-      <button type="button" data-filter-clear aria-label="Retirer le filtre Montant"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-      <div class="panel" popover id="log-amount" role="dialog" aria-label="Montant">
+    <div class="filter" data-between="€{min} to €{max}" data-from="from €{min}" data-up-to="up to €{max}" data-hint="50, &gt;50, &lt;50 or 50-200">
+      <button type="button" popovertarget="log-amount"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#currency-euro"/></svg><span class="filter-name">Amount</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+      <button type="button" data-filter-clear aria-label="Remove the Amount filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+      <div class="panel" popover id="log-amount" role="dialog" aria-label="Amount">
         <div class="filter-range">
-          <div class="field"><label for="log-min">De (€)</label><input class="input" type="number" id="log-min" name="min" min="0" step="any" inputmode="decimal"></div>
-          <div class="field"><label for="log-max">À (€)</label><input class="input" type="number" id="log-max" name="max" min="0" step="any" inputmode="decimal" aria-describedby="log-error"></div>
+          <div class="field"><label for="log-min">From (€)</label><input class="input" type="number" id="log-min" name="min" min="0" step="any" inputmode="decimal"></div>
+          <div class="field"><label for="log-max">To (€)</label><input class="input" type="number" id="log-max" name="max" min="0" step="any" inputmode="decimal" aria-describedby="log-error"></div>
         </div>
-        <p class="error" id="log-error" role="alert"><span hidden>Le premier montant dépasse le second</span></p>
-        <button class="btn btn-primary panel-done" type="button" popovertarget="log-amount" popovertargetaction="hide">Voir les dépenses</button>
+        <p class="error" id="log-error" role="alert"><span hidden>The first amount is greater than the second</span></p>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="log-amount" popovertargetaction="hide">See expenses</button>
       </div>
     </div>
     <div class="filter">
-      <button type="button" popovertarget="log-text"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg><span class="filter-name">Contient</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-      <button type="button" data-filter-clear aria-label="Retirer le filtre Contient"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-      <div class="panel" popover id="log-text" role="dialog" aria-label="Contient">
-        <div class="field"><label for="log-q">Commerçant ou note</label><input class="input" id="log-q" name="q"></div>
-        <button class="btn btn-primary panel-done" type="button" popovertarget="log-text" popovertargetaction="hide">Voir les dépenses</button>
+      <button type="button" popovertarget="log-text"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg><span class="filter-name">Contains</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+      <button type="button" data-filter-clear aria-label="Remove the Contains filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+      <div class="panel" popover id="log-text" role="dialog" aria-label="Contains">
+        <div class="field"><label for="log-q">Merchant or note</label><input class="input" id="log-q" name="q"></div>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="log-text" popovertargetaction="hide">See expenses</button>
       </div>
     </div>
-    <input type="text" role="combobox" aria-expanded="false" aria-controls="log-options" aria-autocomplete="list" aria-label="Filtrer les dépenses" placeholder="Ajouter un filtre" autocomplete="off">
-    <div class="panel" role="listbox" id="log-options" aria-label="Propositions" aria-multiselectable="true" data-title="Filtrer par" hidden></div>
+    <input type="text" role="combobox" aria-expanded="false" aria-controls="log-options" aria-autocomplete="list" aria-label="Filter expenses" placeholder="Add a filter" autocomplete="off">
+    <div class="panel" role="listbox" id="log-options" aria-label="Suggestions" aria-multiselectable="true" data-title="Filter by" hidden></div>
   </div>
-  <button class="btn no-script" type="submit">Filtrer</button>
+  <button class="btn no-script" type="submit">Filter</button>
 </form>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<form class="filters" method="get" role="search">` | Obligatoire. Les choix passent ainsi dans l'URL (TAB-02). |
-| `aria-label` | Obligatoire. Nomme ce que l'on filtre. |
-| `<input type="hidden" name="sort">` | Si la liste est triée : garde le tri quand on filtre. |
-| `data-submit` | Sur le `<form>` : l'envoie quand un panneau se ferme, si un choix a changé. À retirer quand htmx s'en charge. |
-| `filters-search` | La recherche : une icône, puis le champ. |
-| `filter` | Un critère : le bouton qui ouvre, celui qui retire, le `panel`. |
-| `filter-more` | Avec `filter` : un critère moins courant, à placer après « Tous les filtres ». |
-| `popovertarget`, `popover id="…"` | Le bouton et le panneau du critère, avec le même `id`. Le panneau porte aussi `role="dialog"` et un `aria-label`, qui lui sert de titre sur un téléphone. |
-| `panel-done` | Ferme le panneau sur un téléphone, seul endroit où il se voit. |
-| `filter-name`, `filter-value` | Le nom du critère, et ce qui est choisi. Vide : le critère ne sert pas. Le serveur écrit la même chose que le script. |
-| `data-filter-clear` | Le bouton qui retire ce critère. `aria-label` obligatoire. |
-| `<label class="check">` | Une valeur : une [case](check.md), ou un bouton radio quand une seule est possible. Le libellé est un texte simple. |
-| `check-count` | Facultatif : combien d'éléments resteraient avec cette valeur, les autres critères inchangés. |
-| `data-filter-find` | À partir de neuf valeurs : un champ sans `name`, pour chercher parmi elles. `filter-none` est la phrase à montrer quand rien ne correspond. |
-| `filter-range` | Deux nombres, le plus petit d'abord. Le `filter` porte alors `data-between`, `data-from` et `data-up-to`, où `{min}` et `{max}` sont remplacés par les nombres, écrits à la française. Un `error` avec un `<span hidden>` suit : le texte à montrer quand l'ordre est inversé. |
-| `data-filters-all` | Le bouton du panneau. `filters-wide` et `filters-narrow` sont ses deux libellés, `filters-count` le nombre de critères employés, visible sur un téléphone. |
-| `<dialog class="drawer">` | Le panneau : un titre, un `drawer-body` vide que le script remplit, un pied. |
-| `data-filters-close`, `data-filters-clear` | Les boutons qui ferment le panneau et retirent tous les critères. |
-| `query` | La barre : une icône, les `filter`, le champ `role="combobox"` sans `name`, et la liste `role="listbox"`. `data-title` est le titre de la liste au repos. |
-| `filter-icon` | Dans la barre, l'icône du critère. Elle ne se voit que dans la liste. |
-| `data-hint` | Dans la barre, sur un critère de nombres : comment les taper, à la place de « Ajouter un filtre ». |
-| `no-script` | Obligatoire, sur le bouton d'envoi : il ne se voit que sans script, et fait marcher <kbd>Entrée</kbd> partout. |
+| `<form class="filters" method="get" role="search">` | Required. This way, the choices go in the URL (TAB-02). |
+| `aria-label` | Required. Names what is filtered. |
+| `<input type="hidden" name="sort">` | If the list is sorted: keeps the sort when one filters. |
+| `data-submit` | On the `<form>`: sends it when a panel closes, if a choice has changed. Remove it when htmx takes care of that. |
+| `filters-search` | The search: an icon, then the field. |
+| `filter` | One filter: the button that opens, the one that removes, the `panel`. |
+| `filter-more` | With `filter`: a less common filter, to put after "All filters". |
+| `popovertarget`, `popover id="…"` | The button and the panel of the filter, with the same `id`. The panel also carries `role="dialog"` and an `aria-label`, which is its title on a phone. |
+| `panel-done` | Closes the panel on a phone, the only place where it shows. |
+| `filter-name`, `filter-value` | The name of the filter, and what is chosen. Empty: the filter is not in use. The server writes the same thing as the script. |
+| `data-filter-clear` | The button that removes this filter. `aria-label` required. |
+| `<label class="check">` | A value: a [checkbox](check.md), or a radio button when only one is possible. The label is plain text. |
+| `check-count` | Optional: how many items would be left with this value, the other filters unchanged. |
+| `data-filter-find` | From nine values on: a field without `name`, to search among them. `filter-none` is the sentence to show when nothing matches. |
+| `filter-range` | Two numbers, the smaller one first. The `filter` then carries `data-between`, `data-from` and `data-up-to`, where `{min}` and `{max}` are replaced by the numbers, written the way of the language of the page. An `error` with a `<span hidden>` follows: the text to show when the order is reversed. |
+| `data-filters-all` | The button of the drawer. `filters-wide` and `filters-narrow` are its two labels, `filters-count` the number of filters in use, visible on a phone. |
+| `<dialog class="drawer">` | The drawer: a title, an empty `drawer-body` that the script fills, a footer. |
+| `data-filters-close`, `data-filters-clear` | The buttons that close the drawer and remove all the filters. |
+| `query` | The bar: an icon, the `filter` blocks, the `role="combobox"` field without `name`, and the `role="listbox"` list. `data-title` is the title of the list at rest. |
+| `filter-icon` | In the bar, the icon of the filter. It only shows in the list. |
+| `data-hint` | In the bar, on a filter with numbers: how to type them, in the place of "Add a filter". |
+| `no-script` | Required, on the submit button: it only shows without a script, and makes <kbd>Enter</kbd> work everywhere. |
 
-Dans la barre, un critère dont le panneau contient un seul champ de texte reçoit ce qui ne correspond à rien d'autre.
+In the bar, a filter whose panel holds a single text field receives whatever matches nothing else.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **FIL-01** | Ce qui est filtré se lit sans rien ouvrir, à toutes les largeurs. | test |
-| **FIL-02** | « Retirer les filtres », un lien de `results` dans le [tableau](table.md), n'apparaît que si un filtre est en cours. Il garde la période, le tri et le regroupement. | relecture |
-| **FIL-03** | La réponse garde les choix dans les champs. | relecture |
-| **FIL-04** | Le compte dit la part gardée : « 116 dépenses sur 318 ». | relecture |
-| **FIL-05** | Une recherche porte sur ce que son texte d'exemple annonce, sans tenir compte des accents ni des majuscules. | test pour les valeurs, relecture pour la liste |
-| **FIL-06** | Plusieurs valeurs d'un critère s'ajoutent (« Amis ou Famille »), plusieurs critères se croisent. | relecture |
-| **FIL-07** | Au-delà de quatre critères, trois boutons et le panneau, jamais plus d'une ligne au repos. | relecture |
-| **FIL-08** | La barre est réservée aux écrans d'administration et d'experts. Un même écran n'a pas les deux. | relecture |
+| **FIL-01** | What is filtered can be read without opening anything, at every width. | test |
+| **FIL-02** | "Remove the filters", a link of `results` in the [table](table.md), only appears if a filter is in use. It keeps the period, the sort and the grouping. | review |
+| **FIL-03** | The response keeps the choices in the fields. | review |
+| **FIL-04** | The count says what part is kept: "116 of 318 expenses". | review |
+| **FIL-05** | A search covers what its placeholder announces, whatever the accents and the case. | test for the values, review for the list |
+| **FIL-06** | Several values of one filter add up ("Friends or Family"), several filters narrow each other down. | review |
+| **FIL-07** | Beyond four filters, three buttons and the drawer, never more than one line at rest. | review |
+| **FIL-08** | The bar is kept for the screens of administration and of experts. One screen never has both. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-- Un critère s'ouvre avec <kbd>Entrée</kbd>, ses valeurs sont des cases ordinaires, <kbd>Échap</kbd> le ferme et rend le focus à son bouton.
-- Retirer un critère laisse le focus sur son bouton, ou sur « Tous les filtres » quand ce bouton disparaît.
-- Dans la barre : <kbd>↓</kbd> et <kbd>↑</kbd> parcourent les propositions, <kbd>Entrée</kbd> choisit, ou envoie s'il n'y a rien à choisir, <kbd>Retour arrière</kbd> dans le champ vide retire le dernier filtre, <kbd>Échap</kbd> ferme la liste.
-- Dans la barre, un nombre seul propose « à partir de » et « jusqu'à ». `>50`, `<50` et `50-200` vont droit au but.
+- A filter opens with <kbd>Enter</kbd>, its values are ordinary checkboxes, <kbd>Esc</kbd> closes it and gives the focus back to its button.
+- Removing a filter leaves the focus on its button, or on "All filters" when this button disappears.
+- In the bar: <kbd>↓</kbd> and <kbd>↑</kbd> go through the suggestions, <kbd>Enter</kbd> chooses, or sends if there is nothing to choose, <kbd>Backspace</kbd> in the empty field removes the last filter, <kbd>Esc</kbd> closes the list.
+- In the bar, a number alone suggests "from" and "up to". `>50`, `<50` and `50-200` go straight to the point.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, chaque critère reste un bouton qui ouvre ses cases, y compris ceux de la barre, et « Filtrer » envoie le formulaire. Le panneau, les croix et la recherche parmi les valeurs ne s'affichent pas.
+Without a script, each filter is still a button that opens its checkboxes, those of the bar included, and "Filter" sends the form. The drawer, the crosses and the search among the values do not show.
 
-Avec htmx, la liste se met à jour à chaque choix. Trois éléments restent en place, et la réponse n'en change que le contenu : la liste, une zone d'annonce et, s'il existe, le bouton « Voir » du panneau.
+With htmx, the list is updated at each choice. Three elements stay in place, and the response only changes their content: the list, an area for announcements and, if there is one, the "See" button of the drawer.
 
 ```html
-<form class="filters" id="spending-filters" method="get" role="search" aria-label="Dépenses"
+<form class="filters" id="spending-filters" method="get" role="search" aria-label="Expenses"
       hx-get="/spending" hx-trigger="submit, input delay:300ms" hx-sync="this:replace"
       hx-target="#spending" hx-indicator="#spending .table" hx-push-url="true">
-  <!-- La recherche, la période, les critères, le panneau -->
+  <!-- The search, the period, the filters, the drawer -->
 </form>
 <p class="visually-hidden" role="status" id="spending-count"></p>
-<div id="spending"><!-- « results » et le tableau, ou l'état vide --></div>
+<div id="spending"><!-- "results" and the table, or the empty state --></div>
 ```
 
-La réponse contient `results` et le tableau, ou l'état vide, puis les deux autres contenus :
+The response holds `results` and the table, or the empty state, then the two other contents:
 
 ```html
 <div class="results">
-  <p data-busy="Recherche en cours">116 dépenses sur 318</p>
+  <p data-busy="Searching">116 of 318 expenses</p>
 </div>
 <div class="table">…</div>
 <div class="empty" role="alert" data-failed hidden>
-  <h3>Les dépenses ne s’affichent pas</h3>
-  <p>Le serveur n’a pas répondu. Vos filtres sont gardés.</p>
-  <button class="btn" type="submit" form="spending-filters" data-busy="Nouvel essai">Réessayer</button>
+  <h3>The expenses cannot be shown</h3>
+  <p>The server did not respond. Your filters are kept.</p>
+  <button class="btn" type="submit" form="spending-filters" data-busy="Trying again">Try again</button>
 </div>
-<p id="spending-count" hx-swap-oob="innerHTML">116 dépenses sur 318</p>
-<button id="spending-see" hx-swap-oob="innerHTML">Voir 116 dépenses</button>
+<p id="spending-count" hx-swap-oob="innerHTML">116 of 318 expenses</p>
+<button id="spending-see" hx-swap-oob="innerHTML">See 116 expenses</button>
 ```
 
-- Dans `results`, le compte n'est alors qu'un `<p>` : c'est la zone d'annonce qui parle.
-- `data-busy` et `data-failed` disent l'[attente et l'échec](spinner.md). Quand rien ne correspond, `data-busy` va sur le `<p>` de l'état vide.
-- Ne jamais remplacer le formulaire : un panneau ouvert se fermerait.
-- Pour tenir à jour les `check-count`, donner un `id` à chacun et les renvoyer de la même façon.
-- Le regroupement et le nombre de lignes par page envoient ce même formulaire grâce à leur attribut `form`.
+- In `results`, the count is then only a `<p>`: the area for announcements does the talking.
+- `data-busy` and `data-failed` say the [wait and the failure](spinner.md). When nothing matches, `data-busy` goes on the `<p>` of the empty state.
+- Never replace the form: an open panel would close.
+- To keep the `check-count` up to date, give each one an `id` and send them back the same way.
+- The grouping and the number of rows per page send this same form through their `form` attribute.
