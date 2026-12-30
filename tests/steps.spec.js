@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 const PHONE = { width: 320, height: 640 };
 const WIDE = { width: 1200, height: 700 };
 
-const steps = (page) => page.getByRole("navigation", { name: "Étape 3 sur 4" });
+const steps = (page) => page.getByRole("navigation", { name: "Step 3 of 4" });
 const step = (page, number) => steps(page).getByRole("listitem").nth(number - 1);
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const menuOnTheLeft = (page) => page.evaluate(() => document.body.classList.replace("page-top", "page-side"));
@@ -62,10 +62,10 @@ test.describe("on a phone, without JavaScript", () => {
 
   test("the names leave the screen, not the screen reader, and the keyboard brings a link back", async ({ page }) => {
     await page.setViewportSize(PHONE);
-    await expect(steps(page).getByText("Étape 3 sur 4")).toBeInViewport({ ratio: 1 });
-    await expect(steps(page).getByRole("listitem")).toHaveText([/Application/, /Adresses de retour/, "Groupes", "Essai"]);
+    await expect(steps(page).getByText("Step 3 of 4")).toBeInViewport({ ratio: 1 });
+    await expect(steps(page).getByRole("listitem")).toHaveText([/Application/, /Return addresses/, "Groups", "Test"]);
 
-    const link = steps(page).getByRole("link", { name: "Terminée : Adresses de retour" });
+    const link = steps(page).getByRole("link", { name: "Done: Return addresses" });
     await expect(link).not.toHaveCSS("clip-path", "none");
     await link.focus();
     await expect(link).toHaveCSS("clip-path", "none");
@@ -78,7 +78,7 @@ test.describe("on a phone, without JavaScript", () => {
 test("a focused step is not covered by the form, and long names stay on the screen", async ({ page }) => {
   await page.setViewportSize(PHONE);
   const link = steps(page).getByRole("link").nth(1);
-  await link.evaluate((a) => a.lastElementChild.append(" et personnes responsables de l’accueil"));
+  await link.evaluate((a) => a.lastElementChild.append(" and people in charge of the front desk"));
   await link.focus();
   const onTop = await link.evaluate((a) => {
     const { x, y, width, height } = a.getBoundingClientRect();

@@ -7,7 +7,7 @@ test.describe("a page to read", () => {
   test.beforeEach(({ page }) => page.goto("/_site/docs/composants/page-reading.html"));
 
   test("the titles stay in sight beside the text, whose lines keep a readable width", async ({ page }) => {
-    const contents = page.getByRole("navigation", { name: "Sur cette page" });
+    const contents = page.getByRole("navigation", { name: "On this page" });
     const text = page.locator(".prose").first();
     const [list, prose] = await Promise.all([box(contents), box(text)]);
     expect(prose.width).toBeLessThanOrEqual(720);
@@ -17,17 +17,17 @@ test.describe("a page to read", () => {
       for (const block of document.querySelectorAll(".prose")) block.style.minHeight = "1500px";
       scrollTo(0, 1200);
     });
-    await expect(contents.getByRole("link", { name: "Rendre" })).toBeInViewport({ ratio: 1 });
+    await expect(contents.getByRole("link", { name: "Return" })).toBeInViewport({ ratio: 1 });
   });
 
   test("on a narrow screen, the text is alone", async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 700 });
-    await expect(page.getByRole("navigation", { name: "Sur cette page" })).toBeHidden();
-    await expect(page.getByRole("heading", { name: "Rendre" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "On this page" })).toBeHidden();
+    await expect(page.getByRole("heading", { name: "Return" })).toBeVisible();
   });
 
   test("the direction is written above the title of the page it leads to", async ({ page }) => {
-    const link = page.getByRole("link", { name: "Ouvrir un compte" });
+    const link = page.getByRole("link", { name: "Open an account" });
     const small = await box(link.locator("small"));
     const title = await link.evaluate((element) => {
       const range = document.createRange();
@@ -39,13 +39,13 @@ test.describe("a page to read", () => {
   });
 
   test("the next page is on the right, even alone", async ({ page }) => {
-    const next = page.getByRole("link", { name: "Partager un prêt" });
+    const next = page.getByRole("link", { name: "Share a loan" });
     const edge = async () => {
       const [link, article] = await Promise.all([box(next), box(page.getByRole("article"))]);
       return article.x + article.width - link.x - link.width;
     };
     expect(await edge()).toBeLessThan(1);
-    await page.getByRole("link", { name: "Ouvrir un compte" }).evaluate((link) => link.remove());
+    await page.getByRole("link", { name: "Open an account" }).evaluate((link) => link.remove());
     expect(await edge()).toBeLessThan(1);
   });
 

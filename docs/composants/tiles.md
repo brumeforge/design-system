@@ -1,53 +1,70 @@
-# Vignettes
+# Tiles
 
-Choisir dans une collection en voyant chaque chose avant de lire son nom.
+Choose in a collection by seeing each thing before reading its name.
 
-<!-- Autres noms : cartes grille cards grid apercu catalogue -->
+<!-- Also called: cards grid thumbnails preview catalog -->
 
-- **À employer** pour des choses qu'on reconnaît à leur aspect : des modèles, des logos, des couleurs, des icônes.
-- **Prendre plutôt** une [galerie](gallery.md) pour des images à ouvrir en grand, une [liste de lignes](rows.md) ou un [tableau](table.md) quand le nom et les données comptent plus que l'aspect.
+- **Use it** for things that people recognize by their look: templates, logos, colors, icons.
+- **Use something else** for images to open in large ([gallery](gallery.md)), or when the name and the data matter more than the look ([row list](rows.md), [table](table.md)).
 
-## Exemple
+## Example
 
-L'aperçu est décoratif : le nom dit la même chose. Le lien est dans le nom, et toute la vignette se clique.
+The preview is decorative: the name says the same thing. The link is in the name, and the whole tile can be clicked.
 
 ```html demo
 <ul class="tiles">
   <li>
     <div class="tiles-view" aria-hidden="true"><img src="../../logos/cirrus.svg" width="88" height="88" alt=""></div>
-    <div><strong><a href="#exemple">Cirrus</a></strong><small>Des filaments de glace, en crochet</small></div>
+    <div><strong><a href="#example">Cirrus</a></strong><small>Fine hooked strands of ice</small></div>
   </li>
   <li>
     <div class="tiles-view" aria-hidden="true"><img src="../../logos/stratus.svg" width="88" height="88" alt=""></div>
-    <div><strong><a href="#exemple">Stratus</a></strong><small>Une couche basse et régulière</small></div>
+    <div><strong><a href="#example">Stratus</a></strong><small>A low, even layer</small></div>
   </li>
   <li>
     <div class="tiles-view" aria-hidden="true"><img src="../../logos/lenticularis.svg" width="88" height="88" alt=""></div>
-    <div><strong><a href="#exemple">Lenticularis</a></strong><small>Une lentille au-dessus d’une montagne</small></div>
+    <div><strong><a href="#example">Lenticularis</a></strong><small>A lens over a mountain</small></div>
   </li>
 </ul>
 ```
 
-## Un composant en aperçu
+## A component as a preview
 
-`inert` retire l'aperçu du clavier : on ne peut pas agir dessus.
+`inert` takes the preview out of the reach of the keyboard: nobody can act on it.
 
 ```html demo
 <ul class="tiles">
   <li>
-    <div class="tiles-view" aria-hidden="true" inert><button class="btn btn-primary" type="button">Enregistrer</button></div>
-    <div><strong><a href="#un-composant-en-aperçu">Bouton</a></strong><small>Lancer une action</small></div>
+    <div class="tiles-view" aria-hidden="true" inert><button class="btn btn-primary" type="button">Save</button></div>
+    <div><strong><a href="#a-component-as-a-preview">Button</a></strong><small>Run an action</small></div>
   </li>
   <li>
-    <div class="tiles-view" aria-hidden="true" inert><span class="badge badge-success">En service</span></div>
-    <div><strong><a href="#un-composant-en-aperçu">Badge</a></strong><small>Donner l’état d’une chose</small></div>
+    <div class="tiles-view" aria-hidden="true" inert><span class="badge badge-success">Running</span></div>
+    <div><strong><a href="#a-component-as-a-preview">Badge</a></strong><small>Give the state of a thing</small></div>
   </li>
 </ul>
 ```
 
-## Petites
+## A technical name
 
-`tiles-small`, pour une collection nombreuse dont chaque élément tient dans une icône. Sans lien, une vignette ne réagit pas au survol.
+A name to copy goes in a `<code>`. A second `<small>` leaves room for one more fact. Without a link, a tile does not react to hover.
+
+```html demo
+<ul class="tiles">
+  <li>
+    <div class="tiles-view" aria-hidden="true"><img src="../../logos/cumulus.svg" width="88" height="88" alt=""></div>
+    <div><code>cumulus.svg</code><small>Heaped, with a flat base</small><small>SVG, 2 KB</small></div>
+  </li>
+  <li>
+    <div class="tiles-view" aria-hidden="true"><img src="../../logos/nimbostratus.svg" width="88" height="88" alt=""></div>
+    <div><code>nimbostratus.svg</code><small>A thick layer that rains</small><small>SVG, 3 KB</small></div>
+  </li>
+</ul>
+```
+
+## Small
+
+`tiles-small`, for a large collection where each thing fits in an icon.
 
 ```html demo
 <ul class="tiles tiles-small">
@@ -66,25 +83,25 @@ L'aperçu est décoratif : le nom dit la même chose. Le lien est dans le nom, e
 </ul>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou élément | Rôle |
+| Class or element | Role |
 |---|---|
-| `tiles` | Obligatoire, sur un `<ul>`. La largeur donne le nombre de colonnes. |
-| `tiles-small` | Facultatif. Des vignettes étroites, au contenu centré. |
-| `<div class="tiles-view" aria-hidden="true">` | Obligatoire, en premier. L'aperçu : une image, une icône, un composant. Ce qui dépasse est coupé. |
-| `inert` | Obligatoire sur l'aperçu s'il contient un composant. |
-| `<div>` | Obligatoire, après l'aperçu. Le nom, dans un `<strong>` ou un `<code>`, puis au plus deux `<small>`. |
-| `<a>` | Facultatif, dans le nom. Un seul par vignette. |
+| `tiles` | Required, on a `<ul>`. The width gives the number of columns. |
+| `tiles-small` | Optional. Narrow tiles, with centered content. |
+| `<div class="tiles-view" aria-hidden="true">` | Required, first. The preview: an image, an icon, a component. What sticks out is cut. |
+| `inert` | Required on the preview if it holds a component. |
+| `<div>` | Required, after the preview. The name, in a `<strong>` or a `<code>`, then two `<small>` at most. |
+| `<a>` | Optional, in the name. Only one per tile. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **VIG-01** | Le nom suffit à comprendre, sans l'aperçu. | relecture |
-| **VIG-02** | Toute la vignette mène à la page, mais le lien ne porte que le nom. | test |
-| **VIG-03** | Rien ne s'atteint au clavier dans l'aperçu. | test |
+| **VIG-01** | The name is enough to understand, without the preview. | review |
+| **VIG-02** | The whole tile leads to the page, but the link only holds the name. | test |
+| **VIG-03** | Nothing in the preview can be reached by keyboard. | test |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab va d'un nom à l'autre. Le contour du focus entoure la vignette entière. Un lecteur d'écran annonce une liste et le nombre de vignettes, sans les aperçus.
+Tab goes from one name to the next. The focus outline surrounds the whole tile. A screen reader announces a list and the number of tiles, without the previews.

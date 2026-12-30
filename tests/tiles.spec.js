@@ -5,12 +5,12 @@ const tile = (page, name) => page.locator(".tiles > li").filter({ has: page.getB
 test.beforeEach(({ page }) => page.goto("/_site/docs/composants/tiles.html"));
 
 test("a press on the preview follows the link of the name", async ({ page }) => {
-  await tile(page, "Bouton").click({ position: { x: 12, y: 12 } });
-  await expect(page).toHaveURL(/#un-composant/);
+  await tile(page, "Button").click({ position: { x: 12, y: 12 } });
+  await expect(page).toHaveURL(/#a-component/);
 });
 
 test("the keyboard goes from name to name, never inside a preview", async ({ page }) => {
-  await tile(page, "Bouton").getByRole("link").focus();
+  await tile(page, "Button").getByRole("link").focus();
   await page.keyboard.press("Tab");
   await expect(tile(page, "Badge").getByRole("link")).toBeFocused();
 });

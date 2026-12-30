@@ -7,17 +7,17 @@ const viewer = (page) => page.getByRole("dialog");
 test("opens in large with its caption, then gives the focus back", async ({ page }) => {
   await page.goto(CARD);
   const link = figure(page).getByRole("link");
-  await expect(link).toHaveAccessibleName(/^Écran des connexions.*Agrandir$/);
+  await expect(link).toHaveAccessibleName(/^Screen of the sign-ins.*Enlarge$/);
   await link.press("Enter");
 
-  await expect(viewer(page)).toHaveAccessibleName("Les connexions de la semaine");
-  await expect(viewer(page).getByRole("img")).toHaveAttribute("alt", /^Écran des connexions/);
-  await expect(viewer(page).getByRole("link")).toHaveText("Télécharger (WebP, 38 Ko)");
+  await expect(viewer(page)).toHaveAccessibleName("The sign-ins of the week");
+  await expect(viewer(page).getByRole("img")).toHaveAttribute("alt", /^Screen of the sign-ins/);
+  await expect(viewer(page).getByRole("link")).toHaveText("Download (WebP, 38 KB)");
   await expect(viewer(page).getByRole("link")).toHaveAttribute("href", /journal\.webp$/);
-  await expect(viewer(page).getByRole("button", { name: "Fermer" })).toBeFocused();
+  await expect(viewer(page).getByRole("button", { name: "Close" })).toBeFocused();
   // Alone, it has no position and no neighbours.
   await expect(viewer(page).getByText(/^Image/)).toHaveCount(0);
-  await expect(viewer(page).getByRole("button", { name: "Suivante" })).toBeHidden();
+  await expect(viewer(page).getByRole("button", { name: "Next" })).toBeHidden();
 
   await page.keyboard.press("Escape");
   await expect(viewer(page)).toBeHidden();
@@ -29,11 +29,11 @@ test("the large image fits the window", async ({ page }) => {
   await page.goto(CARD);
   await figure(page, 1).getByRole("link").click();
   const box = await viewer(page).getByRole("img").boundingBox();
-  const close = await viewer(page).getByRole("button", { name: "Fermer" }).boundingBox();
+  const close = await viewer(page).getByRole("button", { name: "Close" }).boundingBox();
   expect(box.y).toBeGreaterThanOrEqual(close.y + close.height);
   expect(box.y + box.height).toBeLessThanOrEqual(500);
   expect(box.x + box.width).toBeLessThanOrEqual(320);
-  // The download keeps one line beside "Fermer".
+  // The download keeps one line beside "Close".
   const file = await viewer(page).getByRole("link").boundingBox();
   expect(file.y).toBe(close.y);
   expect(file.height).toBe(close.height);
@@ -46,7 +46,7 @@ test("shows the window of the image asked for, never the one before", async ({ p
   await figure(page).getByRole("link").click();
   await page.keyboard.press("Escape");
   await figure(page, 1).getByRole("link").click();
-  await expect(viewer(page)).toHaveAccessibleName("Le même écran sur un téléphone");
+  await expect(viewer(page)).toHaveAccessibleName("The same screen on a phone");
   await expect(viewer(page).getByRole("img")).toHaveCount(1);
   await expect(viewer(page).getByRole("img")).toHaveAttribute("src", /journal-telephone/);
 });
@@ -55,17 +55,17 @@ test("takes its description as a title when it has no caption", async ({ page })
   await page.goto(CARD);
   await figure(page).locator("figcaption").evaluate((caption) => caption.remove());
   await figure(page).getByRole("link").click();
-  await expect(viewer(page)).toHaveAccessibleName(/^Écran des connexions/);
+  await expect(viewer(page)).toHaveAccessibleName(/^Screen of the sign-ins/);
 });
 
 test("leaves the links of a caption alone", async ({ page }) => {
   await page.goto(CARD);
-  await figure(page).locator("figcaption").evaluate((caption) => (caption.innerHTML = 'Photo, <a href="#contrat">source</a>'));
+  await figure(page).locator("figcaption").evaluate((caption) => (caption.innerHTML = 'Photo, <a href="#contract">source</a>'));
   await figure(page).getByRole("link", { name: "source" }).click();
-  await expect(page).toHaveURL(/#contrat$/);
+  await expect(page).toHaveURL(/#contract$/);
   await expect(viewer(page)).toBeHidden();
-  await figure(page).getByRole("link", { name: /Agrandir/ }).click();
-  await expect(viewer(page).getByRole("button", { name: "Suivante" })).toBeHidden();
+  await figure(page).getByRole("link", { name: /Enlarge/ }).click();
+  await expect(viewer(page).getByRole("button", { name: "Next" })).toBeHidden();
 });
 
 test("shows a small image at its size", async ({ page }) => {
@@ -115,7 +115,7 @@ test("works when inserted later", async ({ page }) => {
 
 test("keeps its place until it loads", async ({ page }) => {
   await page.goto(CARD);
-  const images = page.locator(".demo .image img");
+  const images = page.locator(".demo .image img:not([src$='.vtt'])"); // Not the one that shows a missing file.
   const sizes = () => images.evaluateAll((all) => all.map((img) => [img.offsetWidth, img.offsetHeight]));
   await expect.poll(() => images.evaluateAll((all) => all.every((img) => img.naturalWidth))).toBe(true);
   const loaded = await sizes();
@@ -137,7 +137,7 @@ test("is never stretched nor wider than its text", async ({ page }) => {
 test("says what a click does, to the pointer and to the keyboard", async ({ page }) => {
   await page.goto(CARD);
   const link = figure(page).getByRole("link");
-  const label = link.getByText("Agrandir");
+  const label = link.getByText("Enlarge");
   await expect(label).toHaveCSS("opacity", "0");
   await link.hover();
   await expect(label).toHaveCSS("opacity", "1");
