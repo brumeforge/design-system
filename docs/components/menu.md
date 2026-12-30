@@ -32,9 +32,13 @@ The most common action keeps its button. The last one of the menu opens a [dialo
 </div>
 
 <dialog class="dialog" id="more-delete" aria-labelledby="more-delete-title" aria-describedby="more-delete-text">
-  <form method="post">
+  <form method="post" novalidate>
     <h2 id="more-delete-title">Delete the account of Sacha Morel?</h2>
     <p id="more-delete-text">Their access and their keys will be erased. This cannot be undone.</p>
+    <div class="field">
+      <label for="more-delete-name">Type “Sacha Morel” to confirm</label>
+      <input class="input" id="more-delete-name" name="name" autocomplete="off" required>
+    </div>
     <div class="actions">
       <button class="btn btn-quiet" type="button" command="close" commandfor="more-delete">Keep the account</button>
       <button class="btn btn-danger" type="submit" data-busy="Deleting">Delete the account</button>

@@ -25,6 +25,7 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | `fonts/` | Geist et JetBrains Mono |
 | `licenses/` | Licences des polices et des icônes |
 | `vendor/` (à venir) | htmx et Alpine.js, dans la version testée avec Brume |
+| `AGENTS.md`, `docs/` | Guide pour les agents, et la fiche de chaque composant en Markdown. Écrits par `npm run build`, jamais à la main. |
 | `VERSION`, `SHA256SUMS` | Version, et empreinte de chaque fichier. Mises à jour par une version, jamais dans une branche. |
 
 Les [mails](templates/emails.md) sont à part, dans `mails/` : une application ne copie que le dossier de son nuage, et met ses textes dans les modèles.

@@ -33,6 +33,7 @@ A page with [charts](components/chart.md) also loads `charts.js`, after `brume.j
 | `brume.js` | Theme, forms, menus, filters, players |
 | `charts.js` | Charts, drawn from the tables of the page |
 | `icons.svg`, `drawings.svg` | [Icons](icons.md) and [illustrations](illustrations.md) |
+| `AGENTS.md`, `docs/` | A guide for [AI agents](ai-agents.md), and the page of every component |
 | `fonts/`, `licenses/` | Geist and JetBrains Mono, with their licenses |
 | `VERSION`, `SHA256SUMS` | The version, and the checksum of each file |
 

@@ -11,7 +11,7 @@ folder as is and write the HTML themselves. No package, no build step on their s
 ```sh
 npm ci && npx playwright install
 npm run site     # builds the documentation in _site/
-npm run build    # after a change of icon, colour or dependency: refreshes icons.svg, fonts, licences and mails
+npm run build    # after a change of card, icon, colour or dependency: refreshes brume/docs, icons.svg, fonts, licences and mails
 npm test         # builds the site, serves it, runs Playwright in Chromium, Firefox and WebKit
 
 # One file, one browser, one test

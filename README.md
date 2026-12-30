@@ -77,7 +77,7 @@ npm test
 
 Pour concevoir, ajouter ou réviser un composant avec Claude Code : `/component <nom>`.
 
-Après avoir ajouté une icône, changé une couleur ou mis à jour une dépendance, lancer `npm run build` : il remet à jour les icônes, les polices, les licences et les mails.
+Après avoir changé une fiche, ajouté une icône, changé une couleur ou mis à jour une dépendance, lancer `npm run build` : il remet à jour les fiches livrées avec le kit, les icônes, les polices, les licences et les mails.
 
 `brume/VERSION` et `brume/SHA256SUMS` ne changent que lors d'une version, jamais dans une branche. Depuis un `main` à jour, `npm run release -- <patch|minor|major>` les met à jour, crée le commit et son tag, puis affiche la commande qui les publie.
 

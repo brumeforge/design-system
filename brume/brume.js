@@ -939,8 +939,12 @@ document.addEventListener("click", ({ target }) => {
       // Refused, or absent outside HTTPS: select the text, which must show, and copy it the old way.
       const folded = source.closest("details");
       if (folded) folded.open = true;
+      const { hidden } = source;
+      source.hidden = false;
       getSelection().selectAllChildren(source);
-      if (!document.execCommand("copy")) return;
+      const done = document.execCommand("copy");
+      source.hidden = hidden;
+      if (!done) return;
     }
     if (button.matches(".snippet > *")) mark(button);
     button.lastChild.data = button.dataset.copied;
