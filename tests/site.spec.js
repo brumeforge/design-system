@@ -61,6 +61,14 @@ for (const path of PAGES) {
   });
 }
 
+test("the number of a rule serves only once", () => {
+  const numbers = docs("docs/components").flatMap((file) =>
+    [...readFileSync(join(import.meta.dirname, "../docs/components", file), "utf8").matchAll(/^\| \*\*([A-Z]{3}-\d{2})\*\*/gm)].map(([, number]) => number),
+  );
+  expect(numbers.length).toBeGreaterThan(200);
+  expect(numbers.filter((number, i) => numbers.indexOf(number) !== i)).toEqual([]);
+});
+
 const bar = (page) => page.getByRole("navigation", { name: "Sections" });
 const hrefs = (links) => links.evaluateAll((all) => all.map((link) => new URL(link.href).pathname.replace("/_site/", "")));
 
