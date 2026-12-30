@@ -275,12 +275,12 @@ The example shows only one of the 39 rows of November.
 
 A row that has nothing more to show has no arrow: its name stays in line with the others. Several rows can stay open.
 
-**With rows that open, a selection, groups and a menu.** Selecting a row tints its details too.
+**With rows that open, a selection, groups and a menu.** Selecting a row tints its details too. A run in progress cannot run again: its checkbox is disabled.
 
 ```html demo
 <form class="table" method="post">
   <div class="table-bar">
-    <p role="status" data-one="1 run selected" data-other="{n} runs selected">2 runs</p>
+    <p role="status" data-one="1 run selected" data-other="{n} runs selected">3 runs</p>
     <div class="actions">
       <button class="btn" type="submit">Run again</button>
     </div>
@@ -297,7 +297,21 @@ A row that has nothing more to show has no arrow: its name stays in line with th
       </tr>
     </thead>
     <tbody>
-      <tr class="table-group"><th scope="rowgroup" colspan="5">Today <span>1 run</span></th></tr>
+      <tr class="table-group"><th scope="rowgroup" colspan="5">Today <span>2 runs</span></th></tr>
+      <tr>
+        <td class="table-select"><label class="check"><input type="checkbox" name="run" value="mail" disabled><span class="visually-hidden">Select Mail archive</span></label></td>
+        <th scope="row">Mail archive<small>Every morning</small></th>
+        <td><time datetime="2026-12-29T09:00">9:00 AM</time></td>
+        <td><span class="badge badge-info">In progress</span></td>
+        <td class="table-menu">
+          <button class="btn btn-quiet btn-icon" type="button" popovertarget="run-mail" aria-label="Actions for Mail archive"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+          <div class="menu" id="run-mail" popover>
+            <ul>
+              <li><button type="button" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-pause"/></svg>Pause the task</button></li>
+            </ul>
+          </div>
+        </td>
+      </tr>
       <tr>
         <td class="table-select"><label class="check"><input type="checkbox" name="run" value="documents" checked><span class="visually-hidden">Select Document copy</span></label></td>
         <th scope="row" aria-label="Document copy"><details open><summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><span>Document copy<small>Every night</small></span></summary></details></th>
@@ -469,7 +483,7 @@ A row that has nothing more to show has no arrow: its name stays in line with th
 | `results-group` | The `<label>` of the choice of the grouping. Its select carries `form` and `data-submit`, like the one for the number of rows. |
 | `role="status"`, `data-one`, `data-other` | The count at rest, then its two forms when rows are selected. `{n}` is replaced by the number. The server always writes the count at rest, even if it sends back rows already selected. |
 | `actions` | [Button group](actions.md). In the bar, it stays hidden as long as no row is selected. |
-| `table-select` | First cell of each row, header included. It holds the checkbox and its label, nothing else. |
+| `table-select` | First cell of each row, header included. It holds the checkbox and its label, nothing else. A row that cannot be selected keeps its checkbox, `disabled`, and "Select all" leaves it out. |
 | `table-menu` | Optional. Last cell of each row, header included. It holds the "⋯" button and its [action menu](menu.md). |
 | `data-select-all` | Required with a selection, on the checkbox of the header. `brume.js` ticks the rows and keeps the count. |
 | `aria-sort` | On the header of the sorted column, and only there: `ascending` or `descending`. |
