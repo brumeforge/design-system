@@ -11,6 +11,7 @@ The script listens on `document`. HTML inserted later, by htmx or by your own co
 | `data-theme-switch` | Shows the [theme switch](components/theme.md) and remembers the choice |
 | `data-busy` | Shows that a [button](components/btn.md) is waiting, and ignores further clicks |
 | `data-filters` | Filters a list already in the page, see [filters](components/filters.md#a-list-already-in-the-page) |
+| `data-views` | Shows one view of a content at a time, see the [segmented control](components/segmented.md) |
 | `data-submit` | Sends the form as soon as a control changes, for [filters](components/filters.md) |
 | `data-copy` | Copies the text of an element, for a [code snippet](components/snippet.md) |
 | `data-suggest` | Suggests values while typing, for a [field](components/suggest.md) |

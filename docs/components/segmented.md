@@ -72,6 +72,28 @@ Pick one of two to four options, all visible, with an immediate effect.
 </fieldset>
 ```
 
+**Views already in the page.** `data-views` names what holds them: the choice shows the parts with its value, and hides the others.
+
+```html demo
+<fieldset class="segmented" data-views="logo-tiles">
+  <legend class="visually-hidden">View of the logos</legend>
+  <label><input type="radio" name="logo-view" value="logo" checked>Logo</label>
+  <label><input type="radio" name="logo-view" value="sizes">Sizes</label>
+</fieldset>
+<ul class="tiles" id="logo-tiles">
+  <li>
+    <div class="tiles-view" aria-hidden="true" data-view="logo"><img src="../../logos/cumulus.svg" width="88" height="88" alt=""></div>
+    <div class="tiles-view" aria-hidden="true" data-view="sizes" hidden><div><img src="../../logos/cumulus.svg" width="40" height="40" alt=""> <img src="../../logos/cumulus.svg" width="24" height="24" alt=""> <img src="../../logos/cumulus.svg" width="16" height="16" alt=""></div></div>
+    <div><strong>Cumulus</strong><small>Heaped, with a flat base</small></div>
+  </li>
+  <li>
+    <div class="tiles-view" aria-hidden="true" data-view="logo"><img src="../../logos/pileus.svg" width="88" height="88" alt=""></div>
+    <div class="tiles-view" aria-hidden="true" data-view="sizes" hidden><div><img src="../../logos/pileus.svg" width="40" height="40" alt=""> <img src="../../logos/pileus.svg" width="24" height="24" alt=""> <img src="../../logos/pileus.svg" width="16" height="16" alt=""></div></div>
+    <div><strong>Pileus</strong><small>A cap on a growing cloud</small></div>
+  </li>
+</ul>
+```
+
 ## Contract
 
 | Element, class or attribute | Role |
@@ -82,6 +104,7 @@ Pick one of two to four options, all visible, with an immediate effect.
 | `<input type="radio">` | The same `name` for all the options of the group, unique in the page. |
 | `checked` | On the current option. It is what draws the pill: no class to add. |
 | `disabled` | On the `<fieldset>` for the whole group, or on an `<input>` for one option. |
+| `data-views` | On the `segmented`: the `id` of what holds the views. Each part of a view has `data-view`, with the `value` of its option. All but those of the checked option are `hidden`. |
 | `data-theme-switch` and `hidden` | Only for the [theme switch](theme.md), which `brume.js` shows and fills in. |
 
 ## Rules
@@ -98,6 +121,8 @@ Pick one of two to four options, all visible, with an immediate effect.
 Tab leads to the checked option. The arrow keys change the option **and choose it at once**: the effect must therefore be quick and harmless. The focus outline surrounds the whole option, even after a click: in Safari, the CSS no longer tells the keyboard from the mouse after an arrow key.
 
 ## Without JavaScript, with htmx
+
+A choice between views already in the page does not show without a script: the first view stays.
 
 Without a script, the choice only leaves when the form is sent: put the group in a `<form method="get">` with a submit button. The filter is then in the URL (TAB-02).
 
