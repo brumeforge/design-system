@@ -108,6 +108,7 @@ const SECTIONS = {
       Start: { "docs/introduction.md": "home", "docs/installation.md": "download", "docs/first-page.md": "file-code" },
       Customize: { "docs/theming.md": "palette", "docs/dark-mode.md": "moon" },
       Guides: {
+        "docs/production.md": "rocket",
         "docs/javascript.md": "brand-javascript",
         "docs/head.md": "file-search",
         "docs/csp.md": "shield-lock",

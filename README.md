@@ -20,6 +20,8 @@ La dépendance va dans un seul sens : une application copie Brume, et ce dépôt
 
 3. Si l'application a une politique de sécurité (CSP), autoriser `style-src`, `script-src`, `font-src` et `img-src` sur `'self'`. Ajouter `media-src` pour l'[audio](docs/components/audio.md) et la [vidéo](docs/components/video.md).
 
+**Attention au cache.** L'adresse d'un fichier doit changer avec son contenu, sinon les navigateurs gardent l'ancienne version : voir [la mise en production](docs/production.md).
+
 **Ne jamais modifier le dossier copié.** Pour mettre à jour, le remplacer en entier. Pour détecter une retouche : `cd brume && sha256sum -c SHA256SUMS`. Les empreintes ne sont justes que dans une version : entre deux, celles de `main` ne correspondent pas aux fichiers.
 
 ## Thème

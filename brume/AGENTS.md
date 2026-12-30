@@ -27,6 +27,8 @@ A page starts like this:
 
 The script has no `defer`. `data-accent` is the main color, the one of the logo: `altocumulus`, `altostratus`, `cirrocumulus`, `cirrostratus`, `cirrus`, `cumulonimbus`, `cumulus`, `lenticularis`, `nimbostratus`, `pileus`, `stratocumulus`, `stratus`. Without a match, see [theming](https://brumeforge.github.io/design-system/docs/theming.md). Before going live, complete the head: description, icons, sharing. See [head tags](https://brumeforge.github.io/design-system/docs/head.md).
 
+`/static/brume/` stands for the function of your framework that gives the address of a static file: use it for the stylesheet, the scripts and every icon, such as `{% static 'brume/icons.svg' %}#search` in Django. The address then changes with the content, and no browser keeps an old file: see [production](https://brumeforge.github.io/design-system/docs/production.md).
+
 The body follows the [page layout](docs/page.md). What goes in `<main>`, in this order:
 
 | Screen | Order in `<main>` | Pages to read |

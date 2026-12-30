@@ -19,6 +19,8 @@ cp -r design-system/brume my-app/static/
 
 Both go in `<head>`, with the other [head tags](head.md). The script has no `defer`: a theme chosen earlier then applies before the first paint.
 
+**Mind the cache.** These files keep their names from one version to the next. If their address does not change with their content, browsers keep the old ones after an update. [Production](production.md) says how to write the addresses, set the cache and compress, with Django as an example.
+
 A page with [charts](components/chart.md) also loads `charts.min.js`, after `brume.min.js`:
 
 ```html
