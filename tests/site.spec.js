@@ -111,7 +111,7 @@ test("every page and every logo has its icons", async ({ page }) => {
 test("the site has no style of its own", async ({ page }) => {
   for (const path of PAGES) {
     const html = await (await page.request.get(`/_site/${path}`)).text();
-    expect(html.match(/<link rel="stylesheet" href="[^"]*"/g)).toEqual([expect.stringMatching(/brume\/brume\.css"$/)]);
+    expect(html.match(/<link rel="stylesheet" href="[^"]*"/g)).toEqual([expect.stringMatching(/brume\/brume\.min\.css"$/)]);
     expect(html).not.toMatch(/<style|\sstyle=/);
   }
 });
