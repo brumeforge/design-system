@@ -94,7 +94,14 @@ test("a refused file says why and does not leave", async ({ page }) => {
   expect(await sent(files)).toEqual(["ticket.pdf"]);
   await expect(count(files)).toContainText("To send: 1 of 3");
   // Announced with the count, for who does not see the list.
-  await expect(count(files)).toContainText("visit.mov : Will not be sent");
+  await expect(count(files)).toContainText("visit.mov: Will not be sent");
+});
+
+test("on a page in French, a no-break space goes before the colon that is read", async ({ page }) => {
+  await page.evaluate(() => (document.documentElement.lang = "fr"));
+  const files = zone(page);
+  await input(files).setInputFiles([file("visit.mov")]);
+  expect(await count(files).textContent()).toContain("visit.mov\u00a0: Will not be sent");
 });
 
 test("a required field in error keeps it until a file fits", async ({ page }) => {
