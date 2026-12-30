@@ -58,6 +58,35 @@ A **sample text** shows what an entry looks like. It goes away with the first ch
 </div>
 ```
 
+**With a button that adds.** For a list filled one entry after the other. The entry that is refused stays in the field, with its error.
+
+```html demo
+<form method="post">
+  <div class="field">
+    <label for="guest">People to invite</label>
+    <p class="hint" id="guest-hint">Paste several at once, separated by commas.</p>
+    <div class="field-add">
+      <input class="input" id="guest" name="guest" type="email" multiple value="camille@example" autocapitalize="none" spellcheck="false" aria-invalid="true" aria-describedby="guest-hint guest-error">
+      <button class="btn" type="submit">Add people</button>
+    </div>
+    <p class="error" id="guest-error">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
+      Not added: write the end of the address, such as .org
+    </p>
+  </div>
+</form>
+```
+
+**With a link.** `field-link` leads to what helps with this field.
+
+```html demo
+<div class="field">
+  <label for="meter">Meter number</label>
+  <input class="input" id="meter" name="meter" inputmode="numeric" required>
+  <p class="field-link"><a class="link" href="#variants">Where to find it</a></p>
+</div>
+```
+
 ## States
 
 **In error.** The server sends the field back with what was entered, `aria-invalid` and the message.
@@ -112,6 +141,8 @@ A **sample text** shows what an entry looks like. It goes away with the first ch
 |---|---|
 | `<div class="field">` | Required. Holds, in this order: label, hint, control, error. For a group of [checkboxes or radio buttons](check.md), it is a `<fieldset>`. |
 | `<label for="…">` | Required, without a class. |
+| `field-add` | Optional, in place of the control: holds the control, then the button that adds the entry. |
+| `field-link` | Optional, last: a link that belongs to the field. |
 | `optional` | The words "(optional)", in the label or the legend. |
 | `hint` | The hint. Its `id` is in `aria-describedby`. |
 | `input` | Required on `<input>`, `<textarea>` and `<select>`. |

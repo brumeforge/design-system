@@ -52,3 +52,18 @@ test("a wrong field stands out in forced colours", async ({ page, browserName })
   await expect(demo(page).getByRole("textbox", { name: "Email address" })).toHaveCSS("outline-width", "2px");
   await expect(demo(page).getByRole("textbox", { name: "Display name" })).toHaveCSS("outline-style", "none");
 });
+
+test("keeps the error against the field that adds, and its button beside or under them", async ({ page }) => {
+  await page.goto("/_site/docs/components/field.html");
+  const field = page.locator(".field:has(> .field-add)");
+  const boxes = () => field.locator(".input, .btn, .error").evaluateAll((all) => all.map((el) => el.getBoundingClientRect().toJSON()));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  let [input, button, error] = await boxes();
+  expect(button.top).toBe(input.top);
+  expect(button.left).toBeGreaterThan(input.right);
+  expect(error.top - input.bottom).toBe(6);
+  await page.setViewportSize({ width: 390, height: 800 });
+  [input, button, error] = await boxes();
+  expect(error.top - input.bottom).toBe(6);
+  expect(button.top).toBeGreaterThan(error.bottom);
+});
