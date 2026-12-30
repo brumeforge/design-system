@@ -71,7 +71,7 @@ test("holds two tiles in a row on the narrowest phone, with whole names", async 
 });
 
 test("gives every tile one size, whatever the image", async ({ page }) => {
-  const sizes = await links(page).locator("img").evaluateAll((all) => all.map((img) => `${img.offsetWidth}x${img.offsetHeight}`));
+  const sizes = await links(page).locator("img").evaluateAll((all) => all.map((img) => img.getBoundingClientRect()).map(({ width, height }) => `${width.toFixed(1)}x${height.toFixed(1)}`));
   expect(new Set(sizes).size).toBe(1);
 });
 

@@ -30,7 +30,7 @@ test.beforeEach(({}, testInfo) => {
   cpSync(join(ROOT, "tools/release.mjs"), join(repo, "tools/release.mjs"));
   writeFileSync(join(repo, "package.json"), '{ "type": "module" }\n');
   writeFileSync(join(repo, "brume/VERSION"), "1.2.3\n");
-  writeFileSync(join(repo, "CHANGELOG.md"), "# Changements\n\n## 1.0.0\n\nAncien.\n");
+  writeFileSync(join(repo, "CHANGELOG.md"), "# Changelog\n\n## 1.0.0\n\nOld.\n");
   git("init", "--quiet", "--initial-branch=main");
   commitAll();
 });
@@ -57,10 +57,10 @@ test("the checksums of a release cover every file of the kit", () => {
 });
 
 test("a release names the changes to come after its version", () => {
-  writeFileSync(join(repo, "CHANGELOG.md"), "# Changements\n\n## À venir\n\nNouveau.\n\n## 1.0.0\n\nAncien.\n");
+  writeFileSync(join(repo, "CHANGELOG.md"), "# Changelog\n\n## Unreleased\n\nNew.\n\n## 1.0.0\n\nOld.\n");
   commitAll();
   expect(release("minor").status).toBe(0);
-  expect(git("show", "HEAD:CHANGELOG.md")).toBe("# Changements\n\n## 1.3.0\n\nNouveau.\n\n## 1.0.0\n\nAncien.");
+  expect(git("show", "HEAD:CHANGELOG.md")).toBe("# Changelog\n\n## 1.3.0\n\nNew.\n\n## 1.0.0\n\nOld.");
 });
 
 test("a release without changes to come leaves the changelog alone", () => {

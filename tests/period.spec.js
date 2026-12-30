@@ -276,6 +276,7 @@ test("names the period again in what htmx inserts", async ({ page }) => {
 for (const width of [1000, 320]) {
   test(`the panel stays on a screen of ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 760 });
+    await button(page).evaluate((element) => element.scrollIntoView());
     await button(page).click();
     const { x, y, width: across, height } = await panel(page).boundingBox();
     expect(x).toBeGreaterThanOrEqual(0);

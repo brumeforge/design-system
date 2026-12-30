@@ -1,0 +1,28 @@
+# JavaScript
+
+`brume.js` has no function to call. Attributes in the HTML switch each behavior on.
+
+## How it works
+
+The script listens on `document`. HTML inserted later, by htmx or by your own code, works without any setup.
+
+| Attribute | What it does |
+|---|---|
+| `data-theme-switch` | Shows the [theme switch](composants/theme.md) and remembers the choice |
+| `data-busy` | Shows that a [button](composants/btn.md) is waiting, and ignores further clicks |
+| `data-submit` | Sends the form as soon as a control changes, for [filters](composants/filters.md) |
+| `data-copy` | Copies the text of an element, for a [code snippet](composants/snippet.md) |
+| `data-suggest` | Suggests values while typing, for a [field](composants/suggest.md) |
+| `data-chart` | Draws a [chart](composants/chart.md) from the table next to it, with `charts.js` |
+
+## Without JavaScript
+
+Menus, windows, disclosures and forms come from the browser and keep working. A control that would do nothing stays hidden until the script shows it.
+
+## With htmx
+
+Brume is tested with htmx 4. Send the same HTML as for a full page, and keep the `id` of what is replaced so that the focus stays in place. A refused form (422) replaces the form; a failure (5xx) shows a message and leaves the page alone.
+
+## With Alpine.js
+
+Keep it for local state that no attribute covers. Under a strict security policy, use its CSP build, `@alpinejs/csp`.

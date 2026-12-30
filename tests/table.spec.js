@@ -181,7 +181,7 @@ test("without a frame, the text lines up with the page around it", async ({ page
 const grouped = (page) => page.locator(".demo .table:has(.table-group):not(:has(.table-detail))");
 
 test("a group keeps its name in sight while its rows go by", async ({ page }) => {
-  await page.setViewportSize({ width: 1200, height: 500 });
+  await page.setViewportSize({ width: 1440, height: 500 });
   await page.goto(CARD);
   await grouped(page).evaluate((element) => {
     const row = element.querySelector("tbody:last-child tr:last-child");
@@ -189,7 +189,8 @@ test("a group keeps its name in sight while its rows go by", async ({ page }) =>
   });
   const header = grouped(page).getByRole("rowheader", { name: /Novembre 2026/ });
   await header.evaluate((element) => scrollTo(0, element.getBoundingClientRect().top + scrollY + 600));
-  expect((await header.boundingBox()).y).toBeCloseTo(0, 0);
+  const bar = await page.locator(".page-header").boundingBox();
+  expect((await header.boundingBox()).y).toBeCloseTo(bar.y + bar.height, 0);
 });
 
 test("a group steps aside for the bar of the chosen rows", async ({ page }) => {
@@ -364,7 +365,7 @@ test.describe("a row that opens, without JavaScript", () => {
   });
 });
 
-for (const width of [1200, 320]) {
+for (const width of [1440, 320]) {
   test(`the names, with or without an arrow, and the details share one edge at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 640 });
     await page.goto(CARD);

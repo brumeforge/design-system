@@ -24,7 +24,7 @@ async function pin(page, style, parent = "body") {
       const button = document.querySelector(".demo .btn-icon").cloneNode(true);
       button.id = "pinned";
       button.ariaLabel = "Choisir les colonnes du tableau";
-      button.style.cssText = `position: fixed; ${style}`;
+      button.style.cssText = `position: fixed; z-index: 2; ${style}`;
       document.querySelector(parent).append(button);
     },
     { style, parent },

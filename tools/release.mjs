@@ -38,7 +38,7 @@ const sums = git(KIT, "ls-files")
   .map((file) => `${createHash("sha256").update(readFileSync(join(KIT, file))).digest("hex")}  ${file}\n`);
 writeFileSync(join(KIT, "SHA256SUMS"), sums.join(""));
 
-writeFileSync(CHANGELOG, readFileSync(CHANGELOG, "utf8").replace(/^## À venir$/m, `## ${version}`));
+writeFileSync(CHANGELOG, readFileSync(CHANGELOG, "utf8").replace(/^## Unreleased$/m, `## ${version}`));
 
 git(ROOT, "commit", "--quiet", "--all", "--message", `chore: release ${version}`);
 git(ROOT, "tag", "--annotate", "--message", `Brume ${version}`, tag);

@@ -220,7 +220,7 @@ Establish what the change costs the apps that already copied the component:
 | card or tests only | nothing to do |
 | look only, same HTML | nothing to do; patch at the next release |
 | something added, old HTML still valid | nothing to do; minor at the next release |
-| old HTML breaks or loses something | minor at the next release before 1.0, major after; an entry in `CHANGELOG.md`, under `## À venir`, with the HTML before and after |
+| old HTML breaks or loses something | minor at the next release before 1.0, major after; an entry in `CHANGELOG.md`, under `## Unreleased`, with the HTML before and after |
 
 Prefer the first three. When the last is justified, say it to the user in step 3, together with the
 look: it is part of the choice. Show **before and after side by side**, on the same content.

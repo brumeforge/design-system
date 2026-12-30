@@ -25,12 +25,10 @@ const SHEETS = {
 
 function keepExamples() {
   if (!document.querySelector(".demo")) return;
-  for (const demo of document.querySelectorAll("main > .snippets > .demo")) demo.parentElement.replaceWith(demo);
-  for (const element of document.querySelectorAll("body > :not(main), main > :not(.demo, h2, h3)")) element.remove();
-  for (const title of document.querySelectorAll("main > :is(h2, h3)")) {
-    if (!title.nextElementSibling?.matches(".demo")) title.remove();
-  }
-  document.body.style.display = "block";
+  const main = document.querySelector("main");
+  const kept = [...main.querySelectorAll(".prose > :is(h2, h3), article > .snippets > .demo")];
+  main.replaceChildren(...kept.filter((part, index) => part.matches(".demo") || kept[index + 1]?.matches(".demo")));
+  for (const element of document.querySelectorAll("body > :not(main)")) element.remove();
 }
 
 async function shoot(media, width) {

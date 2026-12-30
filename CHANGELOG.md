@@ -1,49 +1,49 @@
-# Changements
+# Changelog
 
-Ce qu'une application doit reprendre en changeant de version. Une version absente ne demande rien.
+What an application has to change when it moves to a new version. A version that is not listed asks for nothing.
 
 ## 0.11.0
 
-**Filtres.** Les listes déroulantes en rangée laissent place à un bouton par critère. L'ancien HTML envoie toujours les mêmes données, mais n'a plus sa mise en forme. À reprendre d'après la [fiche](docs/composants/filters.md).
+**Filters.** The row of dropdown lists is replaced by one button for each filter. The old HTML still sends the same data, but has lost its styles. Follow the page of the [filters](docs/composants/filters.md).
 
-Avant :
+Before:
 
 ```html
-<form class="filters" method="get" role="search" aria-label="Personnes">
-  <label class="visually-hidden" for="filter-q">Chercher une personne</label>
-  <input class="input" id="filter-q" name="q" type="search" placeholder="Nom ou adresse mail">
-  <label class="visually-hidden" for="filter-group">Groupe</label>
+<form class="filters" method="get" role="search" aria-label="People">
+  <label class="visually-hidden" for="filter-q">Search people</label>
+  <input class="input" id="filter-q" name="q" type="search" placeholder="Name or email address">
+  <label class="visually-hidden" for="filter-group">Group</label>
   <select class="input" id="filter-group" name="group">
-    <option value="">Groupe : tous</option>
-    <option>Amis</option>
+    <option value="">Group: all</option>
+    <option>Friends</option>
   </select>
-  <button class="btn" type="submit">Filtrer</button>
+  <button class="btn" type="submit">Filter</button>
 </form>
 ```
 
-Après :
+After:
 
 ```html
-<form class="filters" method="get" role="search" aria-label="Personnes" data-submit>
+<form class="filters" method="get" role="search" aria-label="People" data-submit>
   <div class="filters-search">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
-    <input class="input" type="search" name="q" aria-label="Chercher une personne" placeholder="Nom ou adresse mail">
+    <input class="input" type="search" name="q" aria-label="Search people" placeholder="Name or email address">
   </div>
   <div class="filter">
-    <button type="button" popovertarget="people-group"><span class="filter-name">Groupe</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
-    <button type="button" data-filter-clear aria-label="Retirer le filtre Groupe"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
-    <div class="panel" popover id="people-group" role="dialog" aria-label="Groupe">
+    <button type="button" popovertarget="people-group"><span class="filter-name">Group</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the filter Group"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="people-group" role="dialog" aria-label="Group">
       <fieldset>
-        <legend class="visually-hidden">Groupe</legend>
-        <label class="check"><input type="checkbox" name="group" value="Amis">Amis</label>
+        <legend class="visually-hidden">Group</legend>
+        <label class="check"><input type="checkbox" name="group" value="friends">Friends</label>
       </fieldset>
-      <button class="btn btn-primary panel-done" type="button" popovertarget="people-group" popovertargetaction="hide">Voir les personnes</button>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="people-group" popovertargetaction="hide">Show people</button>
     </div>
   </div>
-  <button class="btn no-script" type="submit">Filtrer</button>
+  <button class="btn no-script" type="submit">Filter</button>
 </form>
 ```
 
-Un critère peut maintenant recevoir plusieurs valeurs : le serveur lit `group=Amis&group=Famille`.
+One filter can now receive several values: the server reads `group=friends&group=family`.
 
-Le lien « Retirer les filtres » quitte le formulaire pour la ligne `results`, au-dessus du [tableau](docs/composants/table.md).
+The link “Remove the filters” leaves the form for the `results` line, above the [table](docs/composants/table.md).

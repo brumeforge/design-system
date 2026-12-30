@@ -39,8 +39,9 @@ A component is three things that must agree:
 fixture and the code people copy. A ` ```html page <name> ` block, a whole screen, becomes a page of its own.
 `tests/site.spec.js` checks every page: links, strict security policy, 320 px, axe in both themes.
 
-The menu of the site comes from the tables of `docs/composants/README.md` (families, order) and from `CARD_ICONS` in
-`tools/site.mjs`. A new card needs both, or the build fails.
+The sections of the site and their pages, `docs/*.md`, are listed in `SECTIONS` of `tools/site.mjs`. The components come
+from the tables of `docs/composants/README.md` (families, order) and from `CARD_ICONS`: a new card needs both, or the
+build fails. A page asks for a generated list with a comment, `<!-- colors -->`: see `LISTS`.
 
 The CSS has three layers: `brume.tokens`, `brume.base` (bare elements and `.prose`), `brume.components`. An app's own CSS
 always wins without `!important`.
@@ -69,7 +70,7 @@ page, and only pages with charts load it.
   checks, review.
 - **Never touch `brume/VERSION` or `brume/SHA256SUMS` in a branch**: every pull request would conflict with the others.
   Only a release changes them.
-- If the HTML of apps must change, add the HTML before and after to `CHANGELOG.md`, under `## À venir`, at the top. The
+- If the HTML of apps must change, add the HTML before and after to `CHANGELOG.md`, under `## Unreleased`, at the top. The
   release gives that section its number.
 
 ## Merging and releasing
@@ -92,11 +93,12 @@ prints the push to run.
 The site is the first user of Brume. If a page cannot be built with Brume, Brume is what lacks something.
 
 - **Only Brume.** No CSS of its own, no `<style>`, no throwaway class. When something is missing, in this order: use an
-  existing component, drop the effect, or add the component to Brume through the skill. `site/site.css` and
-  `examples/foundation.css` are older than this rule and on their way out: never add a line to them.
+  existing component, drop the effect, or add the component to Brume through the skill. `examples/foundation.css` is older than
+  this rule and on its way out: never add a line to it.
 - **Its own rules apply to it.** The site follows the numbered rules of the cards it publishes: page layout, menu,
   heading order, waiting states.
-- **English only**: pages, cards, examples, search. Issues and pull requests stay in French.
+- **English only**: pages, cards, examples, search. Issues and pull requests stay in French. The cards still in French
+  wait for their translation: the site marks their language, see `isFrench` in `tools/site.mjs`.
 - **Two levels of navigation.** The bar holds the four sections: Getting started, Foundations, Components, Templates. The
   menu on the left holds the pages of the section, under titles, each with its icon. A section with two entries is not
   finished.
