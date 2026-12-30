@@ -69,6 +69,7 @@ const CARD_ICONS = {
   skeleton: "background",
   snippet: "code",
   spinner: "loader-2",
+  split: "layout-columns",
   steps: "list-numbers",
   suggest: "list-search",
   switch: "toggle-right",
