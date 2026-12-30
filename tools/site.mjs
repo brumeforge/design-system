@@ -637,6 +637,18 @@ ${icon("search")}
 Search
 <kbd>Ctrl K</kbd>
 </button>
+<div class="theme" data-accent-switch hidden>
+<button class="btn btn-quiet" type="button" popovertarget="site-accent">
+${icon("palette")}
+<span>Main color</span>
+</button>
+<div id="site-accent" popover>
+<fieldset>
+<legend class="visually-hidden">Main color</legend>
+${Object.keys(CLOUDS).map((name) => `<label><input type="radio" name="site-accent" value="${name}"><img src="${root}/logos/${name}.svg" width="18" height="18" alt="">${capital(name)}</label>`).join("\n")}
+</fieldset>
+</div>
+</div>
 <div class="theme" data-theme-switch hidden>
 <button class="btn btn-quiet" type="button" popovertarget="site-theme">
 ${icon("device-desktop")}

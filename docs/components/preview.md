@@ -53,7 +53,7 @@ Try a whole screen inside a page, at several sizes, in both themes and in severa
 | `preview-tools`, `data-preview` | The tools, and the `id` of the `<iframe>`. Each one below is optional. |
 | `data-preview-page` | On a `<select>`: the address of each page. It follows the links used inside the screen. |
 | `data-preview-width` | On a [segmented control](segmented.md): the width in pixels, or empty for all the room. |
-| `data-preview-theme` | On a segmented control: `auto`, `light` or `dark`. `auto` takes the theme of the page around. |
+| `data-preview-theme` | On a segmented control: `auto`, `light` or `dark`. `auto` takes the theme of the page around. A choice made inside the screen, with its own switch, stays in it. |
 | `<div class="theme theme-accent" data-preview-accent>` | A button and its panel: one option per logo, with its image and its name. The screen takes the main color and the logo, in its `brand` and its tab. |
 
 ## Rules

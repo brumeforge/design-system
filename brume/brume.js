@@ -3,17 +3,20 @@
   const KEY = "brume-theme";
   const SWITCH = "[data-theme-switch]";
   const root = document.documentElement;
+  // Shown in a preview: the page around it gives the theme, and nothing chosen here is kept.
+  const previewed = window.frameElement?.matches(".preview > iframe");
 
   // Reading or writing localStorage throws when the browser blocks site data: the choice then lasts for the page only.
   function stored() {
     try {
-      return localStorage.getItem(KEY);
+      return previewed ? parent.document.documentElement.dataset.theme ?? null : localStorage.getItem(KEY);
     } catch {
       return null;
     }
   }
 
   function store(theme) {
+    if (previewed) return;
     try {
       if (theme === "auto") localStorage.removeItem(KEY);
       else localStorage.setItem(KEY, theme);
@@ -66,7 +69,8 @@
   // and Chrome ticks the option of the last visit again.
   addEventListener("pageshow", follow);
   // Another tab made a choice.
-  addEventListener("storage", follow);
+  if (previewed) new MutationObserver(show).observe(root, { attributeFilter: ["data-theme"] });
+  else addEventListener("storage", follow);
 
   // Inside the menu of a phone, itself a popover, the browser forgets the focus when the panel closes.
   document.addEventListener(
@@ -2261,12 +2265,74 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("htmx:after:swap", showAll);
 })();
 
-// The preview of a whole screen: its page, its width, its theme and its main color.
+// The main color comes with its logo: for the page, or for a screen that it previews.
 (() => {
+  const KEY = "brume-accent";
+  const SWITCH = "[data-accent-switch]";
+  // Shown in a preview: the page around it gives the color.
+  const previewed = window.frameElement?.matches(".preview > iframe");
   const TOOLS = "[data-preview]";
   const root = document.documentElement;
   const frameOf = (tools) => document.getElementById(tools.dataset.preview);
   const chosen = (tools, name) => tools.querySelector(`[data-preview-${name}] :checked`);
+
+  function wear(place, accent, logo) {
+    if (place.documentElement.dataset.accent !== accent) place.documentElement.dataset.accent = accent;
+    for (const image of place.querySelectorAll(".brand img")) {
+      // Not in a part that has a color of its own.
+      if (image.src !== logo && image.closest("[data-accent]") === place.documentElement) image.src = logo;
+    }
+    const tab = place.querySelector('link[rel="icon"]');
+    if (tab && tab.href !== logo) tab.href = logo;
+  }
+
+  // The address of the logo goes with the name: the page needs it before it has read the options.
+  function stored() {
+    if (previewed) return null;
+    try {
+      const [accent, logo] = (localStorage.getItem(KEY) ?? "").split(" ");
+      return /^[a-z]+$/.test(accent) && logo ? { accent, logo } : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function show() {
+    for (const control of document.querySelectorAll(SWITCH)) {
+      for (const radio of control.querySelectorAll("input")) radio.checked = radio.value === root.dataset.accent;
+      control.hidden = false;
+    }
+  }
+
+  function follow() {
+    const last = stored();
+    if (last) wear(document, last.accent, last.logo);
+    show();
+  }
+
+  if (stored()) {
+    // With the page as it is read, so that nothing changes under the eyes.
+    const reading = new MutationObserver(() => wear(document, stored().accent, stored().logo));
+    reading.observe(document, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", () => reading.disconnect());
+  }
+
+  document.addEventListener("change", ({ target }) => {
+    if (!target.closest(SWITCH)) return;
+    const logo = target.closest("label").querySelector("img").src;
+    wear(document, target.value, logo);
+    show();
+    if (previewed) return;
+    try {
+      localStorage.setItem(KEY, `${target.value} ${logo}`);
+    } catch {}
+  });
+  document.addEventListener("DOMContentLoaded", follow);
+  document.addEventListener("htmx:after:swap", follow);
+  addEventListener("pageshow", follow);
+  addEventListener("storage", follow);
+
+  /* The preview of a whole screen: its page, its width, its theme and its color. */
 
   function dress(tools) {
     const frame = frameOf(tools);
@@ -2289,11 +2355,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const next = theme === "auto" ? root.dataset.theme : theme;
     if (next) screen.dataset.theme = next;
     else delete screen.dataset.theme;
-    if (!accent) return;
-    screen.dataset.accent = accent.value;
-    for (const image of screen.querySelectorAll(".brand img")) image.src = logo.src;
-    const tab = screen.querySelector('link[rel="icon"]');
-    if (tab) tab.href = logo.src;
+    if (accent) wear(frame.contentDocument, accent.value, logo.src);
   }
 
   const dressAll = () => document.querySelectorAll(TOOLS).forEach(dress);
