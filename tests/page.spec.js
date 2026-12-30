@@ -413,27 +413,36 @@ test.describe("page-section", () => {
   }
 });
 
-test.describe("the top bar in the main colour", () => {
+test.describe("the menu in the main colour", () => {
   const CLOUDS = ["", "altocumulus", "altostratus", "cirrocumulus", "cirrostratus", "cirrus", "cumulonimbus", "cumulus", "lenticularis", "nimbostratus", "pileus", "stratocumulus", "stratus"];
   const header = (page) => page.locator(".page-header");
-  const token = (page, name) =>
-    page.evaluate((name) => {
+  const resolve = (page, value) =>
+    page.evaluate((value) => {
       const probe = document.body.appendChild(document.createElement("i"));
-      probe.style.color = `var(--${name})`;
+      probe.style.color = value;
       const { color } = getComputedStyle(probe);
       probe.remove();
       return color;
-    }, name);
+    }, value);
+  const token = (page, name) => resolve(page, `var(--${name})`);
+  // A whole column of the main colour would dazzle next to the data of a dark page.
+  const NIGHT = "color-mix(in oklab, var(--accent), var(--canvas))";
 
   test.beforeEach(({ page }) => page.goto("/_site/docs/components/page-top.html"));
 
-  for (const colorScheme of ["light", "dark"]) {
-    test(`the bar follows the logo, and its words hold on every colour, ${colorScheme}`, async ({ page }) => {
+  for (const [layout, colorScheme, ground] of [
+    ["page-top", "light", "var(--accent)"],
+    ["page-top", "dark", "var(--accent)"],
+    ["page-side", "light", "var(--accent)"],
+    ["page-side", "dark", NIGHT],
+  ]) {
+    test(`${layout} follows the logo, and its words hold on every colour, ${colorScheme}`, async ({ page }) => {
+      await page.goto(`/_site/docs/components/${layout}.html`);
       await page.emulateMedia({ colorScheme });
       await page.setViewportSize(WIDE);
       for (const cloud of CLOUDS) {
         await page.evaluate((cloud) => (document.documentElement.dataset.accent = cloud), cloud);
-        await expect(header(page)).toHaveCSS("background-color", await token(page, "accent"));
+        await expect(header(page)).toHaveCSS("background-color", await resolve(page, ground));
         await nav(page).getByRole("link", { name: "Groups" }).hover();
         const { violations } = await new AxeBuilder({ page }).include(".page-header").withRules("color-contrast").analyze();
         expect(violations.flatMap((v) => v.nodes.map((n) => n.target)), cloud).toEqual([]);
@@ -441,31 +450,38 @@ test.describe("the top bar in the main colour", () => {
     });
   }
 
-  test("the ring of the focus shows on the colour", async ({ page }) => {
-    await page.setViewportSize(WIDE);
-    const ring = await token(page, "on-accent");
-    await page.keyboard.press("Tab");
-    for (const name of ["Harbor", "Applications", "Groups", "Log", "Theme", "Camille Roussel"]) {
+  for (const [layout, names] of [
+    ["page-top", ["Harbor", "Applications", "Groups", "Log", "Theme", "Camille Roussel"]],
+    ["page-side", ["Harbor", "People", "Groups", "Service status", "Settings", "Theme", "Camille Roussel"]],
+  ]) {
+    test(`the ring of the focus shows on the colour, ${layout}`, async ({ page }) => {
+      await page.goto(`/_site/docs/components/${layout}.html`);
+      await page.setViewportSize(WIDE);
+      const ring = await token(page, "on-accent");
       await page.keyboard.press("Tab");
-      const control = header(page).locator(":focus");
-      await expect(control).toContainText(name);
-      await expect(control).toHaveCSS("outline-color", ring);
-    }
-  });
+      for (const name of names) {
+        await page.keyboard.press("Tab");
+        const control = header(page).locator(":focus");
+        await expect(control).toContainText(name);
+        await expect(control).toHaveCSS("outline-color", ring);
+      }
+    });
+
+    test(`the panel of the theme keeps the colours of the page, ${layout}`, async ({ page }) => {
+      await page.goto(`/_site/docs/components/${layout}.html`);
+      await page.setViewportSize(WIDE);
+      await page.getByRole("button", { name: "Theme" }).click();
+      const panel = page.locator("#theme");
+      await expect(panel).toHaveCSS("background-color", await token(page, "ground"));
+      await expect(panel.locator("label").first()).toHaveCSS("color", await token(page, "ink"));
+    });
+  }
 
   test("in forced colours, the line of the current entry shows on the bar", async ({ page }) => {
     await page.emulateMedia({ forcedColors: "active" });
     await page.setViewportSize(WIDE);
     const line = await nav(page).locator("[aria-current]").evaluate((link) => getComputedStyle(link, "::after").borderBottomColor);
     await expect(header(page)).not.toHaveCSS("background-color", line);
-  });
-
-  test("the panel of the theme keeps the colours of the page", async ({ page }) => {
-    await page.setViewportSize(WIDE);
-    await page.getByRole("button", { name: "Theme" }).click();
-    const panel = page.locator("#theme");
-    await expect(panel).toHaveCSS("background-color", await token(page, "ground"));
-    await expect(panel.locator("label").first()).toHaveCSS("color", await token(page, "ink"));
   });
 
   for (const layout of ["page-top", "page-side"]) {
@@ -481,10 +497,32 @@ test.describe("the top bar in the main colour", () => {
     });
   }
 
-  test("a menu on the left stays grey", async ({ page }) => {
+  for (const [colorScheme, pill, text, icon] of [
+    ["light", "var(--ground)", "var(--ink)", "var(--link)"],
+    ["dark", `color-mix(in oklab, ${NIGHT} 82%, white)`, "var(--on-accent)", "var(--on-accent)"],
+  ]) {
+    test(`on the left, the current page has a readable pill, under the pointer too, ${colorScheme}`, async ({ page }) => {
+      await page.goto("/_site/docs/components/page-side.html");
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize(WIDE);
+      const current = nav(page).locator("[aria-current]");
+      // axe says nothing of a text that has exactly the colour of its ground.
+      const keeps = async () => {
+        await expect(current).toHaveCSS("background-color", await resolve(page, pill));
+        await expect(current).toHaveCSS("color", await resolve(page, text));
+        await expect(current.locator(".icon")).toHaveCSS("color", await resolve(page, icon));
+      };
+      await keeps();
+      await current.hover();
+      await keeps();
+    });
+  }
+
+  test("a menu left open while the screen widens takes the colour of its column", async ({ page }) => {
     await page.goto("/_site/docs/components/page-side.html");
+    await page.setViewportSize(PHONE);
+    await button(page).click();
     await page.setViewportSize(WIDE);
-    await expect(header(page)).toHaveCSS("background-color", await token(page, "ground-muted"));
-    await expect(header(page).locator(".brand")).toHaveCSS("color", await token(page, "ink"));
+    await expect(page.locator(".page-menu")).toHaveCSS("background-color", await token(page, "accent"));
   });
 });

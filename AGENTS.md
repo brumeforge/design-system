@@ -60,7 +60,7 @@ page, and only pages with charts load it.
 - **Works without JavaScript** wherever the platform allows it. State lives in HTML attributes (`aria-current`,
   `aria-busy`…), not in classes.
 - **Colours only through tokens**, chosen by role. A missing token is a design decision: ask first.
-- **The main colour of an app is the one of its logo**, everywhere: top bar, buttons, links, selection, charts of one series. It is
+- **The main colour of an app is the one of its logo**, everywhere: menu, buttons, links, selection, charts of one series. It is
   darkened only when the contrast asks for it. Red, amber and green stay reserved for states, and
   information stays blue whatever the logo. From two series on, or
   beside a state, a chart uses the fixed palette instead.

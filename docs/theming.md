@@ -6,7 +6,7 @@ The main color of an application is the one of its logo. Set it once, on the pag
 <html lang="en" data-accent="cirrus">
 ```
 
-The top bar, buttons, links, the selection and charts of one series follow. Without the attribute, the page is blue, like the cumulus.
+The menu, buttons, links, the selection and charts of one series follow. Without the attribute, the page is blue, like the cumulus.
 
 <!-- accents -->
 
