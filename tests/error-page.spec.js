@@ -67,7 +67,7 @@ test.describe("the page of an application that is down, without JavaScript", () 
   test("asks for the same address again", async ({ page }) => {
     await page.goto(`${url("error-broken")}?page=3`);
     const again = page.waitForRequest((request) => request.isNavigationRequest());
-    await page.getByRole("link", { name: "Réessayer" }).click();
+    await page.getByRole("link", { name: "Try again" }).click();
     expect(new URL((await again).url()).search).toBe("?page=3");
   });
 });
@@ -76,6 +76,6 @@ test("without its stylesheet, the page keeps its text and its link, and the draw
   await page.route(/brume\.css/, (route) => route.abort());
   await page.goto(url("error-broken"));
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Réessayer" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Try again" })).toBeVisible();
   expect(await isDrawn(page)).toBe(false);
 });

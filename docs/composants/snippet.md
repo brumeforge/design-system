@@ -1,154 +1,154 @@
-# Extrait de code
+# Code snippet
 
-Montrer du code et le copier d'un geste, seul ou sous le résultat qu'il produit.
+Show code and copy it at once, alone or under its result.
 
-<!-- Autres noms : pre exemple bloc -->
+<!-- Also called: code block pre example copy clipboard -->
 
-- **À employer** dans une documentation ou une aide : un exemple et son code, une commande à lancer, un fichier à recopier.
-- **Prendre plutôt** un [code dans le texte](text.md#codes-et-touches) pour un mot ou une valeur, un simple `<pre>` dans un [long texte](prose.md) venu de Markdown, des [codes à garder](codes.md) pour un secret affiché une seule fois.
+- **Use it** in documentation or a help page: an example and its code, a command to run, a file to copy.
+- **Use something else** for a word or a value ([code in the text](text.md#code-and-keys)), in a [long text](prose.md) from Markdown (a plain `<pre>`), or for a secret shown only once ([codes to keep](codes.md)).
 
-## Exemple
+## Example
 
-Le résultat est toujours visible. Le code se déplie à la demande et se copie sans être déplié.
+The result is always visible. The code unfolds on demand, and can be copied while folded.
 
 ```html demo
 <div class="snippets">
   <div class="snippets-result">
-    <button class="btn btn-primary" type="button">Enregistrer le profil</button>
+    <button class="btn btn-primary" type="button">Save profile</button>
   </div>
   <div class="snippet">
     <details>
-      <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Code HTML</summary>
-      <pre tabindex="0" id="save-code"><code>&lt;button class="btn btn-primary" type="button">Enregistrer le profil&lt;/button></code></pre>
+      <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>HTML code</summary>
+      <pre tabindex="0" id="save-code"><code>&lt;button class="btn btn-primary" type="button">Save profile&lt;/button></code></pre>
     </details>
-    <button type="button" data-copy="save-code" data-copied="Copié"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copier</button>
+    <button type="button" data-copy="save-code" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
     <p class="visually-hidden" role="status"></p>
   </div>
 </div>
 ```
 
-## Variantes et états
+## Variants and states
 
-**Plusieurs fichiers.** Un `snippet` par fichier, dans l'ordre où on les écrit. Leurs noms se rangent sur une seule barre : un clic ouvre un fichier et ferme le précédent, un second clic le referme. Sur un téléphone, chaque fichier a sa ligne.
+**Several files.** One `snippet` per file, in the order they are written. Their names line up on a single bar: a click opens a file and closes the one before, a second click closes it. On a phone, each file has its own row.
 
 ```html demo
 <div class="snippets">
   <div class="snippets-result">
     <div class="field">
-      <label for="display-name">Nom affiché</label>
+      <label for="display-name">Display name</label>
       <input class="input" id="display-name" name="display-name" value="Camille Renaud">
     </div>
   </div>
   <div class="snippet">
     <details name="profile-files">
-      <summary id="template-name"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><code>profil.html</code></summary>
+      <summary id="template-name"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><code>profile.html</code></summary>
       <pre tabindex="0" id="template-code"><code>&lt;div class="field">
-  &lt;label for="display-name">Nom affiché&lt;/label>
+  &lt;label for="display-name">Display name&lt;/label>
   &lt;input class="input" id="display-name" name="display-name" value="{{ user.name }}">
 &lt;/div></code></pre>
     </details>
-    <button type="button" aria-describedby="template-name" data-copy="template-code" data-copied="Copié"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copier</button>
+    <button type="button" aria-describedby="template-name" data-copy="template-code" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
     <p class="visually-hidden" role="status"></p>
   </div>
   <div class="snippet">
     <details name="profile-files">
       <summary id="view-name"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><code>views.py</code></summary>
       <pre tabindex="0" id="view-code"><code>def profile(request):
-    return render(request, "profil.html")</code></pre>
+    return render(request, "profile.html")</code></pre>
     </details>
-    <button type="button" aria-describedby="view-name" data-copy="view-code" data-copied="Copié"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copier</button>
+    <button type="button" aria-describedby="view-name" data-copy="view-code" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
     <p class="visually-hidden" role="status"></p>
   </div>
 </div>
 ```
 
-**Plusieurs fichiers, sans résultat.** Le premier est ouvert : une barre de noms seule ne montrerait rien.
+**Several files, without a result.** The first one is open: a bar of names alone would show nothing.
 
 ```html demo
 <div class="snippets">
   <div class="snippet">
     <details name="backup-files" open>
-      <summary id="config-name"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><code>sauvegarde.toml</code></summary>
-      <pre tabindex="0" id="config-code"><code>[sauvegarde]
-heure = "03:00"
-dossiers = ["/srv/photos", "/srv/documents"]</code></pre>
+      <summary id="config-name"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><code>backup.toml</code></summary>
+      <pre tabindex="0" id="config-code"><code>[backup]
+time = "03:00"
+folders = ["/srv/photos", "/srv/documents"]</code></pre>
     </details>
-    <button type="button" aria-describedby="config-name" data-copy="config-code" data-copied="Copié"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copier</button>
+    <button type="button" aria-describedby="config-name" data-copy="config-code" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
     <p class="visually-hidden" role="status"></p>
   </div>
   <div class="snippet">
     <details name="backup-files">
-      <summary id="install-name"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><code>installer.sh</code></summary>
-      <pre tabindex="0" id="install-code"><code>sauvegarde verifier
-sauvegarde appliquer --maintenant</code></pre>
+      <summary id="install-name"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg><code>install.sh</code></summary>
+      <pre tabindex="0" id="install-code"><code>backup check
+backup apply --now</code></pre>
     </details>
-    <button type="button" aria-describedby="install-name" data-copy="install-code" data-copied="Copié"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copier</button>
+    <button type="button" aria-describedby="install-name" data-copy="install-code" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
     <p class="visually-hidden" role="status"></p>
   </div>
 </div>
 ```
 
-**Une commande.** Le code est le contenu : il reste visible.
+**A command.** The code is the content: it stays visible.
 
 ```html demo
 <div class="snippet">
-  <pre tabindex="0" id="check-code"><code>rsync --archive --checksum --dry-run /srv/sauvegardes/2026-12-27/photos/ /srv/restauration/photos/</code></pre>
-  <button type="button" data-copy="check-code" data-copied="Copié"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copier</button>
+  <pre tabindex="0" id="check-code"><code>rsync --archive --checksum --dry-run /srv/backups/2026-12-27/photos/ /srv/restore/photos/</code></pre>
+  <button type="button" data-copy="check-code" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
   <p class="visually-hidden" role="status"></p>
 </div>
 ```
 
-**Un fichier, avec son nom et des couleurs.** Les couleurs sont facultatives : c'est le serveur ou l'outil de génération qui les pose.
+**A file, with its name and colors.** Colors are optional: the server or the build tool sets them.
 
 ```html demo
 <figure class="snippet">
   <figcaption id="app-name"><code>static/app.css</code></figcaption>
-  <pre tabindex="0" id="app-code"><code><span class="muted">/* Ce que l’application ajoute à Brume. */</span>
+  <pre tabindex="0" id="app-code"><code><span class="muted">/* What the application adds to Brume. */</span>
 <span class="code-name">.invoice-total</span> {
   font-weight<span class="muted">:</span> <span class="code-value">600</span><span class="muted">;</span>
 }</code></pre>
-  <button type="button" aria-describedby="app-name" data-copy="app-code" data-copied="Copié"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copier</button>
+  <button type="button" aria-describedby="app-name" data-copy="app-code" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
   <p class="visually-hidden" role="status"></p>
 </figure>
 ```
 
-## Contrat
+## Contract
 
-| Élément, classe ou attribut | Rôle |
+| Element, class or attribute | Role |
 |---|---|
-| `snippet` | Obligatoire. Un seul code et son bouton. Sur un `<figure>` s'il a un titre visible, sinon sur un `<div>`. |
-| `snippets` | Réunit un résultat et un ou plusieurs `snippet` dans un même cadre. À partir de deux, les noms partagent une barre : aucune classe à ajouter. |
-| `snippets-result` | Le résultat, premier enfant de `snippets`. |
-| `<details>` et `<summary>` | Replient le code. Le libellé est « Code HTML », ou le nom du fichier dans un `<code>`. `open` pour l'afficher déplié. |
-| `name` | Obligatoire sur les `<details>` de plusieurs fichiers : le même pour tous, unique dans la page. Un seul fichier est ouvert à la fois. |
-| `<figcaption>` | Le titre d'un code toujours visible, en premier. |
-| `<pre tabindex="0" id="…"><code>` | Obligatoire. L'`id` est unique dans la page. Le code commence juste après `<code>`, sans retour à la ligne, et ses `<` et `&` sont échappés. |
-| `code-name`, `code-value`, `muted` | Facultatifs, sur des `<span>` : une balise, un sélecteur ou une commande ; une valeur ; la ponctuation et les commentaires. Le reste garde la couleur du texte. |
-| `<button type="button">` | Obligatoire, après le code, sans classe : l'icône `copy`, puis « Copier ». |
-| `data-copy`, `data-copied` | L'`id` du `<pre>`, et le libellé affiché deux secondes une fois la copie faite. |
-| `aria-describedby` | Sur le bouton, dès que le code a un nom : l'`id` du `<summary>` ou du `<figcaption>`. |
-| `<p class="visually-hidden" role="status">` | Obligatoire, vide, juste après le bouton. `brume.js` y annonce la copie. |
+| `snippet` | Required. One code and its button. On a `<figure>` if it has a visible title, otherwise on a `<div>`. |
+| `snippets` | Brings together a result and one or more `snippet` in the same frame. From two on, the names share a bar: no class to add. |
+| `snippets-result` | The result, first child of `snippets`. |
+| `<details>` and `<summary>` | Fold the code. The label is "HTML code", or the name of the file in a `<code>`. `open` to show it unfolded. |
+| `name` | Required on the `<details>` of several files: the same for all, unique in the page. Only one file is open at a time. |
+| `<figcaption>` | The title of a code that is always visible, first. |
+| `<pre tabindex="0" id="…"><code>` | Required. The `id` is unique in the page. The code starts right after `<code>`, without a line break, and its `<` and `&` are escaped. |
+| `code-name`, `code-value`, `muted` | Optional, on `<span>`: a tag, a selector or a command; a value; punctuation and comments. The rest keeps the color of the text. |
+| `<button type="button">` | Required, after the code, without a class: the `copy` icon, then "Copy". |
+| `data-copy`, `data-copied` | The `id` of the `<pre>`, and the label shown for two seconds once the copy is made. |
+| `aria-describedby` | On the button, as soon as the code has a name: the `id` of the `<summary>` or the `<figcaption>`. |
+| `<p class="visually-hidden" role="status">` | Required, empty, right after the button. `brume.js` announces the copy there. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **EXT-01** | Rien n'est ouvert sous un résultat, même avec plusieurs fichiers. Sans résultat, le code est visible, ou le premier fichier ouvert. | relecture |
-| **EXT-02** | Le code affiché est celui qui produit le résultat, complet : copié tel quel, il marche. | relecture |
-| **EXT-03** | Une commande s'écrit sans invite (`$`), qui serait copiée avec elle. | relecture |
-| **EXT-04** | Avec plusieurs fichiers, chacun porte son nom, extension comprise. | relecture |
-| **EXT-05** | « Copié » ne s'affiche que si la copie a réussi. | test |
+| **EXT-01** | Nothing is open under a result, even with several files. Without a result, the code is visible, or the first file open. | review |
+| **EXT-02** | The code shown is the one that makes the result, and it is complete: copied as is, it works. | review |
+| **EXT-03** | A command is written without a prompt (`$`), which would be copied with it. | review |
+| **EXT-04** | With several files, each one has its name, extension included. | review |
+| **EXT-05** | "Copied" only shows if the copy succeeded. | test |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Entrée ou Espace déplie le code. Tab mène ensuite au code, que les flèches font défiler, puis au bouton. La copie est annoncée et le focus reste en place.
+Enter or Space unfolds the code. Tab then leads to the code, which the arrow keys scroll, then to the button. The copy is announced and the focus stays in place.
 
-Avec plusieurs fichiers, « Copier » n'apparaît sur la barre qu'une fois le fichier ouvert.
+With several files, "Copy" only appears on the bar once the file is open.
 
-Sur un téléphone, le bouton d'une commande sans titre se réduit à son icône. Un lecteur d'écran lit toujours « Copier ».
+On a phone, the button of a command without a title shrinks to its icon. A screen reader still reads "Copy".
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, le code se déplie et se sélectionne ; le bouton n'est pas affiché. Inséré plus tard, l'extrait marche sans réglage.
+Without a script, the code unfolds and can be selected; the button is not shown. Inserted later, the snippet works without setup.
 
-Hors HTTPS, `brume.js` déplie le code, le sélectionne et le copie par l'ancienne méthode. Si elle échoue aussi, le code reste déplié et sélectionné.
+Outside HTTPS, `brume.js` unfolds the code, selects it and copies it the old way. If that fails too, the code stays unfolded and selected.

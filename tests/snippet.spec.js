@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/snippet.html";
-const CODE = '<button class="btn btn-primary" type="button">Enregistrer le profil</button>';
+const CODE = '<button class="btn btn-primary" type="button">Save profile</button>';
 const example = (page, index = 0) => page.locator(".demo").nth(index).locator(":scope > *").last();
-const copy = (snippet) => snippet.getByRole("button", { name: "Copier", exact: true });
-const copied = (snippet) => snippet.getByRole("button", { name: "Copié", exact: true });
+const copy = (snippet) => snippet.getByRole("button", { name: "Copy", exact: true });
+const copied = (snippet) => snippet.getByRole("button", { name: "Copied", exact: true });
 
 // The clipboard belongs to the machine: the page gets another one.
 const setClipboard = (page, clipboard) =>
@@ -19,7 +19,7 @@ test("copies a folded code without unfolding it, says so, then is ready again", 
 
   await expect(copied(snippet)).toBeFocused();
   await expect(copied(snippet).locator("use")).toHaveAttribute("href", /#check$/);
-  await expect(snippet.getByRole("status")).toHaveText("Copié");
+  await expect(snippet.getByRole("status")).toHaveText("Copied");
   expect(await page.evaluate(() => window.copied)).toBe(CODE);
   await expect(snippet.locator("pre")).toBeHidden();
 

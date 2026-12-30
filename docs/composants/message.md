@@ -1,134 +1,146 @@
 # Message
 
-Dire ce qui s'est passé, ou ce qui ne va pas, puis quoi faire.
+Say what happened, or what is wrong, then what to do.
 
-<!-- Autres noms : alerte notification toast bandeau -->
+<!-- Also called: alert notification toast banner callout -->
 
-- **À employer** pour le résultat d'une action qui ne se voit pas à l'écran, une panne, une situation qui demande une décision.
-- **Prendre plutôt** un [badge](badge.md) pour l'état d'une ligne, le texte d'erreur du champ pour une erreur de saisie, une [fenêtre](dialog.md) pour confirmer une action. Rien du tout quand le résultat se voit déjà.
+- **Use it** for the result of an action that does not show on the screen, an outage, a situation that calls for a decision.
+- **Use something else** for the state of a row ([badge](badge.md)), for a typing error (the error text of the field), or to confirm an action ([dialog](dialog.md)). Nothing at all when the result already shows.
 
-## Exemple
+## Example
 
 ```html demo
 <div class="message message-success">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#circle-check"/></svg>
   <div>
-    <p><strong>Clé d’accès ajoutée</strong></p>
-    <p>Vous pouvez maintenant vous connecter avec ce téléphone.</p>
+    <p><strong>Passkey added</strong></p>
+    <p>You can now sign in with this phone.</p>
   </div>
 </div>
 ```
 
-## Variantes et états
+## Variants and states
 
-**Information** : une nouvelle qui ne presse pas.
+**Information**: news that can wait.
 
 ```html demo
 <div class="message message-info">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#info-circle"/></svg>
   <div>
-    <p><strong>Une mise à jour est prête</strong></p>
-    <p>L’application sera indisponible environ une minute. <a href="#exemple">Choisir quand l’installer</a></p>
+    <p><strong>An update is ready</strong></p>
+    <p>The application will be unavailable for about a minute. <a href="#example">Choose when to install it</a></p>
   </div>
 </div>
 ```
 
-**Avertissement** : quelque chose ne marchera pas si l'on ne fait rien.
+**Warning**: something will not work if nothing is done.
 
 ```html demo
 <div class="message message-warning">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-triangle"/></svg>
   <div>
-    <p><strong>L’envoi d’e-mails n’est pas réglé</strong></p>
-    <p>Les invitations ne partiront pas. <a href="#exemple">Régler l’envoi d’e-mails</a></p>
+    <p><strong>Email sending is not set up</strong></p>
+    <p>Invitations will not go out. <a href="#example">Set up email sending</a></p>
   </div>
 </div>
 ```
 
-**Erreur** : quelque chose a échoué.
+**Error**: something failed.
 
 ```html demo
 <div class="message message-danger">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
   <div>
-    <p><strong>Les photos ne répondent plus depuis 14:10</strong></p>
-    <p>Les autres applications fonctionnent. <a href="#exemple">Voir le journal</a></p>
+    <p><strong>Photos stopped responding at 2:10 PM</strong></p>
+    <p>The other applications work. <a href="#example">See the log</a></p>
   </div>
 </div>
 ```
 
-**Une seule phrase**, quand elle dit tout.
+**A single sentence**, when it says everything.
 
 ```html demo
 <div class="message message-success">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#circle-check"/></svg>
-  <div><p>Votre mot de passe est changé.</p></div>
+  <div><p>Your password has been changed.</p></div>
 </div>
 ```
 
-**Avec un [bouton](btn.md)**, pour agir sans quitter la page. Il se place après le texte, seul ou dans son formulaire. Il s'affiche à droite, ou sous le texte si la place manque.
+**With a [button](btn.md)**, to act without leaving the page. It goes after the text, alone or in its form. It shows on the right, or under the text when room is short.
 
 ```html demo
 <div class="message message-danger">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
   <div>
-    <p><strong>La sauvegarde de cette nuit a échoué</strong></p>
-    <p>Le disque est plein. Les sauvegardes précédentes restent lisibles.</p>
+    <p><strong>Last night’s backup failed</strong></p>
+    <p>The disk is full. Earlier backups can still be read.</p>
   </div>
-  <button class="btn" type="button">Relancer la sauvegarde</button>
+  <button class="btn" type="button">Run the backup again</button>
 </div>
 ```
 
-## Contrat
+**With a form**, when the button sends something to the server. Next to a single sentence, the button is level with it.
 
-| Élément ou classe | Rôle |
+```html demo
+<div class="message message-warning">
+  <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-triangle"/></svg>
+  <div><p>Noé Lambert’s invitation has expired.</p></div>
+  <form method="post">
+    <button class="btn" type="submit" data-busy="Sending">Send a new one</button>
+  </form>
+</div>
+```
+
+## Contract
+
+| Element or class | Role |
 |---|---|
-| `message` | Obligatoire. |
-| `message-info`, `message-success`, `message-warning`, `message-danger` | Obligatoire, une seule à la fois. |
-| `<svg class="icon" aria-hidden="true">` | Obligatoire, en premier. Dans l'ordre des classes ci-dessus : `info-circle`, `circle-check`, `alert-triangle`, `alert-circle`. |
-| `<div>` | Obligatoire, juste après l'icône. Contient tout le texte. |
-| `<p><strong>` | Le titre. Facultatif si une phrase suffit. |
-| `<button>`, `<a class="btn">` ou `<form>` | Facultatif, juste après le `<div>`. Un seul. |
+| `message` | Required. |
+| `message-info`, `message-success`, `message-warning`, `message-danger` | Required, one at a time. |
+| `<svg class="icon" aria-hidden="true">` | Required, first. In the order of the classes above: `info-circle`, `circle-check`, `alert-triangle`, `alert-circle`. |
+| `<div>` | Required, right after the icon. Holds all the text. |
+| `<p><strong>` | The title. Optional if one sentence is enough. |
+| `<button>`, `<a class="btn">` or `<form>` | Optional, right after the `<div>`. Only one. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **MSG-01** | Un message dit ce qui s'est passé, puis quoi faire. | relecture |
-| **MSG-02** | Aucune erreur ni information utile dans un message qui disparaît seul. | relecture |
-| **MSG-03** | Résultat déjà visible à l'écran : pas de message en plus. | relecture |
-| **MSG-04** | Le texte suffit pour comprendre, sans la couleur ni l'icône. | relecture |
-| **MSG-05** | Un bouton agit, et il n'y en a qu'un. Un lien mène ailleurs. | relecture |
-| **MSG-06** | Pas de croix pour fermer : le message part quand la situation change. | relecture |
-| **MSG-07** | Un message est annoncé une seule fois : par la zone, par le focus ou par le titre de la page. | relecture |
+| **MSG-01** | A message says what happened, then what to do. | review |
+| **MSG-02** | No error and no useful information in a message that goes away by itself. | review |
+| **MSG-03** | The result already shows on the screen: no message on top of it. | review |
+| **MSG-04** | The text is enough to understand, without the color or the icon. | review |
+| **MSG-05** | A button acts, and there is only one. A link leads elsewhere. | review |
+| **MSG-06** | No cross to close it: the message goes when the situation changes. | review |
+| **MSG-07** | A message is announced only once: by the area, by the focus or by the title of the page. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-L'annonce dépend de la façon dont le message arrive.
+How a message is announced depends on how it arrives.
 
-| Situation | À faire |
+| Situation | What to do |
 |---|---|
-| Il arrive sans changer de page | L'insérer dans une zone `role="status"` déjà présente. Il est lu sans déplacer la personne. |
-| Il remplace le bouton que l'on vient d'activer | Lui donner le focus, avec `tabindex="-1"` et `autofocus`, hors d'une zone d'annonce. Sinon, la personne au clavier repart du début de la page. |
-| Une nouvelle page s'affiche | Commencer le titre de la page par le message : `<title>Clé d’accès ajoutée \| Sécurité</title>`. Le placer en haut du contenu, sans zone ni focus. |
-| Il décrit une situation qui dure | Ne rien ajouter. Il est lu à sa place. |
-| Attendre ferait perdre du travail | Employer une zone `role="alert"`, qui coupe la lecture. Par exemple, une session qui va expirer. |
+| It arrives without a change of page | Insert it in a `role="status"` area already in the page. It is read without moving the person. |
+| It replaces the button that was just pressed | Give it the focus, with `tabindex="-1"` and `autofocus`, outside any announced area. Otherwise, the keyboard starts again from the top of the page. |
+| A new page shows | Start the title of the page with the message: `<title>Passkey added \| Security</title>`. Place it at the top of the content, without an area or the focus. |
+| It describes a situation that lasts | Add nothing. It is read where it stands. |
+| Waiting would lose some work | Use a `role="alert"` area, which interrupts the reading. For example, a session about to expire. |
 
-La zone est vide au chargement et reste dans la page :
+The area is empty when the page loads, and stays in the page:
 
 ```html
 <div id="messages" role="status" aria-atomic="true"></div>
 ```
 
-- Ne changer que son contenu, jamais la zone elle-même.
-- Ne pas la masquer quand elle est vide, ni avec `hidden` ni avec `display: none` : le premier message ne serait pas annoncé.
-- Un seul message à la fois : le nouveau remplace l'ancien.
+- Change only its content, never the area itself.
+- Do not hide it when it is empty, neither with `hidden` nor with `display: none`: the first message would not be announced.
+- One message at a time: the new one replaces the old one.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, la page suivante contient le message, et son titre l'annonce.
+Without a script, the next page holds the message, and its title announces it.
 
-Avec htmx, la réponse remplit la zone, en plus de son contenu habituel :
+With htmx, the answer fills the area, on top of its usual content:
 
 ```html
 <div id="messages" hx-swap-oob="innerHTML">
@@ -136,4 +148,4 @@ Avec htmx, la réponse remplit la zone, en plus de son contenu habituel :
 </div>
 ```
 
-Sans htmx, un script qui remplace le bouton activé appelle lui-même `focus()` sur le message : `autofocus` ne suffit pas toujours après le chargement.
+Without htmx, a script that replaces the pressed button calls `focus()` on the message itself: `autofocus` is not always enough once the page is loaded.

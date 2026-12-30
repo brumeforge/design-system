@@ -1,58 +1,60 @@
-# État vide
+# Empty state
 
-Dire pourquoi il n'y a rien à montrer, et proposer une issue.
+Say why there is nothing to show, and offer a way out.
 
-- **À employer** à la place d'un [tableau](table.md) ou d'une [liste de lignes](rows.md), jamais dedans.
-- **Prendre plutôt** un [message](message.md) quand seule une partie de l'écran a échoué et que le reste sert encore, une [page d'erreur](error-page.md) quand toute la page manque.
+<!-- Also called: blank slate zero state no results no data -->
 
-## Exemple
+- **Use it** in place of a [table](table.md) or a [row list](rows.md), never inside.
+- **Use something else** when only a part of the screen failed and the rest is still useful ([message](message.md)), or when the whole page is missing ([error page](error-page.md)).
 
-Rien encore : expliquer à quoi cela sert, et proposer de commencer.
+## Example
 
-```html demo
-<div class="empty">
-  <h3>Aucun groupe</h3>
-  <p>Un groupe ouvre plusieurs applications d’un coup.</p>
-  <button class="btn" type="button">Créer un groupe</button>
-</div>
-```
-
-## Variantes
-
-**Aucun résultat** : rappeler la recherche, et permettre d'en sortir.
+Nothing yet: explain what it is for, and offer to start.
 
 ```html demo
 <div class="empty">
-  <h3>Aucun résultat pour « garnie »</h3>
-  <p>Vérifiez l’orthographe ou retirez le filtre Famille.</p>
-  <a class="btn" href="?">Retirer les filtres</a>
+  <h3>No groups</h3>
+  <p>A group gives access to several applications at once.</p>
+  <button class="btn" type="button">Create a group</button>
 </div>
 ```
 
-**Échec** : dire ce qui s'est passé et ce qui est sauf. Avec htmx, il est prêt d'avance dans la page : voir l'[attente](spinner.md#variantes-et-états).
+## Variants
+
+**No results**: repeat the search, and give a way out of it.
 
 ```html demo
 <div class="empty">
-  <h3>Le journal ne s’affiche pas</h3>
-  <p>Le serveur n’a pas répondu. Rien n’est perdu.</p>
-  <a class="btn" href="?">Réessayer</a>
+  <h3>No results for “picnik”</h3>
+  <p>Check the spelling or remove the Family filter.</p>
+  <a class="btn" href="?">Remove the filters</a>
 </div>
 ```
 
-## Contrat
+**Failure**: say what happened and what is safe. With htmx, it is in the page in advance: see the [spinner](spinner.md#variants-and-states).
 
-| Classe ou élément | Rôle |
+```html demo
+<div class="empty">
+  <h3>The log cannot be shown</h3>
+  <p>The server did not respond. Nothing is lost.</p>
+  <a class="btn" href="?">Try again</a>
+</div>
+```
+
+## Contract
+
+| Class or element | Role |
 |---|---|
-| `<div class="empty">` | Obligatoire. |
-| Un titre | Obligatoire. `<h2>` ou `<h3>` selon la page : l'apparence ne change pas. |
-| `<p>` | Obligatoire. Une ou deux phrases. |
-| `btn` | Obligatoire. Une seule issue, bouton ou lien. |
+| `<div class="empty">` | Required. |
+| A title | Required. `<h2>` or `<h3>` depending on the page: the look does not change. |
+| `<p>` | Required. One or two sentences. |
+| `btn` | Required. A single way out, button or link. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **TAB-04** | Trois vides différents : rien encore, aucun résultat, échec. Chacun propose une issue. | relecture |
-| **VID-01** | Ni illustration, ni icône. | relecture |
-| **VID-02** | Pas d'état vide pendant un chargement : on ne sait pas encore s'il n'y a rien. | relecture |
-| **VID-03** | Sans résultat, « Retirer les filtres » est dans l'état vide, et les [filtres](filters.md) ne le répètent pas. | relecture |
+| **TAB-04** | Three different kinds of empty: nothing yet, no results, failure. Each one offers a way out. | review |
+| **VID-01** | No illustration, no icon. | review |
+| **VID-02** | No empty state while loading: nobody knows yet if there is nothing. | review |
+| **VID-03** | Without results, "Remove the filters" is in the empty state, and the [filters](filters.md) do not repeat it. | review |
