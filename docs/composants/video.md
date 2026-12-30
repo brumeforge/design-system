@@ -1,103 +1,150 @@
-# Vidéo
+# Video
 
-Regarder une vidéo dans la page, avec ses sous-titres.
+Watch a video in the page, with its captions.
 
-- **À employer** pour un film, une démonstration, un écran enregistré.
-- **Prendre plutôt** un [audio](audio.md) si l'image n'apporte rien, une [image](image.md) si rien ne bouge.
+<!-- Also called: player movie film screencast subtitles captions mp4 webm -->
 
-## Exemple
+- **Use it** for a film, a demonstration, a recorded screen.
+- **Use something else** if the picture adds nothing ([audio](audio.md)), or if nothing moves ([image](image.md)).
 
-Un seul bouton au départ. Ensuite, la barre est posée sur l'image et s'efface après trois secondes sans bouger ; les sous-titres descendent alors au bord.
+## Example
+
+A single button at first. Then the bar lies over the picture and fades after three seconds without a move; the captions then go down to the edge.
 
 ```html demo
 <figure class="player">
-  <figcaption><strong>Reconnaître quatre nuages</strong></figcaption>
+  <figcaption><strong>Recognize four clouds</strong></figcaption>
   <div class="player-screen">
     <video controls playsinline preload="metadata" width="960" height="540" poster="../../examples/media/nuages.webp" src="../../examples/media/nuages.webm">
       <track kind="captions" srclang="fr" label="Français" src="../../examples/media/nuages.vtt" default>
     </video>
-    <button class="btn" type="button" data-player="start" hidden><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Lire la vidéo</button>
-    <div class="player-bar" role="group" aria-label="Commandes de lecture" hidden>
-      <input type="range" step="any" value="0" aria-label="Position" data-position="{at} sur {duration}">
-      <button class="btn btn-icon" type="button" data-player="play" data-label="Mettre en pause" aria-label="Lire"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
+    <button class="btn" type="button" data-player="start" hidden><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Play video</button>
+    <div class="player-bar" role="group" aria-label="Playback controls" hidden>
+      <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
+      <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
       <span class="player-time"></span>
       <div class="player-options">
-        <select class="input" aria-label="Vitesse">
-          <option value="0.75">0,75×</option>
+        <select class="input" aria-label="Speed">
+          <option value="0.75">0.75×</option>
           <option value="1" selected>1×</option>
-          <option value="1.25">1,25×</option>
-          <option value="1.5">1,5×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
           <option value="2">2×</option>
         </select>
-        <button class="btn btn-quiet btn-icon" type="button" data-player="mute" data-label="Remettre le son" aria-label="Couper le son"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#volume"/></svg></button>
+        <button class="btn btn-quiet btn-icon" type="button" data-player="mute" data-label="Unmute" aria-label="Mute"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#volume"/></svg></button>
         <input type="range" min="0" max="100" step="5" value="100" aria-label="Volume" data-player="volume">
-        <button class="btn btn-quiet btn-icon" type="button" data-player="captions" aria-pressed="true" aria-label="Sous-titres"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#badge-cc"/></svg></button>
-        <button class="btn btn-quiet btn-icon" type="button" data-player="fullscreen" data-label="Quitter le plein écran" aria-label="Plein écran"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#maximize"/></svg></button>
+        <button class="btn btn-quiet btn-icon" type="button" data-player="captions" aria-pressed="true" aria-label="Captions"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#badge-cc"/></svg></button>
+        <button class="btn btn-quiet btn-icon" type="button" data-player="fullscreen" data-label="Exit full screen" aria-label="Full screen"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#maximize"/></svg></button>
       </div>
     </div>
-    <p class="player-error" hidden>Ce navigateur ne peut pas lire la vidéo. <a href="../../examples/media/nuages.webm" download>La télécharger (WebM, 264 Ko)</a></p>
+    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/nuages.webm" download>Download it (WebM, 264 KB)</a></p>
   </div>
   <details>
-    <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Transcription</summary>
+    <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Transcript</summary>
     <div class="prose prose-small">
-      <p>Tout en haut, les cirrus. Leurs filaments sont faits de cristaux de glace.</p>
-      <p>Au-dessus des montagnes, un lenticulaire. Il a la forme d’une lentille et ne bouge presque pas.</p>
-      <p>Le cumulonimbus apporte l’orage. On rentre avant qu’il n’arrive.</p>
-      <p>Tout en bas, le stratus. Vu de l’intérieur, c’est de la brume.</p>
+      <p>At the very top, cirrus. Their strands are made of ice crystals.</p>
+      <p>Above the mountains, a lenticularis. It has the shape of a lens and hardly moves.</p>
+      <p>The cumulonimbus brings the storm. Go home before it arrives.</p>
+      <p>At the very bottom, stratus. Seen from the inside, it is mist.</p>
     </div>
   </details>
 </figure>
 ```
 
-## Variantes et états
+## Variants and states
 
-**En pause.** La barre reste.
+**Paused.** The bar stays.
 
-**Au téléphone.** Le volume, puis la durée totale et le bouton du son laissent leur place, pour que les boutons tiennent sur une ligne.
+**On a phone.** The volume, then the total length and the mute button give up their place, so that the buttons fit on one line.
 
-**Vidéo en hauteur.** L'image est entière, sur un fond sombre, sans dépasser les trois quarts de l'écran.
+**Vertical video.** The picture is whole, on a dark ground, and never takes more than three quarters of the screen.
 
-**Sans sous-titres.** Retirer le `<track>` et son bouton.
+**Without captions.** Remove the `<track>` and its button. Only for a video without speech.
 
-**Lecture impossible.** `brume.js` montre la phrase à la place des commandes, avec le fichier à télécharger.
+```html demo
+<figure class="player">
+  <figcaption><strong>Four clouds, from the top down</strong></figcaption>
+  <div class="player-screen">
+    <video controls playsinline preload="metadata" width="960" height="540" poster="../../examples/media/nuages.webp" src="../../examples/media/nuages.webm"></video>
+    <button class="btn" type="button" data-player="start" hidden><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Play video</button>
+    <div class="player-bar" role="group" aria-label="Playback controls" hidden>
+      <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
+      <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
+      <span class="player-time"></span>
+      <div class="player-options">
+        <select class="input" aria-label="Speed">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+        <button class="btn btn-quiet btn-icon" type="button" data-player="mute" data-label="Unmute" aria-label="Mute"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#volume"/></svg></button>
+        <input type="range" min="0" max="100" step="5" value="100" aria-label="Volume" data-player="volume">
+        <button class="btn btn-quiet btn-icon" type="button" data-player="fullscreen" data-label="Exit full screen" aria-label="Full screen"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#maximize"/></svg></button>
+      </div>
+    </div>
+    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/nuages.webm" download>Download it (WebM, 264 KB)</a></p>
+  </div>
+</figure>
+```
 
-## Contrat
+**Cannot be played.** `brume.js` shows the sentence in place of the controls, with the file to download.
 
-La barre est celle de l'[audio](audio.md#contrat), le curseur de lecture en premier. En plus :
+```html demo
+<figure class="player">
+  <figcaption><strong>Recognize four clouds, second version</strong></figcaption>
+  <div class="player-screen">
+    <!-- This file is not a video: it shows what happens when the browser cannot play one. -->
+    <video controls playsinline preload="metadata" width="960" height="540" poster="../../examples/media/nuages.webp" src="../../examples/media/nuages.vtt"></video>
+    <button class="btn" type="button" data-player="start" hidden><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Play video</button>
+    <div class="player-bar" role="group" aria-label="Playback controls" hidden>
+      <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
+      <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
+      <span class="player-time"></span>
+    </div>
+    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/nuages.webm" download>Download it (WebM, 264 KB)</a></p>
+  </div>
+</figure>
+```
 
-| Élément, classe ou attribut | Rôle |
+## Contract
+
+The bar is the one of the [audio](audio.md#contract), with the playback slider first. In addition:
+
+| Element, class or attribute | Role |
 |---|---|
-| `player-screen` | Obligatoire. Tient la vidéo et ce qui est posé dessus. |
-| `<video controls playsinline preload="metadata" src="…">` | Obligatoire, avec `width`, `height` et `poster`. Sans `playsinline`, un iPhone passe seul en plein écran. |
-| `<track kind="captions" default>` | Les sous-titres, en WebVTT. `brume.js` les écrit au-dessus de la barre. |
-| `data-player="start"`, `hidden` | Obligatoires, sur le [bouton](btn.md) du départ. |
-| `data-player="captions"`, `aria-pressed="true"` | Sous-titres affichés ou non. Icône `badge-cc`. |
-| `data-player="fullscreen"` | Plein écran. Icône `maximize`. Il disparaît là où le navigateur le refuse. |
-| `<p class="player-error" hidden>` | Obligatoire : une phrase et le fichier, avec son format et son poids. |
+| `player-screen` | Required. Holds the video and what lies over it. |
+| `<video controls playsinline preload="metadata" src="…">` | Required, with `width`, `height` and `poster`. Without `playsinline`, an iPhone goes full screen by itself. |
+| `<track kind="captions" default>` | The captions, in WebVTT. `brume.js` writes them above the bar. |
+| `data-player="start"`, `hidden` | Required, on the first [button](btn.md). |
+| `data-player="captions"`, `aria-pressed="true"` | Captions shown or not. `badge-cc` icon. |
+| `data-player="fullscreen"` | Full screen. `maximize` icon. It goes away where the browser refuses it. |
+| `<p class="player-error" hidden>` | Required: a sentence and the file, with its format and its size. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **VID-01** | Rien ne se lance tout seul. | relecture |
-| **VID-02** | Une vidéo qui parle a ses sous-titres et sa transcription. | relecture |
-| **VID-03** | La barre ne s'efface ni en pause, ni sous le pointeur, ni sous le focus du clavier. | test |
-| **VID-04** | Les sous-titres ne passent jamais sous la barre et ne sont jamais coupés. | test |
-| **VID-05** | La place de la vidéo est gardée avant son arrivée, et si elle n'arrive pas. | test |
-| **VID-06** | L'[infobulle](tooltip.md) d'une icône passe sous la barre. Elle ne couvre le curseur que si la place manque dessous, comme en plein écran. | test |
+| **VID-01** | Nothing starts by itself. | review |
+| **VID-02** | A video with speech has its captions and its transcript. | review |
+| **VID-03** | The bar does not fade when paused, nor under the pointer, nor under the focus of the keyboard. | test |
+| **VID-04** | The captions never go under the bar and are never cut. | test |
+| **VID-05** | The place of the video is kept before it arrives, and if it does not arrive. | test |
+| **VID-06** | The [tooltip](tooltip.md) of an icon goes under the bar. It covers the slider only if there is no room below, as in full screen. | test |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Les touches sont celles de l'[audio](audio.md#clavier-et-lecteurs-décran). Tab fait revenir la barre. Échap quitte le plein écran.
+The keys are those of the [audio](audio.md#keyboard-and-screen-readers). Tab brings the bar back. Escape leaves full screen.
 
-Au doigt, un premier appui fait revenir la barre, le suivant met en pause.
+With a finger, a first touch brings the bar back, the next one pauses.
 
-Sur un iPhone, le plein écran est celui du système, avec ses propres commandes.
+On an iPhone, full screen is the one of the system, with its own controls.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Le lecteur du navigateur s'affiche, avec les sous-titres et le plein écran. Inséré plus tard par htmx, le lecteur marche sans réglage.
+The player of the browser shows, with the captions and full screen. Inserted later by htmx, the player works with nothing to set.
 
-L'index du fichier doit être au début, sinon Safari peut rester bloqué quand on avance dans la vidéo. Sans réencoder, avec `ffmpeg` : `-c copy -cues_to_front 1` pour un WebM, `-c copy -movflags +faststart` pour un MP4.
+The index of the file must be at the start, otherwise Safari may get stuck when one moves forward in the video. Without encoding again, with `ffmpeg`: `-c copy -cues_to_front 1` for a WebM, `-c copy -movflags +faststart` for an MP4.
 
-La politique de sécurité et le serveur doivent remplir les mêmes conditions que pour l'[audio](audio.md#sans-javascript-avec-htmx).
+The security policy and the server must meet the same conditions as for the [audio](audio.md#without-javascript-with-htmx).

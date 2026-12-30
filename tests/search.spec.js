@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/search.html";
 const opener = (page) => page.locator("main .search-open");
-const search = (page) => page.getByRole("dialog", { name: "Recherche rapide" });
+const search = (page) => page.getByRole("dialog", { name: "Quick search" });
 const field = (page) => search(page).getByRole("combobox");
 const options = (page) => search(page).getByRole("option");
 const names = (page) => options(page).locator("strong").allTextContents();
@@ -15,7 +15,7 @@ test.describe("on the example", () => {
     // The site has a quick search of its own, which would take the shortcut.
     await page.locator("body > header").evaluate((header) => header.remove());
     // The card has no page to open: tell one line from the others.
-    await page.locator("#quick-search a", { hasText: "Journal" }).evaluate((link) => (link.href = "#log"));
+    await page.locator("#search-dialog a", { hasText: "Log" }).evaluate((link) => (link.href = "#log"));
     await opener(page).click();
   });
 
@@ -23,17 +23,17 @@ test.describe("on the example", () => {
     await expect(field(page)).toBeFocused();
     await expect(field(page)).toHaveAttribute("aria-expanded", "true");
     await expect(options(page)).toHaveCount(7);
-    await expect(current(page)).toHaveText(/^Personnes/);
+    await expect(current(page)).toHaveText(/^People/);
     await expect(field(page)).toHaveAttribute("aria-activedescendant", await current(page).getAttribute("id"));
   });
 
   test("finds a name, a synonym or a description, whatever the accents and capitals", async ({ page }) => {
     for (const [typed, found] of Object.entries({
-      reglages: ["Réglages"],
-      PRÉFÉRENCES: ["Réglages"],
-      connexions: ["Personnes"],
+      settings: ["Settings"],
+      PRÉFERENCES: ["Settings"],
+      "sign-ins": ["People"],
       "delacourt anne": ["Anne-Sophie Vandenbroucke-Delacourt"],
-      "s'est": ["Journal"],
+      "who's": ["Log"],
     })) {
       await field(page).fill(typed);
       expect(await names(page), typed).toEqual(found);
@@ -41,58 +41,63 @@ test.describe("on the example", () => {
   });
 
   test("looks at the start of the words only", async ({ page }) => {
-    await field(page).fill("onnes");
+    await field(page).fill("eople");
     await expect(options(page)).toHaveCount(0);
   });
 
   test("puts the best result first, with its group", async ({ page }) => {
+    await field(page).fill("a");
+    expect((await names(page))[0]).toBe("Anne-Sophie Vandenbroucke-Delacourt");
+    await expect(current(page)).toHaveText(/^Anne-Sophie/);
+    await expect(search(page).getByRole("group").first()).toHaveAccessibleName("People");
+    await expect(search(page).getByRole("group")).toHaveCount(3);
+
+    // Inside a group too: the start of the name, another word of it, then the description.
     await field(page).fill("s");
-    expect((await names(page)).slice(0, 2)).toEqual(["Sacha Morel", "Anne-Sophie Vandenbroucke-Delacourt"]);
-    await expect(current(page)).toHaveText(/^Sacha/);
-    await expect(search(page).getByRole("group").first()).toHaveAccessibleName("Personnes");
+    expect(await names(page)).toEqual(["Settings", "People", "Log", "Sacha Morel", "Anne-Sophie Vandenbroucke-Delacourt"]);
 
     await field(page).fill("");
-    expect((await names(page)).slice(0, 2)).toEqual(["Personnes", "Journal"]);
+    expect((await names(page)).slice(0, 2)).toEqual(["People", "Log"]);
   });
 
   test("marks what is found without changing the text", async ({ page }) => {
-    await field(page).fill("groupes derni");
-    await expect(options(page).locator("mark")).toHaveText(["groupes", "derni"]);
-    await expect(options(page).locator("small")).toHaveText("Comptes, groupes et dernières connexions");
+    await field(page).fill("groups las");
+    await expect(options(page).locator("mark")).toHaveText(["groups", "las"]);
+    await expect(options(page).locator("small")).toHaveText("Accounts, groups and last sign-ins");
     await field(page).fill("");
     await expect(options(page).locator("mark")).toHaveCount(0);
   });
 
   test("the arrows go round the list while the focus stays in the field", async ({ page }) => {
     await page.keyboard.press("ArrowDown");
-    await expect(current(page)).toHaveText(/^Journal/);
+    await expect(current(page)).toHaveText(/^Log/);
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("ArrowUp");
-    await expect(current(page)).toHaveText("Passer au thème sombre");
+    await expect(current(page)).toHaveText("Use the dark theme");
     await expect(field(page)).toHaveAttribute("aria-activedescendant", await current(page).getAttribute("id"));
     await page.keyboard.press("ArrowDown");
-    await expect(current(page)).toHaveText(/^Personnes/);
+    await expect(current(page)).toHaveText(/^People/);
     await expect(field(page)).toBeFocused();
   });
 
   test("Enter opens the page chosen and closes the window", async ({ page }) => {
-    await page.keyboard.type("journal");
+    await page.keyboard.type("log");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#log$/);
     await expect(search(page)).toBeHidden();
   });
 
   test("an action may open a window, which gives the focus back to the button of the page", async ({ page }) => {
-    await page.keyboard.type("inviter");
+    await page.keyboard.type("invite");
     await page.keyboard.press("Enter");
     await expect(search(page)).toBeHidden();
-    await expect(page.getByLabel("Adresse e-mail")).toBeFocused();
+    await expect(page.getByLabel("Email address")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(opener(page)).toBeFocused();
   });
 
   test("an action may change the theme", async ({ page }) => {
-    await page.keyboard.type("sombre");
+    await page.keyboard.type("dark");
     await page.keyboard.press("Enter");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.reload();
@@ -100,31 +105,31 @@ test.describe("on the example", () => {
   });
 
   test("the line under the pointer is the one chosen, and a press opens it", async ({ page }) => {
-    await search(page).getByRole("option", { name: /^Journal/ }).hover();
-    await expect(current(page)).toHaveText(/^Journal/);
-    await search(page).getByRole("option", { name: /^Journal/ }).click();
+    await search(page).getByRole("option", { name: /^Log/ }).hover();
+    await expect(current(page)).toHaveText(/^Log/);
+    await search(page).getByRole("option", { name: /^Log/ }).click();
     await expect(page).toHaveURL(/#log$/);
     await expect(search(page)).toBeHidden();
   });
 
   test("says that nothing is found, and Enter does nothing", async ({ page }) => {
-    await field(page).fill("carrousel");
-    await expect(search(page).getByRole("status")).toHaveText(/^Rien pour « carrousel »/);
+    await field(page).fill("carousel");
+    await expect(search(page).getByRole("status")).toHaveText(/^Nothing for “carousel”/);
     await expect(field(page)).toHaveAttribute("aria-expanded", "false");
     await expect(field(page)).not.toHaveAttribute("aria-activedescendant");
     await page.keyboard.press("Enter");
     await expect(search(page)).toBeVisible();
-    await field(page).fill("journal");
-    await expect(search(page).getByText("Rien pour")).toBeHidden();
+    await field(page).fill("log");
+    await expect(search(page).getByText("Nothing for")).toBeHidden();
   });
 
   test("closes with Escape, the button or a press beside it, and opens again empty", async ({ page }) => {
     for (const close of [
       () => page.keyboard.press("Escape"),
-      () => search(page).getByRole("button", { name: "Fermer" }).click(),
+      () => search(page).getByRole("button", { name: "Close" }).click(),
       () => page.mouse.click(5, 5),
     ]) {
-      await field(page).fill("journal");
+      await field(page).fill("log");
       await close();
       await expect(search(page)).toBeHidden();
       await expect(opener(page)).toBeFocused();
@@ -136,43 +141,43 @@ test.describe("on the example", () => {
 
   test("Tab leads to the button, not through the results", async ({ page }) => {
     await page.keyboard.press("Tab");
-    await expect(search(page).getByRole("button", { name: "Fermer" })).toBeFocused();
+    await expect(search(page).getByRole("button", { name: "Close" })).toBeFocused();
     await page.keyboard.press("Shift+Tab");
     await expect(field(page)).toBeFocused();
   });
 
   test("the field stays in place when the list gets shorter", async ({ page }) => {
     const { y } = await field(page).boundingBox();
-    await field(page).fill("journal");
+    await field(page).fill("log");
     expect((await field(page).boundingBox()).y).toBe(y);
   });
 
   test("a list that came later serves at the next opening", async ({ page }) => {
     await page.keyboard.press("Escape");
-    await search(page).or(page.locator("#quick-search")).getByRole("listbox", { includeHidden: true }).evaluate((list) => {
-      list.innerHTML = '<div role="group" aria-label="Pages"><a role="option" href="#new"><span><strong>Sauvegardes</strong></span></a></div>';
+    await search(page).or(page.locator("#search-dialog")).getByRole("listbox", { includeHidden: true }).evaluate((list) => {
+      list.innerHTML = '<div role="group" aria-label="Pages"><a role="option" href="#new"><span><strong>Backups</strong></span></a></div>';
     });
     await opener(page).click();
-    await expect(current(page)).toHaveText("Sauvegardes");
-    await page.keyboard.type("sauv");
+    await expect(current(page)).toHaveText("Backups");
+    await page.keyboard.type("back");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/#new$/);
   });
 
   test("a list replaced while it is open takes the place of the old one", async ({ page }) => {
-    await field(page).fill("journal");
+    await field(page).fill("log");
     await search(page).getByRole("listbox").evaluate((list) => {
-      list.innerHTML = '<div role="group" aria-label="Pages"><a role="option" href="#new"><span><strong>Sauvegardes</strong></span></a></div>';
+      list.innerHTML = '<div role="group" aria-label="Pages"><a role="option" href="#new"><span><strong>Backups</strong></span></a></div>';
     });
     await field(page).fill("");
-    expect(await names(page)).toEqual(["Sauvegardes"]);
-    await expect(current(page)).toHaveText("Sauvegardes");
+    expect(await names(page)).toEqual(["Backups"]);
+    await expect(current(page)).toHaveText("Backups");
   });
 
   test("a line added between two openings has an id of its own", async ({ page }) => {
     await page.keyboard.press("Escape");
-    await page.locator("#quick-search [role=group]").first().evaluate((group) => {
-      group.insertAdjacentHTML("afterbegin", '<a role="option" href="#new"><span><strong>Sauvegardes</strong></span></a>');
+    await page.locator("#search-dialog [role=group]").first().evaluate((group) => {
+      group.insertAdjacentHTML("afterbegin", '<a role="option" href="#new"><span><strong>Backups</strong></span></a>');
     });
     await opener(page).click();
     const ids = await options(page).evaluateAll((all) => all.map(({ id }) => id));
@@ -180,11 +185,11 @@ test.describe("on the example", () => {
   });
 
   test("marks the right letters in decomposed text, and the longest of two words", async ({ page }) => {
-    await options(page).locator("small").first().evaluate((text) => (text.textContent = "Réglages et sécurité".normalize("NFD")));
-    await field(page).fill("secu");
-    await expect(options(page).locator("small mark").first()).toHaveText("sécu");
-    await field(page).fill("jo journal");
-    await expect(options(page).locator("mark")).toHaveText("Journal");
+    await options(page).locator("small").first().evaluate((text) => (text.textContent = "Members of the café".normalize("NFD")));
+    await field(page).fill("cafe");
+    await expect(options(page).locator("small mark").first()).toHaveText("café");
+    await field(page).fill("lo log");
+    await expect(options(page).locator("mark")).toHaveText("Log");
   });
 });
 
@@ -236,10 +241,10 @@ test("a browser that does not know `closedby` closes on a press beside it too", 
   await page.addInitScript(() => delete HTMLDialogElement.prototype.closedBy);
   await page.goto(CARD);
   await opener(page).click();
-  await page.locator("#quick-search").evaluate((dialog) => dialog.removeAttribute("closedby"));
+  await page.locator("#search-dialog").evaluate((dialog) => dialog.removeAttribute("closedby"));
   await page.mouse.click(5, 5);
   await expect(search(page)).toBeVisible();
-  await page.locator("#quick-search").evaluate((dialog) => dialog.setAttribute("closedby", "any"));
+  await page.locator("#search-dialog").evaluate((dialog) => dialog.setAttribute("closedby", "any"));
   // Pressed in the field and released on the veil, to select a text: the browser gives the click to the window.
   const { x, y } = await field(page).boundingBox();
   await page.mouse.move(x + 20, y + 10);
@@ -248,7 +253,7 @@ test("a browser that does not know `closedby` closes on a press beside it too", 
   await page.mouse.up();
   await expect(search(page)).toBeVisible();
   // Its own padding is not beside it.
-  await page.locator("#quick-search").evaluate((dialog) => (dialog.style.padding = "24px"));
+  await page.locator("#search-dialog").evaluate((dialog) => (dialog.style.padding = "24px"));
   const box = await search(page).boundingBox();
   await page.mouse.click(box.x + 8, box.y + 8);
   await expect(search(page)).toBeVisible();
@@ -273,9 +278,9 @@ for (const colorScheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme });
     await page.goto(CARD);
     await opener(page).click();
-    for (const typed of ["", "personnes", "carrousel"]) {
+    for (const typed of ["", "people", "carousel"]) {
       await field(page).fill(typed);
-      const { violations } = await new AxeBuilder({ page }).include("#quick-search").analyze();
+      const { violations } = await new AxeBuilder({ page }).include("#search-dialog").analyze();
       expect(violations.map((v) => [typed, v.id, v.nodes.map((n) => n.target)])).toEqual([]);
     }
   });
@@ -284,7 +289,7 @@ for (const colorScheme of ["light", "dark"]) {
 test.describe("on the documentation", () => {
   test("finds a component by its use, by another name or by its class, and opens its card", async ({ page }) => {
     await page.goto("/_site/index.html");
-    for (const [typed, name] of Object.entries({ modale: "Fenêtre", toast: "Message", "input-code": "Code à usage unique" })) {
+    for (const [typed, name] of Object.entries({ cta: "Button", toast: "Message", "page-footer": "Footer" })) {
       await page.keyboard.press("ControlOrMeta+k");
       await page.keyboard.type(typed);
       await expect(page.getByRole("option", { selected: true }).locator("strong")).toHaveText(name);

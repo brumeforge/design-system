@@ -1,75 +1,91 @@
-# Galerie
+# Gallery
 
-Parcourir plusieurs images, les retrouver par leur nom et les ouvrir en grand.
+Look through several images, find them by name and open them in large.
 
-- **À employer** pour un album, des captures, des pièces jointes en images.
-- **Prendre plutôt** une [image](image.md) seule dans un texte, une [liste de lignes](rows.md) quand le nom et les actions comptent plus que l'image.
+<!-- Also called: album photos thumbnails lightbox slideshow carousel -->
 
-## Exemple
+- **Use it** for an album, screenshots, attachments that are images.
+- **Use something else** for an image alone in a text ([image](image.md)), or when the name and the actions matter more than the image ([row list](rows.md)).
 
-Les vignettes ont toutes la même taille. Les bords d'une image sont coupés : on la voit entière en l'ouvrant.
+## Example
+
+The thumbnails all have the same size. The edges of an image are cut: it shows whole once open.
 
 ```html demo
 <ul class="gallery" data-viewer="viewer">
-  <li><a href="../../examples/media/journal.webp" data-file="WebP, 38 Ko"><img src="../../examples/media/journal.webp" width="1200" height="800" alt="" loading="lazy"><span>Les connexions de la semaine</span></a></li>
-  <li><a href="../../examples/media/journal-telephone.webp" data-file="WebP, 38 Ko"><img src="../../examples/media/journal-telephone.webp" width="780" height="1560" alt="" loading="lazy"><span>Le même écran sur un téléphone</span></a></li>
-  <li><a href="../../logos/cirrus.svg" data-file="SVG, 2 Ko"><img src="../../logos/cirrus.svg" width="512" height="512" alt="" loading="lazy"><span>Cirrus</span></a></li>
-  <li><a href="../../logos/lenticularis.svg" data-file="SVG, 1 Ko"><img src="../../logos/lenticularis.svg" width="512" height="512" alt="" loading="lazy"><span>2026-08-24_lenticularis_version-definitive_retouchee.svg</span></a></li>
-  <li><a href="../../logos/cumulonimbus.svg" data-file="SVG, 3 Ko"><img src="../../logos/cumulonimbus.svg" width="512" height="512" alt="" loading="lazy"><span>Cumulonimbus</span></a></li>
+  <li><a href="../../examples/media/journal.webp" data-file="WebP, 38 KB"><img src="../../examples/media/journal.webp" width="1200" height="800" alt="" loading="lazy"><span>The sign-ins of the week</span></a></li>
+  <li><a href="../../examples/media/journal-telephone.webp" data-file="WebP, 38 KB"><img src="../../examples/media/journal-telephone.webp" width="780" height="1560" alt="" loading="lazy"><span>The same screen on a phone</span></a></li>
+  <li><a href="../../logos/cirrus.svg" data-file="SVG, 2 KB"><img src="../../logos/cirrus.svg" width="512" height="512" alt="" loading="lazy"><span>Cirrus</span></a></li>
+  <li><a href="../../logos/lenticularis.svg" data-file="SVG, 1 KB"><img src="../../logos/lenticularis.svg" width="512" height="512" alt="" loading="lazy"><span>2026-08-24_lenticularis_final-version_retouched.svg</span></a></li>
+  <li><a href="../../logos/cumulonimbus.svg" data-file="SVG, 3 KB"><img src="../../logos/cumulonimbus.svg" width="512" height="512" alt="" loading="lazy"><span>Cumulonimbus</span></a></li>
 </ul>
 
 <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
   <header>
     <div aria-live="polite">
       <h2 id="viewer-title"></h2>
-      <p data-viewer-count="Image {index} sur {total}"></p>
+      <p data-viewer-count="Image {index} of {total}"></p>
     </div>
     <div class="actions">
-      <a class="btn btn-quiet" download data-viewer-file="Télécharger ({file})"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>Télécharger</a>
-      <button class="btn" type="button" command="close" commandfor="viewer" autofocus>Fermer</button>
+      <a class="btn btn-quiet" download data-viewer-file="Download ({file})"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>Download</a>
+      <button class="btn" type="button" command="close" commandfor="viewer" autofocus>Close</button>
     </div>
   </header>
   <footer>
-    <button class="btn" type="button" data-viewer-step="-1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-left"/></svg>Précédente</button>
-    <button class="btn" type="button" data-viewer-step="1">Suivante<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-right"/></svg></button>
+    <button class="btn" type="button" data-viewer-step="-1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-left"/></svg>Previous</button>
+    <button class="btn" type="button" data-viewer-step="1">Next<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-right"/></svg></button>
   </footer>
 </dialog>
 ```
 
-## Variantes et états
+## Variants and states
 
-**Une seule image.** Elle garde la taille d'une vignette.
+**A single image.** It keeps the size of a thumbnail. Here, the name does not say what one sees: the `alt` does.
 
-**En chargement ou introuvable.** Un fond gris garde la place, et le nom reste lisible dessous.
+```html demo
+<ul class="gallery" data-viewer="viewer">
+  <li><a href="../../logos/stratus.svg" data-file="SVG, 4 KB"><img src="../../logos/stratus.svg" width="512" height="512" alt="Three rows of white clouds, low and even, above hills"><span>IMG_2041.svg</span></a></li>
+</ul>
+```
 
-**Aucune image.** Un [état vide](empty.md) prend la place de la liste.
+**Loading or not found.** A gray ground keeps the place, and the name stays readable under it.
 
-## Contrat
+```html demo
+<ul class="gallery" data-viewer="viewer">
+  <!-- The first file is not an image: it shows what a missing thumbnail looks like. -->
+  <li><a href="../../logos/altostratus.svg" data-file="SVG, 3 KB"><img src="../../examples/media/nuages.vtt" width="512" height="512" alt=""><span>Altostratus</span></a></li>
+  <li><a href="../../logos/cumulus.svg" data-file="SVG, 2 KB"><img src="../../logos/cumulus.svg" width="512" height="512" alt=""><span>Cumulus</span></a></li>
+</ul>
+```
 
-| Élément, classe ou attribut | Rôle |
+**No image.** An [empty state](empty.md) takes the place of the list.
+
+## Contract
+
+| Element, class or attribute | Role |
 |---|---|
-| `<ul class="gallery">` | Obligatoire. |
-| `data-viewer="…"` | L'`id` de la visionneuse, écrite une fois par page. Son contrat est dans la fiche de l'[image](image.md#contrat). |
-| `<li><a href="…">` | Obligatoire. Le fichier entier, pas la vignette. |
-| `data-file` | Obligatoire sur le lien : le format et le poids du fichier entier. |
-| `<img>` | Obligatoire, premier enfant du lien : une version réduite, avec `width` et `height`. `loading="lazy"` au-delà du premier écran. |
-| `alt` | Vide si le nom suffit. Sinon, ce que l'on voit : il est lu avant le nom, puis en grand. |
-| `<span>` | Obligatoire : le nom, sous la vignette. C'est aussi le titre en grand. |
+| `<ul class="gallery">` | Required. |
+| `data-viewer="…"` | The `id` of the viewer, written once per page. Its contract is in the page of the [image](image.md#contract). |
+| `<li><a href="…">` | Required. The whole file, not the thumbnail. |
+| `data-file` | Required on the link: the format and the size of the whole file. |
+| `<img>` | Required, first child of the link: a reduced version, with `width` and `height`. `loading="lazy"` beyond the first screen. |
+| `alt` | Empty if the name is enough. Otherwise, what one sees: it is read before the name, then in large. |
+| `<span>` | Required: the name, under the thumbnail. It is also the title in large. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **GAL-01** | Chaque image a un nom visible, qui la distingue des autres. | relecture |
-| **GAL-02** | Le nom passe à la ligne, il n'est jamais coupé. | test |
-| **GAL-03** | Deux vignettes par ligne au moins, même sur 320 px. | test |
-| **GAL-04** | En grand, les boutons « Précédente » et « Suivante » ne bougent pas : au bout, ils deviennent indisponibles. | test |
-| **GAL-05** | Une longue galerie se découpe en pages ou en groupes. | relecture |
+| **GAL-01** | Each image has a visible name, which tells it from the others. | review |
+| **GAL-02** | The name wraps, it is never cut. | test |
+| **GAL-03** | At least two thumbnails per row, even at 320 px. | test |
+| **GAL-04** | In large, the "Previous" and "Next" buttons do not move: at the end, they become unavailable. | test |
+| **GAL-05** | A long gallery is split into pages or groups. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab passe d'une vignette à l'autre, Entrée ouvre. En grand, les flèches gauche et droite changent d'image, et le nouveau titre est annoncé. À la fermeture, le focus va sur la dernière image regardée.
+Tab goes from one thumbnail to the next, Enter opens. In large, the left and right arrows change the image, and the new title is announced. On closing, the focus goes to the last image seen.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Chaque lien ouvre son fichier dans l'onglet. Des vignettes ajoutées plus tard comptent dès l'ouverture suivante.
+Each link opens its file in the tab. Thumbnails added later count from the next opening.

@@ -1,20 +1,20 @@
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/video.html";
-const player = (page) => page.locator(".demo .player");
+const player = (page) => page.locator(".demo .player").first();
 const video = (page) => player(page).locator("video");
 const button = (page, name) => player(page).getByRole("button", { name, exact: true });
-const bar = (page) => player(page).getByRole("group", { name: "Commandes de lecture" });
+const bar = (page) => player(page).getByRole("group", { name: "Playback controls" });
 const captions = (page) => player(page).locator(".player-captions span");
 const state = (page, name) => video(page).evaluate((video, name) => video[name], name);
 const play = async (page) => {
-  await button(page, "Lire la vidéo").press("Enter");
+  await button(page, "Play video").press("Enter");
   await expect.poll(() => state(page, "currentTime")).toBeGreaterThan(0.2);
 };
 // As a person does: WebKit may ignore a jump asked for at the very moment of a pause.
 const pauseAtSecondCaption = async (page) => {
-  await button(page, "Mettre en pause").press("Enter");
-  await expect(button(page, "Lire")).toBeVisible();
+  await button(page, "Pause").press("Enter");
+  await expect(button(page, "Play")).toBeVisible();
   await player(page).getByRole("slider", { name: "Position" }).press("ArrowRight");
 };
 
@@ -26,8 +26,8 @@ test.beforeEach(async ({ page }) => {
 test("starts from one button, then gives the bar and the focus", async ({ page }) => {
   await expect(bar(page)).toBeHidden();
   await play(page);
-  await expect(button(page, "Lire la vidéo")).toBeHidden();
-  await expect(button(page, "Mettre en pause")).toBeFocused();
+  await expect(button(page, "Play video")).toBeHidden();
+  await expect(button(page, "Pause")).toBeFocused();
 });
 
 test("a click on the picture pauses, and plays again", async ({ page }) => {
@@ -40,12 +40,12 @@ test("a click on the picture pauses, and plays again", async ({ page }) => {
 
 test("the name of an icon leaves the slider alone", async ({ page }) => {
   await play(page);
-  const mute = button(page, "Couper le son");
+  const mute = button(page, "Mute");
   // At the very bottom of the window, there is no room under the bar.
   await player(page).evaluate((element) => element.scrollIntoView({ block: "center" }));
   await mute.hover();
   const name = player(page).locator(".tooltip");
-  await expect(name).toHaveText("Couper le son");
+  await expect(name).toHaveText("Mute");
   const [below, tip] = [await mute.boundingBox(), await name.boundingBox()];
   expect(tip.y).toBeGreaterThanOrEqual(below.y + below.height);
 });
@@ -55,7 +55,7 @@ test("the bar leaves after three seconds, but not in pause nor under the keyboar
   await page.waitForTimeout(3300);
   await expect(bar(page)).toHaveCSS("opacity", "1");
 
-  await button(page, "Mettre en pause").evaluate((button) => button.blur());
+  await button(page, "Pause").evaluate((button) => button.blur());
   await video(page).hover({ position: { x: 100, y: 60 } });
   await expect(bar(page)).toHaveCSS("opacity", "0", { timeout: 4500 });
   await page.keyboard.press("Tab");
@@ -70,8 +70,8 @@ test("the bar leaves after three seconds, but not in pause nor under the keyboar
 
 test("the bar leaves once the pointer or the keyboard has left it", async ({ page }) => {
   await play(page);
-  await button(page, "Mettre en pause").evaluate((button) => button.blur());
-  await button(page, "Mettre en pause").hover();
+  await button(page, "Pause").evaluate((button) => button.blur());
+  await button(page, "Pause").hover();
   await page.waitForTimeout(3300);
   await expect(bar(page)).toHaveCSS("opacity", "1");
   await page.mouse.move(0, 0);
@@ -80,8 +80,8 @@ test("the bar leaves once the pointer or the keyboard has left it", async ({ pag
 
 test("the bar leaves after a speed chosen with the mouse", async ({ page }) => {
   await play(page);
-  await player(page).getByLabel("Vitesse").click();
-  await player(page).getByLabel("Vitesse").selectOption("0.75");
+  await player(page).getByLabel("Speed").click();
+  await player(page).getByLabel("Speed").selectOption("0.75");
   await video(page).hover({ position: { x: 100, y: 60 } });
   await expect(bar(page)).toHaveCSS("opacity", "0", { timeout: 4500 });
 });
@@ -106,9 +106,9 @@ test("keeps its caption, or its absence, through an answer of htmx", async ({ pa
   await expect(captions(page)).toHaveText(/^Au-dessus/);
   await refresh();
   await expect(captions(page)).toHaveText(/^Au-dessus/);
-  await button(page, "Sous-titres").click();
+  await button(page, "Captions").click();
   await refresh();
-  await expect(button(page, "Sous-titres")).toHaveAttribute("aria-pressed", "false");
+  await expect(button(page, "Captions")).toHaveAttribute("aria-pressed", "false");
   await expect(captions(page)).toBeHidden();
 });
 
@@ -126,8 +126,8 @@ test("writes whole captions above the bar, until they are turned off", async ({ 
     expect(text.x + text.width).toBeLessThanOrEqual(picture.x + picture.width);
     expect(text.y + text.height).toBeLessThanOrEqual(slider.y + 1);
   }
-  await button(page, "Sous-titres").click();
-  await expect(button(page, "Sous-titres")).toHaveAttribute("aria-pressed", "false");
+  await button(page, "Captions").click();
+  await expect(button(page, "Captions")).toHaveAttribute("aria-pressed", "false");
   await expect(captions(page)).toBeHidden();
 });
 
@@ -135,7 +135,7 @@ test("keeps its captions clear of the slider in forced colours", async ({ browse
   test.skip(browserName === "webkit", "WebKit has no forced colours");
   await page.emulateMedia({ forcedColors: "active" });
   await play(page);
-  await button(page, "Mettre en pause").click();
+  await button(page, "Pause").click();
   await expect(captions(page)).toBeVisible();
   const [text, slider] = [await captions(page).boundingBox(), await player(page).getByRole("slider", { name: "Position" }).boundingBox()];
   expect(text.y + text.height).toBeLessThanOrEqual(slider.y + 1);
@@ -143,28 +143,28 @@ test("keeps its captions clear of the slider in forced colours", async ({ browse
 
 test("takes the whole screen, and names the way out", async ({ page }) => {
   await play(page);
-  await button(page, "Plein écran").click();
-  await expect(button(page, "Quitter le plein écran")).toBeVisible();
+  await button(page, "Full screen").click();
+  await expect(button(page, "Exit full screen")).toBeVisible();
   // Whatever the shape of the picture: this one is taller than the screen.
   await video(page).evaluate((video) => (video.style.aspectRatio = "9 / 16"));
   const inside = await bar(page).evaluate((bar) => bar.getBoundingClientRect().bottom <= innerHeight);
   expect(inside).toBe(true);
-  await button(page, "Quitter le plein écran").click();
-  await expect(button(page, "Plein écran")).toBeVisible();
+  await button(page, "Exit full screen").click();
+  await expect(button(page, "Full screen")).toBeVisible();
 });
 
 test("keeps its place when the file cannot be read, and offers it", async ({ page }) => {
   const before = await player(page).locator(".player-screen").boundingBox();
   await video(page).evaluate((video) => (video.src = "missing.webm"));
-  await expect(player(page).getByRole("link")).toHaveText("La télécharger (WebM, 264 Ko)");
-  await expect(button(page, "Lire la vidéo")).toBeHidden();
+  await expect(player(page).getByRole("link")).toHaveText("Download it (WebM, 264 KB)");
+  await expect(button(page, "Play video")).toBeHidden();
   await expect(bar(page)).toBeHidden();
   expect(await player(page).locator(".player-screen").boundingBox()).toEqual(before);
   // Over the poster, the sentence could not be read.
   expect(await player(page).locator(".player-error").boundingBox()).toEqual(before);
 
   await video(page).evaluate((video) => (video.src = "../../examples/media/nuages.webm"));
-  await expect(button(page, "Lire la vidéo")).toBeVisible();
+  await expect(button(page, "Play video")).toBeVisible();
   await expect(player(page).getByRole("link")).toBeHidden();
 });
 
@@ -177,11 +177,11 @@ test("holds its bar in two rows at every width, with whole speeds", async ({ pag
     );
     expect(Math.max(...tops) - Math.min(...tops), `${width} px`).toBeLessThan(1);
   }
-  const room = await player(page).getByLabel("Vitesse").evaluate((select) => {
+  const room = await player(page).getByLabel("Speed").evaluate((select) => {
     const style = getComputedStyle(select);
     const context = document.createElement("canvas").getContext("2d");
     context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    return select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - context.measureText("1,25×").width;
+    return select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - context.measureText("1.25×").width;
   });
   expect(room).toBeGreaterThanOrEqual(0);
 });
@@ -208,7 +208,7 @@ test.describe("on a touch screen", () => {
   test.use({ hasTouch: true });
 
   test("the first touch brings the bar back, the second one pauses", async ({ page }) => {
-    await button(page, "Lire la vidéo").tap();
+    await button(page, "Play video").tap();
     await expect(player(page)).toHaveAttribute("data-idle", "", { timeout: 6000 });
     await video(page).tap({ position: { x: 100, y: 60 } });
     await expect(player(page)).not.toHaveAttribute("data-idle");
@@ -223,7 +223,7 @@ test.describe("without JavaScript", () => {
 
   test("leaves the controls to the browser", async ({ page }) => {
     await expect(video(page)).toHaveAttribute("controls", "");
-    await expect(button(page, "Lire la vidéo")).toBeHidden();
+    await expect(button(page, "Play video")).toBeHidden();
     await expect(bar(page)).toBeHidden();
   });
 });

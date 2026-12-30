@@ -15,15 +15,15 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("plays and pauses, with a button that says what it will do", async ({ page }) => {
-  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:00 sur 0:30");
-  await button(player(page), "Lire").press("Enter");
-  await expect(button(player(page), "Mettre en pause")).toBeFocused();
-  await expect(button(player(page), "Mettre en pause").locator("use")).toHaveAttribute("href", /#player-pause$/);
+  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:00 of 0:30");
+  await button(player(page), "Play").press("Enter");
+  await expect(button(player(page), "Pause")).toBeFocused();
+  await expect(button(player(page), "Pause").locator("use")).toHaveAttribute("href", /#player-pause$/);
   await expect.poll(() => state(player(page), "currentTime")).toBeGreaterThan(0.3);
-  await expect(button(player(page), "Mettre en pause")).toHaveAttribute("aria-busy", "false");
+  await expect(button(player(page), "Pause")).toHaveAttribute("aria-busy", "false");
 
-  await button(player(page), "Mettre en pause").click();
-  await expect(button(player(page), "Lire")).toBeVisible();
+  await button(player(page), "Pause").click();
+  await expect(button(player(page), "Play")).toBeVisible();
   expect(await state(player(page), "paused")).toBe(true);
 });
 
@@ -31,15 +31,15 @@ test("moves by five seconds with the arrows, and to both ends", async ({ page })
   await slider(player(page)).focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
-  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:10 sur 0:30");
+  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:10 of 0:30");
   await expect(player(page).locator(".player-time")).toHaveText("0:10 / 0:30");
   await page.keyboard.press("ArrowLeft");
-  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:05 sur 0:30");
+  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:05 of 0:30");
   await page.keyboard.press("End");
-  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:30 sur 0:30");
+  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:30 of 0:30");
   await page.keyboard.press("Home");
   await page.keyboard.press("ArrowLeft");
-  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:00 sur 0:30");
+  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:00 of 0:30");
 });
 
 test("jumps to the place of a click on the shape of the sound, and colours what was played", async ({ page }) => {
@@ -54,20 +54,20 @@ test("jumps to the place of a click on the shape of the sound, and colours what 
 
 test("plays one sound at a time", async ({ page }) => {
   await ready(player(page, 1));
-  await button(player(page), "Lire").click();
-  await expect(button(player(page), "Mettre en pause")).toBeVisible();
-  await button(player(page, 1), "Lire").click();
-  await expect(button(player(page, 1), "Mettre en pause")).toBeVisible();
-  await expect(button(player(page), "Lire")).toBeVisible();
+  await button(player(page), "Play").click();
+  await expect(button(player(page), "Pause")).toBeVisible();
+  await button(player(page, 1), "Play").click();
+  await expect(button(player(page, 1), "Pause")).toBeVisible();
+  await expect(button(player(page), "Play")).toBeVisible();
   expect(await state(player(page), "paused")).toBe(true);
 });
 
 test("changes the speed and cuts the sound", async ({ page }) => {
-  await player(page).getByLabel("Vitesse").selectOption("1.5");
+  await player(page).getByLabel("Speed").selectOption("1.5");
   expect(await state(player(page), "playbackRate")).toBe(1.5);
-  await button(player(page), "Couper le son").click();
+  await button(player(page), "Mute").click();
   expect(await state(player(page), "muted")).toBe(true);
-  await button(player(page), "Remettre le son").click();
+  await button(player(page), "Unmute").click();
   expect(await state(player(page), "muted")).toBe(false);
 });
 
@@ -84,9 +84,9 @@ test("sets the volume with the keyboard and with the pointer, and leaves the tim
 
 test("cuts the sound at nothing, and gives back the volume from before", async ({ page }) => {
   await volume(player(page)).fill("40");
-  await button(player(page), "Couper le son").click();
+  await button(player(page), "Mute").click();
   await expect(volume(player(page))).toHaveValue("0");
-  await button(player(page), "Remettre le son").click();
+  await button(player(page), "Unmute").click();
   await expect(volume(player(page))).toHaveValue("40");
 
   // One gesture goes through every level on its way down.
@@ -97,13 +97,13 @@ test("cuts the sound at nothing, and gives back the volume from before", async (
   await page.mouse.up();
   await expect(volume(player(page))).toHaveValue("0");
   expect(await state(player(page), "muted")).toBe(true);
-  await button(player(page), "Remettre le son").click();
+  await button(player(page), "Unmute").click();
   expect(await state(player(page), "volume")).toBeCloseTo(0.4, 1);
 
-  await button(player(page), "Couper le son").click();
+  await button(player(page), "Mute").click();
   await expect(volume(player(page))).toHaveValue("0");
   await volume(player(page)).press("ArrowRight");
-  await expect(button(player(page), "Couper le son")).toBeVisible();
+  await expect(button(player(page), "Mute")).toBeVisible();
   expect(await state(player(page), "volume")).toBeCloseTo(0.05);
 });
 
@@ -123,7 +123,7 @@ test("takes a key held down for one gesture, and one player for itself", async (
   for (let step = 0; step < 4; step++) await page.keyboard.down("ArrowLeft");
   await page.keyboard.up("ArrowLeft");
   await expect(volume(player(page))).toHaveValue("0");
-  await button(player(page), "Remettre le son").click();
+  await button(player(page), "Unmute").click();
   await expect(volume(player(page))).toHaveValue("20");
 });
 
@@ -133,11 +133,11 @@ test("hides the volume where a page cannot set it, as on an iPhone", async ({ pa
   );
   await page.reload();
   await ready(player(page));
-  await expect(button(player(page), "Couper le son")).toBeVisible();
+  await expect(button(player(page), "Mute")).toBeVisible();
   await expect(volume(player(page))).toBeHidden();
   // The name of the last icon stays inside the page.
   await page.setViewportSize({ width: 412, height: 700 });
-  await expect(button(player(page), "Couper le son")).toBeVisible();
+  await expect(button(player(page), "Mute")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(412);
 });
 
@@ -156,11 +156,11 @@ test("an icon says its name clear of the slider, and the new one once it changes
   const mute = player(page).locator('[data-player="mute"]');
   const name = player(page).locator(".tooltip");
   await mute.hover();
-  await expect(name).toHaveText("Couper le son");
+  await expect(name).toHaveText("Mute");
   const [button, tip] = [await mute.boundingBox(), await name.boundingBox()];
   expect(tip.y).toBeGreaterThanOrEqual(button.y + button.height);
   await mute.click();
-  await expect(name).toHaveText("Remettre le son");
+  await expect(name).toHaveText("Unmute");
 });
 
 test("takes the same room with and without the shape of the sound", async ({ page }) => {
@@ -185,24 +185,24 @@ test("works when inserted later", async ({ page }) => {
   });
   await ready(player(page));
   await expect(player(page).locator(".player-wave svg")).toHaveCount(2);
-  await button(player(page), "Lire").click();
-  await expect(button(player(page), "Mettre en pause")).toBeVisible();
+  await button(player(page), "Play").click();
+  await expect(button(player(page), "Pause")).toBeVisible();
 });
 
 test("can be paused while it waits for the network", async ({ page }) => {
-  await button(player(page), "Lire").click();
+  await button(player(page), "Play").click();
   await expect.poll(() => state(player(page), "currentTime")).toBeGreaterThan(0);
   await media(player(page)).evaluate((media) => media.dispatchEvent(new Event("waiting")));
-  await expect(button(player(page), "Mettre en pause")).toHaveAttribute("aria-busy", "true");
-  await button(player(page), "Mettre en pause").click();
+  await expect(button(player(page), "Pause")).toHaveAttribute("aria-busy", "true");
+  await button(player(page), "Pause").click();
   expect(await state(player(page), "paused")).toBe(true);
-  await expect(button(player(page), "Lire")).toHaveAttribute("aria-busy", "false");
+  await expect(button(player(page), "Play")).toHaveAttribute("aria-busy", "false");
 });
 
 test("shows every speed in full, without spare room", async ({ page }) => {
   for (const width of [1200, 320]) {
     await page.setViewportSize({ width, height: 700 });
-    const [room, spare] = await player(page).getByLabel("Vitesse").evaluate((select) => {
+    const [room, spare] = await player(page).getByLabel("Speed").evaluate((select) => {
       const style = getComputedStyle(select);
       const context = document.createElement("canvas").getContext("2d");
       context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -238,30 +238,30 @@ test("follows an answer of htmx that puts the HTML back while it plays", async (
     return route.fulfill({ contentType: "text/html", body: figure });
   });
   await volume(player(page)).fill("40");
-  await button(player(page), "Couper le son").click();
-  await button(player(page), "Lire").click();
+  await button(player(page), "Mute").click();
+  await button(player(page), "Play").click();
   await expect.poll(() => state(player(page), "currentTime")).toBeGreaterThan(0);
   await player(page).evaluate((target) => window.htmx.ajax("GET", "/player", { target, swap: "outerMorph" }));
-  await expect(button(player(page), "Mettre en pause")).toBeVisible();
-  await button(player(page), "Remettre le son").click();
+  await expect(button(player(page), "Pause")).toBeVisible();
+  await button(player(page), "Unmute").click();
   await expect(volume(player(page))).toHaveValue("40");
   expect(await state(player(page), "paused")).toBe(false);
   await expect(player(page).locator(".player-wave svg")).toHaveCount(2);
 });
 
 test("follows a change of file", async ({ page }) => {
-  await button(player(page), "Lire").click();
+  await button(player(page), "Play").click();
   await media(player(page)).evaluate((media) => (media.src = "missing.mp3"));
   await expect(player(page).getByRole("link")).toBeVisible();
   await media(player(page)).evaluate((media) => (media.src = "../../examples/media/reunion.mp3"));
-  await expect(button(player(page), "Lire")).toBeVisible();
+  await expect(button(player(page), "Play")).toBeVisible();
   await expect(player(page).getByRole("link")).toBeHidden();
 });
 
 test("works without the options, and leaves Alt and an arrow to the browser", async ({ page }) => {
   await player(page).locator(".player-options").evaluate((options) => options.remove());
-  await button(player(page), "Lire").click();
-  await button(player(page), "Mettre en pause").click();
+  await button(player(page), "Play").click();
+  await button(player(page), "Pause").click();
   const kept = await slider(player(page)).evaluate((range) =>
     range.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", altKey: true, bubbles: true, cancelable: true })),
   );
@@ -271,10 +271,10 @@ test("works without the options, and leaves Alt and an arrow to the browser", as
 test("offers the file when it cannot be read", async ({ page }) => {
   // Firefox keeps the sound in memory through a reload: ask for another one.
   await media(player(page)).evaluate((media) => (media.src = "missing.mp3"));
-  const error = player(page).getByText("Ce navigateur ne peut pas lire l’enregistrement.");
+  const error = player(page).getByText("This browser cannot play the recording.");
   await expect(error).toBeVisible();
-  await expect(player(page).getByRole("link")).toHaveText("Le télécharger (MP3, 122 Ko)");
-  await expect(player(page).getByRole("group", { name: "Commandes de lecture" })).toBeHidden();
+  await expect(player(page).getByRole("link")).toHaveText("Download it (MP3, 122 KB)");
+  await expect(player(page).getByRole("group", { name: "Playback controls" })).toBeHidden();
   await expect(media(player(page))).toBeHidden();
 });
 
@@ -284,6 +284,6 @@ test.describe("without JavaScript", () => {
   test("leaves the controls to the browser", async ({ page }) => {
     await expect(media(player(page))).toBeVisible();
     await expect(media(player(page))).toHaveAttribute("controls", "");
-    await expect(player(page).getByRole("group", { name: "Commandes de lecture" })).toBeHidden();
+    await expect(player(page).getByRole("group", { name: "Playback controls" })).toBeHidden();
   });
 });

@@ -1,52 +1,52 @@
-# Page à lire
+# Reading page
 
-Lire une page longue, voir ce qu'elle contient et passer à la suivante.
+Read a long page, see what it holds and go on to the next one.
 
-<!-- Autres noms : sommaire table des matières toc article documentation -->
+<!-- Also called: table of contents toc on this page article documentation docs -->
 
-- **À employer** pour une documentation, une aide, un article long.
-- **Prendre plutôt** le [long texte](prose.md) seul pour quelques paragraphes dans un écran de l'application.
+- **Use it** for a documentation, a help page, a long article.
+- **Use something else** for a few paragraphs in a screen of the application: the [long text](prose.md) alone.
 
-## Exemple
+## Example
 
-Le texte garde une largeur qui se lit bien. À partir de 1 280 px, la liste des titres reste à droite. En dessous, elle disparaît : le texte passe avant.
+The text keeps a width that reads well. From 1,280 px up, the list of the titles stays on the right. Below that, it goes away: the text comes first.
 
 ```html page page-reading
 <body class="page-top">
-  <a class="skip-link" href="#content">Aller au contenu</a>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="page-header">
-    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Exemple</a>
+    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Harbor</a>
   </header>
   <main id="content">
     <div class="reading">
       <article>
         <div class="prose">
-          <h1>Premier prêt</h1>
-          <p>Un outil se garde quatorze jours. Il se réserve en ligne et se retire à l’atelier.</p>
-          <h2 id="book">Réserver</h2>
-          <p>Choisissez l’outil, puis le jour du retrait. La réservation est gardée deux jours.</p>
+          <h1>First loan</h1>
+          <p>A tool can be kept for fourteen days. Book it online and pick it up at the workshop.</p>
+          <h2 id="book">Book</h2>
+          <p>Choose the tool, then the day you pick it up. The booking is held for two days.</p>
         </div>
         <div class="message message-info">
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#info-circle"/></svg>
           <div>
-            <p><strong>L’atelier est fermé le lundi</strong></p>
-            <p>Un retrait prévu ce jour-là passe au mardi.</p>
+            <p><strong>The workshop is closed on Mondays</strong></p>
+            <p>A pickup planned that day moves to Tuesday.</p>
           </div>
         </div>
         <div class="prose">
-          <h2 id="return">Rendre</h2>
-          <p>Rendez l’outil propre, avec ses accessoires. Un retard bloque la réservation suivante.</p>
+          <h2 id="return">Return</h2>
+          <p>Bring the tool back clean, with its accessories. A late return blocks the next booking.</p>
         </div>
-        <nav class="reading-next" aria-label="Pages voisines">
-          <a class="link" href="#account"><small>Précédent</small>Ouvrir un compte</a>
-          <a class="link" href="#group"><small>Suivant</small>Partager un prêt</a>
+        <nav class="reading-next" aria-label="Next pages">
+          <a class="link" href="#account"><small>Previous</small>Open an account</a>
+          <a class="link" href="#group"><small>Next</small>Share a loan</a>
         </nav>
       </article>
       <nav class="contents" aria-labelledby="contents">
-        <p id="contents">Sur cette page</p>
+        <p id="contents">On this page</p>
         <ul>
-          <li><a href="#book">Réserver</a></li>
-          <li><a href="#return">Rendre</a></li>
+          <li><a href="#book">Book</a></li>
+          <li><a href="#return">Return</a></li>
         </ul>
       </nav>
     </div>
@@ -54,23 +54,40 @@ Le texte garde une largeur qui se lit bien. À partir de 1 280 px, la liste des 
 </body>
 ```
 
-## Contrat
+## Variants
 
-| Classe ou élément | Rôle |
+**First page, or a short one.** With fewer than two titles, there is no list. The link to the next page stays on the right, even alone.
+
+```html demo
+<div class="reading">
+  <article>
+    <div class="prose">
+      <p>Anyone who lives in the area can borrow a tool. An account is enough.</p>
+    </div>
+    <nav class="reading-next" aria-label="Next page">
+      <a class="link" href="#variants"><small>Next</small>Open an account</a>
+    </nav>
+  </article>
+</div>
+```
+
+## Contract
+
+| Class or element | Role |
 |---|---|
-| `reading` | Obligatoire, dans `<main>`. Contient l'article, puis le sommaire. |
-| `<article>` | Obligatoire. Ses blocs se suivent à 16 px. Le texte va dans des `prose`, les autres composants entre eux. |
-| `reading-next` | Facultatif, à la fin de l'article. Un ou deux [liens](link.md) seuls, avec leur sens dans un `<small>`. La page suivante est toujours à droite. |
-| `contents` | Facultatif, sur un `<nav>`, dès deux titres. Un lien par `<h2>`, dans l'ordre de la page. |
+| `reading` | Required, in `<main>`. Holds the article, then the list of the titles. |
+| `<article>` | Required. Its blocks follow each other 16 px apart. The text goes in `prose` blocks, the other components between them. |
+| `reading-next` | Optional, at the end of the article. One or two [links](link.md) standing alone, with their direction in a `<small>`. The next page is always on the right. |
+| `contents` | Optional, on a `<nav>`, from two titles up. One link for each `<h2>`, in the order of the page. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **LIR-01** | Le sommaire reprend les titres mot pour mot. | relecture |
-| **LIR-02** | Rien ne se trouve seulement dans le sommaire : il n'est pas affiché sur un écran étroit. | relecture |
-| **LIR-03** | Une ligne de texte ne dépasse pas 720 px. | test |
+| **LIR-01** | The list repeats the titles word for word. | review |
+| **LIR-02** | Nothing is only in the list: it does not show on a narrow screen. | review |
+| **LIR-03** | A line of text is never wider than 720 px. | test |
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Tout marche sans script. Le sommaire est écrit dans le HTML, il ne se construit pas dans la page.
+Everything works without a script. The list is written in the HTML, it is not built in the page.

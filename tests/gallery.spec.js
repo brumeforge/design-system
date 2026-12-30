@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/gallery.html";
-const links = (page) => page.locator(".gallery a");
+const gallery = (page) => page.locator(".gallery").first();
+const links = (page) => gallery(page).locator("a");
 const viewer = (page) => page.getByRole("dialog");
 const step = (page, name) => viewer(page).getByRole("button", { name });
 const LAST = "Cumulonimbus";
@@ -13,14 +14,14 @@ test.beforeEach(async ({ page }) => {
 test("goes from one image to the next, and back to the last one seen", async ({ page }) => {
   await links(page).nth(2).click();
   await expect(viewer(page)).toHaveAccessibleName("Cirrus");
-  await expect(viewer(page)).toContainText("Image 3 sur 5");
+  await expect(viewer(page)).toContainText("Image 3 of 5");
 
-  await step(page, "Suivante").click();
-  await expect(viewer(page)).toContainText("Image 4 sur 5");
+  await step(page, "Next").click();
+  await expect(viewer(page)).toContainText("Image 4 of 5");
   await page.keyboard.press("ArrowRight");
   await expect(viewer(page)).toHaveAccessibleName(LAST);
   await expect(viewer(page).locator("> img")).toHaveAttribute("src", /cumulonimbus\.svg$/);
-  await expect(viewer(page).getByRole("link")).toHaveText("Télécharger (SVG, 3 Ko)");
+  await expect(viewer(page).getByRole("link")).toHaveText("Download (SVG, 3 KB)");
 
   await page.keyboard.press("Escape");
   await expect(links(page).nth(4)).toBeFocused();
@@ -28,17 +29,17 @@ test("goes from one image to the next, and back to the last one seen", async ({ 
 
 test("stops at both ends, with buttons that stay in place", async ({ page }) => {
   await links(page).nth(4).click();
-  const place = await step(page, "Suivante").boundingBox();
-  await expect(step(page, "Suivante")).toHaveAttribute("aria-disabled", "true");
-  await step(page, "Suivante").press("Enter");
+  const place = await step(page, "Next").boundingBox();
+  await expect(step(page, "Next")).toHaveAttribute("aria-disabled", "true");
+  await step(page, "Next").press("Enter");
   await page.keyboard.press("ArrowRight");
   await expect(viewer(page)).toHaveAccessibleName(LAST);
 
   for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowLeft");
-  await expect(viewer(page)).toContainText("Image 1 sur 5");
-  await expect(step(page, "Précédente")).toHaveAttribute("aria-disabled", "true");
-  await expect(step(page, "Suivante")).toHaveAttribute("aria-disabled", "false");
-  expect(await step(page, "Suivante").boundingBox()).toEqual(place);
+  await expect(viewer(page)).toContainText("Image 1 of 5");
+  await expect(step(page, "Previous")).toHaveAttribute("aria-disabled", "true");
+  await expect(step(page, "Next")).toHaveAttribute("aria-disabled", "false");
+  expect(await step(page, "Next").boundingBox()).toEqual(place);
 });
 
 test("leaves the arrows to the page and to the browser elsewhere", async ({ page }) => {
@@ -50,13 +51,13 @@ test("leaves the arrows to the page and to the browser elsewhere", async ({ page
     return !document.activeElement.dispatchEvent(event);
   });
   expect(prevented).toBe(false);
-  await expect(viewer(page)).toContainText("Image 2 sur 5");
+  await expect(viewer(page)).toContainText("Image 2 of 5");
 });
 
 test("counts what was added since", async ({ page }) => {
-  await page.locator(".gallery").evaluate((list) => list.append(list.children[2].cloneNode(true)));
+  await gallery(page).evaluate((list) => list.append(list.children[2].cloneNode(true)));
   await links(page).nth(5).click();
-  await expect(viewer(page)).toContainText("Image 6 sur 6");
+  await expect(viewer(page)).toContainText("Image 6 of 6");
 });
 
 test("holds two tiles in a row on the narrowest phone, with whole names", async ({ page }) => {
@@ -77,13 +78,13 @@ test("gives every tile one size, whatever the image", async ({ page }) => {
 
 test("gives the focus back to the same image after the list was replaced", async ({ page }) => {
   await links(page).nth(2).click();
-  await page.locator(".gallery").evaluate((list) => (list.innerHTML = list.innerHTML));
+  await gallery(page).evaluate((list) => (list.innerHTML = list.innerHTML));
   await page.keyboard.press("Escape");
   await expect(links(page).nth(2)).toBeFocused();
 });
 
 test("titles each image with its own name, even under a common caption", async ({ page }) => {
-  await page.locator(".gallery").evaluate((list) => {
+  await gallery(page).evaluate((list) => {
     const figure = document.createElement("figure");
     list.replaceWith(figure);
     figure.append(list, Object.assign(document.createElement("figcaption"), { textContent: "Album" }));
