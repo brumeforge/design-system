@@ -101,3 +101,9 @@ The families and their order make the menu of the site.
 | [Tiles](tiles.md) | `tiles`, `tiles-small` | Delivered |
 | [Audio](audio.md) | `player` | Delivered |
 | [Video](video.md) | `player`, `player-screen` | Delivered |
+
+## Email
+
+| Component | Class | State |
+|---|---|---|
+| [Transactional email](mail.md): code, invitation, alert, summary | `mails/` | Delivered |

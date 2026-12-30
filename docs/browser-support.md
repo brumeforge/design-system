@@ -14,6 +14,10 @@ These numbers come from the features that Brume cannot do without, `light-dark()
 
 Some details show only where the browser knows them, and nothing breaks elsewhere: panels attached to their button, an edge that fades while there is more to scroll.
 
+## Email clients
+
+They follow other rules, and each has its own. See [what to expect in each](components/mail.md#email-clients).
+
 ## Old browsers
 
 In a browser that is too old, the text and the forms remain, without colors.

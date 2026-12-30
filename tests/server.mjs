@@ -12,12 +12,17 @@ const POLICY = [
   "font-src 'self'",
   "media-src 'self'",
   "connect-src 'self'",
+  "frame-src 'self'",
   "base-uri 'none'",
 ].join("; ");
+// Mail readers only trust inline styles, and no app serves a mail as a page.
+const MAIL_POLICY = POLICY.replace("style-src 'self'", "style-src 'unsafe-inline'");
 const TYPES = {
   ".css": "text/css",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
+  ".png": "image/png",
+  ".txt": "text/plain; charset=utf-8",
   ".mp3": "audio/mpeg",
   ".vtt": "text/vtt",
   ".webm": "video/webm",
@@ -32,7 +37,7 @@ createServer(async (request, response) => {
     const body = await readFile(join(ROOT, path));
     const headers = {
       "Accept-Ranges": "bytes",
-      "Content-Security-Policy": POLICY,
+      "Content-Security-Policy": path.startsWith("/_site/mails/") ? MAIL_POLICY : POLICY,
       "Content-Type": TYPES[extname(path)] ?? "application/octet-stream",
     };
     // Browsers move inside a sound or a video by asking for a part of it.

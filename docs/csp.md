@@ -26,6 +26,10 @@ Add `media-src 'self'` for [audio](components/audio.md) and [video](components/v
 | htmx requests fail | `connect-src 'self'` is missing |
 | An `hx-on` attribute does nothing | It is an inline script. Listen in a file instead. |
 
+## Emails
+
+An [email](components/mail.md) has inline styles, because its readers trust nothing else. This policy does not concern the emails that you send. If your application also shows one, serve it at an address of its own, with `style-src 'unsafe-inline'` there only, and put it in an `<iframe>`: the page around it then needs `frame-src 'self'`.
+
 ## With htmx and Alpine.js
 
 htmx 4 runs under this policy as it is, its waiting styles included. Alpine.js needs its CSP build, `@alpinejs/csp`.
