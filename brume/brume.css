@@ -1302,6 +1302,42 @@
     margin-top: 6px;
   }
 
+  /* A field and the button that adds what it holds. */
+  .field-add {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .field-add > .input {
+    flex: 1 1 200px;
+    width: auto;
+    min-width: 0;
+  }
+
+  /* On a phone the field takes the line, its error stays against it, and the button comes after. */
+  @media (max-width: 480px) {
+    .field:has(> .field-add) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-add {
+      display: contents;
+    }
+
+    .field-add > .input {
+      flex: none;
+      width: 100%;
+    }
+
+    .field-add > .btn {
+      order: 1;
+      align-self: start;
+      margin-top: 8px;
+    }
+  }
+
   /* The label must stay in sight when a link of the error summary leads here. */
   .field :is(input, select, textarea) {
     scroll-margin-top: 80px;
