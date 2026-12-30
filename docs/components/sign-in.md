@@ -5,7 +5,7 @@ Let people in, on a page that shows the application before they enter it.
 <!-- Also called: login log in authentication two-factor passkey -->
 
 - **Use it** to sign in, and for the steps that go with it: second step, new password, invitation.
-- **Use something else** to set up a space in several steps, or when the page cannot be shown ([error page](error-page.md)).
+- **Use something else** to set up a space in several steps ([first steps page](setup.md)), or when the page cannot be shown ([error page](error-page.md)).
 
 The page has no header and no menu: nobody is signed in yet. The logo says where one is, and the form comes first.
 
@@ -113,7 +113,7 @@ The page names the account, and gives a way to change it. The backup code is fol
   <div class="page-art" aria-hidden="true">
     <svg viewBox="0 0 340 320" width="340" height="320">
       <use href="/static/brume/drawings.svg#code"/>
-      <image href="/static/logo.svg" x="134" y="72" width="72" height="72"/>
+      <image href="/static/logo.svg" x="142" y="70" width="56" height="56"/>
     </svg>
   </div>
 </body>
@@ -129,7 +129,7 @@ The page names the account, and gives a way to change it. The backup code is fol
 | `<footer>` | What helps someone who cannot get in. Its `<div>`, optional, holds links and the [theme switch](theme.md). |
 | `field-link` | A link that belongs to one field, after it: Tab goes from the email to the password, then to the link. |
 | `page-art` | The disc in the main color, after `<main>`, with `aria-hidden="true"`. The drawing is `enter` or `code`. |
-| `<image>` | The logo on the drawing, at `x="134" y="72"`, 72 px wide. |
+| `<image>` | The logo on the drawing. On `enter`, at `x="134" y="72"`, 72 px wide; on `code`, at `x="142" y="70"`, 56 px wide. |
 
 ## Rules
 

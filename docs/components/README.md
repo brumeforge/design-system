@@ -36,6 +36,7 @@ The families and their order make the menu of the site.
 |---|---|---|
 | [Page layout](page.md), skip link, title of a screen | `page-top`, `page-side`, `page-section`, `skip-link`, `page-head` | Delivered |
 | [Sign-in page](sign-in.md), with a second step | `sign-in`, `page-art` | Delivered |
+| [First steps page](setup.md) | `setup`, `so-far` | Delivered |
 | [Side column](split.md) | `split` | Delivered |
 | [Navigation menu](nav.md) at the top, on the left, on a phone | `nav` | Delivered |
 | [Back link](back.md) | `back` | Delivered |
