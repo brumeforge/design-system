@@ -39,8 +39,8 @@ test("the button of a filter says what is chosen", async ({ page }) => {
 });
 
 for (const [lang, colon, amounts] of [
-  ["fr", "\u00a0:", /^€12,5 to €1\s050$/],
-  ["en", ":", "€12.5 to €1,050"],
+  ["fr", "\u00a0:", /^12,50\s€ to 1\s050\s€$/],
+  ["en", ":", "€12.50 to €1,050"],
 ]) {
   test(`writes the colon and the numbers the way of a page in ${lang}`, async ({ page }) => {
     await page.route("**/filters.html", async (route) => {
@@ -186,7 +186,7 @@ test("two amounts in the wrong order are refused, with the reason", async ({ pag
   await everything(page).click();
   await drawer(page).locator("summary", { hasText: "Amount" }).click();
   await drawer(page).getByLabel("From (€)").fill("1250.5");
-  await expect(drawer(page).locator("summary", { hasText: "Amount" })).toContainText("from €1,250.5");
+  await expect(drawer(page).locator("summary", { hasText: "Amount" })).toContainText("from €1,250.50");
   await drawer(page).getByLabel("To (€)").fill("20");
   await drawer(page).getByLabel("To (€)").blur();
   const reason = drawer(page).getByText("The first amount is greater than the second");
@@ -270,7 +270,14 @@ test.describe("the bar for experts", () => {
 
   for (const [typed, text] of [
     [">50", "from €50"],
-    ["<12,5", "up to €12.5"],
+    ["<12,5", "up to €12.50"],
+    ["<1,250", "up to €1,250"],
+    ["<0,125", "up to €0.125"],
+    ["1,250.5-1,300,000", "€1,250.50 to €1,300,000"],
+    ["€50", "from €50"],
+    [">€50", "from €50"],
+    ["<50 EUR", "up to €50"],
+    ["€200-€1050", "€200 to €1,050"],
     ["200-1050", "€200 to €1,050"],
     ["50-20", "€20 to €50"],
     ["80", "from €80"],
@@ -281,6 +288,38 @@ test.describe("the bar for experts", () => {
       await expect(value(expert(page), "Amount")).toHaveText(text);
     });
   }
+
+  test("reads an amount the way of the page", async ({ page }) => {
+    for (const [lang, typed, text] of [
+      ["fr-FR", "<1,250", /^up to 1,25\s€$/],
+      ["fr-FR", "<1 250 €", /^up to 1\s250\s€$/],
+      ["de-DE", "<1.250,5", /^up to 1\.250,50\s€$/],
+      ["de-DE", "<12.5", /^up to 12,50\s€$/],
+      // Austria separates the thousands of an amount in its own way.
+      ["de-AT", "<1.250", /^up to €\s1\.250$/],
+      ["fr-CH", "<1'250.5", /^up to 1[\s'’]250\.50\s€$/],
+    ]) {
+      await page.evaluate((lang) => (document.documentElement.lang = lang), lang);
+      await input(page).fill(typed);
+      await input(page).press("Enter");
+      await expect(value(expert(page), "Amount")).toHaveText(text);
+    }
+  });
+
+  test("letters beside a number are not an amount", async ({ page }) => {
+    await input(page).fill("Q4");
+    await expect(options(page)).toHaveText([/Q4$/]);
+  });
+
+  test("the older sentences, with their currency, still work", async ({ page }) => {
+    await expert(page).locator("[data-currency]").evaluate((filter) => {
+      delete filter.dataset.currency;
+      filter.dataset.upTo = "up to €{max}";
+    });
+    await input(page).fill("<€1,250.5");
+    await input(page).press("Enter");
+    await expect(value(expert(page), "Amount")).toHaveText("up to €1,250.5");
+  });
 
   test("keeps any other text as text", async ({ page }) => {
     await input(page).fill("<b>judo</b>");

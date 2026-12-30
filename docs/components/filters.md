@@ -126,7 +126,7 @@ From five on, the three most common stay visible and "All filters" gathers them 
       <button class="btn btn-primary panel-done" type="button" popovertarget="spending-shop" popovertargetaction="hide">See expenses</button>
     </div>
   </div>
-  <div class="filter filter-more" data-between="€{min} to €{max}" data-from="from €{min}" data-up-to="up to €{max}">
+  <div class="filter filter-more" data-currency="EUR" data-between="{min} to {max}" data-from="from {min}" data-up-to="up to {max}">
     <button type="button" popovertarget="spending-amount"><span class="filter-name">Amount</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
     <button type="button" data-filter-clear aria-label="Remove the Amount filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
     <div class="panel" popover id="spending-amount" role="dialog" aria-label="Amount">
@@ -277,7 +277,7 @@ The same filters, in `query`, followed by a field and its list. One types a valu
         <button class="btn btn-primary panel-done" type="button" popovertarget="log-payer" popovertargetaction="hide">See expenses</button>
       </div>
     </div>
-    <div class="filter" data-between="€{min} to €{max}" data-from="from €{min}" data-up-to="up to €{max}" data-hint="50, &gt;50, &lt;50 or 50-200">
+    <div class="filter" data-currency="EUR" data-between="{min} to {max}" data-from="from {min}" data-up-to="up to {max}" data-hint="50, &gt;50, &lt;50 or 50-200">
       <button type="button" popovertarget="log-amount"><svg class="icon filter-icon" aria-hidden="true"><use href="/static/brume/icons.svg#currency-euro"/></svg><span class="filter-name">Amount</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
       <button type="button" data-filter-clear aria-label="Remove the Amount filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
       <div class="panel" popover id="log-amount" role="dialog" aria-label="Amount">
@@ -322,7 +322,7 @@ The same filters, in `query`, followed by a field and its list. One types a valu
 | `<label class="check">` | A value: a [checkbox](check.md), or a radio button when only one is possible. The label is plain text. |
 | `check-count` | Optional: how many items would be left with this value, the other filters unchanged. |
 | `data-filter-find` | From nine values on: a field without `name`, to search among them. `filter-none` is the sentence to show when nothing matches. |
-| `filter-range` | Two numbers, the smaller one first. The `filter` then carries `data-between`, `data-from` and `data-up-to`, where `{min}` and `{max}` are replaced by the numbers, written the way of the language of the page. An `error` with a `<span hidden>` follows: the text to show when the order is reversed. |
+| `filter-range` | Two numbers, the smaller one first. The `filter` then carries `data-between`, `data-from` and `data-up-to`, where `{min}` and `{max}` are replaced by the numbers, written as in the [number](number.md) card. `data-currency="EUR"` makes them amounts, `data-unit` measures. An `error` with a `<span hidden>` follows: the text to show when the order is reversed. |
 | `data-filters-all` | The button of the drawer. `filters-wide` and `filters-narrow` are its two labels, `filters-count` the number of filters in use, visible on a phone. |
 | `<dialog class="drawer">` | The drawer: a title, an empty `drawer-body` that the script fills, a footer. |
 | `data-filters-close`, `data-filters-clear` | The buttons that close the drawer and remove all the filters. |
@@ -356,7 +356,7 @@ In the bar, a filter whose panel holds a single text field receives whatever mat
 - A filter opens with <kbd>Enter</kbd>, its values are ordinary checkboxes, <kbd>Esc</kbd> closes it and gives the focus back to its button.
 - Removing a filter leaves the focus on its button, or on "All filters" when this button disappears.
 - In the bar: <kbd>↓</kbd> and <kbd>↑</kbd> go through the suggestions, <kbd>Enter</kbd> chooses, or sends if there is nothing to choose, <kbd>Backspace</kbd> in the empty field removes the last filter, <kbd>Esc</kbd> closes the list.
-- In the bar, a number alone suggests "from" and "up to". `>50`, `<50` and `50-200` go straight to the point.
+- In the bar, a number alone suggests "from" and "up to". `>50`, `<50` and `50-200` go straight to the point, with or without the currency: `>€50`. The number is read in the language of the page: `<1,250` goes up to 1,250 in English, up to 1.25 in French.
 
 ## Without JavaScript, with htmx
 
