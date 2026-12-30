@@ -1,132 +1,190 @@
-# Bouton
+# Button
 
-Déclencher une action, ou mener à une page avec le même poids visuel.
+Run an action, or lead to a page with the same visual weight.
 
-<!-- Autres noms : button cta -->
+<!-- Also called: cta submit -->
 
-- **À employer** pour enregistrer, créer, exporter, supprimer, et pour le lien principal d'un écran.
-- **Prendre plutôt** un lien ordinaire dans une phrase ou une liste, un [choix segmenté](segmented.md) pour changer une vue. Pour dire qu'une partie de l'écran se charge, l'[attente](spinner.md). Plusieurs boutons ensemble forment un [groupe d'actions](actions.md).
+- **Use it** to save, create, export or delete, and for the main link of a screen.
+- **Use something else** for a link in a sentence or a list ([link](link.md)), to change a view ([segmented control](segmented.md)), or to say that a part of the screen is loading ([spinner](spinner.md)). Several buttons together make a [button group](actions.md).
 
-## Exemple
-
-```html demo
-<button class="btn btn-primary" type="submit">Enregistrer le profil</button>
-```
-
-## Variantes
-
-Le bouton **normal** sert à toutes les autres actions, y compris celle qui ouvre une suppression.
+## Example
 
 ```html demo
-<button class="btn" type="button">Exporter la liste</button>
+<button class="btn btn-primary" type="submit">Save profile</button>
 ```
 
-Le bouton **discret** accompagne un autre bouton : annuler, garder, passer.
+## All variants
+
+```html view
+<div class="table table-plain">
+  <table>
+    <caption class="visually-hidden">Variants of the button</caption>
+    <thead>
+      <tr><th scope="col">Variant</th><th scope="col">At rest</th><th scope="col">With an icon</th><th scope="col">Waiting</th><th scope="col">Unavailable</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Primary<small>btn-primary</small></th>
+        <td data-label="At rest"><button class="btn btn-primary" type="button">Save</button></td>
+        <td data-label="With an icon"><button class="btn btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg>Save</button></td>
+        <td data-label="Waiting"><button class="btn btn-primary" type="button" aria-busy="true">Save</button></td>
+        <td data-label="Unavailable"><button class="btn btn-primary" type="button" aria-disabled="true">Save</button></td>
+      </tr>
+      <tr>
+        <th scope="row">Normal<small>btn</small></th>
+        <td data-label="At rest"><button class="btn" type="button">Export</button></td>
+        <td data-label="With an icon"><button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>Export</button></td>
+        <td data-label="Waiting"><button class="btn" type="button" aria-busy="true">Export</button></td>
+        <td data-label="Unavailable"><button class="btn" type="button" aria-disabled="true">Export</button></td>
+      </tr>
+      <tr>
+        <th scope="row">Quiet<small>btn-quiet</small></th>
+        <td data-label="At rest"><button class="btn btn-quiet" type="button">Skip</button></td>
+        <td data-label="With an icon"><button class="btn btn-quiet" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg>Skip</button></td>
+        <td data-label="Waiting"><button class="btn btn-quiet" type="button" aria-busy="true">Skip</button></td>
+        <td data-label="Unavailable"><button class="btn btn-quiet" type="button" aria-disabled="true">Skip</button></td>
+      </tr>
+      <tr>
+        <th scope="row">Danger<small>btn-danger</small></th>
+        <td data-label="At rest"><button class="btn btn-danger" type="button">Delete</button></td>
+        <td data-label="With an icon"><button class="btn btn-danger" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#trash"/></svg>Delete</button></td>
+        <td data-label="Waiting"><button class="btn btn-danger" type="button" aria-busy="true">Delete</button></td>
+        <td data-label="Unavailable"><button class="btn btn-danger" type="button" aria-disabled="true">Delete</button></td>
+      </tr>
+      <tr>
+        <th scope="row">Inline<small>btn-link</small></th>
+        <td data-label="At rest"><button class="btn btn-link" type="button">Resend</button></td>
+        <td data-label="With an icon"><button class="btn btn-link" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Resend</button></td>
+        <td data-label="Waiting"><button class="btn btn-link" type="button" aria-busy="true">Resend</button></td>
+        <td data-label="Unavailable"><button class="btn btn-link" type="button" aria-disabled="true">Resend</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+The **normal** button serves every other action, including the one that opens a deletion.
 
 ```html demo
-<button class="btn btn-quiet" type="button">Annuler</button>
+<button class="btn" type="button">Export the list</button>
 ```
 
-Le bouton **dangereux** n'apparaît qu'à la dernière étape, celle qui détruit.
+The **quiet** button goes with another one: cancel, keep, skip.
 
 ```html demo
-<button class="btn btn-danger" type="submit">Supprimer le groupe</button>
+<button class="btn btn-quiet" type="button">Cancel</button>
 ```
 
-Une **icône** précède le libellé.
+The **danger** button only appears at the last step, the one that destroys.
+
+```html demo
+<button class="btn btn-danger" type="submit">Delete the group</button>
+```
+
+An **icon** comes before the label.
 
 ```html demo
 <button class="btn" type="button">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg>
-  Ajouter une clé d’accès
+  Add a passkey
 </button>
 ```
 
-Une **icône seule** demande `btn-icon` et un nom. L'[infobulle](tooltip.md) l'affiche au survol et au clavier, mais pas au doigt : la réserver à un geste connu, comme copier ou fermer.
+An **icon alone** needs `btn-icon` and a name. The [tooltip](tooltip.md) shows the name on hover and by keyboard, but not by touch: keep it for a well-known action, such as copy or close.
 
 ```html demo
-<button class="btn btn-icon" type="button" aria-label="Copier l’adresse">
+<button class="btn btn-icon" type="button" aria-label="Copy the address">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>
 </button>
 ```
 
-L'**action en ligne** suit un texte court, sans prendre la hauteur d'un bouton.
+The **inline action** follows a short text, without the height of a button.
 
 ```html demo
-<span>Code envoyé à 14:05.</span>
-<button class="btn btn-link" type="button">Renvoyer le code</button>
+<span>Code sent at 2:05 PM.</span>
+<button class="btn btn-link" type="button">Resend the code</button>
 ```
 
-Un **lien** qui mène à une page prend les mêmes classes.
+A **link** that leads to a page takes the same classes.
 
 ```html demo
-<a class="btn" href="#exemple">Voir le journal</a>
+<a class="btn" href="#example">See the log</a>
 ```
 
-## États
+## States
 
-**En cours.** `data-busy` donne le libellé d'attente. `brume.js` l'affiche avec un anneau si la réponse tarde plus d'une seconde, et ignore les clics suivants dès le premier.
+**Waiting.** `data-busy` gives the label of the wait. `brume.js` shows it with a ring when the answer takes more than one second, and ignores further clicks from the first one.
 
 ```html demo
-<button class="btn btn-primary" type="submit" data-busy="Création">
+<button class="btn btn-primary" type="submit" data-busy="Creating">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg>
-  Créer le groupe
+  Create the group
 </button>
 ```
 
-Le même état, déjà posé :
+The same state, already set:
 
 ```html demo
-<button class="btn" type="button" aria-busy="true">Export</button>
+<button class="btn" type="button" aria-busy="true">Exporting</button>
 ```
 
-**Indisponible.** Le bouton reste atteignable au clavier, et la raison est écrite à côté.
+**Unavailable.** The button stays within reach of the keyboard, and the reason is written next to it.
 
 ```html demo
-<button class="btn" type="button" aria-disabled="true" aria-describedby="delete-why">Supprimer le compte</button>
-<span id="delete-why">C’est la seule personne à administrer cet espace.</span>
+<button class="btn" type="button" aria-disabled="true" aria-describedby="delete-why">Delete the account</button>
+<span id="delete-why">This is the only person who manages this space.</span>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `btn` | Obligatoire. Seul, il dessine le bouton normal. |
-| `btn-primary`, `btn-quiet`, `btn-danger`, `btn-link` | Une seule à la fois. |
-| `btn-icon` | Bouton carré, pour une icône seule. Se combine avec `btn-quiet`. Toujours avec `aria-label`, jamais avec `title`. |
-| `aria-label` | Obligatoire avec `btn-icon` : le nom lu par les lecteurs d'écran et affiché par l'infobulle. |
-| `type` | Obligatoire sur `<button>` : `submit` pour envoyer le formulaire, sinon `button`. |
-| Libellé | Du texte posé directement dans le bouton, après l'icône. `brume.js` remplace ce texte pendant l'attente, ou `aria-label` s'il existe. |
-| `data-busy` | Libellé d'attente. Sur un bouton qui envoie un formulaire, ou qui lance une requête htmx. |
-| `aria-busy="true"` | Dessine l'anneau, à la place de l'icône. `brume.js` le pose et le retire. Une application qui envoie elle-même sa requête fait de même. |
-| `aria-disabled="true"` | Dessine l'état indisponible. Toujours avec `type="button"` et `aria-describedby`. |
+| `btn` | Required. Alone, it draws the normal button. |
+| `btn-primary`, `btn-quiet`, `btn-danger`, `btn-link` | One at a time. |
+| `btn-icon` | Square button, for an icon alone. Goes with `btn-quiet`. Always with `aria-label`, never with `title`. |
+| `aria-label` | Required with `btn-icon`: the name that screen readers say and that the tooltip shows. |
+| `type` | Required on `<button>`: `submit` to send the form, otherwise `button`. |
+| Label | Text placed directly in the button, after the icon. `brume.js` replaces this text during the wait, or `aria-label` if there is one. |
+| `data-busy` | Label of the wait. On a button that sends a form, or that starts an htmx request. |
+| `aria-busy="true"` | Draws the ring, in the place of the icon. `brume.js` sets and removes it. An application that sends its own request does the same. |
+| `aria-disabled="true"` | Draws the unavailable state. Always with `type="button"` and `aria-describedby`. |
 
-`disabled` a la même apparence, mais le clavier saute le bouton et sa raison n'est pas lue : préférer `aria-disabled`.
+`disabled` looks the same, but the keyboard skips the button and its reason is not read: prefer `aria-disabled`.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **BTN-01** | Un seul bouton principal par écran, hors fenêtre ouverte. | relecture |
-| **BTN-02** | Libellé = verbe + objet. Jamais « OK », « Oui » ni « Valider » seul. Le verbe seul suffit pour « Annuler ». | relecture |
-| **BTN-03** | Un formulaire incomplet ne désactive pas l'envoi. Une action interdite dit pourquoi, à côté. | relecture |
-| **BTN-04** | Le rouge plein n'apparaît que dans l'étape qui supprime vraiment. Le bouton qui y mène est normal. | relecture |
-| **BTN-05** | Aucune ombre. Le survol et le clic changent seulement le fond, ou soulignent une action en ligne. | relecture |
-| **BTN-06** | Un bouton sans texte visible porte un `aria-label` qui nomme l'action et son objet. | axe |
-| **BTN-07** | `<button>` agit, `<a>` mène à une adresse. Jamais de `<a>` sans `href`. | relecture |
-| **BTN-08** | Une action en ligne se place après la phrase, jamais dedans : rien ne la souligne. | relecture |
-| **BTN-09** | Le libellé d'attente nomme l'action en un mot : « Enregistrement », sans points de suspension. | relecture |
-| **BTN-10** | Pas de `data-busy` sur un envoi natif qui laisse la page en place : téléchargement, nouvel onglet, `method="dialog"`. Rien n'y signale la fin, et le bouton resterait bloqué. | relecture |
-| **BTN-11** | Une icône seule est réservée à un geste connu (INF-02). | relecture |
+| **BTN-01** | One primary button per screen, not counting an open dialog. | review |
+| **BTN-02** | A label is a verb and its object. Never "OK", "Yes" or "Submit" alone. "Cancel" can stand alone. | review |
+| **BTN-03** | An incomplete form does not disable its button. A forbidden action says why, next to it. | review |
+| **BTN-04** | Solid red only in the step that really deletes. The button that leads to it is normal. | review |
+| **BTN-05** | No shadow. Hover and click only change the ground, or underline an inline action. | review |
+| **BTN-06** | A button without visible text has an `aria-label` that names the action and its object. | axe |
+| **BTN-07** | `<button>` acts, `<a>` leads to an address. Never an `<a>` without `href`. | review |
+| **BTN-08** | An inline action goes after the sentence, never inside it: nothing underlines it. | review |
+| **BTN-09** | The label of the wait names the action in one word: "Saving", without an ellipsis. | review |
+| **BTN-10** | No `data-busy` on a native submit that leaves the page in place: a download, a new tab, `method="dialog"`. Nothing tells its end, and the button would stay blocked. | review |
+| **BTN-11** | An icon alone is kept for a well-known action (INF-02). | review |
 
-## Clavier et lecteurs d'écran
+## Common mistakes
 
-Entrée et Espace déclenchent un `<button>`, Entrée seule suit un `<a>`. Pendant l'attente, le bouton garde le focus et change de nom. Le résultat s'annonce ailleurs, dans une zone `role="status"` déjà présente dans la page.
+```html
+<!-- Wrong: a link that acts, and a label that says nothing -->
+<a class="btn btn-primary" href="#">OK</a>
 
-## Sans JavaScript, avec htmx
+<!-- Right -->
+<button class="btn btn-primary" type="submit">Save profile</button>
+```
 
-Sans script, le formulaire part normalement, sans libellé d'attente, et un double clic peut l'envoyer deux fois. Le serveur doit donc toujours refuser un doublon, comme il refuse une action indisponible.
+## Keyboard and screen readers
 
-Si la personne arrête le chargement pendant un envoi natif, le bouton reste en attente jusqu'au rechargement de la page.
+Enter and Space press a `<button>`, Enter alone follows an `<a>`. During the wait, the button keeps the focus and changes its name. The result is announced elsewhere, in a `role="status"` area already in the page.
 
-Avec htmx 4, rien à régler, même pour un bouton inséré plus tard. Ne pas ajouter `hx-disable` : il fait perdre le focus. Si la réponse remplace le bouton, lui donner un `id` stable pour garder le focus.
+## Without JavaScript, with htmx
+
+Without a script, the form is sent normally, without a label for the wait, and a double click can send it twice. The server must therefore always refuse a duplicate, as it refuses an unavailable action.
+
+If the person stops the loading during a native submit, the button keeps waiting until the page is reloaded.
+
+With htmx 4, there is nothing to set, even for a button inserted later. Do not add `hx-disable`: it loses the focus. If the answer replaces the button, give it a stable `id` to keep the focus.

@@ -139,7 +139,7 @@ const about = (source) => {
   const [title, lead] = read(source).split("\n\n");
   return { title: title.replace(/^# /, ""), lead: plain(lead) };
 };
-const isFrench = (source) => source.startsWith("docs/composants/");
+const isFrench = (source) => CARDS.includes(source) && /^## Contrat$/m.test(read(source));
 
 const slug = (text) =>
   text
@@ -165,13 +165,13 @@ const assets = (html, kit) =>
   html.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/cumulus.svg`);
 
 // A whole screen does not fit in a card: it gets a page of its own, made from the HTML of the card.
-function standalone(body, kit) {
+function standalone(body, kit, source) {
   return `<!DOCTYPE html>
-<html lang="fr">
+<html lang="${isFrench(source) ? "fr" : "en"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Écran d’exemple | Brume</title>
+<title>Example screen | Brume</title>
 <link rel="stylesheet" href="${kit}brume.css">
 <script src="${kit}brume.js"></script>
 <script src="${kit}charts.js"></script>
@@ -306,9 +306,11 @@ ${folded ? `<details><summary>${icon("chevron-right")}HTML</summary>${code}</det
     const [language] = lang.split(" ");
     const screen = lang.match(/^html page (\S+)$/)?.[1];
     if (screen) {
-      writeFileSync(join(OUT, dirname(PAGES[source]), `${screen}.html`), standalone(text, kit));
+      writeFileSync(join(OUT, dirname(PAGES[source]), `${screen}.html`), standalone(text, kit, source));
       return `<p><a class="link" href="${screen}.html">Open this screen</a></p>\n${snippet(text, language, true)}`;
     }
+    // All the variants side by side: a view to compare them, not a code to copy.
+    if (lang === "html view") return `<div class="demo">${assets(text, kit)}</div>\n`;
     if (lang !== "html demo") return snippet(text, language, false);
     // The site has no server: a form that posts would leave for an error page.
     const live = assets(text, kit).replaceAll('method="post"', 'method="get"');
@@ -361,7 +363,8 @@ function overview() {
   const from = posix.dirname(PAGES[INVENTORY]);
   const card = ([source, drawing]) => {
     const { title, lead } = about(source);
-    return tile(icon(drawing), `<strong><a href="${posix.relative(from, PAGES[source])}" lang="fr">${escape(title)}</a></strong><small lang="fr">${escape(lead)}</small>`);
+    const lang = isFrench(source) ? ' lang="fr"' : "";
+    return tile(icon(drawing), `<strong><a href="${posix.relative(from, PAGES[source])}"${lang}>${escape(title)}</a></strong><small${lang}>${escape(lead)}</small>`);
   };
   const families = Object.entries(FAMILIES);
   return {
@@ -377,7 +380,7 @@ ${families.map(([family, cards]) => `<div class="prose"><h2 id="${slug(family)}"
 function link(source, target, drawing, label) {
   const current = target === source ? ' aria-current="page"' : "";
   const href = posix.relative(posix.dirname(PAGES[source]), PAGES[target]);
-  return `<li><a href="${href}"${current}${isFrench(target) && target !== INVENTORY ? ' lang="fr"' : ""}>${icon(drawing)}${escape(label)}</a></li>`;
+  return `<li><a href="${href}"${current}${isFrench(target) ? ' lang="fr"' : ""}>${icon(drawing)}${escape(label)}</a></li>`;
 }
 
 function sections(source) {
@@ -403,23 +406,23 @@ function neighbours(source) {
   const near = (target, word) => {
     if (!target) return "";
     const href = posix.relative(posix.dirname(PAGES[source]), PAGES[target]);
-    const french = isFrench(target) && target !== INVENTORY;
+    const french = isFrench(target);
     const title = target === INVENTORY ? "Components" : escape(about(target).title);
     return `<a class="link" href="${href}"><small>${word}</small>${french ? `<span lang="fr">${title}</span>` : title}</a>\n`;
   };
-  return `<nav class="reading-next" aria-label="Next pages"${isFrench(source) && source !== INVENTORY ? ' lang="en"' : ""}>\n${near(all[at - 1], "Previous")}${near(all[at + 1], "Next")}</nav>`;
+  return `<nav class="reading-next" aria-label="Next pages"${isFrench(source) ? ' lang="en"' : ""}>\n${near(all[at - 1], "Previous")}${near(all[at + 1], "Next")}</nav>`;
 }
 
 function search(source) {
   const from = posix.dirname(PAGES[source]);
   const inventory = read(INVENTORY).split("\n");
   const option = ([target, drawing]) => {
-    const card = target !== INVENTORY && isFrench(target);
+    const card = CARDS.includes(target);
     const { title, lead } = target === INVENTORY ? { title: "Components", lead: "All of them, by use." } : about(target);
     const classes = card ? inventory.find((line) => line.includes(`(${posix.basename(target)})`)).split("|")[2].match(/[\w-]+/g) : [];
     const [, , others] = read(target).split("\n\n");
-    const words = [...classes.slice(1), others?.match(/^<!-- Autres noms : (.*) -->$/)?.[1]].filter(Boolean).join(" ");
-    return `<a role="option" href="${posix.relative(from, PAGES[target])}"${card ? ' lang="fr"' : ""}${words ? ` data-words="${words}"` : ""}>${icon(drawing)}<span><strong>${escape(title)}</strong><small>${escape(lead)}</small></span>${card ? `<code>${classes[0]}</code>` : ""}</a>`;
+    const words = [...classes.slice(1), others?.match(/^<!-- (?:Autres noms|Also called) ?: (.*) -->$/)?.[1]].filter(Boolean).join(" ");
+    return `<a role="option" href="${posix.relative(from, PAGES[target])}"${isFrench(target) ? ' lang="fr"' : ""}${words ? ` data-words="${words}"` : ""}>${icon(drawing)}<span><strong>${escape(title)}</strong><small>${escape(lead)}</small></span>${card ? `<code>${classes[0]}</code>` : ""}</a>`;
   };
   const groups = Object.entries(SECTIONS).map(
     ([name, { groups }]) => `<div role="group" aria-label="${name}">
@@ -451,7 +454,7 @@ function layout(source) {
   const root = relative(dirname(page), ".") || ".";
   const section = sectionOf(source);
   // The cards wait for their translation: the page is in French, and its frame in English.
-  const french = isFrench(source) && source !== INVENTORY;
+  const french = isFrench(source);
   const english = french ? ' lang="en"' : "";
   const html = `<!DOCTYPE html>
 <html lang="${french ? "fr" : "en"}" data-accent="cumulus">

@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const demo = (page) => page.locator(".demo");
-const create = (page) => demo(page).getByRole("button", { name: "Créer le groupe" });
-const creating = (page) => demo(page).getByRole("button", { name: "Création" });
+const create = (page) => demo(page).getByRole("button", { name: "Create the group" });
+const creating = (page) => demo(page).getByRole("button", { name: "Creating" });
 
 // A stopped clock: the ring must wait for one second exactly, whatever the speed of the machine.
 test.beforeEach(async ({ page }) => {
@@ -33,12 +33,12 @@ async function sendTo(page, form, answer) {
 }
 
 test("an unavailable button takes the focus, gives its reason and does nothing", async ({ page }) => {
-  const button = demo(page).getByRole("button", { name: "Supprimer le compte" });
+  const button = demo(page).getByRole("button", { name: "Delete the account" });
   await button.evaluate((element) => element.addEventListener("click", () => (window.acted = true)));
 
   await button.focus();
   await expect(button).toBeFocused();
-  await expect(button).toHaveAccessibleDescription("C’est la seule personne à administrer cet espace.");
+  await expect(button).toHaveAccessibleDescription("This is the only person who manages this space.");
   await page.keyboard.press("Enter");
   await button.click({ force: true });
 
@@ -58,7 +58,7 @@ test.describe("a form sent without htmx", () => {
   test.beforeEach(({ page }) => page.clock.resume());
 
   test("shows that it waits, and is sent once", async ({ page }) => {
-    const field = '<input name="name" aria-label="Nom">';
+    const field = '<input name="name" aria-label="Name">';
     const requests = await sendTo(page, `<form method="post" action="/groups">${field}</form>`, NO_CONTENT);
     const button = page.locator("form button");
     await button.click();
@@ -106,9 +106,9 @@ test.describe("with htmx", () => {
     await page.clock.runFor(200);
     await expect(creating(page)).toHaveAttribute("aria-busy", "true");
 
-    await requests[0].fulfill({ status: 422, contentType: "text/html", body: "Ce nom est déjà pris." });
+    await requests[0].fulfill({ status: 422, contentType: "text/html", body: "This name is already taken." });
 
-    await expect(page.locator("output")).toHaveText("Ce nom est déjà pris.");
+    await expect(page.locator("output")).toHaveText("This name is already taken.");
     await expect(create(page)).not.toHaveAttribute("aria-busy");
     await expect(create(page)).toBeFocused();
     await page.clock.runFor(1100);
@@ -118,9 +118,9 @@ test.describe("with htmx", () => {
   test("a button without a form waits too, and an icon keeps a name", async ({ page }) => {
     const requests = [];
     await page.route("**/address", (route) => void requests.push(route));
-    const button = demo(page).getByRole("button", { name: "Copier l’adresse" });
+    const button = demo(page).getByRole("button", { name: "Copy the address" });
     await button.evaluate((element) => {
-      element.dataset.busy = "Copie en cours";
+      element.dataset.busy = "Copying";
       element.setAttribute("hx-post", "/address");
       element.setAttribute("hx-swap", "none");
       window.htmx.process(element);
@@ -129,7 +129,7 @@ test.describe("with htmx", () => {
     await button.click();
     await expect.poll(() => requests.length).toBe(1);
     await page.clock.runFor(1100);
-    const busy = demo(page).getByRole("button", { name: "Copie en cours" });
+    const busy = demo(page).getByRole("button", { name: "Copying" });
     await expect(busy).toHaveAttribute("aria-busy", "true");
 
     await requests[0].abort();
@@ -158,12 +158,12 @@ test.describe("with htmx", () => {
     await expect.poll(() => requests.length).toBe(1);
     await page.clock.runFor(1100);
     await creating(page).evaluate((button) => {
-      button.lastChild.data = "Ouvrir le groupe";
+      button.lastChild.data = "Open the group";
     });
 
     await requests[0].fulfill({ status: 200, contentType: "text/html", body: "" });
 
-    const open = demo(page).getByRole("button", { name: "Ouvrir le groupe" });
+    const open = demo(page).getByRole("button", { name: "Open the group" });
     await expect(open).not.toHaveAttribute("aria-busy");
   });
 });
@@ -174,8 +174,8 @@ test("an unavailable button looks the same whatever its variant, even under the 
       const { backgroundColor, borderStyle, color } = getComputedStyle(element);
       return { backgroundColor, borderStyle, color };
     });
-  const expected = await look(demo(page).getByRole("button", { name: "Supprimer le compte" }));
-  for (const name of ["Enregistrer le profil", "Annuler", "Supprimer le groupe", "Renvoyer le code"]) {
+  const expected = await look(demo(page).getByRole("button", { name: "Delete the account" }));
+  for (const name of ["Save profile", "Cancel", "Delete the group", "Resend the code"]) {
     const button = demo(page).getByRole("button", { name });
     await button.evaluate((element) => element.setAttribute("aria-disabled", "true"));
     await button.hover({ force: true });
@@ -197,11 +197,11 @@ test("the main button stands out in forced colours", async ({ page, browserName 
   await page.emulateMedia({ forcedColors: "active" });
   const background = (name) =>
     demo(page).getByRole("button", { name }).evaluate((button) => getComputedStyle(button).backgroundColor);
-  expect(await background("Enregistrer le profil")).not.toBe(await background("Exporter la liste"));
+  expect(await background("Save profile")).not.toBe(await background("Export the list"));
 });
 
 test("an inline action looks like a link under the pointer too", async ({ page }) => {
-  const action = demo(page).getByRole("button", { name: "Renvoyer le code" });
+  const action = demo(page).getByRole("button", { name: "Resend the code" });
   const color = await action.evaluate((button) => getComputedStyle(button).color);
   await expect(action).toHaveCSS("text-decoration-line", "none");
   await action.hover();
