@@ -12,6 +12,14 @@ test("every file of a template is in its page", () => {
   expect(FILES.filter((file) => !pages.includes(`\n${file.replace(".html", "")} | `))).toEqual([]);
 });
 
+test("no template uses an id twice", () => {
+  const twice = FILES.flatMap((file) => {
+    const ids = [...read(`templates/${file}`).matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+    return ids.filter((id, index) => ids.indexOf(id) !== index).map((id) => `${file}: ${id}`);
+  });
+  expect(twice).toEqual([]);
+});
+
 test("every class of a template belongs to Brume", () => {
   // Some classes are for the script: they have no look of their own.
   const known = new Set([..."brume/brume.css brume/brume.js".split(" ").map(read).join("").matchAll(/\.([a-z][\w-]*)/g)].map(([, name]) => name));
