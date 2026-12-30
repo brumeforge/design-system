@@ -219,18 +219,18 @@ const ROLES = {
   },
 };
 const CLOUDS = {
-  cirrus: "Fine hooked strands of ice",
-  cirrocumulus: "Small grains in ripples",
-  cirrostratus: "A veil with a halo",
-  altocumulus: "Rows of small rolls",
-  altostratus: "A sheet, and a dull sun",
-  nimbostratus: "A thick layer that rains",
-  stratus: "A low, even layer",
-  stratocumulus: "Wide rolls, side by side",
-  cumulus: "Heaped, with a flat base",
-  cumulonimbus: "The anvil of a storm",
-  lenticularis: "A lens over a mountain",
-  pileus: "A cap on a growing cloud",
+  cirrus: { look: "Fine hooked strands of ice", level: "High", color: "Teal" },
+  cirrocumulus: { look: "Small grains in ripples", level: "High", color: "Purple" },
+  cirrostratus: { look: "A veil with a halo", level: "High", color: "Pink" },
+  altocumulus: { look: "Rows of small rolls", level: "Middle", color: "Green" },
+  altostratus: { look: "A sheet, and a dull sun", level: "Middle", color: "Amber" },
+  nimbostratus: { look: "A thick layer that rains", level: "Middle", color: "Gray" },
+  stratus: { look: "A low, even layer", level: "Low", color: "Gray" },
+  stratocumulus: { look: "Wide rolls, side by side", level: "Low", color: "Purple" },
+  cumulus: { look: "Heaped, with a flat base", level: "Low", color: "Blue" },
+  cumulonimbus: { look: "The anvil of a storm", level: "Low", color: "Blue" },
+  lenticularis: { look: "A lens over a mountain", level: "Special", color: "Red" },
+  pileus: { look: "A cap on a growing cloud", level: "Special", color: "Red" },
 };
 const DRAWINGS = {
   missing: "The page does not exist",
@@ -240,7 +240,41 @@ const DRAWINGS = {
 };
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
 const tiles = (items, more = "") => `<ul class="tiles${more}">\n${items.join("\n")}\n</ul>\n`;
-const tile = (view, text) => `<li><div class="tiles-view" aria-hidden="true">${view}</div><div>${text}</div></li>`;
+const tile = (view, text, more = "") => `<li${more}><div class="tiles-view" aria-hidden="true">${view}</div><div>${text}</div></li>`;
+
+// The words and the values that the filters of a list look at.
+const facts = (words, values = {}) =>
+  ` data-words="${escape(words)}"${Object.entries(values).map(([name, value]) => ` data-${name}="${value}"`).join("")}`;
+
+// A long list has a search and filters. `criteria`: the label of each one, and its value for every item.
+function filtered(id, noun, placeholder, criteria, total, list, more = "") {
+  const filter = ([name, [label, all]]) => {
+    const panel = `${id}-${name}`;
+    const values = [...new Set(all)].sort();
+    const box = (value) =>
+      `<label class="check"><input type="checkbox" name="${name}" value="${value}">${value}<span class="check-count">${all.filter((one) => one === value).length}</span></label>`;
+    return `<div class="filter">
+<button type="button" popovertarget="${panel}"><span class="filter-name">${label}</span><span class="filter-value"></span>${icon("chevron-down")}</button>
+<button type="button" data-filter-clear aria-label="Remove the ${label} filter">${icon("x")}</button>
+<div class="panel" popover id="${panel}" role="dialog" aria-label="${label}">
+${values.length > 8 ? `<input class="input" type="search" data-filter-find aria-label="Search the values of ${label}" placeholder="Search">\n` : ""}<fieldset><legend class="visually-hidden">${label}</legend>${values.map(box).join("")}</fieldset>
+${values.length > 8 ? '<p class="filter-none" hidden>Nothing matches</p>\n' : ""}<button class="btn btn-primary panel-done" type="button" popovertarget="${panel}" popovertargetaction="hide">See ${noun}</button>
+</div>
+</div>`;
+  };
+  return `<form class="filters" id="${id}-filters" role="search" aria-label="${capital(noun)}" data-filters="${id}">
+<div class="filters-search">${icon("search")}<input class="input" type="search" name="q" aria-label="Search ${noun}" placeholder="${placeholder}"></div>
+${Object.entries(criteria).map(filter).join("\n")}
+</form>
+<div id="${id}">
+<div class="results"><p role="status" data-filters-shown="{shown} of {total} ${noun}">${total} ${noun}</p>${more}</div>
+${list}<div class="empty" data-filters-none hidden>
+<h2>Nothing matches</h2>
+<p>Try another word, or remove the filters.</p>
+<button class="btn" type="reset" form="${id}-filters">Remove the filters</button>
+</div>
+</div>\n`;
+}
 
 // Lists that a page asks for with `<!-- name -->`, made from the files that define them.
 const LISTS = {
@@ -250,25 +284,46 @@ const LISTS = {
     const values = new Map([...css.matchAll(/^    --([\w-]+): light-dark\((#\w+), (#\w+)\);/gm)].map(([, name, ...both]) => [name, both]));
     const roles = Object.values(ROLES).flatMap(Object.keys);
     for (const name of values.keys()) if (!roles.includes(name)) throw new Error(`--${name} has no role in ROLES`);
-    const swatch = ([name, role]) => {
+    const all = Object.entries(ROLES).flatMap(([group, tokens]) => Object.entries(tokens).map(([name, role]) => ({ name, role, group })));
+    const swatch = ({ name, role, group }) => {
       const [light, dark] = values.get(name);
       const view = `<svg width="176" height="72" viewBox="0 0 176 72"><rect width="88" height="72" fill="${light}"/><rect x="88" width="88" height="72" fill="${dark}"/><rect x="0.5" y="0.5" width="175" height="71" fill="none" stroke="currentColor" stroke-opacity="0.2"/></svg>`;
-      return tile(view, `<code>--${name}</code><small>${role}</small><small><code>${light}</code> <code>${dark}</code></small>`);
+      return tile(view, `<code>--${name}</code><small>${role}</small><small><code>${light}</code> <code>${dark}</code></small>`, facts("", { group }));
     };
-    return Object.entries(ROLES).map(([group, all]) => [group, tiles(Object.entries(all).map(swatch))]);
+    const criteria = { group: ["Group", all.map(({ group }) => group)] };
+    return [[null, filtered("colors-list", "colors", "Name, use or value", criteria, all.length, tiles(all.map(swatch)))]];
   },
   icons(kit) {
+    const known = JSON.parse(read("node_modules/@tabler/icons/icons.json"));
     const all = [...read("brume/icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, name]) => name).sort();
-    const view = (name) => `<svg class="icon"><use href="${kit}icons.svg#${name}"/></svg>`;
-    return [[null, tiles(all.map((name) => tile(view(name), `<code>${name}</code>`)), " tiles-small")]];
+    const item = (name) => {
+      const { category, tags } = known[name];
+      return tile(`<svg class="icon"><use href="${kit}icons.svg#${name}"/></svg>`, `<code>${name}</code>`, facts(tags.join(" "), { category }));
+    };
+    const criteria = { category: ["Category", all.map((name) => known[name].category)] };
+    return [[null, filtered("icons-list", "icons", "Name or meaning: bin, person", criteria, all.length, tiles(all.map(item), " tiles-small"))]];
   },
   logos(kit) {
-    const cloud = ([name, look]) => {
+    const image = (name, size) => `<img src="${kit}../logos/${name}.svg" width="${size}" height="${size}" alt="">`;
+    const cloud = ([name, { look, level, color }]) => {
+      const small = existsSync(join(ROOT, `logos/${name}-small.svg`)) ? `${name}-small` : name;
+      // The three views have the same place in the tile, and one shows at a time.
+      const views = {
+        logo: image(name, 96),
+        use: `<div class="page-header"><span class="brand">${image(name, 26)}Harbor</span></div><span class="btn btn-primary">Save</span>`,
+        sizes: `<div>${image(name, 64)} ${image(name, 40)} ${image(small, 24)} ${image(small, 16)}</div>`,
+      };
+      const parts = Object.entries(views).map(
+        ([view, html]) => `<div class="tiles-view" aria-hidden="true"${view === "use" ? ` data-accent="${name}"` : ""} data-view="${view}"${view === "logo" ? "" : " hidden"}>${html}</div>`,
+      );
       const file = `${kit}../logos/${name}.svg`;
-      const text = `<strong>${capital(name)}</strong><small>${look}</small><small><a href="${file}" download>Download, SVG</a></small>`;
-      return tile(`<img src="${file}" width="96" height="96" alt="">`, text);
+      return `<li${facts("", { level, color })}>${parts.join("")}<div><strong>${capital(name)}</strong><small>${look}</small><small><a href="${file}" download>Download, SVG</a></small></div></li>`;
     };
-    return [[null, tiles(Object.entries(CLOUDS).map(cloud))]];
+    const all = Object.values(CLOUDS);
+    const criteria = { level: ["Level", all.map(({ level }) => level)], color: ["Color", all.map(({ color }) => color)] };
+    const option = ([value, label], index) => `<label><input type="radio" name="logo-view" value="${value}"${index ? "" : " checked"}>${label}</label>`;
+    const choice = `<fieldset class="segmented results-group" data-views="logos-list"><legend class="visually-hidden">View</legend>${Object.entries({ logo: "Logo", use: "In an application", sizes: "Sizes" }).map(option).join("")}</fieldset>`;
+    return [[null, filtered("logos-list", "logos", "Name or shape", criteria, all.length, tiles(Object.entries(CLOUDS).map(cloud)), choice)]];
   },
   accents(kit) {
     const accent = (name) =>
@@ -371,21 +426,48 @@ ${file("html", "html")}${file("txt", "text")}</div>\n`;
   return { body, contents };
 }
 
+const classesOf = (card) => {
+  const row = read(INVENTORY).split("\n").find((line) => line.includes(`(${posix.basename(card)})`));
+  return row.split("|")[2].match(/[\w-]+/g);
+};
+const alsoCalled = (source) => read(source).split("\n\n")[2]?.match(/^<!-- Also called: (.*) -->$/)?.[1] ?? "";
+
+// The first example of a card, as a picture: nothing in it can be reached, sent, or found by its id.
+// The names stay, for the scripts and the radio buttons, but no two cards share one.
+function miniature(source, kit) {
+  const example = read(source).match(/^```html demo\n([^]*?)^```/m)?.[1];
+  return (
+    example &&
+    assets(example, kit)
+      .replace(/\sname="/g, `$&mini-${posix.basename(source, ".md")}-`)
+      .replace(/\s(id|for|form|href|src|popovertarget|commandfor|data-(suggest|words)|aria-(labelledby|describedby|controls))="[^"]*"/g, (attribute, name) =>
+        /^\shref="[^"]*\.svg#|^\ssrc="[^"]*\.(svg|webp|jpg|png)"/.test(attribute) ? attribute : "",
+      )
+      .replace(/\s(popover|autofocus)(?=[\s>])/g, (_, name) => (name === "popover" ? " hidden" : ""))
+  );
+}
+
 // The overview shows the components by family. The inventory itself is for those who work on Brume.
 function overview() {
   const from = posix.dirname(PAGES[INVENTORY]);
+  const kit = posix.join(posix.relative(from, "."), "brume/");
   const card = ([source, drawing]) => {
     const { title, lead } = about(source);
-    return tile(icon(drawing), `<strong><a href="${posix.relative(from, PAGES[source])}">${escape(title)}</a></strong><small>${escape(lead)}</small>`);
+    const text = `<div><strong><a href="${posix.relative(from, PAGES[source])}">${escape(title)}</a></strong><small>${escape(lead)}</small></div>`;
+    const view = miniature(source, kit);
+    const preview = view ? `<div class="tiles-view tiles-mini" aria-hidden="true" inert><div>${view}</div></div>` : `<div class="tiles-view" aria-hidden="true">${icon(drawing)}</div>`;
+    return `<li${facts([...classesOf(source), alsoCalled(source)].join(" "))}>${preview}${text}</li>`;
   };
   const families = Object.entries(FAMILIES);
+  const group = ([family, cards]) =>
+    `<section data-filters-group aria-labelledby="${slug(family)}">\n<div class="prose"><h2 id="${slug(family)}">${family}</h2></div>\n${tiles(Object.entries(cards).map(card))}</section>\n`;
   return {
     contents: families.map(([family]) => [slug(family), family]),
     body: `<div class="prose">
 <h1 id="components">Components</h1>
 <p>${CARDS.length} components, by use. Each page gives the HTML to copy, its rules and its variants.</p>
 </div>
-${families.map(([family, cards]) => `<div class="prose"><h2 id="${slug(family)}">${family}</h2></div>\n${tiles(Object.entries(cards).map(card))}`).join("")}`,
+${filtered("component-list", "components", "Name, class or use", {}, CARDS.length, families.map(group).join(""))}`,
   };
 }
 
@@ -426,13 +508,11 @@ function neighbours(source) {
 
 function search(source) {
   const from = posix.dirname(PAGES[source]);
-  const inventory = read(INVENTORY).split("\n");
   const option = ([target, drawing]) => {
     const card = CARDS.includes(target);
     const { title, lead } = target === INVENTORY ? { title: "Components", lead: "All of them, by use." } : about(target);
-    const classes = card ? inventory.find((line) => line.includes(`(${posix.basename(target)})`)).split("|")[2].match(/[\w-]+/g) : [];
-    const [, , others] = read(target).split("\n\n");
-    const words = [...classes.slice(1), others?.match(/^<!-- Also called: (.*) -->$/)?.[1]].filter(Boolean).join(" ");
+    const classes = card ? classesOf(target) : [];
+    const words = [...classes.slice(1), alsoCalled(target)].filter(Boolean).join(" ");
     return `<a role="option" href="${posix.relative(from, PAGES[target])}"${words ? ` data-words="${words}"` : ""}>${icon(drawing)}<span><strong>${escape(title)}</strong><small>${escape(lead)}</small></span>${card ? `<code>${classes[0]}</code>` : ""}</a>`;
   };
   const groups = Object.entries(SECTIONS).map(

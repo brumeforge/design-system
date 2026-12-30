@@ -330,7 +330,7 @@ The same filters, in `query`, followed by a field and its list. One types a valu
 | `data-words` | Required on each item of that list, even empty: words to find it by, on top of its text. What is `aria-hidden`, such as a preview, is left out. Its values for the filters are in `data-<name>`, one each, with the `name` and `value` of the checkboxes. |
 | `data-filters-shown` | The count of that list, in a `<p role="status">`. Its value is the sentence once something is filtered, where `{shown}` and `{total}` are replaced. |
 | `data-filters-none` | What shows when nothing matches: an [empty state](empty.md), `hidden`. Its `type="reset"` button removes the filters. |
-| `data-filters-group` | Optional, on a part of the list that has its own title: hidden with its last item. |
+| `data-filters-group` | Optional, on a part of the list that has its own title, such as the families of the [components](README.md): hidden with its last item. |
 | `query` | The bar: an icon, the `filter` blocks, the `role="combobox"` field without `name`, and the `role="listbox"` list. `data-title` is the title of the list at rest. |
 | `filter-icon` | In the bar, the icon of the filter. It only shows in the list. |
 | `data-hint` | In the bar, on a filter with numbers: how to type them, in the place of "Add a filter". |
