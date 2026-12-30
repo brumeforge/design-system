@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { chart, insert } from "./insert.mjs";
+import { chart, insert, speak } from "./insert.mjs";
 
 const CARD = "/_site/docs/components/chart.html";
 const figure = (page, title) => page.locator("figure.chart", { has: page.getByRole("heading", { name: title, exact: true }) });
@@ -131,10 +131,10 @@ test.describe("on the card", () => {
     const chart = plot(page, "When the service is used");
     await chart.focus();
     await page.keyboard.press("Home");
-    await expect(chart).toHaveAttribute("aria-valuetext", "Monday, 12 AM to 3 AM : 38 requests per hour");
+    await expect(chart).toHaveAttribute("aria-valuetext", "Monday, 12 AM to 3 AM: 38 requests per hour");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowRight");
-    await expect(chart).toHaveAttribute("aria-valuetext", "Tuesday, 3 AM to 6 AM : 31 requests per hour");
+    await expect(chart).toHaveAttribute("aria-valuetext", "Tuesday, 3 AM to 6 AM: 31 requests per hour");
     await expect(chart.locator(".lit")).toHaveCount(1);
   });
 
@@ -232,10 +232,7 @@ test.describe("with unusual data", () => {
   });
 
   test("the labels of the axis are exact", async ({ page }) => {
-    await page.route("**/chart.html", async (route) => {
-      const response = await route.fetch();
-      return route.fulfill({ response, body: (await response.text()).replace('<html lang="en"', '<html lang="fr"') });
-    });
+    await speak(page, "fr");
     await page.reload();
     const labels = (block) => block.locator('svg text[text-anchor="end"]').allTextContents();
     let block = await insert(page, chart("bars", ["A"], { lundi: [0.002], mardi: [0.004] }, 'data-unit="%"'));
@@ -271,7 +268,14 @@ test.describe("with unusual data", () => {
     await block.getByRole("slider").focus();
     await page.keyboard.press("Home");
     await page.keyboard.press("ArrowRight");
-    await expect(block.getByRole("slider")).toHaveAttribute("aria-valuetext", "Monday, 1 AM : not measured");
+    await expect(block.getByRole("slider")).toHaveAttribute("aria-valuetext", "Monday, 1 AM: not measured");
+  });
+
+  test("on a page in French, a no-break space goes before the colon that is read", async ({ page }) => {
+    await speak(page, "fr");
+    await page.reload();
+    const block = await insert(page, chart("heat", ["0 h"], { Lundi: [5] }, 'data-unit="requêtes" data-less="Moins" data-more="Plus"'));
+    expect(await block.getByRole("slider").getAttribute("aria-valuetext")).toBe("Lundi, 0 h\u00a0: 5 requêtes");
   });
 
   test("the values that are read follow a change of width", async ({ page }) => {

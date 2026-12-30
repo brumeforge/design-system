@@ -11,6 +11,13 @@ export async function insert(page, html) {
   return page.locator("#inserted");
 }
 
+// Serves the pages in another language, as the server of an app would.
+export const speak = (page, lang) =>
+  page.route("**/*.html", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('<html lang="en"', `<html lang="${lang}"`) });
+  });
+
 // A chart of the given rows: { "Monday": [1, null] }.
 export function chart(kind, series, rows, attributes = "", caption = "") {
   const cell = (value) => (value === null ? "<td></td>" : `<td data-value="${value}">${value}</td>`);

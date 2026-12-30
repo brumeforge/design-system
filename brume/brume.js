@@ -415,7 +415,8 @@ document.addEventListener("error", ({ target }) => target.matches?.(".avatar > i
       if (!error) continue;
       const heard = document.createElement("span");
       heard.className = "visually-hidden";
-      heard.textContent = `. ${row.querySelector("strong").textContent} : ${error.textContent}`;
+      const space = status.matches(":lang(fr)") ? "\u00a0" : "";
+      heard.textContent = `. ${row.querySelector("strong").textContent}${space}: ${error.textContent}`;
       status.append(heard);
     }
   }

@@ -4,6 +4,8 @@
   const lang = document.documentElement.lang || undefined;
   const full = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
   const { ceil, floor, max, min, round } = Math;
+  // French puts a space before a colon and a semicolon.
+  const space = document.documentElement.matches(":lang(fr)") ? "\u00a0" : "";
 
   function fill(node, attributes, children) {
     for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
@@ -458,7 +460,7 @@
       },
       say(i) {
         const { title, value, name } = cells[i];
-        return `${title} : ${value} ${name}`.trim();
+        return `${title}${space}: ${value} ${name}`.trim();
       },
       show(i) {
         const { r, c, mark, title, value, name } = cells[i];
@@ -582,7 +584,7 @@
       at: (px) => between(floor(px / step), 0, count - 1),
       say(i) {
         const { here, title } = parts[i];
-        return `${title} : ${here.map(({ when, what }) => (here.length > 1 ? `${when}, ${what}` : what)).join(" ; ") || fine}`;
+        return `${title}${space}: ${here.map(({ when, what }) => (here.length > 1 ? `${when}, ${what}` : what)).join(`${space}; `) || fine}`;
       },
       show(i) {
         const { here, mark, title } = parts[i];
