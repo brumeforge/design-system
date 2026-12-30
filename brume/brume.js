@@ -2341,9 +2341,12 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   function wear(place, accent, logo) {
     if (place.documentElement.dataset.accent !== accent) place.documentElement.dataset.accent = accent;
-    for (const image of place.querySelectorAll(".brand img")) {
+    for (const image of place.querySelectorAll(".brand img, .page-art :is(img, image)")) {
       // Not in a part that has a color of its own.
-      if (image.src !== logo && image.closest("[data-accent]") === place.documentElement) image.src = logo;
+      if (image.closest("[data-accent]") !== place.documentElement) continue;
+      // In a drawing, the logo is an image of the SVG.
+      const address = image.matches("img") ? "src" : "href";
+      if (image.getAttribute(address) !== logo) image.setAttribute(address, logo);
     }
     const tab = place.querySelector('link[rel="icon"]');
     if (tab && tab.href !== logo) tab.href = logo;

@@ -36,6 +36,7 @@ const ICONS = [
   "external-link",
   "file-text",
   "info-circle",
+  "key",
   "lock",
   "login-2",
   "logout",

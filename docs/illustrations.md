@@ -1,6 +1,6 @@
 # Illustrations
 
-Four drawings, for a page that cannot show what was asked. They take the main color of the application.
+Drawings for a page that cannot show what was asked, and for the [sign-in page](components/sign-in.md). They take the main color of the application.
 
 <!-- drawings -->
 
