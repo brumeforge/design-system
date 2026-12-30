@@ -63,6 +63,8 @@ A page starts like this:
 
 The script has no \`defer\`. \`data-accent\` is the main color, the one of the logo: ${accents}. Without a match, see [theming](${SITE}/docs/theming.md). Before going live, complete the head: description, icons, sharing. See [head tags](${SITE}/docs/head.md).
 
+\`/static/brume/\` stands for the function of your framework that gives the address of a static file: use it for the stylesheet, the scripts and every icon, such as \`{% static 'brume/icons.svg' %}#search\` in Django. The address then changes with the content, and no browser keeps an old file: see [production](${SITE}/docs/production.md).
+
 The body follows the [page layout](docs/page.md). What goes in \`<main>\`, in this order:
 
 | Screen | Order in \`<main>\` | Pages to read |
