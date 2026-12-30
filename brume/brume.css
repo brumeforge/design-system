@@ -6913,11 +6913,24 @@
     --bar: calc(var(--control-size) + 19px);
   }
 
+  /* A top bar has the main colour of the app. What opens from it keeps the colours of the page. */
   .page-header {
+    --shade: color-mix(in oklab, var(--accent) 86%, black);
+    --shade-deep: color-mix(in oklab, var(--accent) 72%, black);
     display: flex;
     align-items: center;
-    border-bottom: 1px solid var(--line);
-    background: var(--ground-muted);
+    border-bottom: 1px solid var(--shade-deep);
+    background: var(--accent);
+  }
+
+  .page-header > :is(.brand, .btn) {
+    color: var(--on-accent);
+    outline-color: var(--on-accent);
+  }
+
+  .page-header > .btn {
+    border-color: transparent;
+    background: var(--shade-deep);
   }
 
   .page-header ~ main {
@@ -6952,7 +6965,6 @@
   }
 
   .page-header .brand {
-    color: var(--ink);
     font-size: 16px;
     font-weight: 600;
   }
@@ -7003,7 +7015,9 @@
       padding: 0 var(--bar-gutter);
     }
 
+    /* Without a box, its position changes nothing on screen, but axe would miss the ground of the bar under it. */
     .page-top .page-menu {
+      position: static;
       display: contents;
     }
 
@@ -7069,6 +7083,12 @@
       overflow-y: auto;
       border-right: 1px solid var(--line);
       border-bottom: 0;
+      background: var(--ground-muted);
+    }
+
+    .page-side > .page-header > .brand {
+      color: inherit;
+      outline-color: var(--link);
     }
 
     .page-side .page-menu {
@@ -7136,7 +7156,7 @@
       padding: 8px;
     }
 
-    :is(.page-header, .page-section):has(> :popover-open) > [popovertarget] {
+    .page-section:has(> :popover-open) > [popovertarget] {
       background: var(--line);
     }
 
@@ -7601,21 +7621,11 @@
       width: 100%;
     }
   }
+
   /* Under the top bar, the pages of one section: a column on the left, or a button that opens them on a phone.
-     Three greys, one step at a time: the bar, the menu, the page. */
+     The page is whiter than elsewhere, to stand apart from it. */
   .page-top:has(> .page-section) {
-    --bar-ground: var(--line);
     background: light-dark(var(--ground), var(--canvas));
-  }
-
-  /* Its lines and what lies under the pointer go one step further too, or they would not show. */
-  .page-top:has(> .page-section) > .page-header {
-    --line: var(--edge);
-    background: var(--bar-ground);
-  }
-
-  .page-top:has(> .page-section) > .page-header .avatar {
-    background: var(--ground);
   }
 
   .page-section > [popover] {
@@ -7705,6 +7715,48 @@
       max-height: calc(100dvh - var(--top));
       padding: 12px 8px;
       border-block: 1px solid var(--control);
+    }
+  }
+
+  /* What the menu puts in the top bar takes its colours. */
+  @media (min-width: 760.02px) and (forced-colors: none) {
+    .page-top > .page-header > .page-menu:popover-open {
+      background: var(--accent);
+    }
+
+    .page-top > .page-header :is(.nav a, .account, .theme > .btn, .search-open) {
+      color: var(--on-accent);
+      outline-color: var(--on-accent);
+    }
+
+    .page-top > .page-header :is(.nav a, .account, .theme > .btn):hover {
+      background: var(--shade);
+    }
+
+    .page-top > .page-header .theme > .btn:has(+ :popover-open) {
+      background: var(--shade-deep);
+    }
+
+    .page-top > .page-header .nav a > .icon {
+      color: inherit;
+    }
+
+    .page-top > .page-header .nav a[aria-current]::after {
+      border-color: var(--on-accent);
+    }
+
+    .page-top > .page-header .search-open {
+      border-color: transparent;
+      background: var(--shade-deep);
+    }
+
+    .page-top > .page-header .search-open:hover {
+      border-color: var(--on-accent);
+    }
+
+    .page-top > .page-header .search-open > kbd {
+      border-color: currentColor;
+      background: none;
     }
   }
 

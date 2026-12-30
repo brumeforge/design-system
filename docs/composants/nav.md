@@ -47,7 +47,7 @@ Un **nombre** à droite dit combien d'éléments contient l'écran. Il n'annonce
 </a>
 ```
 
-La **page en cours** porte un trait bleu dans la barre du haut, une pastille claire dans le menu à gauche et dans le menu ouvert sur téléphone. Le HTML est le même.
+La **page en cours** porte un trait blanc dans la barre du haut, une pastille claire dans le menu à gauche et dans le menu ouvert sur téléphone. Le HTML est le même.
 
 ## Contrat
 

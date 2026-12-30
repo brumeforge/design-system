@@ -4,6 +4,8 @@
 
 **L'idée.** La profondeur par la brume : ce qui compte est net, le reste recule. Le normal se tait, l'exception se voit.
 
+**Une identité.** On reconnaît l'application avant de lire son nom. Entre une proposition neutre et une qui a du caractère, prendre la seconde, tant que le texte se lit bien. Le caractère va au cadre de la page, les données restent calmes.
+
 **Le ton visé.** Fin, aéré, moyennement dense et complet : une interface de travail, pas une vitrine.
 
 ## Décidé
@@ -19,8 +21,9 @@
 | Fenêtre | Au centre, même sur un téléphone. Derrière, la page se voile : `canvas` à 78 %, sans couleur à part. Seule la recherche rapide est tenue par le haut, et se ferme d’un clic à côté. |
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre. Il tient dans un bouton, qui ouvre les trois choix écrits en toutes lettres. |
 | Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. Sur téléphone, les deux s'ouvrent avec un bouton « Menu ». Un niveau sous le menu, un lien de retour ; plus bas, un fil d'Ariane, qui s'arrête au parent. |
-| Menu actif | Texte en encre, icône en bleu. Dans la barre du haut, un trait bleu ; dans le menu à gauche et sur téléphone, une pastille claire. |
-| Barre du haut et menu à gauche ensemble | Trois gris qui descendent d'un cran : la barre (`line`), le menu (`ground-muted`), la page (blanche en clair, `canvas` en sombre). Seulement sur un site à deux menus, comme la documentation. Une barre à la couleur du logo plaisait aussi : elle concurrence les boutons des exemples. |
+| Menu actif | Texte en encre, icône à la couleur de l'application. Dans la barre du haut, texte, icône et trait blancs ; dans le menu à gauche et sur téléphone, une pastille claire. |
+| Barre du haut | À la couleur du logo, texte blanc, dans les deux thèmes. Ce qui s'ouvre depuis la barre garde les couleurs de la page. |
+| Barre du haut et menu à gauche ensemble | Le menu en `ground-muted`, la page blanche en clair, `canvas` en sombre : le menu et la page ne se confondent pas. |
 | Titres du menu | En encre, graisse 600, sans icône. Les entrées sont en gris, avec une icône. |
 | Étapes d'un parcours | Avec un menu en haut : en colonne, à gauche du formulaire. Avec un menu à gauche : en ligne, au-dessus. Sur téléphone : « Étape 3 sur 4 » et un trait par étape. |
 | Pied de page | Une ligne sous une application, sans fond à part. Sur un site public, des groupes de liens au-dessus, en colonnes. Liens gris, soulignés au survol. En bas de l'écran si la page est courte, jamais flottant. |
@@ -56,7 +59,8 @@
 | Couleurs pastel | Pas assez percutantes |
 | Boutons en relief, champs creusés | Trop de relief |
 | Menu actif en bleu plein | Pas convaincant |
-| Pastille claire dans la barre du haut | Le trait bleu lui a été préféré |
+| Pastille claire dans la barre du haut | Le trait lui a été préféré |
+| Barre du haut grise, ou trois gris qui descendent de la barre à la page | Trop neutre : la couleur du logo lui a été préférée |
 | Trait bleu dans le menu à gauche | La pastille lui a été préférée |
 | Titres du menu gris, comme les entrées | On ne les distinguait pas |
 | Entrées du menu en encre, petits titres gris, filets | Les titres nets leur ont été préférés |

@@ -60,10 +60,12 @@ page, and only pages with charts load it.
 - **Works without JavaScript** wherever the platform allows it. State lives in HTML attributes (`aria-current`,
   `aria-busy`…), not in classes.
 - **Colours only through tokens**, chosen by role. A missing token is a design decision: ask first.
-- **The main colour of an app is the one of its logo**, everywhere: buttons, links, selection, charts of one series. It is
+- **The main colour of an app is the one of its logo**, everywhere: top bar, buttons, links, selection, charts of one series. It is
   darkened only when the contrast asks for it. Red, amber and green stay reserved for states, and
   information stays blue whatever the logo. From two series on, or
   beside a state, a chart uses the fixed palette instead.
+- **A face of its own, never neutral.** Between a neutral proposal and one with character, take the one with character. It
+  belongs to the frame of the page: the data inside stays quiet.
 - **Read `docs/direction-artistique.md` before drawing anything.** It lists the decisions and what was already turned
   down. Do not propose a rejected direction again.
 - **Designing, adding or changing a component goes through `.claude/skills/component/SKILL.md`**: proposal shown first,
