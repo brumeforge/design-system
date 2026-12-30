@@ -1,67 +1,67 @@
-# Fil d'Ariane
+# Breadcrumb
 
-Situer une page à partir de trois niveaux, et remonter à chacun de ceux du dessus.
+Place a page from the third level down, and go up to each one above it.
 
-<!-- Autres noms : breadcrumb breadcrumbs chemin hiérarchie -->
+<!-- Also called: breadcrumbs path trail hierarchy -->
 
-- **À employer** en première ligne du contenu, au-dessus du titre, à partir de deux niveaux sous une entrée du [menu](nav.md) : la sauvegarde d'un dossier, lui-même dans la liste des dossiers.
-- **Prendre plutôt** un [lien de retour](back.md) un seul niveau sous le menu, des [étapes](steps.md) pour une tâche en plusieurs écrans. Sur une page du menu, ne rien mettre.
+- **Use it** as the first line of the content, above the title, from two levels below an entry of the [menu](nav.md): the backup of a folder, itself in the list of folders.
+- **Use something else** a single level below the menu ([back link](back.md)), or for a task over several screens ([steps](steps.md)). On a page of the menu, put nothing.
 
-## Exemple
+## Example
 
-La page a pour titre « Sauvegarde du 28 décembre 2026 ». Le fil s'arrête à son parent, et le titre, juste dessous, termine le chemin.
+The title of the page is "Backup of December 28, 2026". The breadcrumb stops at its parent, and the title, right below, ends the path.
 
 ```html demo
-<nav class="breadcrumb" aria-label="Fil d’Ariane">
+<nav class="breadcrumb" aria-label="Breadcrumb">
   <ol>
-    <li><a href="#exemple">Sauvegardes</a></li>
-    <li><a href="#exemple">Photos de famille</a></li>
+    <li><a href="#example">Backups</a></li>
+    <li><a href="#example">Family photos</a></li>
   </ol>
 </nav>
 ```
 
-Sur un téléphone, seul le parent reste, avec la flèche du lien de retour. Le premier niveau est dans le menu, et les autres se remontent un par un.
+On a phone, only the parent stays, with the arrow of the back link. The first level is in the menu, and the others are climbed one by one.
 
-## Noms très longs
+## Very long names
 
-Un nom passe à la ligne en entier, sans « … ». Le chevron commence alors la ligne.
+A name wraps in full, without "…". The chevron then starts the line.
 
 ```html demo
-<nav class="breadcrumb" aria-label="Fil d’Ariane, noms longs">
+<nav class="breadcrumb" aria-label="Breadcrumb, long names">
   <ol>
-    <li><a href="#noms-très-longs">Sauvegardes</a></li>
-    <li><a href="#noms-très-longs">Numérisation des diapositives et des films de Marie-Thérèse et Jean-Baptiste Vasseur-Delacroix</a></li>
-    <li><a href="#noms-très-longs">Documents de la maison</a></li>
-    <li><a href="#noms-très-longs">28 décembre 2026</a></li>
+    <li><a href="#very-long-names">Backups</a></li>
+    <li><a href="#very-long-names">Digitization of the slides and films of Marie-Thérèse and Jean-Baptiste Vasseur-Delacroix</a></li>
+    <li><a href="#very-long-names">House documents</a></li>
+    <li><a href="#very-long-names">December 28, 2026</a></li>
   </ol>
 </nav>
 ```
 
-## Contrat
+## Contract
 
-| Élément, classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<nav class="breadcrumb" aria-label="Fil d’Ariane">` | Obligatoire, juste avant le `<h1>`. Le nom le distingue du menu. |
-| `<ol>`, `<li>` | Obligatoires. Un niveau par `<li>`, du plus général au parent. |
-| `<a href>` | Obligatoire, seul enfant du `<li>`. L'adresse d'une liste garde ses filtres et sa page si l'application les connaît. |
+| `<nav class="breadcrumb" aria-label="Breadcrumb">` | Required, right before the `<h1>`. The name sets it apart from the menu. |
+| `<ol>`, `<li>` | Required. One level per `<li>`, from the most general to the parent. |
+| `<a href>` | Required, the only child of the `<li>`. The address of a list keeps its filters and its page if the application knows them. |
 
-Les chevrons et la flèche du téléphone viennent du CSS : ni icône ni séparateur à écrire.
+The chevrons and the arrow of the phone come from the CSS: no icon and no separator to write.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **ARI-01** | Au moins deux liens. Avec un seul, prendre un lien de retour. | relecture |
-| **ARI-02** | Le premier lien est l'entrée du menu, qui reste marquée. Pas d'« Accueil » : la marque y mène déjà. | relecture |
-| **ARI-03** | Le dernier lien est le parent. La page en cours n'y figure pas : son titre est juste dessous. | relecture |
-| **ARI-04** | Le fil suit le rangement des pages, jamais le trajet de la personne. Une page a toujours le même. | relecture |
-| **ARI-05** | Chaque nom est le titre de la page où il mène, sans être raccourci. | relecture |
-| **ARI-06** | Un fil ou un lien de retour, jamais les deux. Le fil ne remplace pas le menu. | relecture |
+| **ARI-01** | At least two links. With only one, use a back link. | review |
+| **ARI-02** | The first link is the entry of the menu, which stays marked. No "Home": the brand already leads there. | review |
+| **ARI-03** | The last link is the parent. The current page is not in it: its title is right below. | review |
+| **ARI-04** | The breadcrumb follows the way the pages are arranged, never the way the person came. A page always has the same one. | review |
+| **ARI-05** | Each name is the title of the page it leads to, without being shortened. | review |
+| **ARI-06** | A breadcrumb or a back link, never both. The breadcrumb does not replace the menu. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab passe d'un niveau à l'autre, du plus général au parent. Un lecteur d'écran annonce le nom du fil et le nombre de niveaux, pas les chevrons. Sur un téléphone, les niveaux masqués ne sont ni lus ni atteints : il annonce le parent seul.
+Tab goes from one level to the next, from the most general to the parent. A screen reader announces the name of the breadcrumb and the number of levels, not the chevrons. On a phone, the hidden levels are neither read nor reached: it announces the parent alone.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Tout fonctionne sans script. Chaque lien charge une vraie page, comme ceux du menu.
+Everything works without a script. Each link loads a real page, like those of the menu.

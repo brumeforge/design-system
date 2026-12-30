@@ -1,30 +1,30 @@
-# Lien de retour
+# Back link
 
-Remonter d'une fiche à la liste d'où elle vient.
+Go up from an item to the list it comes from.
 
-- **À employer** en première ligne du contenu, au-dessus du titre, sur une page un niveau sous une entrée du [menu](nav.md).
-- **Prendre plutôt** un [fil d'Ariane](breadcrumb.md) à partir de deux niveaux sous le menu, le bouton « Annuler » pour abandonner un formulaire. Sur une page du menu, ne rien mettre : le menu suffit.
+- **Use it** as the first line of the content, above the title, on a page one level below an entry of the [menu](nav.md).
+- **Use something else** from two levels below the menu ([breadcrumb](breadcrumb.md)), or to give up on a form (the "Cancel" button). On a page of the menu, put nothing: the menu is enough.
 
-## Exemple
+## Example
 
 ```html demo
-<a class="back" href="#exemple">
+<a class="back" href="#example">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-left"/></svg>
-  Retour aux personnes
+  Back to people
 </a>
 ```
 
-## Contrat
+## Contract
 
-| Élément, classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<a class="back">` | Obligatoire. Un lien, pas un bouton : il mène à une adresse. |
-| `href` | L'adresse de la liste, avec ses filtres et sa page si l'application les connaît. Pas de `history.back()` : on peut arriver sur la fiche par un lien reçu. |
-| Icône `arrow-left` | Obligatoire, avec `aria-hidden="true"`. |
+| `<a class="back">` | Required. A link, not a button: it leads to an address. |
+| `href` | The address of the list, with its filters and its page if the application knows them. No `history.back()`: people can reach the item from a link they received. |
+| `arrow-left` icon | Required, with `aria-hidden="true"`. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **NAV-02** | Une fiche a un lien de retour nommé, pas de second menu. Le libellé dit où il mène : « Retour aux personnes », jamais « Retour » seul. | relecture |
-| **NAV-06** | Un seul lien de retour par page, avant le `<h1>`. | relecture |
+| **NAV-02** | The page of an item has a back link with a name, not a second menu. The label says where it leads: "Back to people", never "Back" alone. | review |
+| **NAV-06** | A single back link per page, before the `<h1>`. | review |

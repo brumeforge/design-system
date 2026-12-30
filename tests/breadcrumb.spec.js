@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PHONE = { width: 320, height: 640 };
 const WIDE = { width: 1100, height: 700 };
-const LONG = "Numérisation des diapositives de Marie-Thérèse, 2026-08-24_Bretagne_panorama_assemble_version_definitive.tiff";
+const LONG = "Digitization of the slides of Marie-Thérèse, 2026-08-24_Brittany_panorama_assembled_definitive_version.tiff";
 
 const trail = (page) => page.locator(".demo .breadcrumb").first();
 
@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 
 test("a wide screen shows every level on one line, with a chevron between two", async ({ page }) => {
   await page.setViewportSize(WIDE);
-  await expect(trail(page).getByRole("link")).toHaveText(["Sauvegardes", "Photos de famille"]);
+  await expect(trail(page).getByRole("link")).toHaveText(["Backups", "Family photos"]);
   const levels = await trail(page)
     .locator("li")
     .evaluateAll((all) =>
@@ -48,7 +48,7 @@ test.describe("on a phone, without JavaScript", () => {
   test.use({ viewport: PHONE, javaScriptEnabled: false });
 
   test("only the parent is left, for the eye and for a screen reader", async ({ page }) => {
-    await expect(trail(page).getByRole("link")).toHaveText(["Photos de famille"]);
+    await expect(trail(page).getByRole("link")).toHaveText(["Family photos"]);
   });
 
   test("the arrow is a part of the link, which a finger can reach", async ({ page }) => {
@@ -62,7 +62,7 @@ test.describe("on a phone, without JavaScript", () => {
     });
     expect(text - box.x).toBe(24);
     await parent.click({ position: { x: 9, y: box.height / 2 } });
-    await expect(page).toHaveURL(/#exemple$/);
+    await expect(page).toHaveURL(/#example$/);
   });
 });
 

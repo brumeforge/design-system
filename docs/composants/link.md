@@ -1,67 +1,67 @@
-# Lien
+# Link
 
-Mener à une page, à un fichier ou à un autre site.
+Lead to a page, a file or another site.
 
-- **À employer** pour aller quelque part.
-- **Prendre plutôt** un [bouton](btn.md) pour agir : enregistrer, supprimer, renvoyer un code. `btn-link` en fait un bouton qui a l'air d'un lien.
+- **Use it** to go somewhere.
+- **Use something else** to act: save, delete, resend a code. That is a [button](btn.md), and `btn-link` makes it look like a link.
 
-## Dans une phrase
+## In a sentence
 
-Aucune classe. Le lien est souligné, car la couleur seule ne le distingue pas assez du texte.
-
-```html demo
-<p>Trois fichiers n’ont pas été copiés. Ils le seront <a href="#dans-une-phrase">la nuit prochaine</a>.</p>
-```
-
-## Seul
-
-Sur sa propre ligne, sous un bloc ou dans une liste de liens. Il est un peu plus gras, et souligné au survol seulement.
+No class. The link is underlined, because color alone does not set it apart from the text well enough.
 
 ```html demo
-<a class="link" href="#dans-une-phrase">Voir les 214 fichiers modifiés</a>
+<p>Three files were not copied. They will be <a href="#in-a-sentence">tomorrow night</a>.</p>
 ```
 
-## Fichier à télécharger
+## Alone
 
-Le texte donne le format et le poids.
+On its own line, under a block or in a list of links. It is slightly bolder, and underlined on hover only.
 
 ```html demo
-<a class="link" href="../../logos/stratus.svg" download><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>Télécharger le logo (SVG, 4 Ko)</a>
+<a class="link" href="#in-a-sentence">See the 214 changed files</a>
 ```
 
-## Autre site
+## File to download
 
-Le lien s'ouvre dans le même onglet, sans icône : son texte dit où il mène.
+The text gives the format and the size.
 
 ```html demo
-<p>Les options sont dans <a href="https://rsync.samba.org/">le manuel de rsync</a>.</p>
+<a class="link" href="../../logos/stratus.svg" download><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>Download the logo (SVG, 4 KB)</a>
 ```
 
-Il s'ouvre dans un nouvel onglet seulement si la personne perdrait sa saisie en quittant la page. L'icône et un texte masqué le disent alors.
+## Another site
+
+The link opens in the same tab, without an icon: its text says where it leads.
 
 ```html demo
-<p>Les options sont dans <a href="https://rsync.samba.org/" target="_blank" rel="noopener">le manuel de rsync<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#external-link"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>.</p>
-<a class="link" href="https://rsync.samba.org/" target="_blank" rel="noopener">Manuel de rsync<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#external-link"/></svg><span class="visually-hidden"> (nouvel onglet)</span></a>
+<p>The options are in <a href="https://rsync.samba.org/">the rsync manual</a>.</p>
 ```
 
-## Contrat
+It opens in a new tab only if the person would lose what they typed by leaving the page. The icon and a hidden text then say so.
 
-| Classe ou attribut | Rôle |
+```html demo
+<p>The options are in <a href="https://rsync.samba.org/" target="_blank" rel="noopener">the rsync manual<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#external-link"/></svg><span class="visually-hidden"> (new tab)</span></a>.</p>
+<a class="link" href="https://rsync.samba.org/" target="_blank" rel="noopener">Rsync manual<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#external-link"/></svg><span class="visually-hidden"> (new tab)</span></a>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `<a href>` | Obligatoire. Dans une phrase, il ne porte aucune classe. |
-| `link` | Pour un lien seul. Jamais dans une phrase. |
-| `icon` | Facultatif. `download` avant le texte, `external-link` après. Dans une phrase (un `<p>` ou un long texte), l'icône vient toujours en dernier : elle prend la taille du texte et reste avec le dernier mot. |
-| `target="_blank"` | Seulement avec `rel="noopener"`, l'icône et le texte masqué « (nouvel onglet) ». |
-| `download` | Le navigateur enregistre le fichier au lieu de l'ouvrir. |
+| `<a href>` | Required. In a sentence, it has no class. |
+| `link` | For a link that stands alone. Never in a sentence. |
+| `icon` | Optional. `download` before the text, `external-link` after it. In a sentence (a `<p>` or a long text), the icon always comes last: it takes the size of the text and stays with the last word. |
+| `target="_blank"` | Only with `rel="noopener"`, the icon and the hidden text "(new tab)". |
+| `download` | The browser saves the file instead of opening it. |
 
-Un lien déjà visité ne change de couleur que dans un [long texte](prose.md), où cela aide à savoir ce qui est lu.
+A visited link changes color only in a [long text](prose.md), where it helps to know what has been read.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **LIE-01** | Le texte dit où mène le lien, même lu hors de sa phrase. Jamais « cliquez ici » ni « en savoir plus ». | relecture |
-| **LIE-02** | Dans une phrase, un lien est toujours souligné. | axe |
-| **LIE-03** | Un lien vers un autre site le nomme. | relecture |
-| **LIE-04** | Un fichier à télécharger annonce son format et son poids. | relecture |
-| **LIE-05** | Un lien mène quelque part. Un `<a>` sans `href`, ou vers `#`, est un bouton mal écrit. | relecture |
+| **LIE-01** | The text says where the link leads, even read outside its sentence. Never "click here" or "learn more". | review |
+| **LIE-02** | In a sentence, a link is always underlined. | axe |
+| **LIE-03** | A link to another site names it. | review |
+| **LIE-04** | A file to download gives its format and its size. | review |
+| **LIE-05** | A link leads somewhere. An `<a>` without `href`, or to `#`, is a button written wrong. | review |

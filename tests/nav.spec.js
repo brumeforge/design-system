@@ -13,8 +13,8 @@ for (const colorScheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme });
     await page.goto("/_site/docs/composants/page-side.html");
 
-    const title = await look(page.getByText("Système", { exact: true }));
-    const entry = await look(page.getByRole("link", { name: "Réglages" }));
+    const title = await look(page.getByText("System", { exact: true }));
+    const entry = await look(page.getByRole("link", { name: "Settings" }));
     expect(title.color).not.toBe(entry.color);
     expect(title.weight).toBeGreaterThan(entry.weight);
   });

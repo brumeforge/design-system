@@ -1,13 +1,13 @@
-# Réglage du thème
+# Theme switch
 
-Choisir entre le thème de l'appareil, le clair et le sombre.
+Choose between the theme of the device, light and dark.
 
-<!-- Autres noms : sombre clair dark -->
+<!-- Also called: dark light mode appearance -->
 
-- **À employer** une fois par page, dans la [mise en page](page.md), juste avant le compte. Sur un site public, sans compte, dans le [pied de page](footer.md).
-- **Prendre plutôt** un [choix segmenté](segmented.md) dans une page de réglages, où la place ne manque pas : voir plus bas.
+- **Use it** once per page, in the [page layout](page.md), right before the account. On a public site, without an account, in the [footer](footer.md).
+- **Use something else** in a page of settings, where there is plenty of room: a [segmented control](segmented.md), see below.
 
-## Exemple
+## Example
 
 ```html demo
 <div class="theme" data-theme-switch hidden>
@@ -15,68 +15,72 @@ Choisir entre le thème de l'appareil, le clair et le sombre.
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
-    <span>Thème</span>
+    <span>Theme</span>
   </button>
   <div id="theme" popover>
     <fieldset>
-      <legend class="visually-hidden">Thème</legend>
-      <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Suit votre appareil</small></span></label>
-      <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Clair</label>
-      <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Sombre</label>
+      <legend class="visually-hidden">Theme</legend>
+      <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+      <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+      <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
     </fieldset>
   </div>
 </div>
 ```
 
-Dans la barre du haut, le bouton ne montre que son icône : [écran avec le menu en haut](page.md#menu-en-haut). Dans le menu à gauche et sur téléphone, c'est une ligne comme les autres : [écran avec le menu à gauche](page.md#menu-à-gauche).
+In the bar at the top, the button only shows its icon: [screen with the menu at the top](page.md#menu-at-the-top). In the menu on the left and on a phone, it is a line like the others: [screen with the menu on the left](page.md#menu-on-the-left).
 
-## Variantes et états
+## Variants and states
 
-**Dans une page de réglages.** Les trois choix restent visibles. Une page peut avoir les deux présentations : elles restent d'accord.
+**In a page of settings.** The three choices stay visible. A page can have both presentations: they stay in agreement.
 
 ```html demo
 <fieldset class="field" data-theme-switch hidden>
-  <legend>Thème</legend>
+  <legend>Theme</legend>
   <div class="segmented">
     <label><input type="radio" name="theme-setting" value="auto">Auto</label>
-    <label><input type="radio" name="theme-setting" value="light">Clair</label>
-    <label><input type="radio" name="theme-setting" value="dark">Sombre</label>
+    <label><input type="radio" name="theme-setting" value="light">Light</label>
+    <label><input type="radio" name="theme-setting" value="dark">Dark</label>
   </div>
 </fieldset>
 ```
 
-**Une action qui change le thème**, dans la [recherche rapide](search.md) : un bouton avec `data-set-theme`, qui vaut `auto`, `light` ou `dark`. Il s'ajoute au réglage, sans le remplacer.
+**An action that changes the theme**, in the [quick search](search.md): a button with `data-set-theme`, which is `auto`, `light` or `dark`. It adds to the switch, without replacing it. Here is the button alone.
 
-## Contrat
+```html demo
+<button class="btn" type="button" data-set-theme="dark">Use the dark theme</button>
+```
 
-| Élément, classe ou attribut | Rôle |
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `data-theme-switch` et `hidden` | Obligatoires, sur l'élément qui contient tout le réglage. `brume.js` retire `hidden` et coche l'option en cours. |
-| `<div class="theme">` | Obligatoire pour le bouton et son panneau. |
-| `<button class="btn btn-quiet" popovertarget="…">` | Obligatoire, premier enfant. Contient les trois icônes `device-desktop`, `sun`, `moon`, dans cet ordre, puis « Thème » dans un `<span>`. Le CSS ne montre que l'icône du choix en cours. |
-| `<div id="…" popover>` | Obligatoire, juste après le bouton. Même valeur que `popovertarget`, unique dans la page. |
-| `<legend class="visually-hidden">` | Obligatoire. Nomme le groupe pour un lecteur d'écran. |
-| `value` | `auto`, `light` et `dark`, sans autre valeur. |
-| `name` | Le même pour les trois options, **différent pour chaque réglage de la page** : sinon le navigateur n'en fait qu'un groupe et ne coche qu'une option pour tous. |
+| `data-theme-switch` and `hidden` | Required, on the element that holds the whole switch. `brume.js` removes `hidden` and ticks the current option. |
+| `<div class="theme">` | Required for the button and its panel. |
+| `<button class="btn btn-quiet" popovertarget="…">` | Required, first child. Holds the three icons `device-desktop`, `sun`, `moon`, in this order, then "Theme" in a `<span>`. The CSS only shows the icon of the current choice. |
+| `<div id="…" popover>` | Required, right after the button. Same value as `popovertarget`, unique in the page. |
+| `<legend class="visually-hidden">` | Required. Names the group for a screen reader. |
+| `value` | `auto`, `light` and `dark`, no other value. |
+| `name` | The same for the three options, **different for each switch of the page**: otherwise the browser makes a single group of them and ticks only one option for all. |
 
-Le choix est retenu dans le navigateur, sous la clé `brume-theme`. Il ne va pas au serveur. Dans un navigateur ancien, le panneau s'ouvre au milieu de l'écran.
+The choice is kept in the browser, under the key `brume-theme`. It does not go to the server. In an old browser, the panel opens in the middle of the screen.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **THM-01** | Les trois options, dans l'ordre Auto, Clair, Sombre. Auto est le choix par défaut. | relecture |
-| **THM-02** | Chaque option est écrite en toutes lettres : une icône seule ne dit pas « Auto ». | relecture |
-| **THM-03** | Le thème change aussitôt et le panneau reste ouvert, pour comparer. | test |
-| **THM-04** | Pas de bouton qui passe d'un thème à l'autre à chaque clic : les choix ne se voient pas, et le nouveau n'est pas annoncé de façon fiable. | relecture |
-| **THM-05** | Un choix vaut aussitôt pour les autres onglets ouverts, et pour une page retrouvée avec le bouton Précédent. | test |
+| **THM-01** | The three options, in the order Auto, Light, Dark. Auto is the default choice. | review |
+| **THM-02** | Each option is written in full: an icon alone does not say "Auto". | review |
+| **THM-03** | The theme changes at once and the panel stays open, to compare. | test |
+| **THM-04** | No button that goes from one theme to the next at each click: the choices do not show, and the new one is not announced reliably. | review |
+| **THM-05** | A choice applies at once to the other open tabs, and to a page found again with the Back button. | test |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Entrée ou Espace ouvre le panneau, Tab mène à l'option cochée, les flèches changent le thème aussitôt. Échap ferme le panneau et rend le focus au bouton ; sur téléphone, le menu reste ouvert derrière. Tab après les options ferme aussi le panneau, pour ne pas passer derrière.
+Enter or Space opens the panel, Tab leads to the ticked option, the arrow keys change the theme at once. Escape closes the panel and gives the focus back to the button; on a phone, the menu stays open behind. Tab after the options also closes the panel, so as not to go behind it.
 
-Le bouton s'appelle « Thème » et annonce s'il est ouvert. Le choix en cours se lit dans le panneau.
+The button is called "Theme" and announces whether it is open. The current choice is read in the panel.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, le réglage reste masqué et la page suit l'appareil. Apporté plus tard par htmx, il marche sans rien initialiser. Garder `hidden` dans la réponse.
+Without a script, the switch stays hidden and the page follows the device. Brought later by htmx, it works with nothing to initialize. Keep `hidden` in the answer.

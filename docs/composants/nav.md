@@ -1,79 +1,91 @@
-# Menu
+# Navigation menu
 
-Aller d'un écran à l'autre de l'application, et voir où l'on est.
+Go from one screen to another, and see where one is.
 
-<!-- Autres noms : navigation sidebar -->
+<!-- Also called: navbar sidebar tabs -->
 
-- **À employer** une fois par page, dans l'en-tête de la [mise en page](page.md), qui décide s'il se place en haut ou à gauche.
-- **Prendre plutôt** un [choix segmenté](segmented.md) pour changer une vue dans la page, un [lien de retour](back.md) pour remonter d'une fiche à sa liste, un [fil d'Ariane](breadcrumb.md) plus bas encore.
+- **Use it** once per page, in the header of the [page layout](page.md), which decides whether it goes at the top or on the left.
+- **Use something else** to change a view in the page ([segmented control](segmented.md)), to go up from an item to its list ([back link](back.md)), or deeper still ([breadcrumb](breadcrumb.md)).
 
-## Exemple
+## Example
 
-Une entrée est un lien, avec son icône. `aria-current="page"` désigne la page en cours.
+An entry is a link, with its icon. `aria-current="page"` marks the current page.
 
-```html
-<nav class="nav" aria-label="Principal">
+```html demo
+<nav class="nav" aria-label="Main">
   <ul>
-    <li><a href="/applications" aria-current="page">
+    <li><a href="#example" aria-current="page">
       <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#apps"/></svg>
       Applications
     </a></li>
-    <li><a href="/groupes">
+    <li><a href="#example">
       <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users-group"/></svg>
-      Groupes
+      Groups
     </a></li>
   </ul>
 </nav>
 ```
 
-Pour le voir en place : [menu en haut](page.md#menu-en-haut), [menu à gauche](page.md#menu-à-gauche).
+To see it in place: [menu at the top](page.md#menu-at-the-top), [menu on the left](page.md#menu-on-the-left).
 
-## Variantes et états
+## Variants and states
 
-Dans le menu à gauche, des **titres** rangent les entrées. Chaque titre nomme sa liste. Il est en encre et en gras, sans icône ; les entrées restent grises.
+In the menu on the left, **titles** sort the entries. Each title names its list. It is bold and dark, without an icon; the entries stay gray.
 
-```html
-<p id="nav-access">Accès</p>
-<ul aria-labelledby="nav-access">…</ul>
+A **number** on the right says how many items the screen holds. It does not announce something new.
+
+```html demo
+<nav class="nav" aria-label="Main, with titles">
+  <p id="nav-access">Access</p>
+  <ul aria-labelledby="nav-access">
+    <li><a href="#variants-and-states" aria-current="page">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>
+      People
+      <span class="nav-count">38</span>
+    </a></li>
+    <li><a href="#variants-and-states">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users-group"/></svg>
+      Groups
+      <span class="nav-count">4</span>
+    </a></li>
+  </ul>
+  <p id="nav-system">System</p>
+  <ul aria-labelledby="nav-system">
+    <li><a href="#variants-and-states">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>
+      Settings
+    </a></li>
+  </ul>
+</nav>
 ```
 
-Un **nombre** à droite dit combien d'éléments contient l'écran. Il n'annonce pas une nouveauté.
+The **current page** has a white line in the bar at the top, and a light pill in the menu on the left and in the open menu of a phone. The HTML is the same.
 
-```html
-<a href="/personnes">
-  <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>
-  Personnes
-  <span class="nav-count">38</span>
-</a>
-```
+## Contract
 
-La **page en cours** porte un trait blanc dans la barre du haut, une pastille claire dans le menu à gauche et dans le menu ouvert sur téléphone. Le HTML est le même.
-
-## Contrat
-
-| Élément, classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<nav class="nav" aria-label="Principal">` | Obligatoire, dans `page-menu`. Le nom le distingue d'une autre navigation, une pagination par exemple. |
-| `<ul>`, `<li>`, `<a>` | Une liste de liens. Un lecteur d'écran annonce ainsi le nombre d'entrées. |
-| `<svg class="icon">` | Obligatoire, avant le libellé. La barre du haut la masque entre 760 et 960 px, pour que cinq entrées tiennent. |
-| `aria-current="page"` | Sur l'entrée de la page en cours, ou de la liste dont vient la fiche. C'est lui qui dessine la marque : aucune classe à ajouter. |
-| `<p id>` et `aria-labelledby` | Titre d'un groupe. Menu à gauche seulement. |
-| `nav-count` | Nombre à droite. Menu à gauche seulement. |
+| `<nav class="nav" aria-label="Main">` | Required, in `page-menu`. The name sets it apart from another navigation, such as the pages of a table. |
+| `<ul>`, `<li>`, `<a>` | A list of links. This is how a screen reader announces the number of entries. |
+| `<svg class="icon">` | Required, before the label. The bar at the top hides it between 760 and 960 px, so that five entries fit. |
+| `aria-current="page"` | On the entry of the current page, or of the list that the item comes from. It draws the mark: no class to add. |
+| `<p id>` and `aria-labelledby` | Title of a group. Menu on the left only. |
+| `nav-count` | Number on the right. Menu on the left only. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **NAV-01** | Un seul niveau de menu, toujours visible sur grand écran. En haut : cinq entrées courtes au plus, sans titre. À gauche : huit entrées au plus, sous trois titres au maximum. Seul un site de plusieurs dizaines de pages, comme une documentation, en a deux : les [rubriques en haut, leurs pages à gauche](page.md#menu-en-haut-et-rubrique-à-gauche). | relecture |
-| **NAV-03** | Une seule entrée porte `aria-current`, et l'on voit laquelle dans les deux thèmes et en contraste élevé. | test |
-| **NAV-04** | Un libellé est un nom, d'un ou deux mots, le même que le titre de l'écran. | relecture |
-| **NAV-05** | Les entrées gardent le même ordre sur toutes les pages. | relecture |
-| **NAV-06** | Un titre ne ressemble pas à une entrée : ni la même couleur, ni la même graisse. | test |
+| **NAV-01** | A single level of menu, always visible on a large screen. At the top: five short entries at most, without a title. On the left: eight entries at most, under three titles at most. Only a site of several dozen pages, such as a documentation, has two levels: the [sections at the top, their pages on the left](page.md#menu-at-the-top-and-section-on-the-left). | review |
+| **NAV-03** | A single entry has `aria-current`, and it shows which one in both themes and in high contrast. | test |
+| **NAV-04** | A label is a noun, of one or two words, the same as the title of the screen. | review |
+| **NAV-05** | The entries keep the same order on every page. | review |
+| **NAV-06** | A title does not look like an entry: neither the same color nor the same weight. | test |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab passe d'une entrée à l'autre, dans l'ordre de la page. Ce sont des liens, pas un `role="menu"` : les flèches n'y font rien.
+Tab goes from one entry to the next, in the order of the page. These are links, not a `role="menu"`: the arrow keys do nothing.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Tout fonctionne sans script. Une entrée charge une vraie page : titre, focus et menu fermé sont alors corrects d'eux-mêmes. Ne pas remplacer seulement le contenu avec htmx.
+Everything works without a script. An entry loads a real page: the title, the focus and the closed menu are then right by themselves. Do not replace only the content with htmx.

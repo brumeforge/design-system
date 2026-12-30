@@ -1,31 +1,31 @@
-# Mise en page
+# Page layout
 
-Le cadre de chaque écran une fois connecté : le menu, le compte et le contenu.
+The frame of each screen once signed in: menu, account and content.
 
-<!-- Autres noms : layout gabarit -->
+<!-- Also called: layout shell template frame sidebar -->
 
-- **Menu en haut**, `page-top` : jusqu'à cinq entrées courtes. Le contenu est centré sur 1 000 px.
-- **Menu à gauche**, `page-side` : au-delà, ou quand le contenu demande toute la largeur. Les entrées sont rangées sous des titres.
-- **Menu en haut et rubrique à gauche**, `page-top` avec `page-section` : un site de plusieurs dizaines de pages. Une application n'en a pas besoin.
-- **Ne pas l'employer** pour une page sans menu, comme la connexion, ni pour une [page d'erreur](error-page.md).
+- **Menu at the top**, `page-top`: up to five short entries. The content is centered on 1,000 px.
+- **Menu on the left**, `page-side`: beyond that, or when the content needs the whole width. The entries are sorted under titles.
+- **Menu at the top and section on the left**, `page-top` with `page-section`: a site of several dozen pages. An application does not need it.
+- **Do not use it** for a page without a menu, such as the sign-in page, nor for an [error page](error-page.md).
 
-La barre du haut prend la [couleur principale](../theming.md) de l'application : on la reconnaît au premier coup d'œil. Rien à écrire pour cela.
+The bar at the top takes the [main color](../theming.md) of the application, which is recognized at a glance. Nothing to write for that.
 
-Sous 760 px, les deux premières se ressemblent : le [menu](nav.md) attend derrière un bouton « Menu ».
+Under 760 px, the first two look alike: the [menu](nav.md) waits behind a "Menu" button.
 
-## Menu en haut
+## Menu at the top
 
 ```html page page-top
 <body class="page-top">
-  <a class="skip-link" href="#content">Aller au contenu</a>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="page-header">
-    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Exemple</a>
+    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Harbor</a>
     <button class="btn" type="button" popovertarget="menu">
       <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
       Menu
     </button>
     <div class="page-menu" id="menu" popover>
-      <nav class="nav" aria-label="Principal">
+      <nav class="nav" aria-label="Main">
         <ul>
           <li><a href="#applications" aria-current="page">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#apps"/></svg>
@@ -33,11 +33,11 @@ Sous 760 px, les deux premières se ressemblent : le [menu](nav.md) attend derri
           </a></li>
           <li><a href="#groups">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users-group"/></svg>
-            Groupes
+            Groups
           </a></li>
           <li><a href="#log">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>
-            Journal
+            Log
           </a></li>
         </ul>
       </nav>
@@ -46,14 +46,14 @@ Sous 760 px, les deux premières se ressemblent : le [menu](nav.md) attend derri
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
-          <span>Thème</span>
+          <span>Theme</span>
         </button>
         <div id="theme" popover>
           <fieldset>
-            <legend class="visually-hidden">Thème</legend>
-            <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Suit votre appareil</small></span></label>
-            <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Clair</label>
-            <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Sombre</label>
+            <legend class="visually-hidden">Theme</legend>
+            <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+            <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+            <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
           </fieldset>
         </div>
       </div>
@@ -65,48 +65,48 @@ Sous 760 px, les deux premières se ressemblent : le [menu](nav.md) attend derri
   </header>
   <main id="content">
     <h1>Applications</h1>
-    <p>Huit applications sont ouvertes à <a href="#family">votre groupe</a>.</p>
+    <p>Eight applications are open to <a href="#family">your group</a>.</p>
   </main>
 </body>
 ```
 
-## Menu à gauche
+## Menu on the left
 
-Le même HTML, avec une autre classe et des titres dans le menu.
+The same HTML, with another class and titles in the menu.
 
 ```html page page-side
 <body class="page-side">
-  <a class="skip-link" href="#content">Aller au contenu</a>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="page-header">
-    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Exemple</a>
+    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Harbor</a>
     <button class="btn" type="button" popovertarget="menu">
       <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
       Menu
     </button>
     <div class="page-menu" id="menu" popover>
-      <nav class="nav" aria-label="Principal">
-        <p id="nav-access">Accès</p>
+      <nav class="nav" aria-label="Main">
+        <p id="nav-access">Access</p>
         <ul aria-labelledby="nav-access">
           <li><a href="#people" aria-current="page">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>
-            Personnes
+            People
             <span class="nav-count">38</span>
           </a></li>
           <li><a href="#groups">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users-group"/></svg>
-            Groupes
+            Groups
             <span class="nav-count">4</span>
           </a></li>
         </ul>
-        <p id="nav-system">Système</p>
+        <p id="nav-system">System</p>
         <ul aria-labelledby="nav-system">
           <li><a href="#status">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#activity"/></svg>
-            État du service
+            Service status
           </a></li>
           <li><a href="#settings">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>
-            Réglages
+            Settings
           </a></li>
         </ul>
       </nav>
@@ -115,14 +115,14 @@ Le même HTML, avec une autre classe et des titres dans le menu.
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
-          <span>Thème</span>
+          <span>Theme</span>
         </button>
         <div id="theme" popover>
           <fieldset>
-            <legend class="visually-hidden">Thème</legend>
-            <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Suit votre appareil</small></span></label>
-            <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Clair</label>
-            <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Sombre</label>
+            <legend class="visually-hidden">Theme</legend>
+            <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+            <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+            <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
           </fieldset>
         </div>
       </div>
@@ -135,29 +135,29 @@ Le même HTML, avec une autre classe et des titres dans le menu.
   <main id="content">
     <a class="back" href="#people">
       <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-left"/></svg>
-      Retour aux personnes
+      Back to people
     </a>
     <h1>Anne-Sophie de La Rochefoucauld-Montmorency</h1>
-    <p>Dernière connexion le 28 décembre 2026 à 09:12.</p>
+    <p>Last sign-in on December 28, 2026 at 9:12 AM.</p>
   </main>
 </body>
 ```
 
-## Menu en haut et rubrique à gauche
+## Menu at the top and section on the left
 
-Pour un site qui a beaucoup de pages, comme une documentation : les rubriques en haut, les pages de la rubrique à gauche. C'est le menu en haut, suivi d'un `page-section`.
+For a site with many pages, such as a documentation: the sections at the top, the pages of the section on the left. It is the menu at the top, followed by a `page-section`.
 
 ```html page page-section
 <body class="page-top">
-  <a class="skip-link" href="#content">Aller au contenu</a>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="page-header">
-    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Exemple</a>
+    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Harbor</a>
     <button class="btn" type="button" popovertarget="menu">
       <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
       Menu
     </button>
     <div class="page-menu" id="menu" popover>
-      <nav class="nav" aria-label="Rubriques">
+      <nav class="nav" aria-label="Sections">
         <ul>
           <li><a href="#guide" aria-current="page">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>
@@ -165,7 +165,7 @@ Pour un site qui a beaucoup de pages, comme une documentation : les rubriques en
           </a></li>
           <li><a href="#tools">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#apps"/></svg>
-            Outils
+            Tools
           </a></li>
         </ul>
       </nav>
@@ -174,14 +174,14 @@ Pour un site qui a beaucoup de pages, comme une documentation : les rubriques en
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
           <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
-          <span>Thème</span>
+          <span>Theme</span>
         </button>
         <div id="theme" popover>
           <fieldset>
-            <legend class="visually-hidden">Thème</legend>
-            <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Suit votre appareil</small></span></label>
-            <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Clair</label>
-            <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Sombre</label>
+            <legend class="visually-hidden">Theme</legend>
+            <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+            <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+            <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
           </fieldset>
         </div>
       </div>
@@ -198,68 +198,68 @@ Pour un site qui a beaucoup de pages, comme une documentation : les rubriques en
     </button>
     <div id="section" popover>
       <nav class="nav" aria-label="Guide">
-        <p id="section-start">Commencer</p>
+        <p id="section-start">Get started</p>
         <ul aria-labelledby="section-start">
           <li><a href="#first-loan" aria-current="page">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>
-            Premier prêt
+            First loan
           </a></li>
           <li><a href="#account">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg>
-            Ouvrir un compte
+            Open an account
           </a></li>
         </ul>
-        <p id="section-together">À plusieurs</p>
+        <p id="section-together">With others</p>
         <ul aria-labelledby="section-together">
           <li><a href="#group">
             <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users-group"/></svg>
-            Partager un prêt
+            Share a loan
           </a></li>
         </ul>
       </nav>
     </div>
   </div>
   <main id="content">
-    <h1>Premier prêt</h1>
-    <p>Un outil se garde quatorze jours. <a href="#extend">Prolonger un prêt</a> reste possible si personne ne l’attend.</p>
+    <h1>First loan</h1>
+    <p>A tool can be kept for fourteen days. <a href="#extend">Extending a loan</a> is possible if nobody is waiting for it.</p>
   </main>
 </body>
 ```
 
-## Contrat
+## Contract
 
-| Élément, classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `page-top` ou `page-side` | Obligatoire, sur `<body>`. Passer de l'une à l'autre ne change que la place du menu. |
-| `<a class="skip-link" href="#content">` | Obligatoire, premier élément de la page. Invisible jusqu'à ce que le clavier l'atteigne. |
-| `<header class="page-header">` | Obligatoire, enfant direct de `<body>`. Contient la marque, le bouton et le menu, dans cet ordre. |
-| `brand` | Obligatoire. Lien vers l'accueil. Le nom est écrit, l'image a donc un `alt` vide. |
-| `<button class="btn" popovertarget="menu">` | Obligatoire. Visible sur téléphone seulement, il ouvre `page-menu`. L'icône est toujours suivie du mot « Menu ». |
-| `<div class="page-menu" id="menu" popover>` | Obligatoire. `id` et `popovertarget` ont la même valeur. |
-| `theme` | Facultatif, dans `page-menu`, entre le `<nav>` et le compte. Le [réglage du thème](theme.md) : une icône dans la barre du haut, une ligne ailleurs. |
-| `account` | Obligatoire. Lien vers le compte de la personne, en dernier dans `page-menu` : son [avatar](avatar.md), puis son nom. Sans avatar, l'icône `user-circle` prend sa place. Sur un site public, un lien « Se connecter », avec l'icône `login-2`. |
-| `<div class="page-section">` | Facultatif, dans `page-top`, juste après l'en-tête. Le menu de la rubrique : un bouton, qui porte son nom et ne se voit que sur téléphone, puis un `<div popover>` qui contient un second `<nav class="nav">`, avec des titres et son propre `aria-label`. |
-| `<main id="content">` | Obligatoire, juste après l'en-tête, ou après `page-section`. Un seul par page. |
-| `<footer class="page-footer">` | Facultatif, juste après `<main>`. Le [pied de page](footer.md). |
+| `page-top` or `page-side` | Required, on `<body>`. Going from one to the other only changes the place of the menu. |
+| `<a class="skip-link" href="#content">` | Required, first element of the page. Invisible until the keyboard reaches it. |
+| `<header class="page-header">` | Required, direct child of `<body>`. Holds the brand, the button and the menu, in this order. |
+| `brand` | Required. Link to the home page. The name is written, so the image has an empty `alt`. |
+| `<button class="btn" popovertarget="menu">` | Required. Visible on a phone only, it opens `page-menu`. The icon is always followed by the word "Menu". |
+| `<div class="page-menu" id="menu" popover>` | Required. `id` and `popovertarget` have the same value. |
+| `theme` | Optional, in `page-menu`, between the `<nav>` and the account. The [theme switch](theme.md): an icon in the bar at the top, a line elsewhere. |
+| `account` | Required. Link to the account of the person, last in `page-menu`: their [avatar](avatar.md), then their name. Without an avatar, the `user-circle` icon takes its place, as on the screen of the [dashboard](board.md). On a public site, a "Sign in" link, with the `login-2` icon, as on the screen of the [footer](footer.md). |
+| `<div class="page-section">` | Optional, in `page-top`, right after the header. The menu of the section: a button, which has its name and only shows on a phone, then a `<div popover>` that holds a second `<nav class="nav">`, with titles and its own `aria-label`. |
+| `<main id="content">` | Required, right after the header, or after `page-section`. Only one per page. |
+| `<footer class="page-footer">` | Optional, right after `<main>`. The [footer](footer.md). |
 
-**Les espaces.** Dans `<main>`, un [message](message.md) et des [chiffres clés](figures.md) gardent 16 px avec ce qui les suit. Un `<h2>` ou un `<h3>` placé juste avant un [tableau](table.md), des [filtres](filters.md) ou des chiffres clés garde 28 px au-dessus de lui et 10 px au-dessous, comme avant un [tableau de bord](board.md). Rien à ajouter dans l'application. C'est aussi vrai dans un `<div>` ou une `<section>` sans classe, enfant direct de `<main>`. Ailleurs (formulaire, case d'un tableau de bord, fenêtre), l'espace vient de ce qui contient le bloc.
+**Spacing.** In `<main>`, a [message](message.md) and [key figures](figures.md) each keep 16 px from what follows them. An `<h2>` or an `<h3>` placed right before a [table](table.md), [filters](filters.md) or key figures keeps 28 px above it and 10 px below, as before a [dashboard](board.md). Nothing to add in the application. This is also true in a `<div>` or a `<section>` without a class, direct child of `<main>`. Elsewhere (form, cell of a dashboard, dialog), the space comes from what holds the block.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **PAG-01** | Une application garde la même mise en page sur tous ses écrans. | relecture |
-| **PAG-02** | Le lien d'évitement est le premier arrêt du clavier et mène au contenu. | test |
-| **PAG-03** | Rien ne se place avant l'en-tête, à part le lien d'évitement : le menu du téléphone s'ouvre juste sous la barre. Un message se met en haut de `<main>`. | relecture |
-| **PAG-04** | Le nom de la personne mène à son compte. La déconnexion s'y trouve, pas dans le menu. | relecture |
-| **PAG-05** | Avec `page-section`, l'entrée en cours est marquée dans les deux menus : la rubrique en haut, la page à gauche. | relecture |
+| **PAG-01** | An application keeps the same page layout on all its screens. | review |
+| **PAG-02** | The skip link is the first stop of the keyboard and leads to the content. | test |
+| **PAG-03** | Nothing goes before the header, except the skip link: the menu of a phone opens right under the bar. A message goes at the top of `<main>`. | review |
+| **PAG-04** | The name of the person leads to their account. Signing out is there, not in the menu. | review |
+| **PAG-05** | With `page-section`, the current entry is marked in both menus: the section at the top, the page on the left. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Le premier appui sur Tab montre « Aller au contenu ». Entrée y mène, sans traverser le menu.
+The first press on Tab shows "Skip to content". Enter leads there, without going through the menu.
 
-Sur téléphone, le bouton annonce si le menu est ouvert. Une fois le menu ouvert, au doigt, à la souris ou au clavier, Tab y entre. Échap ou un appui à côté le ferme ; Échap rend aussi le focus au bouton. Tant qu'il est ouvert, le contenu est masqué : le focus ne peut pas passer derrière.
+On a phone, the button announces whether the menu is open. Once the menu is open, by touch, mouse or keyboard, Tab enters it. Escape or a press beside it closes it; Escape also gives the focus back to the button. As long as it is open, the content is hidden: the focus cannot go behind.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-L'ouverture du menu vient du navigateur (`popover`) : elle marche sans script, et rien n'est à initialiser. `brume.js` ferme seulement le menu dans deux cas : quand on quitte la page, pour ne pas le retrouver ouvert avec le bouton Retour, et quand une entrée mène à un endroit de la même page, qu'il cacherait. Sans script, Échap ou un appui à côté le ferme.
+The browser opens the menu (`popover`): it works without a script, and there is nothing to initialize. `brume.js` only closes the menu in two cases: when the person leaves the page, so that it is not found open with the Back button, and when an entry leads to a place of the same page, which it would hide. Without a script, Escape or a press beside it closes it.
