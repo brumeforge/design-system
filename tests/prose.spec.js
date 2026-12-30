@@ -26,6 +26,31 @@ test("starts and ends flush with its container", async ({ page }) => {
   expect(gaps).toEqual([24, 24]);
 });
 
+test("a title stays close to its text, and an item to what it holds, with or without code", async ({ page }) => {
+  const code = '<div class="snippet"><pre><code>rsync</code></pre></div>';
+  const margins = await demo(page, 0).evaluate((element, code) => {
+    element.innerHTML = `<div class="prose">
+      <h2>Title</h2><p id="text">Text</p><h2>Title</h2>${code}
+      <ul id="list"><li>One<ul id="nested"><li>Two</li><li id="next">Three</li></ul></li><li>Four${code}</li></ul>
+    </div>`;
+    // In parts of the size of their own text, as the rules are written.
+    return Object.fromEntries(
+      ["#text", "h2 + .snippet", "#list", "#nested", "#next", "li > .snippet"].map((selector) => {
+        const { fontSize, marginTop } = getComputedStyle(element.querySelector(selector));
+        return [selector, parseFloat(marginTop) / parseFloat(fontSize)];
+      }),
+    );
+  }, code);
+  expect(margins).toEqual({
+    "#text": 0.5,
+    "h2 + .snippet": 0.5,
+    "#list": 1,
+    "#nested": 0.375,
+    "#next": 0.375,
+    "li > .snippet": 0.375,
+  });
+});
+
 test("a wide table scrolls by itself, even with a hidden text at its far end", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const table = demo(page, 2).locator("table");
