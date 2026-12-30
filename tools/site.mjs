@@ -143,6 +143,10 @@ const SECTIONS = {
         "docs/templates/records.md": "list-details",
         "docs/templates/settings.md": "settings",
       },
+      Sites: {
+        "docs/templates/blog.md": "news",
+        "docs/templates/site.md": "browser",
+      },
       Access: {
         "docs/templates/sign-in.md": "login-2",
         "docs/templates/first-steps.md": "list-check",
