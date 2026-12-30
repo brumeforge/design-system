@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cumulus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | Tidewater</title>
+<link rel="stylesheet" href="/static/brume/brume.css">
+<script src="/static/brume/brume.js"></script>
+<script src="/static/brume/charts.js"></script>
+</head>
+<body class="page-side">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="page-header">
+  <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Tidewater</a>
+  <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+  <div class="page-menu" id="menu" popover>
+    <nav class="nav" aria-label="Main">
+      <p id="nav-monitor">Monitor</p>
+      <ul aria-labelledby="nav-monitor">
+          <li><a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#activity"/></svg>Overview</a></li>
+          <li><a href="index.html#services"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#apps"/></svg>Services<span class="nav-count">7</span></a></li>
+          <li><a href="index.html#incident"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>Incidents<span class="nav-count">1</span></a></li>
+          <li><a href="#logs"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>Logs</a></li>
+      </ul>
+      <p id="nav-project">Project</p>
+      <ul aria-labelledby="nav-project">
+          <li><a href="index.html#limits"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#category"/></svg>Usage</a></li>
+          <li><a href="#members"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Members<span class="nav-count">9</span></a></li>
+          <li><a href="#settings"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>Settings</a></li>
+      </ul>
+    </nav>
+    <div class="theme" data-theme-switch hidden>
+      <button class="btn btn-quiet" type="button" popovertarget="theme"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg><span>Theme</span></button>
+      <div id="theme" popover>
+        <fieldset>
+          <legend class="visually-hidden">Theme</legend>
+          <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+          <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+          <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+        </fieldset>
+      </div>
+    </div>
+    <a class="account" href="#account"><span class="avatar" aria-hidden="true">NO</span>Nadia Okafor</a>
+  </div>
+</header>
+<main id="content">
+<div class="message message-warning" id="incident">
+  <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-triangle"/></svg>
+  <div>
+    <p><strong>checkout-api has been slow since 1:20 PM</strong></p>
+    <p>Response time is 2,140 ms for 95% of requests, against a target of 400 ms. It started 8 minutes after version 232 was deployed.</p>
+  </div>
+  <a class="btn" href="service.html">Open checkout-api</a>
+</div>
+<form class="board-top" method="get" aria-label="Grouping and dates" data-submit>
+  <h1>Overview</h1>
+  <div class="board-by" role="radiogroup" aria-labelledby="group-by">
+    <span id="group-by">Group by</span>
+    <div class="segmented">
+      <label><input type="radio" name="group" value="day" data-submit checked>Day</label>
+      <label><input type="radio" name="group" value="week" data-submit>Week</label>
+    </div>
+  </div>
+  <div class="period" role="group" aria-label="Period" data-max="2026-12-29">
+    <input type="hidden" name="hours" data-period-hours value="">
+    <button type="button" data-period-step="-1" aria-label="Previous period"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+    <button type="button" popovertarget="overview-period">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>
+      <span class="period-value">Last 30 days</span>
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg>
+    </button>
+    <button type="button" data-period-step="1" aria-label="Next period"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+    <div class="panel period-panel" popover id="overview-period" role="dialog" aria-label="Choose a period">
+      <div class="period-presets">
+          <button type="button" data-from="2026-12-29" data-to="2026-12-29">Today</button>
+          <button type="button" data-from="2026-12-23" data-to="2026-12-29">Last 7 days</button>
+          <button type="button" data-from="2026-11-30" data-to="2026-12-29">Last 30 days</button>
+          <button type="button" data-from="2026-12-01" data-to="2026-12-31">This month</button>
+          <button type="button" data-from="2026-10-01" data-to="2026-12-31">This quarter</button>
+          <button type="button" data-from="2026-01-01" data-to="2026-12-31">This year</button>
+      </div>
+      <div class="period-custom">
+        <div class="period-dates">
+          <div class="field"><label for="overview-period-from">From</label><input class="input" type="date" id="overview-period-from" name="from" value="2026-11-30"></div>
+          <div class="field"><label for="overview-period-to">To</label><input class="input" type="date" id="overview-period-to" name="to" value="2026-12-29" aria-describedby="overview-period-error"></div>
+        </div>
+        <p class="error" id="overview-period-error" role="alert"><span hidden>The end date is before the start date</span></p>
+        <div class="calendar">
+          <button type="button" data-month-step="-1" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+          <button type="button" data-month-step="1" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+        </div>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="overview-period" popovertargetaction="hide">Show metrics</button>
+      </div>
+    </div>
+  </div>
+  <button class="btn no-script" type="submit">Apply</button>
+</form>
+<div id="overview">
+  <div class="figures">
+    <div><span>Requests</span><strong>48.2M</strong><span data-trend="1665268 1741777 1733087 1685892 1665801 1336058 1378179 1698641 1942386 1752858 1767664 1682407 1351138 1424757 1713542 1809615 1844935 1784094 1402118 1416948 1448370 1836375 1815973 1920553 1510191 1420568 1162428 1472338 1789645"></span><small><b>+8%</b> on the previous 30 days</small></div>
+    <div><span>Failed requests</span><strong>103.5k</strong><span data-trend="2157 2482 2178 2462 5914 2395 2008 2882 2560 2175 2957 2331 2095 2102 2496 2223 3196 2683 27460 2259 2081 2606 2502 2888 2623 2067 1562 1981 2460"></span><small><b>0.21%</b> of all requests</small></div>
+    <div><span>Response time</span><strong>236 ms</strong><span data-trend="207 207 230 211 438 185 201 215 210 217 233 215 200 203 225 208 224 233 612 205 205 211 219 214 231 226 186 199 213"></span><small><b class="figures-bad">2 days</b> over the 400 ms target</small></div>
+    <div><span>Uptime</span><strong>99.94%</strong><small><b>26 min</b> down, target 99.9%</small></div>
+  </div>
+
+  <h2>Traffic</h2>
+  <div class="board">
+    <figure class="chart chart-tall board-main" data-chart="bars">
+      <figcaption>
+        <h3>Requests per day</h3>
+        <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
+      </figcaption>
+      <div class="chart-table" role="region" tabindex="0" aria-label="Requests per day, as a table">
+        <table>
+          <thead><tr><th scope="col">Day</th><th scope="col">Successful</th><th scope="col" data-series="fail">Failed</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-short="Nov 30">Monday, November 30</th><td data-value="1663111">1,663,111</td><td data-value="2157">2,157</td></tr>
+          <tr><th scope="row" data-short="Dec 1">Tuesday, December 1</th><td data-value="1739295">1,739,295</td><td data-value="2482">2,482</td></tr>
+          <tr><th scope="row" data-short="Dec 2">Wednesday, December 2</th><td data-value="1730909">1,730,909</td><td data-value="2178">2,178</td></tr>
+          <tr><th scope="row" data-short="Dec 3">Thursday, December 3</th><td data-value="1683430">1,683,430</td><td data-value="2462">2,462</td></tr>
+          <tr><th scope="row" data-short="Dec 4">Friday, December 4</th><td data-value="1659887">1,659,887</td><td data-value="5914">5,914</td></tr>
+          <tr><th scope="row" data-short="Dec 5">Saturday, December 5</th><td data-value="1333663">1,333,663</td><td data-value="2395">2,395</td></tr>
+          <tr><th scope="row" data-short="Dec 6">Sunday, December 6</th><td data-value="1376171">1,376,171</td><td data-value="2008">2,008</td></tr>
+          <tr><th scope="row" data-short="Dec 7">Monday, December 7</th><td data-value="1695759">1,695,759</td><td data-value="2882">2,882</td></tr>
+          <tr><th scope="row" data-short="Dec 8">Tuesday, December 8</th><td data-value="1939826">1,939,826</td><td data-value="2560">2,560</td></tr>
+          <tr><th scope="row" data-short="Dec 9">Wednesday, December 9</th><td data-value="1750683">1,750,683</td><td data-value="2175">2,175</td></tr>
+          <tr><th scope="row" data-short="Dec 10">Thursday, December 10</th><td data-value="1764707">1,764,707</td><td data-value="2957">2,957</td></tr>
+          <tr><th scope="row" data-short="Dec 11">Friday, December 11</th><td data-value="1680076">1,680,076</td><td data-value="2331">2,331</td></tr>
+          <tr><th scope="row" data-short="Dec 12">Saturday, December 12</th><td data-value="1349043">1,349,043</td><td data-value="2095">2,095</td></tr>
+          <tr><th scope="row" data-short="Dec 13">Sunday, December 13</th><td data-value="1422655">1,422,655</td><td data-value="2102">2,102</td></tr>
+          <tr><th scope="row" data-short="Dec 14">Monday, December 14</th><td data-value="1711046">1,711,046</td><td data-value="2496">2,496</td></tr>
+          <tr><th scope="row" data-short="Dec 15">Tuesday, December 15</th><td data-value="1807392">1,807,392</td><td data-value="2223">2,223</td></tr>
+          <tr><th scope="row" data-short="Dec 16">Wednesday, December 16</th><td data-value="1841739">1,841,739</td><td data-value="3196">3,196</td></tr>
+          <tr><th scope="row" data-short="Dec 17">Thursday, December 17</th><td data-value="1781411">1,781,411</td><td data-value="2683">2,683</td></tr>
+          <tr><th scope="row" data-short="Dec 18">Friday, December 18<small>Outage, 26 min</small></th><td data-value="1374658">1,374,658</td><td data-value="27460">27,460</td></tr>
+          <tr><th scope="row" data-short="Dec 19">Saturday, December 19</th><td data-value="1414689">1,414,689</td><td data-value="2259">2,259</td></tr>
+          <tr><th scope="row" data-short="Dec 20">Sunday, December 20</th><td data-value="1446289">1,446,289</td><td data-value="2081">2,081</td></tr>
+          <tr><th scope="row" data-short="Dec 21">Monday, December 21</th><td data-value="1833769">1,833,769</td><td data-value="2606">2,606</td></tr>
+          <tr><th scope="row" data-short="Dec 22">Tuesday, December 22</th><td data-value="1813471">1,813,471</td><td data-value="2502">2,502</td></tr>
+          <tr><th scope="row" data-short="Dec 23">Wednesday, December 23</th><td data-value="1917665">1,917,665</td><td data-value="2888">2,888</td></tr>
+          <tr><th scope="row" data-short="Dec 24">Thursday, December 24</th><td data-value="1507568">1,507,568</td><td data-value="2623">2,623</td></tr>
+          <tr><th scope="row" data-short="Dec 25">Friday, December 25</th><td data-value="1418501">1,418,501</td><td data-value="2067">2,067</td></tr>
+          <tr><th scope="row" data-short="Dec 26">Saturday, December 26</th><td data-value="1160866">1,160,866</td><td data-value="1562">1,562</td></tr>
+          <tr><th scope="row" data-short="Dec 27">Sunday, December 27</th><td data-value="1470357">1,470,357</td><td data-value="1981">1,981</td></tr>
+          <tr><th scope="row" data-short="Dec 28">Monday, December 28</th><td data-value="1787185">1,787,185</td><td data-value="2460">2,460</td></tr>
+          <tr data-partial><th scope="row" data-short="Dec 29">Tuesday, December 29 (until 2 PM)</th><td data-value="1035570">1,035,570</td><td data-value="5730">5,730</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <section class="board-side">
+      <h3>Requests by service</h3>
+      <p>48,214,906 in the last 30 days</p>
+      <table class="share">
+        <caption class="visually-hidden">Requests by service</caption>
+        <tbody>
+          <tr data-series="1"><th scope="row">storefront-web</th><td data-value="18852028">18,852,028</td><td>39%</td></tr>
+          <tr data-series="2"><th scope="row">checkout-api</th><td data-value="10559064">10,559,064</td><td>22%</td></tr>
+          <tr data-series="3"><th scope="row">media-resizer</th><td data-value="8582253">8,582,253</td><td>18%</td></tr>
+          <tr data-series="4"><th scope="row">search-index</th><td data-value="6701871">6,701,871</td><td>14%</td></tr>
+          <tr data-series="other"><th scope="row">2 others</th><td data-value="3519690">3,519,690</td><td>7%</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <figure class="chart board-main" data-chart="heat" data-unit="requests per hour" data-less="Fewer" data-more="More">
+      <figcaption>
+        <h3>When traffic peaks</h3>
+        <p>Requests per hour, on average, in Central European Time</p>
+        <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
+      </figcaption>
+      <div class="chart-table" role="region" tabindex="0" aria-label="When traffic peaks, as a table">
+        <table>
+          <thead><tr><th scope="col">Day</th><th scope="col" data-short="12 AM">12 AM to 3 AM</th><th scope="col" data-short="3 AM">3 AM to 6 AM</th><th scope="col" data-short="6 AM">6 AM to 9 AM</th><th scope="col" data-short="9 AM">9 AM to 12 PM</th><th scope="col" data-short="12 PM">12 PM to 3 PM</th><th scope="col" data-short="3 PM">3 PM to 6 PM</th><th scope="col" data-short="6 PM">6 PM to 9 PM</th><th scope="col" data-short="9 PM">9 PM to 12 AM</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-short="Mon">Monday</th><td data-value="13951">13,951</td><td data-value="9414">9,414</td><td data-value="36734">36,734</td><td data-value="90614">90,614</td><td data-value="109448">109,448</td><td data-value="104352">104,352</td><td data-value="135206">135,206</td><td data-value="93751">93,751</td></tr>
+          <tr><th scope="row" data-short="Tue">Tuesday</th><td data-value="14430">14,430</td><td data-value="9628">9,628</td><td data-value="35970">35,970</td><td data-value="102128">102,128</td><td data-value="103886">103,886</td><td data-value="100488">100,488</td><td data-value="131092">131,092</td><td data-value="91175">91,175</td></tr>
+          <tr><th scope="row" data-short="Wed">Wednesday</th><td data-value="14224">14,224</td><td data-value="9149">9,149</td><td data-value="35218">35,218</td><td data-value="95534">95,534</td><td data-value="103569">103,569</td><td data-value="103424">103,424</td><td data-value="127082">127,082</td><td data-value="98503">98,503</td></tr>
+          <tr><th scope="row" data-short="Thu">Thursday</th><td data-value="13680">13,680</td><td data-value="8617">8,617</td><td data-value="33827">33,827</td><td data-value="91083">91,083</td><td data-value="99567">99,567</td><td data-value="93415">93,415</td><td data-value="130648">130,648</td><td data-value="92912">92,912</td></tr>
+          <tr><th scope="row" data-short="Fri">Friday</th><td data-value="12291">12,291</td><td data-value="8211">8,211</td><td data-value="30298">30,298</td><td data-value="80799">80,799</td><td data-value="90815">90,815</td><td data-value="86952">86,952</td><td data-value="119201">119,201</td><td data-value="76962">76,962</td></tr>
+          <tr><th scope="row" data-short="Sat">Saturday</th><td data-value="20688">20,688</td><td data-value="12028">12,028</td><td data-value="18055">18,055</td><td data-value="49591">49,591</td><td data-value="72349">72,349</td><td data-value="71203">71,203</td><td data-value="109649">109,649</td><td data-value="83534">83,534</td></tr>
+          <tr><th scope="row" data-short="Sun">Sunday</th><td data-value="24888">24,888</td><td data-value="12693">12,693</td><td data-value="18995">18,995</td><td data-value="55382">55,382</td><td data-value="75097">75,097</td><td data-value="84716">84,716</td><td data-value="119230">119,230</td><td data-value="88729">88,729</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <section class="board-side">
+      <h3>Where requests come from</h3>
+      <p>Six first countries</p>
+      <table class="ranking">
+        <caption class="visually-hidden">Requests by country</caption>
+        <tbody>
+          <tr><th scope="row">Germany</th><td data-value="13693033">13,693,033</td></tr>
+          <tr><th scope="row">France</th><td data-value="9498336">9,498,336</td></tr>
+          <tr><th scope="row">Netherlands</th><td data-value="6316152">6,316,152</td></tr>
+          <tr><th scope="row">Spain</th><td data-value="4483986">4,483,986</td></tr>
+          <tr><th scope="row">Poland</th><td data-value="3905407">3,905,407</td></tr>
+          <tr><th scope="row">Sweden</th><td data-value="2507175">2,507,175</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <h2>Speed and errors</h2>
+  <div class="board" data-chart-together>
+    <figure class="chart chart-tall board-main" data-chart="lines" data-unit="ms" data-limit="400">
+      <figcaption>
+        <h3>Response time per day</h3>
+        <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
+      </figcaption>
+      <div class="chart-table" role="region" tabindex="0" aria-label="Response time per day, as a table">
+        <table>
+          <caption>Target: 400 ms</caption>
+          <thead><tr><th scope="col">Day</th><th scope="col">95% of requests</th><th scope="col">Median</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-short="Nov 30">Monday, November 30</th><td data-value="207">207 ms</td><td data-value="81">81 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 1">Tuesday, December 1</th><td data-value="207">207 ms</td><td data-value="88">88 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 2">Wednesday, December 2</th><td data-value="230">230 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 3">Thursday, December 3</th><td data-value="211">211 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 4">Friday, December 4</th><td data-value="438">438 ms</td><td data-value="121">121 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 5">Saturday, December 5</th><td data-value="185">185 ms</td><td data-value="76">76 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 6">Sunday, December 6</th><td data-value="201">201 ms</td><td data-value="79">79 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 7">Monday, December 7</th><td data-value="215">215 ms</td><td data-value="85">85 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 8">Tuesday, December 8</th><td data-value="210">210 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 9">Wednesday, December 9</th><td data-value="217">217 ms</td><td data-value="89">89 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 10">Thursday, December 10</th><td data-value="233">233 ms</td><td data-value="96">96 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 11">Friday, December 11</th><td data-value="215">215 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 12">Saturday, December 12</th><td data-value="200">200 ms</td><td data-value="82">82 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 13">Sunday, December 13</th><td data-value="203">203 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 14">Monday, December 14</th><td data-value="225">225 ms</td><td data-value="89">89 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 15">Tuesday, December 15</th><td data-value="208">208 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 16">Wednesday, December 16</th><td data-value="224">224 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 17">Thursday, December 17</th><td data-value="233">233 ms</td><td data-value="92">92 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 18">Friday, December 18<small>Outage, 26 min</small></th><td data-value="612">612 ms</td><td data-value="148">148 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 19">Saturday, December 19</th><td data-value="205">205 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 20">Sunday, December 20</th><td data-value="205">205 ms</td><td data-value="83">83 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 21">Monday, December 21</th><td data-value="211">211 ms</td><td data-value="86">86 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 22">Tuesday, December 22</th><td data-value="219">219 ms</td><td data-value="89">89 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 23">Wednesday, December 23</th><td data-value="214">214 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 24">Thursday, December 24</th><td data-value="231">231 ms</td><td data-value="98">98 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 25">Friday, December 25</th><td data-value="226">226 ms</td><td data-value="94">94 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 26">Saturday, December 26</th><td data-value="186">186 ms</td><td data-value="74">74 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 27">Sunday, December 27</th><td data-value="199">199 ms</td><td data-value="84">84 ms</td></tr>
+          <tr><th scope="row" data-short="Dec 28">Monday, December 28</th><td data-value="213">213 ms</td><td data-value="87">87 ms</td></tr>
+          <tr data-partial><th scope="row" data-short="Dec 29">Tuesday, December 29 (until 2 PM)</th><td data-value="352">352 ms</td><td data-value="104">104 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <section class="board-side">
+      <h3>Slowest routes</h3>
+      <p>Response time, 95% of requests</p>
+      <table class="ranking">
+        <caption class="visually-hidden">Slowest routes</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Route</span></th><th scope="col"><span class="visually-hidden">Response time</span></th><th scope="col" class="ranking-note">Change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>GET /search</code></th><td data-value="640">640 ms</td><td class="ranking-note">+4%</td></tr>
+          <tr><th scope="row"><code>POST /checkout</code></th><td data-value="580">580 ms</td><td class="ranking-note">+38%</td></tr>
+          <tr><th scope="row"><code>GET /media/{id}</code></th><td data-value="480">480 ms</td><td class="ranking-note">−12%</td></tr>
+          <tr><th scope="row"><code>GET /orders</code></th><td data-value="310">310 ms</td><td class="ranking-note">+1%</td></tr>
+          <tr><th scope="row"><code>GET /products</code></th><td data-value="180">180 ms</td><td class="ranking-note">−3%</td></tr>
+          <tr><th scope="row"><code>GET /</code></th><td data-value="96">96 ms</td><td class="ranking-note">0%</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <figure class="chart" data-chart="bars">
+      <figcaption>
+        <h3>Failed requests per day</h3>
+        <p>0.21% of all requests</p>
+        <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
+      </figcaption>
+      <div class="chart-table" role="region" tabindex="0" aria-label="Failed requests per day, as a table">
+        <table>
+          <thead><tr><th scope="col">Day</th><th scope="col" data-series="fail">Failed</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-short="Nov 30">Monday, November 30</th><td data-value="2157">2,157</td></tr>
+          <tr><th scope="row" data-short="Dec 1">Tuesday, December 1</th><td data-value="2482">2,482</td></tr>
+          <tr><th scope="row" data-short="Dec 2">Wednesday, December 2</th><td data-value="2178">2,178</td></tr>
+          <tr><th scope="row" data-short="Dec 3">Thursday, December 3</th><td data-value="2462">2,462</td></tr>
+          <tr><th scope="row" data-short="Dec 4">Friday, December 4</th><td data-value="5914">5,914</td></tr>
+          <tr><th scope="row" data-short="Dec 5">Saturday, December 5</th><td data-value="2395">2,395</td></tr>
+          <tr><th scope="row" data-short="Dec 6">Sunday, December 6</th><td data-value="2008">2,008</td></tr>
+          <tr><th scope="row" data-short="Dec 7">Monday, December 7</th><td data-value="2882">2,882</td></tr>
+          <tr><th scope="row" data-short="Dec 8">Tuesday, December 8</th><td data-value="2560">2,560</td></tr>
+          <tr><th scope="row" data-short="Dec 9">Wednesday, December 9</th><td data-value="2175">2,175</td></tr>
+          <tr><th scope="row" data-short="Dec 10">Thursday, December 10</th><td data-value="2957">2,957</td></tr>
+          <tr><th scope="row" data-short="Dec 11">Friday, December 11</th><td data-value="2331">2,331</td></tr>
+          <tr><th scope="row" data-short="Dec 12">Saturday, December 12</th><td data-value="2095">2,095</td></tr>
+          <tr><th scope="row" data-short="Dec 13">Sunday, December 13</th><td data-value="2102">2,102</td></tr>
+          <tr><th scope="row" data-short="Dec 14">Monday, December 14</th><td data-value="2496">2,496</td></tr>
+          <tr><th scope="row" data-short="Dec 15">Tuesday, December 15</th><td data-value="2223">2,223</td></tr>
+          <tr><th scope="row" data-short="Dec 16">Wednesday, December 16</th><td data-value="3196">3,196</td></tr>
+          <tr><th scope="row" data-short="Dec 17">Thursday, December 17</th><td data-value="2683">2,683</td></tr>
+          <tr><th scope="row" data-short="Dec 18">Friday, December 18<small>Outage, 26 min</small></th><td data-value="27460">27,460</td></tr>
+          <tr><th scope="row" data-short="Dec 19">Saturday, December 19</th><td data-value="2259">2,259</td></tr>
+          <tr><th scope="row" data-short="Dec 20">Sunday, December 20</th><td data-value="2081">2,081</td></tr>
+          <tr><th scope="row" data-short="Dec 21">Monday, December 21</th><td data-value="2606">2,606</td></tr>
+          <tr><th scope="row" data-short="Dec 22">Tuesday, December 22</th><td data-value="2502">2,502</td></tr>
+          <tr><th scope="row" data-short="Dec 23">Wednesday, December 23</th><td data-value="2888">2,888</td></tr>
+          <tr><th scope="row" data-short="Dec 24">Thursday, December 24</th><td data-value="2623">2,623</td></tr>
+          <tr><th scope="row" data-short="Dec 25">Friday, December 25</th><td data-value="2067">2,067</td></tr>
+          <tr><th scope="row" data-short="Dec 26">Saturday, December 26</th><td data-value="1562">1,562</td></tr>
+          <tr><th scope="row" data-short="Dec 27">Sunday, December 27</th><td data-value="1981">1,981</td></tr>
+          <tr><th scope="row" data-short="Dec 28">Monday, December 28</th><td data-value="2460">2,460</td></tr>
+          <tr data-partial><th scope="row" data-short="Dec 29">Tuesday, December 29 (until 2 PM)</th><td data-value="5730">5,730</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <figure class="chart" data-chart="histogram">
+      <figcaption>
+        <h3>Spread of response times</h3>
+        <p>All requests of the period, in ms</p>
+        <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
+      </figcaption>
+      <div class="chart-table" role="region" tabindex="0" aria-label="Spread of response times, as a table">
+        <table>
+          <thead><tr><th scope="col">Duration</th><th scope="col">Requests</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-short="0">0 to 50 ms</th><td data-value="10800138">10,800,138</td></tr>
+          <tr><th scope="row" data-short="50">50 to 100 ms</th><td data-value="14898405">14,898,405</td></tr>
+          <tr><th scope="row" data-short="100">100 to 150 ms</th><td data-value="11378717">11,378,717</td></tr>
+          <tr><th scope="row" data-short="150">150 to 200 ms</th><td data-value="6364367">6,364,367</td></tr>
+          <tr><th scope="row" data-short="200">200 to 250 ms<small>95%</small></th><td data-value="3037539">3,037,539</td></tr>
+          <tr><th scope="row" data-short="250">250 to 300 ms</th><td data-value="723223">723,223</td></tr>
+          <tr><th scope="row" data-short="300">300 to 350 ms</th><td data-value="337504">337,504</td></tr>
+          <tr><th scope="row" data-short="350">350 to 400 ms</th><td data-value="192859">192,859</td></tr>
+          <tr><th scope="row" data-short="400">400 to 450 ms</th><td data-value="144644">144,644</td></tr>
+          <tr><th scope="row" data-short="450">450 to 500 ms</th><td data-value="96429">96,429</td></tr>
+          <tr><th scope="row" data-short="500">500 to 550 ms</th><td data-value="48214">48,214</td></tr>
+          <tr><th scope="row" data-short="550+">550 ms and more</th><td data-value="192867">192,867</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+
+  <h2 id="limits">Availability and limits</h2>
+  <div class="board">
+    <section class="board-main">
+      <h3>Uptime, last 90 days</h3>
+      <p>Amber: slow. Red and taller: down.</p>
+      <ul class="uptime" aria-label="Last 90 days" data-from="2026-10-01" data-to="2026-12-29" data-fine="No incident">
+        <li>
+          <strong>storefront-web</strong>
+          <ol>
+            <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Outage of 26 minutes</span></li>
+          </ol>
+          <p>99.98%</p>
+        </li>
+        <li>
+          <strong>checkout-api</strong>
+          <ol>
+            <li data-state="fail"><time datetime="2026-10-14">Wednesday, October 14</time>: <span>Outage of 12 minutes</span></li>
+            <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Outage of 26 minutes</span></li>
+            <li data-state="warning"><time datetime="2026-12-29">Tuesday, December 29</time>: <span>Slow since 1:20 PM</span></li>
+          </ol>
+          <p>99.97%</p>
+        </li>
+        <li>
+          <strong>media-resizer</strong>
+          <ol>
+            <li data-state="fail"><time datetime="2026-10-21">Wednesday, October 21</time>: <span>Queue stopped for 1 h 50</span></li>
+            <li data-state="warning"><time datetime="2026-11-08">Sunday, November 8</time>: <span>Slow for 1 h 10</span></li>
+          </ol>
+          <p>99.92%</p>
+        </li>
+        <li>
+          <strong>search-index</strong>
+          <ol>
+            <li data-state="warning"><time datetime="2026-12-18">Friday, December 18</time>: <span>Slow for 40 minutes</span></li>
+          </ol>
+          <p>100%</p>
+        </li>
+        <li>
+          <strong>auth-gateway</strong>
+          <p>100%</p>
+        </li>
+      </ul>
+    </section>
+    <section class="board-side">
+      <h3>Team plan</h3>
+      <p>Used in December, on the 29th at 2 PM</p>
+      <div class="quota">
+        <label for="quota-logs">Log storage</label>
+        <p><strong>46.8</strong> of 50 GB</p>
+        <meter id="quota-logs" min="0" max="50" low="37.5" high="45" optimum="0" value="46.8">46.8 of 50 GB</meter>
+        <small>Full in about 2 days. Older logs will be dropped.</small>
+      </div>
+      <div class="quota">
+        <label for="quota-builds">Build minutes</label>
+        <p><strong>4,710</strong> of 6,000</p>
+        <meter id="quota-builds" min="0" max="6000" low="4500" high="5400" optimum="0" value="4710">4,710 of 6,000</meter>
+      </div>
+      <div class="quota">
+        <label for="quota-bandwidth">Bandwidth</label>
+        <p><strong>1.42</strong> of 2 TB</p>
+        <meter id="quota-bandwidth" min="0" max="2" low="1.5" high="1.8" optimum="0" value="1.42">1.42 of 2 TB</meter>
+      </div>
+      <div class="quota">
+        <label for="quota-seats">Seats</label>
+        <p><strong>9</strong> of 10</p>
+        <meter id="quota-seats" min="0" max="10" low="9" high="10" optimum="0" value="9">9 of 10</meter>
+      </div>
+      <div class="quota">
+        <label for="quota-domains">Custom domains</label>
+        <p><strong>0</strong> of 25</p>
+        <meter id="quota-domains" min="0" max="25" low="19" high="23" optimum="0" value="0">0 of 25</meter>
+      </div>
+    </section>
+  </div>
+
+  <h2 id="services">Services</h2>
+  <div class="board">
+    <section class="board-wide">
+      <h3>All 7 services</h3>
+      <p>Last 30 days. p95: 95% of requests are faster than this.</p>
+  <div class="table table-plain">
+    <table>
+      <caption class="visually-hidden">Services over the last 30 days</caption>
+      <thead>
+        <tr><th scope="col">Service</th><th scope="col">State</th><th scope="col" class="number">Requests</th><th scope="col" class="number">Failed</th><th scope="col" class="number">p95</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><a href="#storefront-web">storefront-web</a><small>Web app, 6 instances</small></th><td>Healthy</td><td class="number" data-label="Requests:">18,852,028</td><td class="number" data-label="Failed:">0.09%</td><td class="number" data-label="p95:">182 ms</td></tr>
+        <tr><th scope="row"><a href="service.html">checkout-api</a><small>API, 4 instances</small></th><td><span class="badge badge-warning">Slow</span></td><td class="number" data-label="Requests:">10,559,064</td><td class="number" data-label="Failed:">0.47%</td><td class="number" data-label="p95:">268 ms</td></tr>
+        <tr><th scope="row"><a href="#media-resizer">media-resizer</a><small>Worker, 3 instances</small></th><td>Healthy</td><td class="number" data-label="Requests:">8,582,253</td><td class="number" data-label="Failed:">0.31%</td><td class="number" data-label="p95:">412 ms</td></tr>
+        <tr><th scope="row"><a href="#search-index">search-index</a><small>API, 2 instances</small></th><td>Healthy</td><td class="number" data-label="Requests:">6,701,871</td><td class="number" data-label="Failed:">0.12%</td><td class="number" data-label="p95:">236 ms</td></tr>
+        <tr><th scope="row"><a href="#auth-gateway">auth-gateway</a><small>API, 2 instances</small></th><td>Healthy</td><td class="number" data-label="Requests:">2,651,819</td><td class="number" data-label="Failed:">0.07%</td><td class="number" data-label="p95:">94 ms</td></tr>
+        <tr><th scope="row"><a href="#docs-site">docs-site</a><small>Static site</small></th><td>Healthy</td><td class="number" data-label="Requests:">867,871</td><td class="number" data-label="Failed:">0.02%</td><td class="number" data-label="p95:">41 ms</td></tr>
+        <tr><th scope="row"><a href="#nightly-export">nightly-ledger-export-for-finance-and-compliance-eu-central</a><small>Scheduled job, last run November 2</small></th><td><span class="badge">Paused</span></td><td class="number" data-label="Requests:">0</td><td class="number" data-label="Failed:">None</td><td class="number" data-label="p95:">None</td></tr>
+      </tbody>
+    </table>
+  </div>
+    </section>
+  </div>
+</div>
+</main>
+</body>
+</html>

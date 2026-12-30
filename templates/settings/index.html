@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="stratocumulus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | Trestle</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/brume/brume.css">
+  <script src="/static/brume/brume.js"></script>
+</head>
+<body class="page-side">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="page-header">
+    <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Trestle</a>
+    <button class="btn" type="button" popovertarget="menu">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
+      Menu
+    </button>
+    <div class="page-menu" id="menu" popover>
+    <nav class="nav" aria-label="Main">
+      <p id="nav-bookings">Bookings</p>
+      <ul aria-labelledby="nav-bookings">
+        <li><a href="#schedule"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>Schedule</a></li>
+        <li><a href="#machines"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#tool"/></svg>Machines<span class="nav-count">12</span></a></li>
+      </ul>
+      <p id="nav-manage">Manage</p>
+      <ul aria-labelledby="nav-manage">
+        <li><a href="#members"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Members<span class="nav-count">38</span></a></li>
+        <li><a href="space.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>Workshop</a></li>
+      </ul>
+      <p id="nav-you">Your account</p>
+      <ul aria-labelledby="nav-you">
+        <li><a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg>Profile</a></li>
+        <li><a href="security.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#lock"/></svg>Security</a></li>
+        <li><a href="notifications.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#bell"/></svg>Notifications</a></li>
+      </ul>
+    </nav>
+    <div class="theme" data-theme-switch hidden>
+      <button class="btn btn-quiet" type="button" popovertarget="theme">
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+        <span>Theme</span>
+      </button>
+      <div id="theme" popover>
+        <fieldset>
+          <legend class="visually-hidden">Theme</legend>
+          <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+          <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+          <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+        </fieldset>
+      </div>
+    </div>
+      <a class="account" href="index.html"><span class="avatar" aria-hidden="true">MQ</span>Marisol Quintero</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="form">
+      <header>
+        <h1>Profile</h1>
+        <p class="muted">What members see about you. Each block saves on its own.</p>
+      </header>
+      <section class="form-section" aria-labelledby="you">
+        <header>
+          <h2 id="you">About you</h2>
+          <p>Shown next to your bookings.</p>
+        </header>
+        <form class="form" method="post" action="index-saved.html" enctype="multipart/form-data" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="photo">Photo <span class="optional">(optional)</span></label>
+              <div class="file file-small" data-max-size="5000000">
+                <ul></ul>
+                <div class="file-add">
+                  <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" aria-describedby="photo-hint">
+                  <div aria-hidden="true">
+                    <p class="file-fan"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-up"/></svg></p>
+                    <p class="file-invite"><span>Drop a photo here or <b>choose one</b></span><b>Choose a photo</b></p>
+                    <p class="file-more"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg><b>Choose another photo</b></p>
+                    <p class="file-drop">Drop to use this photo</p>
+                  </div>
+                  <p class="hint" id="photo-hint">JPEG or PNG, 5&nbsp;MB at most. Without one, your initials show: MQ.</p>
+                </div>
+                <p class="file-count" role="status" data-one="{n} file, {size}" data-other="{n} files, {size}" data-refused="Nothing to send"></p>
+                <div class="file-sending">
+                  <p data-sending="Sending: {sent} of {size}, about {time}" data-received="All sent, saving"></p>
+                  <button class="btn btn-link" type="button">Stop<span class="visually-hidden"> sending</span></button>
+                </div>
+                <template>
+                  <li>
+                    <span class="file-sheet" aria-hidden="true"></span>
+                    <div>
+                      <strong></strong>
+                      <p data-sending="{sent} of {size}" data-waiting="Waiting, {size}"></p>
+                      <p class="error" data-wrong-format="Will not be sent: it is not a JPEG or a PNG" data-too-heavy="Will not be sent: 5 MB at most"></p>
+                    </div>
+                    <button class="btn btn-quiet btn-icon" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg><span>Remove<span class="visually-hidden"></span></span></button>
+                    <p class="file-sent"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg><span class="visually-hidden">Sent</span></p>
+                  </li>
+                </template>
+              </div>
+            </div>
+            <div class="field">
+              <label for="name">Full name</label>
+              
+              <input class="input" id="name" name="name" type="text" value="Marisol Quintero-Whitfield" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="short-name">Name on the schedule <span class="optional">(optional)</span></label>
+              <p class="hint" id="short-name-hint">Short, to fit in a one-hour block.</p>
+              <input class="input" id="short-name" name="short-name" type="text" value="Mari" aria-describedby="short-name-hint" autocomplete="nickname">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-busy="Saving">Save profile</button>
+          </div>
+        </form>
+      </section>
+      <section class="form-section" aria-labelledby="email">
+        <header>
+          <h2 id="email">Email address</h2>
+          <p>To sign in and to receive alerts. It changes once the new address is confirmed.</p>
+        </header>
+        <div class="fields">
+          <ul class="rows">
+            <li>
+              <div>
+                <strong>marisol.quintero@example.org</strong> <span class="badge badge-success">In use</span>
+                <p>Sign in with this one until the new one is confirmed.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>marisol.quintero-whitfield@harborlane-toollibrary.example.org</strong> <span class="badge badge-warning">Not confirmed</span>
+                <p>Link sent today at 9:12 AM. It works for 24 hours.</p>
+              </div>
+              <form class="actions" method="post" action="index.html">
+                <button class="btn" type="submit" name="do" value="resend">Resend link<span class="visually-hidden"> to marisol.quintero-whitfield@harborlane-toollibrary.example.org</span></button>
+                <button class="btn" type="submit" name="do" value="cancel">Cancel change<span class="visually-hidden"> to marisol.quintero-whitfield@harborlane-toollibrary.example.org</span></button>
+              </form>
+            </li>
+          </ul>
+          <div class="actions">
+            <button class="btn" type="button" command="show-modal" commandfor="email-change">Use another address</button>
+          </div>
+        </div>
+      </section>
+      <section class="form-section" aria-labelledby="region">
+        <header>
+          <h2 id="region">Language and time</h2>
+          <p>For your screens, emails and texts.</p>
+        </header>
+        <form class="form" method="post" action="index-saved.html" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="language">Language</label>
+              <select class="input" id="language" name="language">
+                <option value="en-US" selected>English (United States)</option>
+                <option value="en-GB">English (United Kingdom)</option>
+                <option value="es-US" lang="es">Español (Estados Unidos)</option>
+                <option value="fr-FR" lang="fr">Français</option>
+                <option value="de-DE" lang="de">Deutsch</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="time-zone">Time zone</label>
+              <p class="hint" id="time-zone-hint">The workshop is in Los Angeles. Booking times follow your zone.</p>
+              <select class="input" id="time-zone" name="time-zone" data-suggest="No time zone for “{text}”" aria-describedby="time-zone-hint" required>
+                <optgroup label="America">
+                  <option value="America/Anchorage">Anchorage (UTC−9)</option>
+                  <option value="America/Boise">Boise (UTC−7)</option>
+                  <option value="America/Chicago">Chicago (UTC−6)</option>
+                  <option value="America/Denver">Denver (UTC−7)</option>
+                  <option value="America/Los_Angeles" data-words="Pacific Portland Seattle" selected>Los Angeles (UTC−8)</option>
+                  <option value="America/Argentina/ComodRivadavia" data-words="Argentina">Argentina, Comodoro Rivadavia (UTC−3)</option>
+                  <option value="America/New_York" data-words="Eastern Boston">New York (UTC−5)</option>
+                </optgroup>
+                <optgroup label="Europe">
+                  <option value="Europe/Lisbon">Lisbon (UTC)</option>
+                  <option value="Europe/London">London (UTC)</option>
+                  <option value="Europe/Madrid">Madrid (UTC+1)</option>
+                </optgroup>
+                <optgroup label="Asia and Pacific">
+                  <option value="Asia/Kolkata" data-words="India">Kolkata (UTC+5:30)</option>
+                  <option value="Asia/Manila">Manila (UTC+8)</option>
+                  <option value="Pacific/Auckland">Auckland (UTC+13)</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit" data-busy="Saving">Save language and time</button>
+          </div>
+        </form>
+      </section>
+      <section class="form-section" aria-labelledby="appearance">
+        <header>
+          <h2 id="appearance">Appearance</h2>
+          <p>Applies as soon as you pick it, in this browser only. Nothing to save.</p>
+        </header>
+        <div class="fields">
+          <fieldset class="field" data-theme-switch hidden>
+            <legend>Theme</legend>
+            <div class="segmented">
+              <label><input type="radio" name="theme-setting" value="auto">Auto</label>
+              <label><input type="radio" name="theme-setting" value="light">Light</label>
+              <label><input type="radio" name="theme-setting" value="dark">Dark</label>
+            </div>
+          </fieldset>
+          <noscript><p class="muted">The theme follows your device.</p></noscript>
+        </div>
+      </section>
+      <section class="form-section" aria-labelledby="session">
+        <header>
+          <h2 id="session">Sign out</h2>
+          <p>This browser only. Your other devices are under <a href="security.html#devices">Security</a>.</p>
+        </header>
+        <form class="actions" method="post" action="index.html">
+          <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#logout"/></svg>Sign out of Trestle</button>
+        </form>
+      </section>
+      <dialog class="dialog" id="email-change" aria-labelledby="email-change-title">
+        <form method="post" action="index.html" novalidate>
+          <h2 id="email-change-title">Use another email address</h2>
+          
+          <div class="field">
+              <label for="new-email">New email address</label>
+              
+              <input class="input" id="new-email" name="new-email" type="email" value="" autocomplete="email" required>
+            </div>
+          <div class="field">
+              <label for="email-password">Current password</label>
+              
+              <div class="password">
+                <input class="input" id="email-password" name="email-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+                <button type="button" data-password-toggle="Hide">Show<span class="visually-hidden"> current password</span></button>
+              </div>
+              
+            </div>
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="email-change">Cancel</button>
+            <button class="btn btn-primary" type="submit" data-busy="Sending">Use this address</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>

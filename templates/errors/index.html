@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cumulus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This page doesn’t exist, or has moved | Daybook</title>
+  <!-- Response code 404, signed-in person. Without a search in the app, keep the first button alone. -->
+  <!-- Shown at any address: once copied, make every path start with "/". -->
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/brume/brume.css">
+  <script src="/static/brume/brume.js"></script>
+</head>
+<body class="error-page">
+  <main>
+    <div>
+      <p class="brand"><img src="/static/logo.svg" width="32" height="32" alt="">Daybook</p>
+      <h1>This page doesn’t exist, or has moved</h1>
+      <p>It may have been renamed or deleted, or belong to a project you haven’t been added to. If you typed the address, a character may be missing.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/projects">Go to your projects</a>
+        <a class="btn" href="/search">Search Daybook</a>
+      </div>
+    </div>
+    <svg class="error-drawing" width="340" height="320" aria-hidden="true"><use href="/static/brume/drawings.svg#missing"/></svg>
+  </main>
+</body>
+</html>
