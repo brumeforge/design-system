@@ -438,11 +438,11 @@ test.describe("on a page in English, in an American browser", () => {
   });
 });
 
-for (const [lang, locale, date, time] of [
-  ["en", "en-GB", "15/01/2027", 1],
-  ["en", "en-US", "01/15/2027", 0],
-  ["en-GB", "en-US", "15/01/2027", 1],
-  ["de", "en-US", "15.01.2027", 1],
+for (const [lang, locale, date, time, words] of [
+  ["en", "en-GB", "15/01/2027", 1, "Friday 15 January"],
+  ["en", "en-US", "01/15/2027", 0, "Friday, January 15"],
+  ["en-GB", "en-US", "15/01/2027", 1, "Friday 15 January"],
+  ["de", "en-US", "15.01.2027", 1, "Freitag, 15. Januar"],
 ]) {
   test(`a page in ${lang} follows a browser in ${locale}`, async ({ browser, baseURL }) => {
     const context = await browser.newContext({ locale, baseURL });
@@ -450,6 +450,7 @@ for (const [lang, locale, date, time] of [
     await speak(page, lang);
     await page.goto(CARD);
     await expect(field(page)).toHaveValue(date);
+    await expect(page.locator(".date-words").first()).toContainText(words);
     // The browser already writes 12 hours the American way.
     await expect(page.locator("#reminder + .input")).toHaveCount(time);
     await field(page).fill(date);

@@ -29,4 +29,4 @@ Say what happened, then what to do. No blame, no code, no "Oops".
 
 ## Dates and numbers
 
-Follow the language of the page: "December 28, 2026" and "1,245,853" in American English, « 28 décembre 2026 » and « 1 245 853 » in French.
+Follow the language of the page: "December 28, 2026" and "1,245,853" in American English, « 28 décembre 2026 » and « 1 245 853 » in French. For a number, the [number](components/number.md) component does it, for the country of the person too.

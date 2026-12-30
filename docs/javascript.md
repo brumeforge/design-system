@@ -6,13 +6,14 @@
 
 The script listens on `document`. HTML inserted later, by htmx or by your own code, works without any setup.
 
-| Attribute | What it does |
+| Attribute or element | What it does |
 |---|---|
 | `data-theme-switch` | Shows the [theme switch](components/theme.md) and remembers the choice |
 | `data-busy` | Shows that a [button](components/btn.md) is waiting, and ignores further clicks |
 | `data-submit` | Sends the form as soon as a control changes, for [filters](components/filters.md) |
 | `data-copy` | Copies the text of an element, for a [code snippet](components/snippet.md) |
 | `data-suggest` | Suggests values while typing, for a [field](components/suggest.md) |
+| `<data class="number">` | Writes a [number or an amount](components/number.md) for the language and the country of the person |
 | `data-chart` | Draws a [chart](components/chart.md) from the table next to it, with `charts.js` |
 
 ## Without JavaScript

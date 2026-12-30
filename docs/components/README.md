@@ -52,6 +52,7 @@ The families and their order make the menu of the site.
 | [Fact list](facts.md) | `facts` | Delivered |
 | [Filters](filters.md): buttons, panel, bar for experts | `filters`, `query` | Delivered |
 | [Period](period.md) | `period` | Delivered |
+| [Number and amount](number.md) | `number` | Delivered |
 | [Badge and tag](badge.md) | `badge`, `tag` | Delivered |
 | [Avatar](avatar.md) | `avatar` | Delivered |
 | [Timeline](timeline.md) | `timeline` | Delivered |

@@ -315,6 +315,76 @@ document.addEventListener("input", ({ target }) => {
   });
 })();
 
+// Numbers and amounts, written for the language and the country of the person. `charts.js` uses it too.
+(() => {
+  const UNITS = new Set(Intl.supportedValuesOf("unit"));
+  const decimalsOf = (value) => (value.split(".")[1] ?? "").length;
+
+  // A language that says the country wins; otherwise the country is the one of the browser, for this language.
+  function locale(node = document.documentElement) {
+    const lang = node.closest("[lang]")?.lang;
+    return navigator.languages.find((language) => language.startsWith(`${lang}-`)) ?? (lang || undefined);
+  }
+
+  function optionsOf(lang, { currency, unit, sign, compact }, values) {
+    const options = { signDisplay: sign === undefined ? "auto" : "exceptZero" };
+    if (currency) Object.assign(options, { style: "currency", currency });
+    else if (unit?.split("-per-").every((part) => UNITS.has(part))) Object.assign(options, { style: "unit", unit });
+    if (compact !== undefined) return { ...options, notation: "compact", ...(compact && { maximumSignificantDigits: compact }) };
+
+    const decimals = Math.max(...values.map(decimalsOf));
+    if (!currency || !decimals) return { ...options, minimumFractionDigits: decimals, maximumFractionDigits: decimals };
+    // The decimals of the currency, or more for a price smaller than its smallest coin.
+    const usual = new Intl.NumberFormat(lang, options).resolvedOptions().maximumFractionDigits;
+    const needed = Math.max(...values.map((value) => decimalsOf(value.replace(/0+$/, ""))));
+    return { ...options, minimumFractionDigits: usual, maximumFractionDigits: Math.max(usual, needed) };
+  }
+
+  // `values` holds the text of a number, or of both ends of a range, with a point for decimals.
+  function write(node, form, ...values) {
+    const lang = locale(node);
+    const options = optionsOf(lang, form, values);
+    const format = new Intl.NumberFormat(lang, options);
+    const [from, to = from] = values.map(Number);
+    // The browser may write « −20–10 », which reads as « up to 10 ».
+    if (from !== to && from < 0) return values.map((value) => write(node, form, value)).join(" – ");
+    const parts = from === to ? format.formatToParts(from) : format.formatRangeToParts(from, to);
+    const text = parts
+      .map(({ type, value }) => {
+        if (type === "minusSign") return value.replace("-", "\u2212");
+        // « Ko », to go with « Mo ».
+        return type === "unit" ? value.replace(/^k(?=[bo]$)/i, "K") : value;
+      })
+      .join("")
+      // Geist draws the narrow space too thin to be seen.
+      .replaceAll("\u202f", "\u00a0");
+    return form.unit && !options.style ? `${text}\u00a0${form.unit}` : text;
+  }
+
+  function show(data) {
+    const { to, ...form } = data.dataset;
+    const values = to === undefined ? [data.value] : [data.value, to];
+    if (values.some((value) => !value.trim() || Number.isNaN(Number(value)))) return;
+    const text = write(data, form, ...values);
+    if (data.textContent !== text) data.textContent = text;
+  }
+
+  function showAll() {
+    for (const data of document.querySelectorAll("data.number")) {
+      try {
+        show(data);
+      } catch (error) {
+        // A currency that does not exist must not stop the numbers that follow.
+        reportError(error);
+      }
+    }
+  }
+  document.addEventListener("DOMContentLoaded", showAll);
+  document.addEventListener("htmx:after:swap", showAll);
+
+  globalThis.brume = { locale, write };
+})();
+
 // An image that never comes gives its place back to the initials of the avatar. This event does not bubble.
 document.addEventListener("error", ({ target }) => target.matches?.(".avatar > img") && target.remove(), true);
 
@@ -328,19 +398,15 @@ document.addEventListener("error", ({ target }) => target.matches?.(".avatar > i
   const rowsOf = (zone) => [...zone.querySelectorAll("li")];
   const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]);
 
-  function measure(value, unit, unitDisplay, maximumFractionDigits = 0) {
-    const { lang } = document.documentElement;
-    return new Intl.NumberFormat(lang || undefined, { style: "unit", unit, unitDisplay, maximumFractionDigits }).format(value);
-  }
-
   function weigh(size) {
-    if (size >= 1e6) return measure(size / 1e6, "megabyte", "short", 1);
-    // « Ko », to go with « Mo ».
-    return measure(Math.ceil(size / 1e3), "kilobyte", "short").replace(/k(?=\w)/, "K");
+    const [value, unit] = size >= 1e6 ? [Math.round(size / 1e5) / 10, "megabyte"] : [Math.ceil(size / 1e3), "kilobyte"];
+    return brume.write(document.documentElement, { unit }, String(value));
   }
 
-  const last = (seconds) =>
-    seconds > 55 ? measure(Math.ceil(seconds / 60), "minute", "long") : measure(Math.ceil(seconds / 5) * 5 || 5, "second", "long");
+  function last(seconds) {
+    const [value, unit] = seconds > 55 ? [seconds / 60, "minute"] : [Math.ceil(seconds / 5) * 5 || 5, "second"];
+    return new Intl.NumberFormat(brume.locale(), { style: "unit", unit, unitDisplay: "long" }).format(Math.ceil(value));
+  }
 
   function formatOf({ name }) {
     const end = name.match(/\.(\w{1,5})$/)?.[1].toUpperCase() ?? "";
@@ -1682,7 +1748,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   const read = (text) => (text ? at(...text.split("-").map((part, i) => part - (i === 1))) : null);
   const pad = (number) => String(number).padStart(2, "0");
   const write = (date) => (date ? `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` : "");
-  const format = (options) => new Intl.DateTimeFormat(document.documentElement.lang || undefined, options);
+  const format = (options) => new Intl.DateTimeFormat(locale(), options);
   const capital = (text) => text[0].toLocaleUpperCase() + text.slice(1);
   const monthName = (date) => capital(format({ month: "long", year: "numeric" }).format(date));
 
@@ -2018,7 +2084,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const distance = Math.round((date - at(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
     const parts = [format({ weekday: "long", day: "numeric", month: "long" }).format(date)];
     if (Math.abs(distance) <= 60) {
-      const relative = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined, { numeric: "auto" });
+      const relative = new Intl.RelativeTimeFormat(locale(), { numeric: "auto" });
       parts.push(`, ${relative.format(distance, "day")}`);
     }
     words.replaceChildren(...parts.map((part) => element("span", {}, part)));
@@ -2038,10 +2104,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   let held; // What had the focus before htmx changed the page.
   let ids = 0;
 
-  function locale() {
-    const { lang } = document.documentElement;
-    return navigator.languages.find((language) => language.split("-")[0] === lang) ?? (lang || undefined);
-  }
+  const { locale } = brume;
   // From 1, Monday, to 7, Sunday. Chrome had a property before the method, Firefox had nothing before its version 153.
   function firstDay() {
     const language = new Intl.Locale(locale() ?? navigator.language);
