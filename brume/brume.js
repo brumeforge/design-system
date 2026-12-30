@@ -2352,7 +2352,8 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
       const address = image.matches("img") ? "src" : "href";
       if (image.getAttribute(address) !== logo) image.setAttribute(address, logo);
     }
-    const tab = place.querySelector('link[rel="icon"]');
+    // The .ico beside it serves the browsers that do not read an SVG.
+    const tab = place.querySelector('link[rel="icon"]:not([href$=".ico"])');
     if (tab && tab.href !== logo) tab.href = logo;
   }
 

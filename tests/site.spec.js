@@ -98,6 +98,16 @@ test("the menu puts every component under its family", async ({ page }) => {
   }
 });
 
+test("every page and every logo has its icons", async ({ page }) => {
+  for (const path of PAGES) {
+    const html = await (await page.request.get(`/_site/${path}`)).text();
+    expect(html, path).toMatch(/<link rel="icon" href="[^"]*\/logos\/icons\/cumulus\.ico" sizes="48x48">\n<link rel="icon" href="[^"]*\.svg" type="image\/svg\+xml" sizes="any">\n<link rel="apple-touch-icon"/);
+  }
+  const logos = readdirSync(join(import.meta.dirname, "../logos")).filter((file) => /^[a-z]+\.svg$/.test(file)).map((file) => file.slice(0, -4));
+  expect(logos.length).toBeGreaterThan(10);
+  expect(readdirSync(join(import.meta.dirname, "../logos/icons")).sort()).toEqual(logos.flatMap((name) => [`${name}.ico`, `${name}.png`]).sort());
+});
+
 test("the site has no style of its own", async ({ page }) => {
   for (const path of PAGES) {
     const html = await (await page.request.get(`/_site/${path}`)).text();

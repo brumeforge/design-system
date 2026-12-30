@@ -140,7 +140,7 @@ test.describe("the main color", () => {
     await pick(page, "Pileus");
     await expect(root(page)).toHaveAttribute("data-accent", "pileus");
     await expect(logo(page)).toHaveAttribute("src", /pileus\.svg$/);
-    await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /pileus\.svg$/);
+    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", /pileus\.svg$/);
     await expect(page.locator('.demo [data-accent-switch] [value="pileus"]')).toBeChecked();
   });
 

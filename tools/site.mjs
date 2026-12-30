@@ -198,7 +198,11 @@ function resolve(href, source) {
 }
 
 const assets = (html, kit, cloud = "cumulus") =>
-  html.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/${cloud}.svg`);
+  html
+    .replaceAll("/static/brume/", kit)
+    .replaceAll("/static/logo.svg", `${kit}../logos/${cloud}.svg`)
+    .replaceAll('"/favicon.ico"', `"${kit}../logos/icons/${cloud}.ico"`)
+    .replaceAll('"/static/apple-touch-icon.png"', `"${kit}../logos/icons/${cloud}.png"`);
 const accentOf = (html) => html.match(/<html [^>]*data-accent="(\w+)"/)[1];
 
 // A whole screen does not fit in a card: it gets a page of its own, made from the HTML of the card.
@@ -714,7 +718,9 @@ function layout(source) {
 <meta property="og:title" content="${name.replaceAll('"', "&quot;")}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${address}">
-<link rel="icon" href="${root}/logos/cumulus.svg">
+<link rel="icon" href="${root}/logos/icons/cumulus.ico" sizes="48x48">
+<link rel="icon" href="${root}/logos/cumulus.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="${root}/logos/icons/cumulus.png">
 <link rel="alternate" type="text/markdown" href="${posix.basename(markdownPage(source))}">
 <link rel="stylesheet" href="${root}/brume/brume.css">
 <script src="${root}/brume/brume.js"></script>
