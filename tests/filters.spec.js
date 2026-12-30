@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { speak } from "./insert.mjs";
 
 const CARD = "/_site/docs/components/filters.html";
 const few = (page) => page.getByRole("search", { name: "People" });
@@ -43,10 +44,7 @@ for (const [lang, colon, amounts] of [
   ["en", ":", "€12.50 to €1,050"],
 ]) {
   test(`writes the colon and the numbers the way of a page in ${lang}`, async ({ page }) => {
-    await page.route("**/filters.html", async (route) => {
-      const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replace('<html lang="en"', `<html lang="${lang}"`) });
-    });
+    await speak(page, lang);
     await page.goto(CARD);
     const after = (locator) => locator.evaluate((element) => getComputedStyle(element, "::after").content);
     expect(await after(button(few(page), "Group").locator(".filter-name"))).toBe(`"${colon}"`);

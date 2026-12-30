@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { speak } from "./insert.mjs";
 
 const CARD = "/_site/docs/components/period.html";
 const form = (page) => page.locator(".demo form").first();
@@ -177,10 +178,7 @@ test("a year half typed is not heard", async ({ page }) => {
 test.describe("on a page in French, in a browser in English", () => {
   test.use({ locale: "en-US" });
   test.beforeEach(async ({ page }) => {
-    await page.route("**/period.html", async (route) => {
-      const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replace('<html lang="en"', '<html lang="fr"') });
-    });
+    await speak(page, "fr");
     await page.reload();
   });
 
