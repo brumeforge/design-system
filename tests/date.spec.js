@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/date.html";
-const field = (page) => page.getByRole("textbox", { name: "Fin des inscriptions", exact: true });
+const field = (page) => page.getByRole("textbox", { name: "Registration deadline", exact: true });
 const source = (page) => page.locator("#closing");
 const root = (page) => page.locator(".date").first();
 const words = (page) => root(page).locator(".date-words");
-const button = (page) => root(page).getByRole("button", { name: "Ouvrir le calendrier" });
-const panel = (page) => page.getByRole("dialog", { name: "Fin des inscriptions" });
+const button = (page) => root(page).getByRole("button", { name: "Open the calendar" });
+const panel = (page) => page.getByRole("dialog", { name: "Registration deadline" });
 const day = (page, name) => panel(page).getByRole("button", { name, exact: true });
-const hour = (page) => page.getByRole("textbox", { name: "Heure du rappel" });
+const hour = (page) => page.getByRole("textbox", { name: "Reminder time" });
 
 const swapped = (element) => element.dispatchEvent(new CustomEvent("htmx:after:swap", { bubbles: true }));
 
@@ -32,6 +32,12 @@ const wrap = (page, attributes) =>
       window.htmx?.process(demo);
     }, attributes);
 
+const speak = (page, lang) =>
+  page.route("**/date.html", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('<html lang="en"', `<html lang="${lang}"`) });
+  });
+
 async function open(page) {
   await page.clock.setFixedTime(new Date("2026-12-29T10:00:00"));
   await page.goto(CARD);
@@ -39,7 +45,10 @@ async function open(page) {
 
 test.describe("on a page in French, in a browser in English", () => {
   test.use({ locale: "en-US" });
-  test.beforeEach(({ page }) => open(page));
+  test.beforeEach(async ({ page }) => {
+    await speak(page, "fr");
+    await open(page);
+  });
 
   test("writes the date and the hour the French way, and sends the form of the server", async ({ page }) => {
     await expect(field(page)).toHaveValue("15/01/2027");
@@ -117,7 +126,7 @@ test.describe("on a page in French, in a browser in English", () => {
   });
 
   test("an error leaves once the date is complete and within its bounds", async ({ page }) => {
-    const late = page.getByRole("textbox", { name: "Fin de l’adhésion" });
+    const late = page.getByRole("textbox", { name: "End of the membership" });
     const error = page.locator("#renewal-error");
     await expect(late).toHaveValue("15/01/2028");
     for (const wrong of ["01/01/2028", "28/12/2026", "31/12", ""]) {
@@ -142,7 +151,7 @@ test.describe("on a page in French, in a browser in English", () => {
   test("shows again what the server refused", async ({ page }) => {
     const demo = page.locator(".demo").first();
     await demo.evaluate((element) => {
-      element.innerHTML = `<label for="closing">Fin des inscriptions</label><div class="date">
+      element.innerHTML = `<label for="closing">Registration deadline</label><div class="date">
         <input class="input" type="date" id="closing" name="closing" value="31/02/2027"><span class="date-words"></span></div>`;
     });
     await demo.evaluate(swapped);
@@ -156,13 +165,13 @@ test.describe("on a page in French, in a browser in English", () => {
       body = new URLSearchParams(route.request().postData()).get("closing");
       return route.fulfill({
         contentType: "text/html",
-        body: '<div class="field"><label for="new">Nouvelle date</label><div class="date"><input class="input" type="date" id="new" name="new" value="2027-02-01"><span class="date-words"></span></div></div>',
+        body: '<div class="field"><label for="new">New date</label><div class="date"><input class="input" type="date" id="new" name="new" value="2027-02-01"><span class="date-words"></span></div></div>',
       });
     });
     await wrap(page, 'hx-post="/closing" hx-target="this" hx-swap="innerHTML"');
     await field(page).fill("2/2/27");
     await field(page).press("Enter");
-    await expect(page.getByRole("textbox", { name: "Nouvelle date" })).toHaveValue("01/02/2027");
+    await expect(page.getByRole("textbox", { name: "New date" })).toHaveValue("01/02/2027");
     expect(body).toBe("2027-02-02");
   });
 
@@ -229,7 +238,7 @@ test.describe("on a page in French, in a browser in English", () => {
     await field(page).evaluate((input) => {
       input.closest(".field").insertAdjacentHTML(
         "beforeend",
-        '<input type="hidden" name="closing" value="first"><input name="closing" value="" aria-label="Autre">',
+        '<input type="hidden" name="closing" value="first"><input name="closing" value="" aria-label="Other">',
       );
     });
     await field(page).fill("31/02/2027");
@@ -246,7 +255,7 @@ test.describe("on a page in French, in a browser in English", () => {
     const demo = page.locator(".demo").nth(2);
     await demo.evaluate((element) => {
       element.innerHTML =
-        '<label for="reminder">Heure du rappel</label><input class="input input-time" type="time" id="reminder" name="reminder" value="14:30:00" required>';
+        '<label for="reminder">Reminder time</label><input class="input input-time" type="time" id="reminder" name="reminder" value="14:30:00" required>';
     });
     await demo.evaluate(swapped);
     await expect(hour(page)).toHaveValue("14:30");
@@ -266,13 +275,13 @@ test.describe("on a page in French, in a browser in English", () => {
   });
 
   test("the label and a link of the error summary lead to the field", async ({ page }) => {
-    await page.getByText("Fin des inscriptions", { exact: true }).first().click();
+    await page.getByText("Registration deadline", { exact: true }).first().click();
     await expect(field(page)).toBeFocused();
     await field(page).evaluate((input) => {
       input.blur();
-      input.closest(".demo").insertAdjacentHTML("beforeend", '<a href="#closing">Corriger la date</a>');
+      input.closest(".demo").insertAdjacentHTML("beforeend", '<a href="#closing">Correct the date</a>');
     });
-    await page.getByRole("link", { name: "Corriger la date" }).click();
+    await page.getByRole("link", { name: "Correct the date" }).click();
     await expect(field(page)).toBeFocused();
   });
 
@@ -343,7 +352,7 @@ test.describe("on a page in French, in a browser in English", () => {
 
   test("a day out of bounds cannot be chosen, nor a month without any", async ({ page }) => {
     await button(page).click();
-    const previous = panel(page).getByRole("button", { name: "Mois précédent" });
+    const previous = panel(page).getByRole("button", { name: "Previous month" });
     await previous.click();
     await expect(previous).toHaveAttribute("aria-disabled", "true");
     await previous.click({ force: true });
@@ -376,14 +385,35 @@ test.describe("on a page in French, in a browser in English", () => {
   });
 
   test("the day and the hour stack when the room is short", async ({ page }) => {
-    const start = page.getByRole("group", { name: "Début de l’atelier" });
+    const start = page.getByRole("group", { name: "Start of the workshop" });
     const boxes = () =>
-      Promise.all(["Jour", "Heure"].map((name) => start.getByRole("textbox", { name }).boundingBox()));
+      Promise.all(["Day", "Time"].map((name) => start.getByRole("textbox", { name }).boundingBox()));
     let [date, time] = await boxes();
     expect(time.x).toBeGreaterThan(date.x + date.width);
     await page.setViewportSize({ width: 320, height: 640 });
     [date, time] = await boxes();
     expect(time.y).toBeGreaterThan(date.y + date.height);
+  });
+});
+
+test.describe("on a page in English, in an American browser", () => {
+  test.use({ locale: "en-US" });
+  test.beforeEach(({ page }) => open(page));
+
+  test("the month comes first, in the field, the words and what is typed", async ({ page }) => {
+    await expect(field(page)).toHaveValue("01/15/2027");
+    await expect(field(page)).toHaveAttribute("placeholder", "mm/dd/yyyy");
+    await expect(words(page)).toHaveText("Friday, January 15, in 17 days");
+    await field(page).fill("3/4/27");
+    await field(page).blur();
+    await expect(field(page)).toHaveValue("03/04/2027");
+    expect(await sent(field(page))).toEqual({ closing: "2027-03-04" });
+  });
+
+  test("the calendar names its days in English", async ({ page }) => {
+    await button(page).click();
+    await expect(day(page, "Friday, January 15, 2027")).toBeFocused();
+    await expect(panel(page).locator("caption")).toHaveText("January 2027");
   });
 });
 
@@ -396,10 +426,7 @@ for (const [lang, locale, date, time] of [
   test(`a page in ${lang} follows a browser in ${locale}`, async ({ browser, baseURL }) => {
     const context = await browser.newContext({ locale, baseURL });
     const page = await context.newPage();
-    await page.route("**/date.html", async (route) => {
-      const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replace('<html lang="fr"', `<html lang="${lang}"`) });
-    });
+    await speak(page, lang);
     await page.goto(CARD);
     await expect(field(page)).toHaveValue(date);
     // The browser already writes 12 hours the American way.
@@ -414,10 +441,6 @@ for (const javaScriptEnabled of [true, false]) {
   test(`the hour of the browser is whole, ${javaScriptEnabled ? "with" : "without"} JavaScript`, async ({ browser, baseURL }) => {
     const context = await browser.newContext({ locale: "en-US", baseURL, javaScriptEnabled });
     const page = await context.newPage();
-    await page.route("**/date.html", async (route) => {
-      const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replace('<html lang="fr"', '<html lang="en"') });
-    });
     await page.goto(CARD);
     const [width, needed] = await page.locator("#reminder").evaluate((input) => {
       const { offsetWidth } = input;
@@ -440,13 +463,13 @@ test.describe("on a phone", () => {
     });
     await open(page);
     await expect(page.locator(".date > input").first()).toBeVisible();
-    await expect(page.locator(".date > input")).toHaveCount(3);
-    await expect(words(page)).toHaveText("vendredi 15 janvier, dans 17 jours");
+    await expect(page.locator(".date > input")).toHaveCount(5);
+    await expect(words(page)).toHaveText("Friday, January 15, in 17 days");
     await button(page).click();
     expect(await page.evaluate(() => window.opened)).toBe("closing");
     await expect(panel(page)).toBeHidden();
     await source(page).fill("2026-12-30");
-    await expect(words(page)).toHaveText("mercredi 30 décembre, demain");
+    await expect(words(page)).toHaveText("Wednesday, December 30, tomorrow");
   });
 });
 
