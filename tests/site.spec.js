@@ -156,3 +156,48 @@ test("in the menu of a phone, the search is as wide as the entries and apart fro
   expect(search.width).toBe(entry.width);
   expect(search.y - entry.y - entry.height).toBe(12);
 });
+
+test.describe("the long lists", () => {
+  const shown = (page) => page.locator("[data-words]:visible");
+  const find = (page, text) => page.getByRole("main").getByRole("searchbox").fill(text);
+
+  for (const [path, text, name] of [
+    ["docs/colors.html", "hairlines", "--line"],
+    ["docs/icons.html", "bin", "trash"],
+    ["docs/logos.html", "anvil", "Cumulonimbus"],
+    ["docs/components/index.html", "dropdown", "Action menu"],
+  ]) {
+    test(`${path} finds a thing by another word than its name`, async ({ page }) => {
+      await page.goto(`/_site/${path}`);
+      const all = await shown(page).count();
+      await find(page, text);
+      await expect(shown(page).filter({ hasText: name })).toBeVisible();
+      expect(await shown(page).count()).toBeLessThan(all / 2);
+      await expect(page.getByRole("status").filter({ hasText: ` of ${all} ` })).toBeVisible();
+    });
+  }
+
+  test("the words of a miniature do not find its component", async ({ page }) => {
+    await page.goto("/_site/docs/components/index.html");
+    await expect(page.locator(".tiles-mini .filter-value").first()).toHaveText("Friends, Family");
+    await find(page, "camille");
+    await expect(shown(page)).toHaveCount(0);
+  });
+
+  test("the logos show in an application, then at every size", async ({ page }) => {
+    await page.goto("/_site/docs/logos.html");
+    await page.getByRole("radio", { name: "In an application" }).check();
+    await expect(page.locator("[data-view=use]:visible")).toHaveCount(12);
+    await expect(page.locator("[data-view=logo]:visible")).toHaveCount(0);
+  });
+
+  test("the miniatures raise no error, and nothing in them can be reached", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("/_site/docs/components/index.html");
+    const views = page.locator(".tiles-mini");
+    expect(await views.count()).toBeGreaterThan(CARDS.length - 6);
+    expect(await views.evaluateAll((all) => all.filter((view) => !view.inert || view.querySelector("[id]:not([id^=icon-])")).length)).toBe(0);
+    expect(errors).toEqual([]);
+  });
+});
