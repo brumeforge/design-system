@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-accent="cirrus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Holdfast, nightly backup for small teams</title>
+    <link rel="icon" href="/static/logo.svg">
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+    <script src="/static/brume/charts.js"></script>
+  </head>
+  <body class="page-top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="page-header">
+      <a class="brand" href="#content"><img src="/static/logo.svg" width="26" height="26" alt="">Holdfast</a>
+      <button class="btn" type="button" popovertarget="menu">
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
+        Menu
+      </button>
+      <div class="page-menu" id="menu" popover>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            <li><a href="#how"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#activity"/></svg>How it works</a></li>
+            <li><a href="#details"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>What it does</a></li>
+            <li><a href="#prices"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#currency-euro"/></svg>Prices</a></li>
+            <li><a href="#questions"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#info-circle"/></svg>Questions</a></li>
+          </ul>
+        </nav>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+            <span>Theme</span>
+          </button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+        <a class="account" href="https://app.holdfast.example/sign-in"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>Sign in</a>
+      </div>
+    </header>
+    <main class="site" id="content">
+      <section class="band band-accent hero" aria-labelledby="title">
+        <div>
+          <h1 id="title">Your team’s files, as they were on any night</h1>
+          <div>
+            <p>Holdfast copies laptops, the shared drive and mailboxes every night. When a file is deleted or saved over, you pick the night and take it back.</p>
+            <div class="actions">
+              <a class="btn" href="https://app.holdfast.example/start">Start a 30-day trial</a>
+              <a class="link" href="#how">See how it works</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band band-lift" aria-labelledby="demo-title">
+        <div class="frame">
+          <header>
+            <h2 id="demo-title">Atelier Morel</h2>
+            <p>Last night: 5 of 6 sources copied, 1,284 files changed</p>
+          </header>
+          <div class="message message-warning">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-triangle"/></svg>
+            <div><p><strong>Marta’s laptop has missed 3 nights.</strong> It was asleep at 2:00 AM, and will be copied when it wakes.</p></div>
+            <button class="btn" type="button" inert>Email Marta</button>
+          </div>
+          <div class="split">
+            <div>
+              <h3>The last 90 nights</h3>
+              <ul class="uptime" aria-label="last 90 nights" data-from="2026-10-01" data-to="2026-12-29" data-fine="Copied">
+                <li>
+                  <strong>Shared drive</strong>
+                  <p>100%</p>
+                </li>
+                <li>
+                  <strong>Accounting PC</strong>
+                  <ol>
+                    <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Failed, the disk was full</span></li>
+                  </ol>
+                  <p>98.9%</p>
+                </li>
+                <li>
+                  <strong>Marta Kowalczyk-Lindqvist</strong>
+                  <ol>
+                    <li data-state="warning"><time datetime="2026-12-27">Sunday, December 27</time>: <span>Not copied, the laptop was asleep</span></li>
+                    <li data-state="warning"><time datetime="2026-12-28">Monday, December 28</time>: <span>Not copied, the laptop was asleep</span></li>
+                    <li data-state="warning"><time datetime="2026-12-29">Tuesday, December 29</time>: <span>Not copied, the laptop was asleep</span></li>
+                  </ol>
+                  <p>96.7%</p>
+                </li>
+                <li>
+                  <strong>Front desk iMac</strong>
+                  <ol>
+                    <li data-state="warning"><time datetime="2026-11-11">Wednesday, November 11</time>: <span>Copied 6 hours late, the power was off</span></li>
+                  </ol>
+                  <p>100%</p>
+                </li>
+                <li>
+                  <strong>Mail, 14 mailboxes</strong>
+                  <ol>
+                    <li data-state="fail"><time datetime="2026-11-03">Tuesday, November 3</time>: <span>2 mailboxes refused an expired password</span></li>
+                  </ol>
+                  <p>98.9%</p>
+                </li>
+                <li>
+                  <strong>Workshop server</strong>
+                  <p>100%</p>
+                </li>
+              </ul>
+              <div class="quota">
+                <label for="storage">Storage</label>
+                <p><strong>412 GB</strong> of 2 TB</p>
+                <meter id="storage" min="0" max="2000" value="412">412 GB of 2 TB</meter>
+              </div>
+            </div>
+            <div>
+              <h3>budget-2027.xlsx</h3>
+              <p>Shared drive / Accounts</p>
+              <div class="table table-plain">
+                <table>
+                  <caption class="visually-hidden">Versions of budget-2027.xlsx</caption>
+                  <thead>
+                    <tr><th scope="col">Night</th><th scope="col" class="number">Size</th><th scope="col" class="number"><span class="visually-hidden">Restore</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row"><time datetime="2026-12-29T02:04">Today, 2:04 AM</time><small>Before this morning’s edits</small></th>
+                      <td class="number" data-label="Size:">48 KB</td>
+                      <td class="number"><button class="btn btn-link" type="button" inert>Restore<span class="visually-hidden"> the version of Today, 2:04 AM</span></button></td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><time datetime="2026-12-28T02:04">Monday, Dec 28</time><small>Saved by Lena Hoffmann-Adeyemi</small></th>
+                      <td class="number" data-label="Size:">47 KB</td>
+                      <td class="number"><button class="btn btn-link" type="button" inert>Restore<span class="visually-hidden"> the version of Monday, Dec 28</span></button></td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><time datetime="2026-12-23T02:03">Wednesday, Dec 23</time><small>Saved by Tom Ibarra</small></th>
+                      <td class="number" data-label="Size:">44 KB</td>
+                      <td class="number"><button class="btn btn-link" type="button" inert>Restore<span class="visually-hidden"> the version of Wednesday, Dec 23</span></button></td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><time datetime="2026-11-30T02:05">Monday, Nov 30</time><small>End of month</small></th>
+                      <td class="number" data-label="Size:">39 KB</td>
+                      <td class="number"><button class="btn btn-link" type="button" inert>Restore<span class="visually-hidden"> the version of Monday, Nov 30</span></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band" id="how" aria-labelledby="how-title">
+        <div class="band-intro">
+          <h2 id="how-title">How it works</h2>
+          <p>Ten minutes to set up, then nothing to do until the morning you need a file.</p>
+        </div>
+        <div class="split">
+          <ol class="procedure">
+            <li>
+              <h3>Install the agent on each computer and server</h3>
+              <p>On a Mac or on Linux, one command.</p>
+              <div class="snippet">
+                <pre tabindex="0" id="install"><code>curl -fsSL https://get.holdfast.example | sh</code></pre>
+                <button type="button" data-copy="install" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
+                <p class="visually-hidden" role="status"></p>
+              </div>
+              <p><a class="link" href="https://get.holdfast.example/windows"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>Installer for Windows (MSI, 48 MB)</a></p>
+            </li>
+            <li>
+              <h3>Choose what to copy</h3>
+              <p>Folders, the shared drive, mailboxes. In the web app, or in a file you keep with the rest of your settings.</p>
+              <figure class="snippet">
+                <figcaption id="config-name"><code>holdfast.toml</code></figcaption>
+                <pre tabindex="0" id="config"><code><span class="code-name">[copy]</span>
+folders <span class="muted">=</span> <span class="code-value">["/srv/shared", "~/Work"]</span>
+skip    <span class="muted">=</span> <span class="code-value">["node_modules", "*.tmp"]</span>
+at      <span class="muted">=</span> <span class="code-value">"02:00"</span></code></pre>
+                <button type="button" aria-describedby="config-name" data-copy="config" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
+                <p class="visually-hidden" role="status"></p>
+              </figure>
+            </li>
+            <li>
+              <h3>Leave the computers on tonight</h3>
+              <p>The first copy takes everything. Tomorrow morning, the web app shows the night and what was copied.</p>
+            </li>
+          </ol>
+          <div>
+            <h3>Tuesday morning at Atelier Morel</h3>
+            <div class="timeline">
+              <ol>
+                <li>
+                  <time datetime="2026-12-29T08:31">8:31 AM</time>
+                  <div>
+                    <p><strong>Lena restored the 2:04 AM version</strong></p>
+                    <p>From the web app, without asking anyone for help.</p>
+                  </div>
+                </li>
+                <li>
+                  <time datetime="2026-12-29T08:12">8:12 AM</time>
+                  <div>
+                    <p><strong>budget-2027.xlsx</strong> <span class="badge badge-danger">Emptied</span></p>
+                    <p>An empty sheet was saved over it: 0 rows.</p>
+                  </div>
+                </li>
+                <li>
+                  <time datetime="2026-12-29T07:00">7:00 AM</time>
+                  <div>
+                    <p><strong>Marta’s laptop</strong> <span class="badge badge-warning">Not copied</span></p>
+                    <p>Holdfast emailed Marta and the team’s administrator.</p>
+                  </div>
+                </li>
+                <li>
+                  <time datetime="2026-12-29T02:00">2:00 AM</time>
+                  <div>
+                    <p><strong>Nightly copy</strong></p>
+                    <p>1,284 changed files, 3.1 GB, done at 2:26 AM.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band" id="details" aria-labelledby="details-title">
+        <div class="band-intro">
+          <h2 id="details-title">What it does, and what it does not</h2>
+        </div>
+        <dl class="facts">
+          <div><dt>What is copied</dt><dd>Files on Mac, Windows and Linux, shared folders, and mailboxes over IMAP.</dd></div>
+          <div><dt>When</dt><dd>Every night at 2:00 AM in your time zone, or at the hour you set. A computer that was asleep is caught up when it wakes.</dd></div>
+          <div><dt>Versions</dt><dd>One for each night a file changed, kept for as long as your plan says. A deleted file stays as long as its last version.</dd></div>
+          <div><dt>Encryption</dt><dd>On your computer, before anything is sent. The key stays with you.</dd></div>
+          <div><dt>Where copies live</dt><dd>In Frankfurt. Team and Office also keep a second copy in Warsaw.</dd></div>
+          <div><dt>Getting files back</dt><dd>One file or folder from the web app, or a whole computer onto a new one.</dd></div>
+          <div><dt>When something fails</dt><dd>An email at 7:00 AM that names the source, the cause and what to do. No email when all went well.</dd></div>
+          <div><dt>What it does not do</dt><dd>It does not sync computers with each other, copy phones, or copy a database while it is running.</dd></div>
+        </dl>
+      </section>
+      <section class="band" id="prices" aria-labelledby="prices-title">
+        <div class="band-intro">
+          <h2 id="prices-title">Prices</h2>
+          <p>Per team and per month, before tax. No commitment: stop at the end of any month. Pay a year at once and two months are free.</p>
+        </div>
+        <table class="plans">
+          <caption class="visually-hidden">The three plans compared</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span>Desk</span><strong>€9</strong><small>a month</small></th>
+              <th scope="col" class="plans-best"><span>Team</span><strong>€29</strong><small>a month</small></th>
+              <th scope="col"><span>Office</span><strong>€79</strong><small>a month</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">People</th><td>Up to 3</td><td class="plans-best">Up to 15</td><td>Up to 50</td></tr>
+            <tr><th scope="row">Computers and servers</th><td>5</td><td class="plans-best">25</td><td>80</td></tr>
+            <tr><th scope="row">Storage</th><td>500 GB</td><td class="plans-best">2 TB</td><td>6 TB</td></tr>
+            <tr><th scope="row">Mailboxes</th><td>None</td><td class="plans-best">15</td><td>50</td></tr>
+            <tr><th scope="row">Versions kept</th><td>30 days</td><td class="plans-best">90 days</td><td>1 year</td></tr>
+            <tr><th scope="row">Copies held in</th><td>1 data center</td><td class="plans-best">2 data centers</td><td>2 data centers</td></tr>
+            <tr><th scope="row">An answer from us</th><td>By email, within 2 working days</td><td class="plans-best">By email, the next working day</td><td>By phone or email, the same day</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              <td><a class="btn" href="https://app.holdfast.example/start?plan=desk">Choose Desk</a></td>
+              <td class="plans-best"><a class="btn btn-primary" href="https://app.holdfast.example/start?plan=team">Choose Team</a></td>
+              <td><a class="btn" href="https://app.holdfast.example/start?plan=office">Choose Office</a></td>
+            </tr>
+          </tfoot>
+        </table>
+        <p class="muted">Every plan starts with 30 days free, without a card. Encryption, restores and alerts are in all three. Over your storage, we write to you first, then charge €6 a month for each extra 500 GB. For more people, computers or mailboxes, move to the next plan.</p>
+      </section>
+      <section class="band" id="questions" aria-labelledby="questions-title">
+        <div class="split split-aside">
+          <div class="band-intro">
+            <h2 id="questions-title">Questions</h2>
+            <p>Another one? <a href="mailto:hello@holdfast.example">hello@holdfast.example</a> is read by the people who build Holdfast.</p>
+          </div>
+          <div>
+            <details class="disclosure">
+              <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>What if a laptop is closed at 2:00 AM?</summary>
+              <p>It is copied a few minutes after it wakes, if it is on a network. After three nights without a copy, the person and whoever manages the account get an email.</p>
+            </details>
+            <details class="disclosure">
+              <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Can you read our files?</summary>
+              <p>No. They are encrypted on your computer with a key that we never receive. We see how much you store and when it arrived, not names or contents.</p>
+            </details>
+            <details class="disclosure">
+              <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>What if we lose the recovery key?</summary>
+              <p>The copies cannot be opened, by you or by us. When you set up the account, print the recovery sheet and keep it away from the office.</p>
+            </details>
+            <details class="disclosure">
+              <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>How long does it take to get a whole computer back?</summary>
+              <p>A laptop with 200 GB takes about five hours on a 100 Mbit/s line. You can take the folders you need first and let the rest follow.</p>
+            </details>
+            <details class="disclosure">
+              <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>What happens to our copies if we stop paying?</summary>
+              <p>Nothing new is copied. You can still download what is there for 60 days, then it is erased.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="band band-accent" aria-labelledby="last-title">
+        <div class="split split-end">
+          <div class="band-intro">
+            <h2 id="last-title">The next copy runs tonight at 2:00 AM</h2>
+            <p>Install Holdfast today, and tomorrow morning there is a night to go back to.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://app.holdfast.example/start">Start a 30-day trial</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <div>
+        <p>© 2026 Holdfast</p>
+        <ul>
+          <li><a href="https://status.holdfast.example">Service status</a></li>
+          <li><a href="https://holdfast.example/security">Security</a></li>
+          <li><a href="https://holdfast.example/privacy">Privacy</a></li>
+          <li><a href="https://holdfast.example/terms">Terms</a></li>
+          <li><a href="mailto:hello@holdfast.example">Write to us</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
