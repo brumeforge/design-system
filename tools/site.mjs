@@ -53,6 +53,7 @@ const CARD_ICONS = {
   page: "layout-sidebar",
   password: "password",
   period: "calendar",
+  preview: "device-tablet",
   progress: "progress",
   prose: "article",
   quota: "gauge",

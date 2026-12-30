@@ -78,6 +78,7 @@ The families and their order make the menu of the site.
 | [Progress](progress.md) | `progress` | Delivered |
 | [Skeleton](skeleton.md) | `skeleton` | Delivered |
 | [Empty state](empty.md) | `empty` | Delivered |
+| [Screen preview](preview.md) | `preview` | Delivered |
 | [Error page](error-page.md): not found, access refused, failure, maintenance | `error-page` | Delivered |
 
 ## Text
