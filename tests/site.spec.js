@@ -50,6 +50,8 @@ for (const path of PAGES) {
       test(`has no defect that axe can find in the ${colorScheme} theme`, async ({ page }) => {
         await page.emulateMedia({ colorScheme });
         await page.goto(`/_site/${path}`);
+        // Thousands of icons, all from the same function: axe would take minutes, and the first ones say as much.
+        await page.locator(".tiles > li:nth-child(n + 61)").evaluateAll((all) => all.forEach((tile) => tile.remove()));
         const { violations } = await new AxeBuilder({ page })
           .options({
             runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
@@ -171,11 +173,40 @@ test.describe("the long lists", () => {
       await page.goto(`/_site/${path}`);
       const all = await shown(page).count();
       await find(page, text);
-      await expect(shown(page).filter({ hasText: name })).toBeVisible();
+      await expect(shown(page).filter({ has: page.getByText(name, { exact: true }) })).toBeVisible();
       expect(await shown(page).count()).toBeLessThan(all / 2);
       await expect(page.getByRole("status").filter({ hasText: ` of ${all} ` })).toBeVisible();
     });
   }
+
+  test("the icons are all the ones of Tabler, and tell which ones Brume has", async ({ page, request }) => {
+    await page.goto("/_site/docs/icons.html");
+    const ids = async (path) => [...(await (await request.get(path)).text()).matchAll(/<symbol id="([^"]+)"/g)].map(([, id]) => id).sort();
+    const drawn = await page.locator("#icons-list .tiles use").evaluateAll((all) => all.map((use) => use.getAttribute("href").split("#")[1]));
+    expect(drawn.length).toBeGreaterThan(5000);
+    expect(drawn.toSorted()).toEqual(await ids("/_site/tabler.svg"));
+
+    await page.getByRole("button", { name: "Source" }).click();
+    await page.getByRole("checkbox", { name: "Brume" }).check();
+    const names = page.locator("#icons-list li:not([hidden])").filter({ hasText: "In Brume" }).locator("a");
+    expect((await names.allTextContents()).sort()).toEqual(await ids("/brume/icons.svg"));
+    await expect(shown(page)).toHaveCount(await names.count());
+  });
+
+  test("an icon in a file of the application looks like the others", async ({ page }) => {
+    const [, file, use] = [...readFileSync(join(import.meta.dirname, "../docs/icons.md"), "utf8").matchAll(/^```html\n([^]*?)^```/gm)].map(([, code]) => code);
+    await page.route("**/static/icons.svg", (route) => route.fulfill({ contentType: "image/svg+xml", body: file }));
+    await page.goto("/_site/docs/writing.html");
+    const draw = async (html) => {
+      await page.getByRole("main").evaluate((main, html) => (main.innerHTML = html), html);
+      await page.waitForLoadState("networkidle");
+      return page.locator("main .icon").screenshot();
+    };
+    const blank = await draw('<svg class="icon"></svg>');
+    const own = await draw(use);
+    expect(own.equals(blank)).toBe(false);
+    expect(own.equals(await draw(use.replace("/static/icons.svg", "/_site/tabler.svg")))).toBe(true);
+  });
 
   test("the words of a miniature do not find its component", async ({ page }) => {
     await page.goto("/_site/docs/components/index.html");

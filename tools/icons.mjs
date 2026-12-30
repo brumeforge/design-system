@@ -2,7 +2,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const OUTLINE = join(import.meta.dirname, "../node_modules/@tabler/icons/icons/outline");
+const TABLER = join(import.meta.dirname, "../node_modules/@tabler/icons");
+const OUTLINE = join(TABLER, "icons/outline");
+
+// Every outline icon of Tabler, with its category and its tags. The old names of an icon are left out.
+export const tabler = () =>
+  Object.values(JSON.parse(readFileSync(join(TABLER, "icons.json"), "utf8"))).filter(({ styles }) => styles.outline);
 
 function symbol(name, id = name) {
   const svg = readFileSync(join(OUTLINE, `${name}.svg`), "utf8");

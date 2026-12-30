@@ -191,7 +191,7 @@ With `data-submit`, the form goes by itself when a panel closes, if a choice has
 
 ## A list already in the page
 
-When the page already holds the whole list, `data-filters` keeps what matches, without asking the server: a catalog, a set of icons, a help page. Up to a few hundred items. Beyond that, or when the list has pages, the server filters.
+When the page already holds the whole list, `data-filters` keeps what matches, without asking the server: a catalog, a set of icons, a help page. Up to a few hundred items, or a few thousand as light as an icon and its name. Beyond that, or when the list has pages, the server filters.
 
 ```html
 <form class="filters" id="cloud-filters" role="search" aria-label="Clouds" data-filters="clouds">
