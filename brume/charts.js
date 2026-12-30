@@ -1,8 +1,6 @@
 // Charts of Brume, for the pages that have some. Each one is drawn from the table or the list that the page already
 // holds: without this file, that is what is read.
 (() => {
-  const lang = document.documentElement.lang || undefined;
-  const full = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
   const { ceil, floor, max, min, round } = Math;
   // French puts a space before a colon and a semicolon.
   const space = document.documentElement.matches(":lang(fr)") ? "\u00a0" : "";
@@ -177,6 +175,10 @@
   const words = (cell) =>
     [...cell.childNodes].map((node) => (node.nodeName === "SMALL" ? "" : node.textContent)).join("").trim();
 
+  const numberIn = (cell) => cell.querySelector("data.number");
+  const rawOf = (cell) => numberIn(cell)?.value ?? cell.dataset.value;
+  const valueOf = (cell) => (rawOf(cell) ? Number(rawOf(cell)) : null);
+
   function read(figure) {
     const { tHead, tBodies } = figure.querySelector("table");
     const { unit = "", missing = "" } = figure.dataset;
@@ -199,10 +201,23 @@
         short: head.dataset.short ?? words(head),
         key: head.dataset.series ?? String((rank += 1)),
         texts: cells.map((cell) => cell.textContent.trim() || missing),
-        values: cells.map(({ dataset }) => (dataset.value ? Number(dataset.value) : null)),
+        values: cells.map(valueOf),
       };
     });
     return { rows, series, unit };
+  }
+
+  // Writes a sum or a step of the axis like the numbers of the table.
+  function writerOf(figure) {
+    const cells = [...figure.querySelectorAll("tbody td")];
+    const first = cells.map(numberIn).find(Boolean);
+    const form = { unit: figure.dataset.unit, ...first?.dataset };
+    const decimals = max(...cells.map((cell) => (rawOf(cell)?.split(".")[1] ?? "").length));
+    return {
+      // Without a <data>, the value may be more precise than its text.
+      sum: (value) => brume.write(figure, form, first ? value.toFixed(decimals) : String(Number(value.toFixed(2)))),
+      step: (value, digits, compact) => (value ? brume.write(figure, { ...form, compact }, value.toFixed(digits)) : "0"),
+    };
   }
 
   // Round steps, five at most, that hold every value.
@@ -293,7 +308,7 @@
     }
   }
 
-  function drawBars(root, { rows, series }, { x, y, left, width, band, touching, widthOf, stacked, sums, tallest }) {
+  function drawBars(root, { rows, series }, { x, y, left, width, band, touching, widthOf, stacked, sums, tallest, write }) {
     const previous = series.find((one) => !isCurrent(one));
     const thick = max(1, touching ? band - 2 : min(rows.length > 12 ? 24 : 40, band * 0.68));
     rows.forEach(({ partial }, i) => {
@@ -321,7 +336,7 @@
         root.append(svg("line", { class: "mark", x1: x(i) - reach, x2: x(i) + reach, y1: y(before), y2: y(before) }));
       }
       if (i !== tallest || !sums[i]) return;
-      const text = stacked.length === 1 ? stacked[0].texts[i] : full.format(sums[i]);
+      const text = stacked.length === 1 ? stacked[0].texts[i] : write.sum(sums[i]);
       const half = widthOf(text) / 2;
       const level = min(y(sums[i]), before === null ? Infinity : y(before)) - 6;
       const middle = between(x(i), left + half, width - half);
@@ -331,7 +346,7 @@
 
   function drawChart(figure, plot) {
     const data = read(figure);
-    const { rows, series, unit } = data;
+    const { rows, series } = data;
     const { chart } = figure.dataset;
     const limitName = figure.querySelector("caption")?.textContent.trim() ?? "";
     const limit = figure.dataset.limit ? Number(figure.dataset.limit) : null;
@@ -351,11 +366,15 @@
     const [from, to] = [ticks[0], ticks.at(-1)];
 
     // One way of writing on the whole axis, with the digits that tell its steps apart.
-    let digits = 1;
-    while (ticks.some((value) => Number(value.toPrecision(digits)) !== value)) digits += 1;
-    const notation = to >= 10000 ? "compact" : "standard";
-    const format = new Intl.NumberFormat(lang, { notation, maximumSignificantDigits: digits });
-    const tick = (value) => `${format.format(value).replace("-", "\u2212")}${value && unit ? `\u00a0${unit}` : ""}`;
+    const digitsOf = (method, start) => {
+      let digits = start;
+      while (ticks.some((value) => Number(value[method](digits)) !== value)) digits += 1;
+      return digits;
+    };
+    const write = writerOf(figure);
+    const decimals = digitsOf("toFixed", 0);
+    const compact = to >= 10000 ? digitsOf("toPrecision", 1) : undefined;
+    const tick = (value) => write.step(value, decimals, compact);
     const left = ceil(max(...ticks.map((value) => widthOf(tick(value))))) + 10;
     // A note goes above the drawing, and above what may be written there: the limit, the figure of the tallest bar.
     const crowded = limit !== null || (!lines && rows[tallest].note);
@@ -397,7 +416,7 @@
     }
 
     if (lines) drawLines(root, data, { x, y });
-    else drawBars(root, data, { x, y, left, width, band, touching: chart === "histogram", widthOf, stacked, sums, tallest });
+    else drawBars(root, data, { x, y, left, width, band, touching: chart === "histogram", widthOf, stacked, sums, tallest, write });
 
     const dots = root.appendChild(svg("g"));
     const linked = rows.some(({ link }) => link);
@@ -527,11 +546,13 @@
   // ---- Rankings: each row gets its bar, on the scale of the longest.
 
   function drawRanking(table) {
-    const cells = [...table.querySelectorAll("td[data-value]")];
-    const high = max(0, ...cells.map(({ dataset }) => Number(dataset.value))) || 1;
+    const cells = [...table.querySelectorAll("tbody th + td")].filter((cell) => valueOf(cell) !== null);
+    const high = max(0, ...cells.map(valueOf)) || 1;
     for (const cell of cells) {
       const bar = html("i");
-      bar.style.inlineSize = `${(100 * max(0, Number(cell.dataset.value))) / high}%`;
+      const value = valueOf(cell);
+      bar.hidden = value < 0;
+      bar.style.inlineSize = `${(100 * value) / high}%`;
       cell.prepend(html("span", { class: "ranking-bar" }, bar));
     }
   }
@@ -541,7 +562,7 @@
   function drawShare(table) {
     const parts = [...table.tBodies[0].rows].map((row) => {
       const part = html("i", { "data-series": row.dataset.series });
-      part.style.flexGrow = row.querySelector("[data-value]").dataset.value;
+      part.style.flexGrow = valueOf(row.cells[1]);
       return part;
     });
     table.before(html("div", { class: "share-bar", "aria-hidden": "true" }, ...parts));
@@ -550,7 +571,6 @@
   // ---- Uptime, day after day. The page lists the incidents only; every other day went well.
 
   const DAY = 864e5;
-  const dayName = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" });
 
   function drawUptime(item, plot) {
     const { from, to, fine } = item.closest(".uptime").dataset;
@@ -570,6 +590,7 @@
     const count = ceil(days / group);
     const step = plot.clientWidth / count;
     const root = canvas(plot);
+    const dayName = new Intl.DateTimeFormat(brume.locale(item), { day: "numeric", month: "long", timeZone: "UTC" });
     const parts = Array.from({ length: count }, (_, i) => {
       const here = incidents.filter(({ day }) => floor(day / group) === i);
       const { state } = here.find((incident) => incident.state === "fail") ?? here[0] ?? {};
@@ -633,7 +654,7 @@
   // What to draw, and what shows that it is done.
   const KINDS = [
     ["figure[data-chart]:has(tbody tr):not(:has(.plot))", setUpChart],
-    ["table.ranking:has(td[data-value]):not(:has(.ranking-bar))", drawRanking],
+    ["table.ranking:has(tbody td):not(:has(.ranking-bar))", drawRanking],
     ["table.share:has(tbody tr):not(.share-bar + *)", drawShare],
     [".uptime > li:not(:has(.plot))", setUpUptime],
     ["[data-trend]:empty", drawTrend],

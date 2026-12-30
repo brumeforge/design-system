@@ -11,7 +11,7 @@ test("each bar is as long as its figure says, in one colour", async ({ page }) =
   const drawn = await bars.evaluateAll((all) =>
     all.map((bar) => ({
       width: bar.getBoundingClientRect().width,
-      value: Number(bar.closest("td").dataset.value),
+      value: Number(bar.closest("td").querySelector("data").value),
       color: getComputedStyle(bar).backgroundColor,
     })),
   );

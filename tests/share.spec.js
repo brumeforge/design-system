@@ -10,7 +10,7 @@ test("the strip has the order, the colours and the proportions of the table", as
       color: getComputedStyle(part).backgroundColor,
     })),
     rows: [...demo.querySelectorAll("tr")].map((row) => ({
-      value: Number(row.querySelector("[data-value]").dataset.value),
+      value: Number(row.querySelector("data").value),
       color: getComputedStyle(row.querySelector("th"), "::before").backgroundColor,
     })),
   }));

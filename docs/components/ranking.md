@@ -15,11 +15,11 @@ The bars are drawn by `charts.js`, to load as for a [chart](chart.md).
 <table class="ranking">
   <caption class="visually-hidden">The slowest pages</caption>
   <tbody>
-    <tr><th scope="row"><a href="?page=search">Search in the albums</a></th><td data-value="1840">1,840 ms</td></tr>
-    <tr><th scope="row"><a href="?page=import">Import of a shared folder</a></th><td data-value="1310">1,310 ms</td></tr>
-    <tr><th scope="row"><a href="?page=preview">Preview of a document</a></th><td data-value="640">640 ms</td></tr>
-    <tr><th scope="row"><a href="?page=messages">List of messages</a></th><td data-value="285">285 ms</td></tr>
-    <tr><th scope="row"><a href="?page=home">Home</a></th><td data-value="120">120 ms</td></tr>
+    <tr><th scope="row"><a href="?page=search">Search in the albums</a></th><td><data class="number" value="1840" data-unit="millisecond">1,840 ms</data></td></tr>
+    <tr><th scope="row"><a href="?page=import">Import of a shared folder</a></th><td><data class="number" value="1310" data-unit="millisecond">1,310 ms</data></td></tr>
+    <tr><th scope="row"><a href="?page=preview">Preview of a document</a></th><td><data class="number" value="640" data-unit="millisecond">640 ms</data></td></tr>
+    <tr><th scope="row"><a href="?page=messages">List of messages</a></th><td><data class="number" value="285" data-unit="millisecond">285 ms</data></td></tr>
+    <tr><th scope="row"><a href="?page=home">Home</a></th><td><data class="number" value="120" data-unit="millisecond">120 ms</data></td></tr>
   </tbody>
 </table>
 ```
@@ -39,10 +39,10 @@ The bars are drawn by `charts.js`, to load as for a [chart](chart.md).
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Groceries</th><td data-value="6890">€6,890</td><td class="ranking-note">+6%</td></tr>
-    <tr><th scope="row">Housing and energy</th><td data-value="5460">€5,460</td><td class="ranking-note">−4%</td></tr>
-    <tr><th scope="row">Leisure and vacations</th><td data-value="3120">€3,120</td><td class="ranking-note">+27%</td></tr>
-    <tr><th scope="row">Transportation</th><td data-value="2480">€2,480</td><td class="ranking-note">+9%</td></tr>
+    <tr><th scope="row">Groceries</th><td><data class="number" value="6890" data-currency="EUR">€6,890</data></td><td class="ranking-note"><data class="number" value="6" data-unit="percent" data-sign>+6%</data></td></tr>
+    <tr><th scope="row">Housing and energy</th><td><data class="number" value="5460" data-currency="EUR">€5,460</data></td><td class="ranking-note"><data class="number" value="-4" data-unit="percent">−4%</data></td></tr>
+    <tr><th scope="row">Leisure and vacations</th><td><data class="number" value="3120" data-currency="EUR">€3,120</data></td><td class="ranking-note"><data class="number" value="27" data-unit="percent" data-sign>+27%</data></td></tr>
+    <tr><th scope="row">Transportation</th><td><data class="number" value="2480" data-currency="EUR">€2,480</data></td><td class="ranking-note"><data class="number" value="9" data-unit="percent" data-sign>+9%</data></td></tr>
   </tbody>
 </table>
 ```
@@ -54,7 +54,8 @@ The bars are drawn by `charts.js`, to load as for a [chart](chart.md).
 | `<table class="ranking">` | Required. Alone, or after its title, in an element that takes the full width. |
 | `<caption class="visually-hidden">` | Required. Names the table. The visible title is above. |
 | `<th scope="row">` | Required. The name, with a link to the detail if there is one. |
-| `data-value` | Required, on the cell of the amount: the number, with a point for decimals. The text is written by the application, with its unit, in ten characters at most. |
+| `<data class="number">` | Required, in the second cell: the [number or the amount](number.md), in ten characters at most. The bar has its length. |
+| `data-value` | On a cell without a `<data>`, the older way: the number, with a point for decimals. The application then writes the text itself. |
 | `ranking-note` | Optional, on a third column and its title. |
 
 The column of names takes a third of the width, and up to half so that a long name of code is not cut. When room is short, the name goes above its bar.
@@ -73,10 +74,10 @@ The column of names takes a third of the width, and up to half so that a long na
 
 ```html
 <!-- Wrong: with a comma, the value is not a number, and no bar is right -->
-<td data-value="1,840">1,840 ms</td>
+<td><data class="number" value="1,840" data-unit="millisecond">1,840 ms</data></td>
 
 <!-- Right -->
-<td data-value="1840">1,840 ms</td>
+<td><data class="number" value="1840" data-unit="millisecond">1,840 ms</data></td>
 ```
 
 ## Without JavaScript, with htmx

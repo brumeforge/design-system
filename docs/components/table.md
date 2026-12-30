@@ -95,8 +95,8 @@ The example shows only four of the twenty rows of the page.
       <tr><th scope="col">Name</th><th scope="col" class="number">People</th><th scope="col">Created</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><a href="#example">Friends</a></th><td class="number" data-label="People:">11</td><td data-label="Created on"><time datetime="2025-01-12">Jan 12, 2025</time></td></tr>
-      <tr><th scope="row"><a href="#example">Media</a></th><td class="number" data-label="People:">8</td><td data-label="Created on"><time datetime="2026-06-19">Jun 19, 2026</time></td></tr>
+      <tr><th scope="row"><a href="#example">Friends</a></th><td class="number" data-label="People:"><data class="number" value="11">11</data></td><td data-label="Created on"><time datetime="2025-01-12">Jan 12, 2025</time></td></tr>
+      <tr><th scope="row"><a href="#example">Media</a></th><td class="number" data-label="People:"><data class="number" value="8">8</data></td><td data-label="Created on"><time datetime="2026-06-19">Jun 19, 2026</time></td></tr>
     </tbody>
   </table>
 </div>
@@ -140,7 +140,7 @@ The example shows only four of the twenty rows of the page.
 
 ```html demo
 <div class="results">
-  <p role="status">371 of 1,208 sign-ins</p>
+  <p role="status">371 of <data class="number" value="1208">1,208</data> sign-ins</p>
   <a class="link" href="?sort=date">Remove the filters</a>
 </div>
 <div class="table">
@@ -182,7 +182,7 @@ The example shows only two of the twenty rows of the page.
 ```html demo
 <form id="spending-filters" method="get"></form>
 <div class="results">
-  <p role="status">41 expenses <span>Total: <strong>€1,284.30</strong></span></p>
+  <p role="status">41 expenses <span>Total: <strong><data class="number" value="1284.30" data-currency="EUR">€1,284.30</data></strong></span></p>
   <label class="results-group">Group by
     <select class="input" id="spending-group" name="group" form="spending-filters" data-submit>
       <option value="">None</option>
@@ -207,13 +207,13 @@ The example shows only two of the twenty rows of the page.
       <tr><th scope="col">Expense</th><th scope="col">Paid by</th><th scope="col">Date</th><th scope="col" class="number">Amount</th></tr>
     </thead>
     <tbody>
-      <tr class="table-group"><th scope="rowgroup" colspan="3">December 2026 <span>2 expenses</span></th><td class="number">€71.88</td></tr>
-      <tr><th scope="row"><a href="#example">Lenoir Grocery</a><small>Groceries</small></th><td>Théo</td><td><time datetime="2026-12-26">Dec 26, 2026</time></td><td class="number">€29.64</td></tr>
-      <tr><th scope="row"><a href="#example">Halles Market</a><small>Groceries</small></th><td>Louis</td><td><time datetime="2026-12-26">Dec 26, 2026</time></td><td class="number">€42.24</td></tr>
+      <tr class="table-group"><th scope="rowgroup" colspan="3">December 2026 <span>2 expenses</span></th><td class="number"><data class="number" value="71.88" data-currency="EUR">€71.88</data></td></tr>
+      <tr><th scope="row"><a href="#example">Lenoir Grocery</a><small>Groceries</small></th><td>Théo</td><td><time datetime="2026-12-26">Dec 26, 2026</time></td><td class="number"><data class="number" value="29.64" data-currency="EUR">€29.64</data></td></tr>
+      <tr><th scope="row"><a href="#example">Halles Market</a><small>Groceries</small></th><td>Louis</td><td><time datetime="2026-12-26">Dec 26, 2026</time></td><td class="number"><data class="number" value="42.24" data-currency="EUR">€42.24</data></td></tr>
     </tbody>
     <tbody>
-      <tr class="table-group"><th scope="rowgroup" colspan="3">November 2026 <span>39 expenses</span></th><td class="number">€1,212.42</td></tr>
-      <tr><th scope="row"><a href="#example">Vasseur &amp; Sons Joinery</a><small>Renovation</small></th><td>Camille</td><td><time datetime="2026-11-29">Nov 29, 2026</time></td><td class="number">€480.00</td></tr>
+      <tr class="table-group"><th scope="rowgroup" colspan="3">November 2026 <span>39 expenses</span></th><td class="number"><data class="number" value="1212.42" data-currency="EUR">€1,212.42</data></td></tr>
+      <tr><th scope="row"><a href="#example">Vasseur &amp; Sons Joinery</a><small>Renovation</small></th><td>Camille</td><td><time datetime="2026-11-29">Nov 29, 2026</time></td><td class="number"><data class="number" value="480.00" data-currency="EUR">€480.00</data></td></tr>
     </tbody>
   </table>
 </div>
@@ -239,10 +239,10 @@ The example shows only one of the 39 rows of November.
       </tr>
       <tr class="table-detail">
         <td colspan="4">
-          <p>The destination is full: 3.2&nbsp;GB more is needed. The files already copied are kept.</p>
+          <p>The destination is full: <data class="number" value="3.2" data-unit="gigabyte">3.2 GB</data> more is needed. The files already copied are kept.</p>
           <dl class="facts">
             <div><dt>Destination</dt><dd><code>sftp://vault.example.org/home</code></dd></div>
-            <div><dt>Copied before it stopped</dt><dd>11,208 of 18,204 files</dd></div>
+            <div><dt>Copied before it stopped</dt><dd><data class="number" value="11208">11,208</data> of <data class="number" value="18204">18,204</data> files</dd></div>
             <div><dt>Next try</dt><dd>Tomorrow at 3:30 AM</dd></div>
           </dl>
           <a class="link" href="#example">Open the full log</a>
@@ -257,7 +257,7 @@ The example shows only one of the 39 rows of November.
       <tr class="table-detail">
         <td colspan="4">
           <dl class="facts">
-            <div><dt>Content</dt><dd>214 changed files, 1.8&nbsp;GB</dd></div>
+            <div><dt>Content</dt><dd>214 changed files, <data class="number" value="1.8" data-unit="gigabyte">1.8 GB</data></dd></div>
             <div><dt>Started by</dt><dd>The nightly schedule</dd></div>
           </dl>
         </td>
@@ -353,7 +353,7 @@ A row that has nothing more to show has no arrow: its name stays in line with th
       <tr class="table-detail">
         <td colspan="5">
           <dl class="facts">
-            <div><dt>Content</dt><dd>214 changed files, 1.8&nbsp;GB</dd></div>
+            <div><dt>Content</dt><dd>214 changed files, <data class="number" value="1.8" data-unit="gigabyte">1.8 GB</data></dd></div>
             <div><dt>Started by</dt><dd>The nightly schedule</dd></div>
           </dl>
         </td>
@@ -423,7 +423,7 @@ A row that has nothing more to show has no arrow: its name stays in line with th
       <tr class="table-detail">
         <td colspan="2">
           <dl class="facts">
-            <div><dt>Content</dt><dd>214 changed files, 1.8&nbsp;GB</dd></div>
+            <div><dt>Content</dt><dd>214 changed files, <data class="number" value="1.8" data-unit="gigabyte">1.8 GB</data></dd></div>
             <div><dt>Started by</dt><dd>The nightly schedule</dd></div>
           </dl>
         </td>
@@ -435,7 +435,7 @@ A row that has nothing more to show has no arrow: its name stays in line with th
       <tr class="table-detail">
         <td colspan="2">
           <dl class="facts">
-            <div><dt>Content</dt><dd>214 changed files, 1.8&nbsp;GB</dd></div>
+            <div><dt>Content</dt><dd>214 changed files, <data class="number" value="1.8" data-unit="gigabyte">1.8 GB</data></dd></div>
             <div><dt>Started by</dt><dd>The nightly schedule</dd></div>
           </dl>
         </td>
@@ -476,7 +476,7 @@ A row that has nothing more to show has no arrow: its name stays in line with th
 | `aria-label` | Required with `<details>`, on its `<th>`: the name of the row, without the second level of text. Otherwise Firefox gives the row no name. |
 | `open` | On this `<details>`: the row arrives open. |
 | `table-detail` | Required with `<details>`, on the `<tr>` that follows the row. It holds a single `<td>`, whose `colspan` counts all the columns, checkbox and menu included. Inside: a `<p>`, a [fact list](facts.md), a [link](link.md). No table. |
-| `number` | Column of numbers, aligned to the right. |
+| `number` | Column of numbers, aligned to the right. Inside, a `<data class="number">` writes the [number or the amount](number.md) the way of the person. |
 | `table-bar` | Bar at the top: the count, then the actions. Required with a selection. |
 | `<tbody>` and `table-group` | One `<tbody>` per group, and its first row. It holds a `<th scope="rowgroup" colspan="…">`, with the number in a `<span>`, then the cell of the subtotal if there is one. |
 | `results` | Optional, above the table: the count in a `role="status"`, the link that removes the filters, the choice of the grouping. With a selection, the count stays in the bar of the table. |

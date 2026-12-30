@@ -19,7 +19,7 @@ cp -r design-system/brume my-app/static/
 
 Both go in `<head>`. The script has no `defer`: a theme chosen earlier then applies before the first paint.
 
-A page with [charts](components/chart.md) also loads `charts.js`:
+A page with [charts](components/chart.md) also loads `charts.js`, after `brume.js`:
 
 ```html
 <script src="/static/brume/charts.js"></script>

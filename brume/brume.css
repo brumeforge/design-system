@@ -4478,7 +4478,7 @@
     white-space: nowrap;
   }
 
-  .share td:last-child:not([data-value]) {
+  .share td + td {
     width: 4em;
     color: var(--ink-muted);
   }
