@@ -1,101 +1,123 @@
-# Long texte
+# Long text
 
-Mettre en forme un texte venu de Markdown ou d'un éditeur, avec une seule classe sur le bloc qui le contient.
+Lay out a text from Markdown or an editor, with a single class.
 
-<!-- Autres noms : markdown article -->
+<!-- Also called: markdown article rich text typography -->
 
-- **À employer** pour un article, une aide, des notes de version, un commentaire.
-- **Prendre plutôt** les éléments de [texte](text.md) pour l'interface. Un bouton, un tableau de données ou un message se placent avant ou après le bloc, pas dedans.
+- **Use it** for an article, a help page, release notes, a comment.
+- **Use something else** for the interface (the elements of [text](text.md)). A button, a data table or a message goes before or after the block, not inside.
 
-## Exemple
+## Example
+
+The class goes on the block that holds the text.
 
 ```html demo
 <article class="prose">
-  <h2>Avant de commencer</h2>
-  <p>Une restauration remplace les fichiers actuels par ceux d’une date passée. Les réglages ne changent pas : seuls les <em>fichiers</em> reviennent en arrière.</p>
+  <h2>Before you start</h2>
+  <p>A restore replaces the current files with those of a past date. Settings do not change: only the <em>files</em> go back in time.</p>
   <ul>
-    <li>Prévenez les personnes concernées.</li>
-    <li>Pour un seul fichier effacé, regardez d’abord dans la corbeille. Elle le garde :
+    <li>Tell the people concerned.</li>
+    <li>For a single deleted file, look in the trash first. It keeps it for:
       <ul>
-        <li>30 jours dans Photos ;</li>
-        <li>90 jours dans Documents.</li>
+        <li>30 days in Photos;</li>
+        <li>90 days in Documents.</li>
       </ul>
     </li>
   </ul>
-  <h2>En ligne de commande</h2>
+  <h2>From the command line</h2>
   <ol>
-    <li>Copiez la sauvegarde dans <code>/srv/restauration</code>. Les options sont dans <a href="https://rsync.samba.org/">le manuel de rsync</a>.</li>
-    <li>Vérifiez la liste affichée, puis retirez <code>--dry-run</code> :
-      <pre tabindex="0"><code>rsync --archive --checksum --dry-run /srv/sauvegardes/2026-12-27/photos/ /srv/restauration/photos/</code></pre>
+    <li>Copy the backup to <code>/srv/restore</code>. The options are in <a href="https://rsync.samba.org/">the rsync manual</a>.</li>
+    <li>Check the list on the screen, then remove <code>--dry-run</code>:
+      <pre tabindex="0"><code>rsync --archive --checksum --dry-run /srv/backups/2026-12-27/photos/ /srv/restore/photos/</code></pre>
     </li>
   </ol>
-  <blockquote><p>Ce qui a été créé dans la journée n’est pas encore dans la sauvegarde.</p></blockquote>
+  <blockquote><p>What was created during the day is not in the backup yet.</p></blockquote>
 </article>
 ```
 
-## Commentaire
+## Comment
 
-`prose-small` garde la taille de l'interface, 14 px.
+`prose-small` keeps the size of the interface, 14 px.
 
 ```html demo
 <div class="prose prose-small">
-  <p>Restauration de <strong>Photos</strong> faite ce soir. Reste à faire :</p>
+  <p>Restore of <strong>Photos</strong> done tonight. Still to do:</p>
   <ul>
-    <li><input type="checkbox" checked disabled aria-label="Fait"> rouvrir l’application</li>
-    <li><input type="checkbox" disabled aria-label="À faire"> prévenir le groupe Famille</li>
+    <li><input type="checkbox" checked disabled aria-label="Done"> open the application again</li>
+    <li><input type="checkbox" disabled aria-label="To do"> tell the Family group</li>
   </ul>
 </div>
 ```
 
-## Tableau, image, définitions
+## Table, image, definitions
 
 ```html demo
 <div class="prose">
   <table tabindex="0">
-    <thead><tr><th>Sauvegarde</th><th>Gardée</th><th>Copie hors du site</th><th align="right">Taille</th></tr></thead>
+    <thead><tr><th>Backup</th><th>Kept for</th><th>Off-site copy</th><th align="right">Size</th></tr></thead>
     <tbody>
-      <tr><td>Chaque nuit</td><td>7 jours</td><td>Non</td><td align="right">1,2 Go</td></tr>
-      <tr><td>Chaque mois</td><td>6 mois</td><td>Oui, dans un autre pays</td><td align="right">91,8 Go</td></tr>
+      <tr><td>Every night</td><td>7 days</td><td>No</td><td align="right">1.2 GB</td></tr>
+      <tr><td>Every month</td><td>6 months</td><td>Yes, in another country</td><td align="right">91.8 GB</td></tr>
     </tbody>
   </table>
   <figure>
-    <img src="../../logos/stratus.svg" width="96" height="96" alt="Trois rangées de nuages blancs, basses et régulières, au-dessus de collines">
-    <figcaption>Le stratus, un nuage bas et régulier</figcaption>
+    <img src="../../logos/stratus.svg" width="96" height="96" alt="Three rows of white clouds, low and even, above hills">
+    <figcaption>Stratus, a low and even cloud</figcaption>
   </figure>
   <dl>
     <dt><code>--checksum</code></dt>
-    <dd>Compare le contenu des fichiers, pas seulement leur date.</dd>
+    <dd>Compares the content of the files, not only their date.</dd>
     <dt><code>--dry-run</code></dt>
-    <dd>Affiche la liste des copies sans toucher au disque.</dd>
+    <dd>Shows the list of copies without touching the disk.</dd>
   </dl>
 </div>
 ```
 
-## Contrat
+## Subheadings, quote with its source, rule
 
-| Classe ou attribut | Rôle |
+From the fourth level down, headings are gray.
+
+```html demo
+<div class="prose">
+  <h2>After the restore</h2>
+  <h3>Check the files</h3>
+  <p>Open a few of them, from different years.</p>
+  <h4>Shared folders</h4>
+  <p>Ask someone else to open them too.</p>
+  <figure>
+    <blockquote><p>Test a restore every three months, even when nothing is lost.</p></blockquote>
+    <figcaption>Backup guide, Harbor Association</figcaption>
+  </figure>
+  <hr>
+  <p>Updated on December 18, 2026.</p>
+</div>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `prose` | Obligatoire, sur le bloc qui contient le texte. 16 px, 640 px de large au plus. |
-| `prose-small` | S'ajoute à `prose`. 14 px, pour un commentaire ou une note dans un écran. |
-| `tabindex="0"` | Sur chaque `<pre>` et chaque `<table>`, à ajouter en convertissant le texte : trop larges, ils défilent, et le clavier doit les atteindre. |
-| `align` | Sur `<th>` et `<td>`, l'alignement venu de Markdown. Un attribut `style` serait refusé par une politique de sécurité stricte. |
-| `aria-label` | Sur la case d'une liste de tâches, à ajouter en convertissant le texte. |
+| `prose` | Required, on the block that holds the text. 16 px, 640 px wide at most. |
+| `prose-small` | Added to `prose`. 14 px, for a comment or a note in a screen. |
+| `tabindex="0"` | On each `<pre>` and each `<table>`, to add when converting the text: too wide, they scroll, and the keyboard must reach them. |
+| `align` | On `<th>` and `<td>`, the alignment that comes from Markdown. A strict security policy would refuse a `style` attribute. |
+| `aria-label` | On the box of a task list, to add when converting the text. |
 
-Les éléments ne portent aucune classe : titres, paragraphes, listes, citations, codes, tableaux, images, définitions et filets ont tous leur dessin. La source d'une citation va dans un `<figure>`, avec `<figcaption>` après `<blockquote>`.
+The elements have no class: headings, paragraphs, lists, quotes, code, tables, images, definitions and rules are all styled. The source of a quote goes in a `<figure>`, with `<figcaption>` after `<blockquote>`.
 
-Pour qu'une image s'ouvre en grand, employer le composant [image](image.md), qui a sa place dans ce bloc.
+For an image that opens in large, use the [image](image.md) component, which has its place in this block.
 
-Un lien déjà visité devient violet.
+A link already visited turns purple.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **PRO-01** | Le texte d'une personne est nettoyé par le serveur avant l'affichage : ni script, ni style, ni classe. | relecture |
-| **PRO-02** | Aucun composant de l'interface dans le bloc : les marges du texte s'y appliqueraient. | relecture |
-| **PRO-03** | Les titres du texte commencent sous celui de la page. Si elle a déjà un `<h1>`, le convertisseur les descend d'un niveau. | relecture |
-| **PRO-04** | Une image a un `alt`, ainsi que `width` et `height` pour que le texte ne saute pas au chargement. | axe, relecture |
+| **PRO-01** | The server cleans the text that a person wrote before showing it: no script, no style, no class. | review |
+| **PRO-02** | No component of the interface in the block: the margins of the text would apply to it. | review |
+| **PRO-03** | The headings of the text start below the one of the page. If the page already has an `<h1>`, the converter moves them down one level. | review |
+| **PRO-04** | An image has an `alt`, as well as `width` and `height` so that the text does not jump while it loads. | axe, review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab atteint les liens, puis chaque bloc de code et chaque tableau, que les flèches font défiler. Le bord droit s'estompe tant qu'il reste quelque chose à voir. Dans un navigateur qui ne connaît pas cet effet, le bloc défile de la même façon.
+Tab reaches the links, then each block of code and each table, which the arrow keys scroll. The right edge fades as long as there is more to see. In a browser that does not know this effect, the block scrolls the same way.

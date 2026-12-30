@@ -4,9 +4,9 @@ import { expect, test } from "@playwright/test";
 const CARD = "/_site/docs/composants/dialog.html";
 const opener = (page, id) => page.locator(`[command="show-modal"][commandfor="${id}"]`);
 const dialog = (page, name) => page.getByRole("dialog", { name });
-const nameField = (page) => page.locator("#delete").getByLabel("Saisissez « Médias » pour confirmer");
-const DELETE = "Supprimer le groupe Médias ?";
-const CODES = "Vos codes de secours";
+const nameField = (page) => page.locator("#delete").getByLabel("Type “Media” to confirm");
+const DELETE = "Delete the Media group?";
+const CODES = "Your backup codes";
 
 // A browser that does not know `command`: hidden from the script, and kept from acting.
 const useOldBrowser = (page) =>
@@ -24,7 +24,7 @@ for (const [browser, prepare] of Object.entries({ "this browser": () => {}, "an 
 
     test("opens on its first field; Escape closes it and gives the focus back", async ({ page }) => {
       await opener(page, "delete").press("Enter");
-      await expect(dialog(page, DELETE)).toHaveAccessibleDescription(/Cette suppression est définitive/);
+      await expect(dialog(page, DELETE)).toHaveAccessibleDescription(/This deletion is permanent/);
       await expect(nameField(page)).toBeFocused();
 
       await page.keyboard.press("Escape");
@@ -34,7 +34,7 @@ for (const [browser, prepare] of Object.entries({ "this browser": () => {}, "an 
 
     test("closes with the button that gives up, which has the focus when there is no field", async ({ page }) => {
       await opener(page, "remove").click();
-      const keep = page.getByRole("button", { name: "Garder la clé" });
+      const keep = page.getByRole("button", { name: "Keep the key" });
       await expect(keep).toBeFocused();
       await keep.press("Enter");
       await expect(keep).toBeHidden();
@@ -47,7 +47,7 @@ for (const [browser, prepare] of Object.entries({ "this browser": () => {}, "an 
       await page.keyboard.press("Escape");
       await expect(dialog(page, CODES)).toBeVisible();
 
-      await page.getByRole("button", { name: "J’ai rangé ces codes" }).click();
+      await page.getByRole("button", { name: "I have stored these codes" }).click();
       await expect(dialog(page, CODES)).toBeHidden();
       await expect(opener(page, "backup")).toBeFocused();
     });
@@ -106,8 +106,8 @@ test("a refused answer of htmx leaves it open, on the field to correct", async (
     route.fulfill({
       status: 422,
       contentType: "text/html",
-      body: `<form><h2 id="delete-title">${DELETE}</h2><button type="button">Garder</button>
-        <input aria-label="Nom" value="Medias" aria-invalid="true" autofocus></form>`,
+      body: `<form><h2 id="delete-title">${DELETE}</h2><button type="button">Keep</button>
+        <input aria-label="Name" value="media" aria-invalid="true" autofocus></form>`,
     }),
   );
   await page.locator("#delete form").evaluate((form) => {
@@ -117,10 +117,10 @@ test("a refused answer of htmx leaves it open, on the field to correct", async (
   });
   await opener(page, "delete").click();
   await nameField(page).press("Enter");
-  await expect(dialog(page, DELETE).getByLabel("Nom")).toBeFocused();
+  await expect(dialog(page, DELETE).getByLabel("Name")).toBeFocused();
 });
 
-for (const [id, name] of Object.entries({ delete: DELETE, invite: "Inviter une personne dans Médias", backup: CODES })) {
+for (const [id, name] of Object.entries({ delete: DELETE, invite: "Invite someone to Media", backup: CODES })) {
   test(`${id}: on a small phone lying down, everything can be reached`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 256 });
     await page.goto(CARD);
@@ -176,7 +176,7 @@ test.describe("without JavaScript", () => {
     await page.goto(CARD);
     await opener(page, "delete").click();
     await expect(dialog(page, DELETE)).toBeVisible();
-    await page.getByRole("button", { name: "Garder le groupe" }).click();
+    await page.getByRole("button", { name: "Keep the group" }).click();
     await expect(dialog(page, DELETE)).toBeHidden();
   });
 });

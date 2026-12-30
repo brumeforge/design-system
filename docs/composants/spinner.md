@@ -1,108 +1,146 @@
-# Attente
+# Spinner
 
-Dire qu'une chose est en cours, quand on ne sait pas combien de temps elle prendra.
+Say that something is under way, when nobody knows for how long.
 
-<!-- Autres noms : chargement loader loading anneau patienter -->
+<!-- Also called: loader loading waiting ring busy -->
 
-- **À employer** pour une partie de l'écran qui arrive ou se met à jour : une liste filtrée, une valeur à calculer.
-- **Prendre plutôt** l'attente du [bouton](btn.md#states) après un clic qui envoie quelque chose. Une [silhouette](skeleton.md) en plus, pour tenir la place d'un tableau ou d'un texte qui arrive. La [progression](progress.md) quand l'avancement est connu. Rien du tout quand toute la page change : le navigateur le montre déjà.
+- **Use it** for a part of the screen that arrives or updates: a filtered list, a value to calculate.
+- **Use something else** after a click that sends something (the waiting state of the [button](btn.md#states)), or when it is known how far the task has gone ([progress](progress.md)). Add a [skeleton](skeleton.md) to hold the place of a table or a text that arrives. Nothing at all when the whole page changes: the browser already shows it.
 
-## Exemple
+## Example
 
 ```html demo
-<p class="spinner" role="status">Chargement des connexions</p>
+<p class="spinner" role="status">Loading sign-ins</p>
 ```
 
-L'anneau et la phrase n'apparaissent qu'au bout d'une seconde. Leur place est prise dès le début.
+The ring and the sentence only appear after one second. Their room is taken from the start.
 
-## Variantes et états
+## Variants and states
 
-**À la place d'une valeur.** La phrase prend la place de la valeur, sur une seule ligne.
+**In place of a value.** The sentence takes the place of the value, on a single line.
 
 ```html demo
 <dl class="facts">
-  <div><dt>Contenu</dt><dd>18 204 fichiers</dd></div>
+  <div><dt>Content</dt><dd>18,204 files</dd></div>
   <div>
-    <dt>Espace utilisé</dt>
+    <dt>Space used</dt>
     <dd>
-      <p class="spinner" role="status">Calcul en cours</p>
-      <a class="no-script" href="?size">Calculer l’espace utilisé</a>
+      <p class="spinner" role="status">Calculating</p>
+      <a class="no-script" href="?size">Calculate the space used</a>
     </dd>
   </div>
 </dl>
 ```
 
-**Une liste qui se met à jour.** Rien à dessiner : `data-busy`, sur le compte, donne la phrase. `brume.js` l'écrit à la place du compte si la réponse tarde plus d'une seconde, pendant que les lignes du [tableau](table.md) passent en gris. L'ancien total ne passe donc pas pour le nouveau.
+**A list that updates.** Nothing to draw: `data-busy`, on the count, gives the sentence. `brume.js` writes it in place of the count if the answer takes more than one second, while the rows of the [table](table.md) turn gray. So the old total does not pass for the new one.
 
 ```html demo
 <div id="spending">
   <div class="results">
-    <p data-busy="Recherche en cours">318 dépenses <span>Total : <strong>14 907,52 €</strong></span></p>
+    <p data-busy="Searching">318 expenses <span>Total: <strong>€14,907.52</strong></span></p>
   </div>
   <div class="table">
     <table>
-      <caption class="visually-hidden">Dépenses</caption>
+      <caption class="visually-hidden">Expenses</caption>
       <thead>
-        <tr><th scope="col">Dépense</th><th scope="col">Payé par</th><th scope="col" class="number">Montant</th></tr>
+        <tr><th scope="col">Expense</th><th scope="col">Paid by</th><th scope="col" class="number">Amount</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row"><a href="#exemple">Supermarché des Halles</a></th><td>Louis</td><td class="number">42,24 €</td></tr>
-        <tr><th scope="row"><a href="#exemple">Menuiserie Vasseur et fils</a></th><td>Camille</td><td class="number">480,00 €</td></tr>
+        <tr><th scope="row"><a href="#example">Halles Market</a></th><td>Louis</td><td class="number">€42.24</td></tr>
+        <tr><th scope="row"><a href="#example">Vasseur &amp; Sons Joinery</a></th><td>Camille</td><td class="number">€480.00</td></tr>
       </tbody>
     </table>
   </div>
   <div class="empty" role="alert" data-failed hidden>
-    <h3>Les dépenses ne s’affichent pas</h3>
-    <p>Le serveur n’a pas répondu. Rien n’est perdu.</p>
-    <a class="btn" href="?">Réessayer</a>
+    <h3>The expenses cannot be shown</h3>
+    <p>The server did not respond. Nothing is lost.</p>
+    <a class="btn" href="?">Try again</a>
   </div>
 </div>
 ```
 
-**Un échec.** `data-failed` marque l'[état vide](empty.md) à montrer si le réseau coupe, si le serveur met plus d'une minute ou s'il tombe en panne. `brume.js` le met à la place de toute la partie : les anciennes lignes ne répondraient plus à la demande.
+The same list during the wait. `aria-busy="true"` turns the rows of the table gray; with htmx, `hx-indicator` replaces it.
 
-## Contrat
+```html demo
+<div class="results">
+  <p role="status"><span class="spinner">Searching</span></p>
+</div>
+<div class="table" aria-busy="true">
+  <table>
+    <caption class="visually-hidden">Expenses being updated</caption>
+    <thead>
+      <tr><th scope="col">Expense</th><th scope="col">Paid by</th><th scope="col" class="number">Amount</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><a href="#example">Halles Market</a></th><td>Louis</td><td class="number">€42.24</td></tr>
+    </tbody>
+  </table>
+</div>
+```
 
-| Classe ou attribut | Rôle |
+**A failure.** `data-failed` marks the [empty state](empty.md) to show if the network drops, if the server takes more than one minute or if it crashes. `brume.js` puts it in place of the whole part: the old rows would no longer match the request.
+
+```html demo
+<div class="empty" role="alert" data-failed>
+  <h3>The expenses cannot be shown</h3>
+  <p>The server did not respond. Nothing is lost.</p>
+  <a class="btn" href="?">Try again</a>
+</div>
+```
+
+For a value, one line is enough.
+
+```html demo
+<dl class="facts">
+  <div>
+    <dt>Space used</dt>
+    <dd><p role="alert" data-failed>Could not be calculated. <a href="?">Try again</a></p></dd>
+  </div>
+</dl>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `<p class="spinner" role="status">` | L'attente écrite dans la page. Du texte seul. |
-| `data-busy` | Sur le compte d'une liste que htmx remplace : la phrase à montrer. Sur le `<p>` de l'état vide quand la liste n'a rien donné. |
-| `data-failed`, `hidden`, `role="alert"` | Sur ce qui se montre en cas d'échec : un [état vide](empty.md) pour une liste, un `<p>` pour une valeur. Enfant direct de la partie que htmx remplit, avec un lien ou un bouton. À renvoyer dans chaque réponse. |
-| `no-script` | Un lien vers la même chose, pour qui n'a pas de script. |
+| `<p class="spinner" role="status">` | The wait written in the page. Text only. |
+| `data-busy` | On the count of a list that htmx replaces: the sentence to show. On the `<p>` of the empty state when the list found nothing. |
+| `data-failed`, `hidden`, `role="alert"` | On what shows after a failure: an [empty state](empty.md) for a list, a `<p>` for a value. Direct child of the part that htmx fills, with a link or a button. To send again in each answer. |
+| `no-script` | A link to the same thing, for those who have no script. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **ATT-01** | Moins d'une seconde : aucun indicateur. | test |
-| **ATT-04** | La phrase nomme ce qui est en cours : « Recherche en cours », « Chargement des connexions ». Ni « Veuillez patienter », ni points de suspension. | relecture |
-| **ATT-05** | Une seule phrase d'attente par partie de l'écran, à la place de ce qu'elle annonce. | relecture |
-| **ATT-06** | Toute attente a une fin : la réponse, ou l'échec avec un moyen de réessayer. Une tâche de plus de dix secondes continue sans la page, et la personne peut partir. | relecture |
+| **ATT-01** | Less than one second: no indicator. | test |
+| **ATT-04** | The sentence names what is under way: "Searching", "Loading sign-ins". Neither "Please wait" nor an ellipsis. | review |
+| **ATT-05** | Only one waiting sentence per part of the screen, in place of what it announces. | review |
+| **ATT-06** | Every wait has an end: the answer, or the failure with a way to try again. A task of more than ten seconds goes on without the page, and the person can leave. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Rien ne prend le focus. Dans une liste, la phrase est annoncée une fois, au bout d'une seconde, puis le nouveau compte par la zone d'annonce des [filtres](filters.md#sans-javascript-avec-htmx). L'échec est annoncé, et le focus va sur « Réessayer » si ce qui le portait a disparu.
+Nothing takes the focus. In a list, the sentence is announced once, after one second, then the new count by the `role="status"` area of the [filters](filters.md#without-javascript-with-htmx). The failure is announced, and the focus goes to "Try again" if what had it is gone.
 
-Ne pas poser `aria-busy` sur un élément qui contient la phrase : des lecteurs d'écran se taisent jusqu'à ce qu'il parte.
+Do not put `aria-busy` on an element that holds the sentence: some screen readers stay silent until it goes.
 
-Si les animations sont réduites, l'anneau tourne cinq fois moins vite.
+If motion is reduced, the ring turns five times slower.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, rien n'arrivera : la phrase est cachée, et le lien `no-script` prend sa place.
+Without a script, nothing will arrive: the sentence is hidden, and the `no-script` link takes its place.
 
-Une valeur qui arrive après la page :
+A value that arrives after the page:
 
 ```html
 <dd hx-get="/storage/size" hx-trigger="load">
-  <p class="spinner" role="status">Calcul en cours</p>
-  <p role="alert" data-failed hidden>Calcul impossible. <a href="?">Réessayer</a></p>
-  <a class="no-script" href="?size">Calculer l’espace utilisé</a>
+  <p class="spinner" role="status">Calculating</p>
+  <p role="alert" data-failed hidden>Could not be calculated. <a href="?">Try again</a></p>
+  <a class="no-script" href="?size">Calculate the space used</a>
 </dd>
 ```
 
-Pour une liste, `hx-target` vise la partie qui contient le compte, le tableau et l'échec ; `hx-indicator` vise le tableau, pour griser ses lignes. L'assemblage complet est dans la fiche des [filtres](filters.md#sans-javascript-avec-htmx).
+For a list, `hx-target` points to the part that holds the count, the table and the failure; `hx-indicator` points to the table, to gray its rows. The whole assembly is on the page of the [filters](filters.md#without-javascript-with-htmx).
 
-- Une réponse d'erreur (500 et plus) n'est pas affichée quand `data-failed` est là, sauf si elle choisit une autre place avec `HX-Retarget`. Une réponse 422 l'est.
-- Une recherche tapée vite annule la précédente avec `hx-sync` : l'attente continue, sans repartir de zéro.
-- Pour abandonner avant une minute, régler `hx-config='{"timeout": 10000}'` sur l'élément qui envoie la requête.
+- An error response (500 and above) is not shown when `data-failed` is there, unless it picks another place with `HX-Retarget`. A 422 response is shown.
+- A search typed quickly cancels the one before with `hx-sync`: the wait goes on, without starting again from zero.
+- To give up before one minute, set `hx-config='{"timeout": 10000}'` on the element that sends the request.

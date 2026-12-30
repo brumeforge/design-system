@@ -1,101 +1,101 @@
-# Progression
+# Progress
 
-Dire où en est une tâche dont on connaît l'avancement.
+Say how far a task has gone, when it is known.
 
-<!-- Autres noms : avancement barre pourcentage jauge -->
+<!-- Also called: progress bar percentage gauge meter -->
 
-- **À employer** pour une tâche de plus de trois secondes qui se compte : un import, une copie, une sauvegarde.
-- **Prendre plutôt** l'[envoi de fichiers](file.md) pour ce qui part d'un formulaire, l'[attente](spinner.md) quand on ne sait pas ce qu'il reste. Une place occupée ou un quota ne sont pas une progression : rien n'avance.
+- **Use it** for a task of more than three seconds that can be counted: an import, a copy, a backup.
+- **Use something else** for what leaves from a form ([file upload](file.md)), or when nobody knows what is left ([spinner](spinner.md)). Space used or a quota is not progress: nothing moves forward.
 
-## Exemple
+## Example
 
 ```html demo
 <div class="progress">
-  <label for="import-accounts">Import des comptes</label>
+  <label for="import-accounts">Account import</label>
   <progress id="import-accounts" value="24" max="38"></progress>
-  <p>24 comptes sur 38</p>
+  <p>24 of 38 accounts</p>
 </div>
 ```
 
-## Variantes et états
+## Variants and states
 
-**Avec de quoi arrêter**, dès que la tâche dépasse dix secondes.
+**With a way to stop**, as soon as the task takes more than ten seconds.
 
 ```html demo
 <div class="progress">
-  <label for="import-photos">Import des photos de vacances</label>
+  <label for="import-photos">Vacation photo import</label>
   <progress id="import-photos" value="1204" max="18204"></progress>
-  <p>1 204 photos sur 18 204, environ 6 minutes</p>
+  <p>1,204 of 18,204 photos, about 6 minutes left</p>
   <form class="actions" method="post">
-    <button class="btn" id="stop-photos" type="submit" data-busy="Arrêt">Arrêter l’import</button>
+    <button class="btn" id="stop-photos" type="submit" data-busy="Stopping">Stop the import</button>
   </form>
 </div>
 ```
 
-**Pas encore commencée.** La barre est vide, et le texte dit pourquoi.
+**Not started yet.** The bar is empty, and the text says why.
 
 ```html demo
 <div class="progress">
-  <label for="import-documents">Import des documents</label>
+  <label for="import-documents">Document import</label>
   <progress id="import-documents" value="0" max="1"></progress>
-  <p>Lecture du fichier</p>
+  <p>Reading the file</p>
 </div>
 ```
 
-**Terminée**, un [message](message.md) prend la place de la barre.
+**Finished**, a [message](message.md) takes the place of the bar.
 
 ```html demo
 <div class="message message-success">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#circle-check"/></svg>
   <div>
-    <p><strong>38 comptes importés</strong></p>
-    <p><a href="#exemple">Voir les comptes</a></p>
+    <p><strong>38 accounts imported</strong></p>
+    <p><a href="#example">See the accounts</a></p>
   </div>
 </div>
 ```
 
-**Interrompue**, le message dit ce qui est fait, et comment reprendre.
+**Interrupted**, the message says what is done, and how to resume.
 
 ```html demo
 <div class="message message-danger">
   <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
   <div>
-    <p><strong>L’import s’est arrêté à 24 comptes sur 38</strong></p>
-    <p>Le fichier n’est plus lisible. Les 24 comptes sont gardés.</p>
+    <p><strong>The import stopped at 24 of 38 accounts</strong></p>
+    <p>The file can no longer be read. The 24 accounts are kept.</p>
   </div>
-  <button class="btn" type="button">Reprendre l’import</button>
+  <button class="btn" type="button">Resume the import</button>
 </div>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou élément | Rôle |
+| Class or element | Role |
 |---|---|
-| `<div class="progress">` | Obligatoire. |
-| `<label for="…">` | Obligatoire. Nomme la tâche. |
-| `<progress id="…" value="…" max="…">` | Obligatoire, avec ses trois attributs. La valeur est un attribut : aucun style à écrire dans la page. |
-| `<p>` | Obligatoire. L'avancement en toutes lettres. |
-| `<form class="actions">` | Facultatif. Un seul bouton, pour arrêter. |
+| `<div class="progress">` | Required. |
+| `<label for="…">` | Required. Names the task. |
+| `<progress id="…" value="…" max="…">` | Required, with its three attributes. The value is an attribute: no style to write in the page. |
+| `<p>` | Required. The progress in words. |
+| `<form class="actions">` | Optional. A single button, to stop. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **ATT-02** | Plus de trois secondes : une progression chiffrée quand elle est connue. | relecture |
-| **ATT-10** | Le texte compte des choses, pas seulement des pour cent : « 24 comptes sur 38 ». | relecture |
-| **ATT-11** | La barre ne recule pas. Plusieurs étapes, une seule barre. L'[envoi de fichiers](file.md) a la sienne : un trait par fichier, et le total écrit. | relecture |
-| **ATT-12** | La fin et l'échec sont des messages, à la place de la barre. | relecture |
-| **ATT-13** | La tâche continue si la personne quitte la page, qui montre l'avancement au retour. | relecture |
+| **ATT-02** | More than three seconds: progress in figures when it is known. | review |
+| **ATT-10** | The text counts things, not only percentages: "24 of 38 accounts". | review |
+| **ATT-11** | The bar never goes back. Several stages, a single bar. The [file upload](file.md) has its own: one line per file, and the total in writing. | review |
+| **ATT-12** | The end and the failure are messages, in place of the bar. | review |
+| **ATT-13** | The task goes on if the person leaves the page, which shows the progress when they come back. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Un lecteur d'écran lit seul le nom et la valeur de `<progress>`. Ne pas mettre le compte dans une zone d'annonce : il serait lu à chaque pas. Seule la fin s'annonce, ou l'échec.
+A screen reader reads the name and the value of `<progress>` by itself. Do not put the count in a `role="status"` area: it would be read at each step. Only the end is announced, or the failure.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, la page montre l'avancement au moment où elle s'affiche. Prévoir un lien `<a class="no-script" href="?">Actualiser</a>`.
+Without a script, the page shows the progress at the time it is displayed. Add a link, `<a class="no-script" href="?">Refresh</a>`.
 
-Avec htmx, la partie se redemande toutes les deux secondes. `outerMorph` ne change que ce qui diffère : le bouton garde le focus, et la lecture n'est pas coupée. La zone d'annonce est là dès le début, vide.
+With htmx, the part is requested again every two seconds. `outerMorph` only changes what differs: the button keeps the focus, and the reading is not interrupted. The `role="status"` area is there from the start, empty.
 
 ```html
 <div id="import" hx-get="/imports/12" hx-trigger="every 2s" hx-swap="outerMorph" hx-status:5xx="swap:none">
@@ -104,7 +104,7 @@ Avec htmx, la partie se redemande toutes les deux secondes. `outerMorph` ne chan
 </div>
 ```
 
-La dernière réponse n'a plus de `hx-get`, ce qui arrête les demandes, et remplit la zone :
+The last answer no longer has `hx-get`, which stops the requests, and fills the area:
 
 ```html
 <div id="import">
@@ -114,6 +114,6 @@ La dernière réponse n'a plus de `hx-get`, ce qui arrête les demandes, et remp
 </div>
 ```
 
-- `hx-status:5xx` ignore une erreur du serveur, qui remplacerait la barre et arrêterait les demandes. Une demande perdue ne change donc rien à l'écran : la suivante rattrape le retard.
-- Le formulaire qui arrête la tâche porte `hx-morph-skip`. Sans lui, la réponse suivante effacerait l'attente de son bouton.
-- Une réponse 204 dit que rien n'a changé.
+- `hx-status:5xx` ignores an error of the server, which would replace the bar and stop the requests. A lost request therefore changes nothing on the screen: the next one catches up.
+- The form that stops the task has `hx-morph-skip`. Without it, the next answer would erase the wait of its button.
+- A 204 response says that nothing has changed.

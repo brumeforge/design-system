@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 const ICON = '<svg class="icon" aria-hidden="true"></svg>';
-const TITLE = "<p><strong>La sauvegarde a échoué</strong></p>";
-const TEXT = "<p>Le disque est plein. Les sauvegardes précédentes restent lisibles.</p>";
-const BUTTON = '<button class="btn" type="button">Relancer la sauvegarde</button>';
+const TITLE = "<p><strong>The backup failed</strong></p>";
+const TEXT = "<p>The disk is full. Earlier backups can still be read.</p>";
+const BUTTON = '<button class="btn" type="button">Run the backup again</button>';
 const ACTIONS = { "a button": BUTTON, "a form": `<form method="post">${BUTTON}</form>` };
 
 async function boxes(page, width, text, action) {
@@ -56,14 +56,14 @@ test("the text stays beside the icon in a very narrow column", async ({ page }) 
 });
 
 test("a single sentence is level with its icon and its button", async ({ page }) => {
-  const { icon, text, action } = await boxes(page, 700, "<p>La connexion est coupée.</p>", BUTTON);
+  const { icon, text, action } = await boxes(page, 700, "<p>The connection is down.</p>", BUTTON);
   expectLevel(icon, action);
   expectLevel(text, action);
 });
 
 test("a link keeps the colour of its message under the pointer", async ({ page }) => {
   await page.goto("/_site/docs/composants/message.html");
-  const link = page.locator(".demo").getByRole("link", { name: "Voir le journal" });
+  const link = page.locator(".demo").getByRole("link", { name: "See the log" });
   const color = await link.evaluate((a) => getComputedStyle(a.closest(".message")).color);
   await link.hover();
   await expect(link).toHaveCSS("text-decoration-thickness", "2px");

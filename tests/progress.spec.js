@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const bar = (page) => page.getByRole("progressbar", { name: "Import des comptes" });
+const bar = (page) => page.getByRole("progressbar", { name: "Account import" });
 
 test.beforeEach(({ page }) => page.goto("/_site/docs/composants/progress.html"));
 
@@ -43,7 +43,7 @@ for (const forcedColors of ["none", "active"]) {
 
 test("each answer moves the bar without taking the focus, the last one is a message", async ({ page }) => {
   await page.addScriptTag({ url: "/node_modules/htmx.org/dist/htmx.js" });
-  const stop = page.getByRole("button", { name: "Arrêter l’import" });
+  const stop = page.getByRole("button", { name: "Stop the import" });
   // The region of the card, around its own example. Returns its next state.
   let answer = await page.locator(".progress", { has: stop }).evaluate((progress) => {
     const region = document.createElement("div");
@@ -83,8 +83,8 @@ test("each answer moves the bar without taking the focus, the last one is a mess
   await expect(page.locator("#import-photos")).toHaveJSProperty("value", 9000);
   await expect(stop).toHaveAttribute("aria-busy", "true");
 
-  answer = '<div id="import"><div role="status"><p>18 204 photos importées</p></div></div>';
-  await expect(page.locator("#import")).toHaveText("18 204 photos importées");
+  answer = '<div id="import"><div role="status"><p>18,204 photos imported</p></div></div>';
+  await expect(page.locator("#import")).toHaveText("18,204 photos imported");
   expect(await page.evaluate(() => window.zone.isConnected)).toBe(true);
   const last = asked;
   await page.waitForTimeout(600);

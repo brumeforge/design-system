@@ -30,7 +30,7 @@ test("a wide table scrolls by itself, even with a hidden text at its far end", a
   await page.setViewportSize({ width: 320, height: 640 });
   const table = demo(page, 2).locator("table");
   await table.locator("td").last().evaluate((cell) => {
-    cell.innerHTML += '<span class="visually-hidden"> (nouvel onglet)</span>';
+    cell.innerHTML += '<span class="visually-hidden"> (new tab)</span>';
   });
   expect(await table.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

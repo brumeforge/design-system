@@ -35,7 +35,7 @@ test("the label of a cell stays out of its line on a phone", async ({ page }) =>
     .locator("td")
     .last()
     .evaluate((cell) => {
-      cell.dataset.label = "Vue :";
+      cell.dataset.label = "Seen:";
       return getComputedStyle(cell, "::before").content;
     });
   expect(content).toBe('""');
@@ -60,7 +60,7 @@ test("stays hidden for one second", async ({ page }) => {
 
 test("goes with the answer, or gives way to the failure", async ({ page }) => {
   await page.addScriptTag({ url: "/node_modules/htmx.org/dist/htmx.js" });
-  const answers = [{ status: 503, body: "" }, { contentType: "text/html", body: "<p>3 connexions</p>" }];
+  const answers = [{ status: 503, body: "" }, { contentType: "text/html", body: "<p>3 sign-ins</p>" }];
   await page.route("**/visits", (route) => route.fulfill(answers.shift()));
   const load = () =>
     page.evaluate(() => {
@@ -69,15 +69,15 @@ test("goes with the answer, or gives way to the failure", async ({ page }) => {
       if (skeleton) {
         skeleton.replaceWith(visits);
         visits.append(skeleton);
-        visits.insertAdjacentHTML("beforeend", '<p role="alert" data-failed hidden>Échec <a href="?">Réessayer</a></p>');
+        visits.insertAdjacentHTML("beforeend", '<p role="alert" data-failed hidden>Failed <a href="?">Try again</a></p>');
       }
       visits.id = "visits";
       return window.htmx.ajax("GET", "/visits", { target: visits });
     });
   await load();
-  await expect(page.locator("#visits")).toHaveText("Échec Réessayer");
+  await expect(page.locator("#visits")).toHaveText("Failed Try again");
   await load();
-  await expect(page.locator("#visits")).toHaveText("3 connexions");
+  await expect(page.locator("#visits")).toHaveText("3 sign-ins");
 });
 
 test.describe("without JavaScript", () => {
@@ -86,6 +86,6 @@ test.describe("without JavaScript", () => {
   test("a link takes the place of what will not come", async ({ page }) => {
     // Not `toBeHidden()`: the first second hides them anyway.
     for (const skeleton of await skeletons(page).all()) await expect(skeleton).toHaveCSS("display", "none");
-    await expect(page.getByRole("link", { name: "Voir les connexions" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "See the sign-ins" })).toBeVisible();
   });
 });
