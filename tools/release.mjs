@@ -1,9 +1,10 @@
-// Makes a release: version, checksums and changelog, in one commit and its tag. Pushes nothing.
-// Only a release touches VERSION and SHA256SUMS: in every branch, they made all of them conflict.
+// Makes a release: version, minified files, checksums and changelog, in one commit and its tag. Pushes nothing.
+// Only a release touches VERSION, SHA256SUMS and the minified files: in every branch, they would make all of them conflict.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { minify } from "./minify.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const KIT = join(ROOT, "brume");
@@ -30,6 +31,7 @@ const tag = `v${version}`;
 if (git(ROOT, "tag", "--list", tag)) fail(`The tag ${tag} already exists. If it was never pushed, delete it: git tag -d ${tag}`);
 
 writeFileSync(VERSION, `${version}\n`);
+git(KIT, "add", ...minify(KIT));
 
 const sums = git(KIT, "ls-files")
   .trimEnd()

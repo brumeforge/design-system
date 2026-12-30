@@ -73,7 +73,7 @@ test.describe("the page of an application that is down, without JavaScript", () 
 });
 
 test("without its stylesheet, the page keeps its text and its link, and the drawing leaves no black shape", async ({ page }) => {
-  await page.route(/brume\.css/, (route) => route.abort());
+  await page.route(/brume\.min\.css/, (route) => route.abort());
   await page.goto(url("error-broken"));
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "Try again" })).toBeVisible();

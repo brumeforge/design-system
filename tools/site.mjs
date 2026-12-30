@@ -4,6 +4,7 @@ import { dirname, join, posix, relative } from "node:path";
 import { Marked, Renderer } from "marked";
 import { escape, highlight } from "./highlight.mjs";
 import { inlineSprite, sprite, tabler } from "./icons.mjs";
+import { minify } from "./minify.mjs";
 import { about, alsoCalled, CARDS, classesOf, content, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE } from "./sources.mjs";
 
 const OUT = join(ROOT, "_site");
@@ -213,9 +214,9 @@ function standalone(body, kit) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example screen | Brume</title>
-<link rel="stylesheet" href="${kit}brume.css">
-<script src="${kit}brume.js"></script>
-<script src="${kit}charts.js"></script>
+<link rel="stylesheet" href="${kit}brume.min.css">
+<script src="${kit}brume.min.js"></script>
+<script src="${kit}charts.min.js"></script>
 </head>
 ${assets(body, kit)}
 </html>
@@ -727,9 +728,9 @@ function layout(source) {
 <link rel="icon" href="${root}/logos/cumulus.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="${root}/logos/icons/cumulus.png">
 <link rel="alternate" type="text/markdown" href="${posix.basename(markdownPage(source))}">
-<link rel="stylesheet" href="${root}/brume/brume.css">
-<script src="${root}/brume/brume.js"></script>
-<script src="${root}/brume/charts.js"></script>
+<link rel="stylesheet" href="${root}/brume/brume.min.css">
+<script src="${root}/brume/brume.min.js"></script>
+<script src="${root}/brume/charts.min.js"></script>
 </head>
 <body class="page-top">
 <a class="skip-link" href="#content">Skip to content</a>
@@ -812,6 +813,7 @@ rmSync(OUT, { recursive: true, force: true });
 for (const copy of COPIES) cpSync(join(ROOT, copy), join(OUT, copy), { recursive: true });
 // For the page of the icons only: apps receive `brume/icons.svg`.
 writeFileSync(join(OUT, "tabler.svg"), sprite(tabler().map(({ name }) => name)));
+minify(join(OUT, "brume"));
 // The images of a mail live at the address of the app that sends it. Here, they are beside it.
 for (const file of readdirSync(join(OUT, "mails"), { recursive: true }).filter((file) => file.endsWith(".html"))) {
   const path = join(OUT, "mails", file);

@@ -27,7 +27,7 @@ const commitAll = () => {
 test.beforeEach(({}, testInfo) => {
   repo = testInfo.outputPath("repo");
   cpSync(join(ROOT, "brume"), join(repo, "brume"), { recursive: true });
-  cpSync(join(ROOT, "tools/release.mjs"), join(repo, "tools/release.mjs"));
+  for (const tool of ["release", "minify"]) cpSync(join(ROOT, `tools/${tool}.mjs`), join(repo, `tools/${tool}.mjs`));
   writeFileSync(join(repo, "package.json"), '{ "type": "module" }\n');
   writeFileSync(join(repo, "brume/VERSION"), "1.2.3\n");
   writeFileSync(join(repo, "CHANGELOG.md"), "# Changelog\n\n## 1.0.0\n\nOld.\n");
@@ -54,6 +54,21 @@ test("the checksums of a release cover every file of the kit", () => {
   execFileSync("sha256sum", ["--check", "--strict", "--quiet", "SHA256SUMS"], { cwd: join(repo, "brume") });
   const listed = read("brume/SHA256SUMS").trimEnd().split("\n").map((line) => `brume/${line.slice(66)}`);
   expect([...listed, "brume/SHA256SUMS"].sort()).toEqual(git("ls-files", "brume").split("\n").sort());
+});
+
+test("a release minifies the files of its version", () => {
+  const files = [
+    { file: "brume.css", minified: "brume.min.css", source: ".added { color: red; }", code: ".added{color:red}" },
+    { file: "brume.js", minified: "brume.min.js", source: 'console.log( "brume" );', code: 'console.log("brume");' },
+    { file: "charts.js", minified: "charts.min.js", source: 'console.log( "charts" );', code: 'console.log("charts");' },
+  ];
+  for (const { file, source } of files) appendFileSync(join(repo, "brume", file), `${source}\n`);
+  commitAll();
+  expect(release("patch").status).toBe(0);
+  for (const { file, minified, source, code } of files) {
+    expect(git("show", `HEAD:brume/${file}`).endsWith(source), file).toBe(true);
+    expect(git("show", `HEAD:brume/${minified}`).endsWith(code), minified).toBe(true);
+  }
 });
 
 test("a release names the changes to come after its version", () => {
