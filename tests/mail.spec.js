@@ -174,6 +174,55 @@ test("the mist continues the sky", async ({ page }) => {
   expect(seams.filter(({ sky, mist }) => sky !== mist)).toEqual([]);
 });
 
+test.describe("the mist stays sharp", () => {
+  // At the size it is shown, it would be blurred on a phone. At three times, Chrome shows steps on a wide screen.
+  test("two pixels for one", async ({ page }) => {
+    await page.goto("/_site/mails/cumulus/code.html");
+    const heights = await page.evaluate(
+      (clouds) =>
+        Promise.all(
+          clouds.map(async (cloud) => {
+            const image = Object.assign(new Image(), { src: `../${cloud}/mist.png` });
+            await image.decode();
+            return { cloud, height: image.naturalHeight };
+          }),
+        ),
+      CLOUDS,
+    );
+    expect(heights.filter(({ height }) => height !== 72)).toEqual([]);
+  });
+
+  // Shapes cut one over the other along the same edge add up their smoothing: steps, and a rim of the colours behind.
+  test("its edge holds the colour of the last band alone", async ({ page }) => {
+    await page.goto("/_site/mails/cumulus/code.html");
+    const rims = await page.evaluate(
+      (clouds) =>
+        Promise.all(
+          clouds.map(async (cloud) => {
+            const image = Object.assign(new Image(), { src: `../${cloud}/mist.png` });
+            await image.decode();
+            const { naturalWidth: width, naturalHeight: height } = image;
+            const context = Object.assign(document.createElement("canvas"), { width, height }).getContext("2d");
+            context.drawImage(image, 0, 0);
+            let rim = 0;
+            for (let x = 0; x < width / 4; x++) {
+              const column = context.getImageData(x, 0, 1, height).data;
+              let y = height - 1;
+              while (column[y * 4 + 3] < 128) y--;
+              if (column[y * 4 + 3] === 255) continue;
+              // Two rows up, the band is plain.
+              for (const channel of [0, 1, 2]) rim = Math.max(rim, Math.abs(column[y * 4 + channel] - column[(y - 2) * 4 + channel]));
+            }
+            return { cloud, rim };
+          }),
+        ),
+      CLOUDS,
+    );
+    // The canvas rounds the colour of a translucent pixel.
+    expect(rims.filter(({ rim }) => rim > 3)).toEqual([]);
+  });
+});
+
 for (const name of NAMES) {
   test.describe(`the page of the ${name}`, () => {
     test.beforeEach(({ page }) => page.goto(`/_site/docs/templates/email-${name}.html`));
