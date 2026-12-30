@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join, posix, relative } from "node:path";
 import { Marked, Renderer } from "marked";
 import { escape, highlight } from "./highlight.mjs";
-import { inlineSprite } from "./icons.mjs";
+import { inlineSprite, sprite, tabler } from "./icons.mjs";
 import { about, alsoCalled, CARDS, classesOf, content, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE } from "./sources.mjs";
 
 const OUT = join(ROOT, "_site");
@@ -323,11 +323,12 @@ function colors() {
   return Object.entries(ROLES).flatMap(([group, tokens]) => Object.entries(tokens).map(([name, role]) => ({ name, role, group, ...values.get(name) })));
 }
 
-// The icons that apps receive, with the category and the tags of Tabler.
+// All the icons of Tabler. `included`: the ones that apps receive.
 function icons() {
-  const known = JSON.parse(read("node_modules/@tabler/icons/icons.json"));
-  const all = [...read("brume/icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, name]) => name).sort();
-  return all.map((name) => ({ name, ...known[name] }));
+  const kit = new Set([...read("brume/icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, name]) => name));
+  return tabler()
+    .map((icon) => ({ ...icon, included: kit.has(icon.name) }))
+    .sort((a, b) => (a.name < b.name ? -1 : 1));
 }
 
 // Lists that a page asks for with `<!-- name -->`, made from the files that define them.
@@ -343,9 +344,13 @@ const LISTS = {
   },
   icons(kit) {
     const all = icons();
-    const item = ({ name, category, tags }) =>
-      tile(`<svg class="icon"><use href="${kit}icons.svg#${name}"/></svg>`, `<code>${name}</code>`, facts(tags.join(" "), { category }));
-    const criteria = { category: ["Category", all.map(({ category }) => category)] };
+    const source = ({ included }) => (included ? "Brume" : "Tabler");
+    const item = (one) => {
+      const { name, category, tags } = one;
+      const drawing = `<svg class="icon"><use href="${kit}../tabler.svg#${name}"/></svg>`;
+      return tile(drawing, `<strong><a href="https://tabler.io/icons/icon/${name}">${name}</a></strong>${one.included ? "<small>In Brume</small>" : ""}`, facts(tags.join(" "), { source: source(one), category }));
+    };
+    const criteria = { source: ["Source", all.map(source)], category: ["Category", all.map(({ category }) => category)] };
     return [[null, filtered("icons-list", "icons", "Name or meaning: bin, person", criteria, all.length, tiles(all.map(item), " tiles-small"))]];
   },
   logos(kit) {
@@ -395,7 +400,8 @@ const LISTS = {
 const table = (titles, rows) => [titles, titles.map(() => "---"), ...rows].map((cells) => `| ${cells.join(" | ")} |`).join("\n");
 const TABLES = {
   colors: () => table(["Token", "Use", "Light", "Dark"], colors().map(({ name, role, light, dark }) => [`\`--${name}\``, role, `\`${light}\``, `\`${dark}\``])),
-  icons: () => table(["Icon", "Category", "Other words"], icons().map(({ name, category, tags }) => [`\`${name}\``, category, tags.join(", ")])),
+  // The thousands of others would fill llms-full.txt.
+  icons: () => "The ones of `brume/icons.svg` only. Every other name is on [Tabler](https://tabler.io/icons).\n\n" + table(["Icon", "Category", "Other words"], icons().filter(({ included }) => included).map(({ name, category, tags }) => [`\`${name}\``, category, tags.join(", ")])),
   logos: () => table(["Logo", "Shape", "Level", "Color"], Object.entries(CLOUDS).map(([name, { look, level, color }]) => [`[${capital(name)}](${SITE}/logos/${name}.svg)`, look, level, color])),
   accents: () => Object.keys(CLOUDS).map((name) => `- \`data-accent="${name}"\``).join("\n"),
   templates() {
@@ -780,6 +786,8 @@ ${search(source)}
 
 rmSync(OUT, { recursive: true, force: true });
 for (const copy of COPIES) cpSync(join(ROOT, copy), join(OUT, copy), { recursive: true });
+// For the page of the icons only: apps receive `brume/icons.svg`.
+writeFileSync(join(OUT, "tabler.svg"), sprite(tabler().map(({ name }) => name)));
 // The images of a mail live at the address of the app that sends it. Here, they are beside it.
 for (const file of readdirSync(join(OUT, "mails"), { recursive: true }).filter((file) => file.endsWith(".html"))) {
   const path = join(OUT, "mails", file);

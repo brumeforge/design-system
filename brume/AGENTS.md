@@ -49,7 +49,7 @@ The body follows the [page layout](docs/page.md). What goes in `<main>`, in this
 - What cannot be undone is confirmed in a [dialog](docs/dialog.md) that asks to type the name. In a list, do not write one dialog for each row: the action loads the dialog of its row with htmx, or leads to a page with the same form.
 - After a refused form, the `<title>` starts with "Error:".
 - Every field has a `<label>`. An icon alone in a button needs an `aria-label`.
-- An icon comes from `icons.svg`: `<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>`. The names are the `id`s of that file.
+- An icon comes from `icons.svg`: `<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>`. The names are the `id`s of that file. For another one, copy the paths of the outline icon of [Tabler](https://tabler.io/icons) in a `<symbol>` of a file of the application, such as `/static/icons.svg`: see [icons](https://brumeforge.github.io/design-system/docs/icons.md). Never draw one, never add it to this folder.
 - Red, amber and green are for states. A state is always written too, never told by its color alone.
 - Numbers and money are written for the person who reads: see [number and amount](docs/number.md).
 - A date in the text is written by the server, in the language of the page, inside `<time datetime="2026-12-28T09:12">Today, 9:12 AM</time>`: the day in words when it is close, the year when it is not the current one. The script does not change it.
