@@ -196,7 +196,9 @@ test.describe("the long lists", () => {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto("/_site/docs/components/index.html");
     const views = page.locator(".tiles-mini");
-    expect(await views.count()).toBeGreaterThan(CARDS.length - 6);
+    // A card that only shows whole pages has none.
+    const drawn = docs("docs/components").filter((file) => readFileSync(join(import.meta.dirname, "../docs/components", file), "utf8").includes("```html demo\n"));
+    expect(await views.count()).toBe(drawn.length);
     expect(await views.evaluateAll((all) => all.filter((view) => !view.inert || view.querySelector("[id]:not([id^=icon-])")).length)).toBe(0);
     expect(errors).toEqual([]);
   });

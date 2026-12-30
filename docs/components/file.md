@@ -5,7 +5,8 @@ Choose or drop files in a form, check them, then follow their upload.
 <!-- Also called: dropzone drop zone drag and drop attachment attach import browse uploader input file -->
 
 - **Use it** to attach one or more files to a form: receipts, photos, statements.
-- **Use something else** to look at images that are already online ([gallery](gallery.md)), or to offer a file to download ([link](link.md#file-to-download)).
+- **Use something else** to look at images that are already online ([gallery](gallery.md)), or to offer one file in a text ([link](link.md#file-to-download)).
+- **Files received** with a message have the same look, without the zone: see the [variant](#variants-and-states).
 
 ## Example
 
@@ -345,6 +346,17 @@ The whole zone can be clicked and takes the files. Their list is drawn from the 
 ```
 
 **Sent.** The answer of the server, often a [message](message.md), takes the place of the form.
+
+**Received.** Files that came with a message, to download. No zone to add some, no script.
+
+```html demo
+<div class="file file-small">
+  <ul aria-label="Attachments">
+    <li><span class="file-sheet" aria-hidden="true">PDF</span><div><strong>berth-plan-winter-2027.pdf</strong><p>1.4 MB</p></div><div class="actions"><a class="btn btn-quiet btn-icon" href="#example" aria-label="Download berth-plan-winter-2027.pdf"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg></a></div></li>
+    <li><span class="file-sheet" aria-hidden="true">ZIP</span><div><strong>slipway-photos.zip</strong><p>38 MB</p></div><div class="actions"><a class="btn btn-quiet btn-icon" href="#example" aria-label="Download slipway-photos.zip"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg></a></div></li>
+  </ul>
+</div>
+```
 
 ## Contract
 

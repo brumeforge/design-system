@@ -38,6 +38,7 @@ The families and their order make the menu of the site.
 | [Sign-in page](sign-in.md), with a second step | `sign-in`, `page-art` | Delivered |
 | [First steps page](setup.md) | `setup`, `so-far` | Delivered |
 | [Site page](site.md): opening, strips, piece of a product | `site`, `band`, `hero`, `frame` | Delivered |
+| [Two panes](panes.md): a list, and what is open in it | `panes`, `pane` | Delivered |
 | [Side column](split.md) | `split` | Delivered |
 | [Navigation menu](nav.md) at the top, on the left, on a phone | `nav` | Delivered |
 | [Back link](back.md) | `back` | Delivered |
@@ -60,6 +61,8 @@ The families and their order make the menu of the site.
 | [Number and amount](number.md) | `number` | Delivered |
 | [Badge and tag](badge.md) | `badge`, `tag` | Delivered |
 | [Avatar](avatar.md) | `avatar` | Delivered |
+| [Conversations](convos.md), or messages to choose from | `convos` | Delivered |
+| [Message thread](thread.md), and where to write one | `thread`, `composer` | Delivered |
 | [Timeline](timeline.md) | `timeline` | Delivered |
 
 ## Charts
