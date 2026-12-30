@@ -5,8 +5,8 @@ const root = (page) => screen(page).locator("html");
 const pick = (page, name) => page.getByRole("radio", { name, exact: true }).check();
 const width = (page) => page.locator("#shop-screen").evaluate((frame) => frame.clientWidth);
 const color = async (page, name) => {
-  await page.getByRole("button", { name: "Main color" }).click();
-  await page.getByRole("radio", { name }).check();
+  await page.locator(".preview").getByRole("button", { name: "Main color" }).click();
+  await page.locator(".preview").getByRole("radio", { name }).check();
 };
 
 test.beforeEach(async ({ page }) => {
@@ -60,6 +60,41 @@ test("another page keeps the theme and the color", async ({ page }) => {
   await expect(screen(page).locator("body.page-side")).toBeVisible();
   await expect(root(page)).toHaveAttribute("data-theme", "dark");
   await expect(root(page)).toHaveAttribute("data-accent", "cirrus");
+});
+
+test("the choices of the page around do not reach the screen", async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem("brume-accent", `pileus ${new URL("../../logos/pileus.svg", location.href)}`);
+    localStorage.setItem("brume-theme", "light");
+  });
+  await page.reload();
+  await pick(page, "Dark");
+  await page.getByRole("combobox", { name: "Page" }).selectOption("Menu on the left");
+  await expect(screen(page).locator("body.page-side")).toBeVisible();
+  await expect(root(page)).toHaveAttribute("data-theme", "dark");
+  await expect(root(page)).toHaveAttribute("data-accent", "cumulus");
+  // Another tab, or the bar of this page.
+  await page.locator(".page-header").getByRole("button", { name: "Main color" }).click();
+  await page.locator(".page-header").getByRole("radio", { name: "Cirrus" }).check();
+  await page.keyboard.press("Escape");
+  await page.locator(".page-header").getByRole("button", { name: "Theme" }).click();
+  await page.locator(".page-header").getByRole("radio", { name: "Auto" }).check();
+  await page.waitForTimeout(100);
+  await expect(root(page)).toHaveAttribute("data-theme", "dark");
+  await expect(root(page)).toHaveAttribute("data-accent", "cumulus");
+});
+
+test("the theme switch of the screen changes the screen only", async ({ page }) => {
+  // Wide enough for the screen to have its bar, and not the menu of a phone.
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await pick(page, "Dark");
+  const inside = screen(page).locator("[data-theme-switch]");
+  await expect(inside.locator("[value=dark]")).toBeChecked();
+  await inside.getByRole("button").click();
+  await inside.getByRole("radio", { name: "Light" }).check();
+  await expect(root(page)).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+  expect(await page.evaluate(() => localStorage.getItem("brume-theme"))).toBeNull();
 });
 
 test("the list of pages follows a link used in the screen", async ({ page }) => {

@@ -7218,6 +7218,14 @@
     .page-top .page-menu :is(.nav .icon, .search-open > kbd) {
       display: none;
     }
+
+    .page-top > .page-header {
+      gap: 12px;
+    }
+
+    .page-top .page-menu .nav a {
+      padding-inline: 9px;
+    }
   }
 
   @media (max-width: 760px) {
@@ -7418,14 +7426,20 @@
   }
 
   /* Of the three icons, the one of the choice. */
-  .theme:not(.theme-accent, :has([value="auto"]:checked)) > .btn > .icon:nth-child(1),
-  .theme:not(.theme-accent, :has([value="light"]:checked)) > .btn > .icon:nth-child(2),
-  .theme:not(.theme-accent, :has([value="dark"]:checked)) > .btn > .icon:nth-child(3) {
+  .theme:has([value="auto"]:not(:checked)) > .btn > .icon:nth-child(1),
+  .theme:has([value="light"]:not(:checked)) > .btn > .icon:nth-child(2),
+  .theme:has([value="dark"]:not(:checked)) > .btn > .icon:nth-child(3) {
     display: none;
+  }
+
+  .theme img {
+    border-radius: 4px;
   }
 
   .theme > [popover] {
     width: 216px;
+    max-height: min(420px, 70dvh);
+    overflow-y: auto;
     padding: 6px;
     border: 1px solid var(--control);
     border-radius: var(--radius);
@@ -7511,6 +7525,10 @@
     .page-menu > .theme {
       margin-top: 12px;
     }
+
+    .page-menu > .theme:not([hidden]) + .theme {
+      margin-top: 0;
+    }
   }
 
   @media (min-width: 760.02px) {
@@ -7518,7 +7536,7 @@
       margin-left: auto;
     }
 
-    .page-top .theme:not([hidden]) + .account {
+    .page-top .theme:not([hidden]) + :is(.account, .theme) {
       margin-left: -12px;
     }
 
@@ -7542,7 +7560,7 @@
       margin-top: auto;
     }
 
-    .page-side .theme:not([hidden]) + .account {
+    .page-side .theme:not([hidden]) + :is(.account, .theme) {
       margin-top: -8px;
     }
   }
@@ -7906,15 +7924,6 @@
     width: auto;
     border-color: var(--edge);
     color: var(--ink);
-  }
-
-  .theme-accent > [popover] {
-    max-height: min(420px, 70dvh);
-    overflow-y: auto;
-  }
-
-  .theme-accent img {
-    border-radius: 4px;
   }
 
   /* The parts of a list filtered in the page, each with its title. */

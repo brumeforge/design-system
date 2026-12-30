@@ -51,11 +51,31 @@ In the bar at the top, the button only shows its icon: [screen with the menu at 
 <button class="btn" type="button" data-set-theme="dark">Use the dark theme</button>
 ```
 
+**The main color.** For a site that shows several applications, such as this documentation: an application keeps the color of its logo. The choice also changes the logo, in the `brand` and in the tab. A part of the page with its own `data-accent` keeps its color and its logo.
+
+```html demo
+<div class="theme" data-accent-switch hidden>
+  <button class="btn btn-quiet" type="button" popovertarget="accent">
+    <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#palette"/></svg>
+    <span>Main color</span>
+  </button>
+  <div id="accent" popover>
+    <fieldset>
+      <legend class="visually-hidden">Main color</legend>
+      <label><input type="radio" name="accent" value="cumulus"><img src="../../logos/cumulus.svg" width="18" height="18" alt="">Cumulus</label>
+      <label><input type="radio" name="accent" value="cirrus"><img src="../../logos/cirrus.svg" width="18" height="18" alt="">Cirrus</label>
+      <label><input type="radio" name="accent" value="pileus"><img src="../../logos/pileus.svg" width="18" height="18" alt="">Pileus</label>
+    </fieldset>
+  </div>
+</div>
+```
+
 ## Contract
 
 | Class or attribute | Role |
 |---|---|
 | `data-theme-switch` and `hidden` | Required, on the element that holds the whole switch. `brume.js` removes `hidden` and ticks the current option. |
+| `data-accent-switch` and `hidden` | The same, for the main color. The value of each option is the one of `data-accent`, and its image is the logo. |
 | `<div class="theme">` | Required for the button and its panel. |
 | `<button class="btn btn-quiet" popovertarget="…">` | Required, first child. Holds the three icons `device-desktop`, `sun`, `moon`, in this order, then "Theme" in a `<span>`. The CSS only shows the icon of the current choice. |
 | `<div id="…" popover>` | Required, right after the button. Same value as `popovertarget`, unique in the page. |

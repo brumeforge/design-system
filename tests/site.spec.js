@@ -139,7 +139,7 @@ test("the icons around the page are there with its text", async ({ page }) => {
 
 test("the search of the bar leaves each entry on one line", async ({ page }) => {
   await page.goto("/_site/index.html");
-  for (const width of [800, 960, 970, 1280]) {
+  for (const width of [768, 800, 960, 970, 1280]) {
     await page.setViewportSize({ width, height: 600 });
     const heights = await bar(page).getByRole("link").evaluateAll((all) => all.map((link) => link.offsetHeight));
     expect(new Set(heights).size, `${width} px`).toBe(1);

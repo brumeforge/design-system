@@ -45,6 +45,7 @@ const ICONS = [
   "minimize",
   "minus",
   "moon",
+  "palette",
   "player-pause",
   "player-play",
   "plus",

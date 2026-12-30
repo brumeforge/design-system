@@ -125,3 +125,71 @@ test.describe("without JavaScript", () => {
     expect(box.x + box.width).toBeGreaterThan(960);
   });
 });
+
+test.describe("the main color", () => {
+  const root = (page) => page.locator("html");
+  const logo = (page) => page.locator(".page-header .brand img");
+  const pick = async (page, name) => {
+    await page.locator(".page-header").getByRole("button", { name: "Main color" }).click();
+    await page.locator(".page-header").getByRole("radio", { name }).check();
+  };
+
+  test.beforeEach(({ page }) => page.goto("/_site/docs/components/theme.html"));
+
+  test("changes with its logo, and every switch agrees", async ({ page }) => {
+    await pick(page, "Pileus");
+    await expect(root(page)).toHaveAttribute("data-accent", "pileus");
+    await expect(logo(page)).toHaveAttribute("src", /pileus\.svg$/);
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /pileus\.svg$/);
+    await expect(page.locator('.demo [data-accent-switch] [value="pileus"]')).toBeChecked();
+  });
+
+  test("stays on the next page, before anything shows", async ({ page }) => {
+    await pick(page, "Cirrus");
+    // What the first paint could show: the state of the page as soon as its logo is read.
+    await page.addInitScript(() => {
+      new MutationObserver((_, observer) => {
+        if (!document.querySelector("main")) return;
+        observer.disconnect();
+        // After the other observers, and still before a paint.
+        queueMicrotask(() => {
+          window.first = [document.documentElement.dataset.accent, document.querySelector(".brand img").getAttribute("src")];
+        });
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto("/_site/docs/colors.html");
+    const [accent, src] = await page.evaluate(() => window.first);
+    expect(accent).toBe("cirrus");
+    expect(src).toMatch(/cirrus\.svg$/);
+  });
+
+  test("its button stands next to the one of the theme, at every width", async ({ page }) => {
+    for (const width of [800, 960, 1280]) {
+      await page.setViewportSize({ width, height: 700 });
+      const [color, theme] = await Promise.all(
+        ["Main color", "Theme"].map((name) => page.locator(".page-header").getByRole("button", { name }).boundingBox()),
+      );
+      expect(theme.x - color.x - color.width, `${width} px`).toBeLessThan(20);
+    }
+  });
+
+  test("leaves the logo of what has a color of its own", async ({ page }) => {
+    await pick(page, "Pileus");
+    await page.goto("/_site/docs/logos.html");
+    const logos = await page.locator("main .brand img").evaluateAll((all) => all.map(({ src }) => src));
+    expect(new Set(logos).size).toBe(12);
+  });
+
+  test("another tab follows", async ({ page, context }) => {
+    const other = await context.newPage();
+    await other.goto("/_site/index.html");
+    await pick(page, "Pileus");
+    await expect(root(other)).toHaveAttribute("data-accent", "pileus");
+  });
+
+  test("a value that is not a name is left aside", async ({ page }) => {
+    await page.evaluate(() => localStorage.setItem("brume-accent", "{}<b>"));
+    await page.reload();
+    await expect(root(page)).toHaveAttribute("data-accent", "cumulus");
+  });
+});
