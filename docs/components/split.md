@@ -57,6 +57,59 @@ Keep what goes with a screen beside it, without a page of its own.
 </div>
 ```
 
+**That follows the reading.** `split-follow` keeps the side in sight while the main column scrolls. The rule in ink comes from the [front page](front.md).
+
+```html demo
+<div class="split split-rail split-follow">
+  <div>
+    <p>A tool can be kept for fourteen days. Book it online, then pick it up at the workshop.</p>
+    <p>If nobody is waiting for it, you can keep it for a week more.</p>
+  </div>
+  <aside aria-label="About this text">
+    <nav aria-labelledby="parts">
+      <h2 class="section-head" id="parts">On this page</h2>
+      <ul class="index-list">
+        <li><a href="#example">Book</a></li>
+        <li><a href="#variants">Keep it longer</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="short">
+      <h2 class="section-head" id="short">In short</h2>
+      <dl class="facts"><div><dt>Length of a loan</dt><dd>14 days</dd></div></dl>
+    </section>
+  </aside>
+</div>
+```
+
+**A title beside what it opens.** `split-aside` gives more room to the second part.
+
+```html demo
+<div class="split split-aside">
+  <div>
+    <h2>Questions</h2>
+    <p class="muted">Another one? Write to us.</p>
+  </div>
+  <div>
+    <details class="disclosure">
+      <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Can I keep a tool for longer?</summary>
+      <p>Yes, if nobody is waiting for it. Ask from your loans.</p>
+    </details>
+  </div>
+</div>
+```
+
+**A sentence and its action.** `split-end` leaves the button at the end of the line.
+
+```html demo
+<div class="split split-end">
+  <div>
+    <h2>The workshop opens on Saturday</h2>
+    <p>Book a bench before Friday evening.</p>
+  </div>
+  <div class="actions"><a class="btn btn-primary" href="#example">Book a bench</a></div>
+</div>
+```
+
 **In three parts.** The side stays beside both parts of the main column. On a narrow screen it comes between them: put first what must be read first.
 
 ```html demo
@@ -82,6 +135,9 @@ Keep what goes with a screen beside it, without a page of its own.
 |---|---|
 | `split` | Required. Holds two or three parts, the side second. Under 900 px, they follow each other in this order. |
 | `split-rail` | Added for a narrow side of 264 px. Two parts only. |
+| `split-follow` | Added when the side must stay in sight beside a long text, as in an [article](story.md). It must be shorter than the screen. A `<nav>` in it, the list of the parts, goes away once the side is under the text. |
+| `split-aside` | Added when the second part needs more room. |
+| `split-end` | Added for a sentence, then its [`actions`](actions.md). |
 | `<section aria-labelledby="…">` | A part, or a section of a `<div>` that holds several. It starts with an `<h2>` that names it. |
 
 ## Rules

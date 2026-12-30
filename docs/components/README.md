@@ -37,6 +37,7 @@ The families and their order make the menu of the site.
 | [Page layout](page.md), skip link, title of a screen | `page-top`, `page-side`, `page-section`, `skip-link`, `page-head` | Delivered |
 | [Sign-in page](sign-in.md), with a second step | `sign-in`, `page-art` | Delivered |
 | [First steps page](setup.md) | `setup`, `so-far` | Delivered |
+| [Site page](site.md): opening, strips, piece of a product | `site`, `band`, `hero`, `frame` | Delivered |
 | [Side column](split.md) | `split` | Delivered |
 | [Navigation menu](nav.md) at the top, on the left, on a phone | `nav` | Delivered |
 | [Back link](back.md) | `back` | Delivered |
@@ -52,6 +53,7 @@ The families and their order make the menu of the site.
 |---|---|---|
 | [Table](table.md): sorting, selection, pages, groups, unfolding row | `table` | Delivered |
 | [Row list](rows.md) | `rows` | Delivered |
+| [Plans](plans.md) and their prices | `plans` | Delivered |
 | [Fact list](facts.md) | `facts` | Delivered |
 | [Filters](filters.md): buttons, panel, bar for experts | `filters`, `query` | Delivered |
 | [Period](period.md) | `period` | Delivered |
@@ -91,9 +93,12 @@ The families and their order make the menu of the site.
 |---|---|---|
 | [Reading page](reading.md), with the list of its titles | `reading`, `contents` | Delivered |
 | [Text](text.md) | `muted` | Delivered |
+| [Article](story.md): title, notes, next one | `story-head`, `headline`, `standfirst`, `prose-reading`, `pager` | Delivered |
+| [Front page](front.md) of a publication | `front`, `lead`, `stories`, `index-list` | Delivered |
 | [Long text](prose.md) | `prose` | Delivered |
 | [Code snippet](snippet.md), with its result or in several files | `snippet`, `snippets` | Delivered |
 | [Codes to keep](codes.md) | `codes` | Delivered |
+| [Instructions](procedure.md) | `procedure` | Delivered |
 | [Disclosure](disclosure.md) | `disclosure` | Delivered |
 | ["Or" separator](separator.md) | `separator` | Delivered |
 
