@@ -2846,9 +2846,22 @@
     margin-left: 28px;
   }
 
-  /* A single sentence is level with the action. */
+  /* The first line of a single sentence is level with the icon and the action. */
   .message:has(> div + *):not(:has(p + p)) {
-    align-items: center;
+    align-items: baseline;
+
+    > div + * {
+      align-self: auto;
+    }
+
+    /* An icon has its bottom for a baseline, and gives it to the button that it starts. Raised by its margins, then
+       drawn 4 px lower, its middle is the one of the text. */
+    > .icon,
+    .btn > .icon,
+    .btn[aria-busy="true"]::before {
+      margin-block: -4px 4px;
+      translate: 0 4px;
+    }
   }
 
   .message a:not(.btn) {

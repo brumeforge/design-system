@@ -79,7 +79,7 @@ Say what happened, or what is wrong, then what to do.
 </div>
 ```
 
-**With a form**, when the button sends something to the server. Next to a single sentence, the button is level with it.
+**With a form**, when the button sends something to the server. Next to a single sentence, the button is level with its first line.
 
 ```html demo
 <div class="message message-warning">

@@ -20,7 +20,12 @@ async function boxes(page, width, text, action) {
   const box = (selector) => demo.locator(selector).boundingBox();
   return {
     message: await box(".message"),
-    icon: await box(".icon"),
+    lines: await demo.locator(".message > div").evaluate((text) => {
+      const range = document.createRange();
+      range.selectNodeContents(text.querySelector("p"));
+      return [...range.getClientRects()].map((line) => line.toJSON());
+    }),
+    icon: await box(".message > .icon"),
     text: await box(".message > div"),
     action: await box("button"),
   };
@@ -55,10 +60,38 @@ test("the text stays beside the icon in a very narrow column", async ({ page }) 
   expect(text.y).toBeLessThanOrEqual(icon.y);
 });
 
-test("a single sentence is level with its icon and its button", async ({ page }) => {
-  const { icon, text, action } = await boxes(page, 700, "<p>The connection is down.</p>", BUTTON);
-  expectLevel(icon, action);
-  expectLevel(text, action);
+const SENTENCE = "<p>The invitation of Anne-Sophie Vandenbroucke has expired.</p>";
+const BUTTONS = {
+  ...ACTIONS,
+  "a button with an icon": BUTTON.replace(">", `>${ICON}`),
+  "a busy button": BUTTON.replace(">", ' aria-busy="true">'),
+};
+
+for (const [name, action] of Object.entries(BUTTONS)) {
+  test(`a single sentence is level with its icon and ${name}`, async ({ page }) => {
+    const { message, icon, text, action: button } = await boxes(page, 700, "<p>The connection is down.</p>", action);
+    expectLevel(icon, button);
+    expectLevel(text, button);
+    expectLevel(message, button);
+    expect(button.height).toBe(38);
+  });
+
+  test(`a sentence on two lines has its icon and ${name} on the first`, async ({ page }) => {
+    const { icon, lines, action: button } = await boxes(page, 540, SENTENCE, action);
+    expect(lines).toHaveLength(2);
+    expect(button.x).toBeGreaterThan(lines[0].right);
+    expectLevel(icon, lines[0]);
+    expectLevel(button, lines[0]);
+  });
+}
+
+test("on a phone, the icon is on the first line of a sentence, as close to the edge as with a title", async ({ page }) => {
+  const { message, icon, lines, action } = await boxes(page, 288, SENTENCE, BUTTON);
+  expect(lines).toHaveLength(2);
+  expect(action.y).toBeGreaterThan(lines[1].bottom);
+  expectLevel(icon, lines[0]);
+  const titled = await boxes(page, 288, TITLE + TEXT, BUTTON);
+  expect(Math.abs(icon.y - message.y - (titled.icon.y - titled.message.y))).toBeLessThanOrEqual(1);
 });
 
 test("a link keeps the colour of its message under the pointer", async ({ page }) => {
