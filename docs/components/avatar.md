@@ -92,6 +92,15 @@ In a table without a frame, it is level with the text of the page.
 </a>
 ```
 
+**With what goes with the name.** `byline` says who, then when or in what capacity: the author of a text, the members of a space.
+
+```html demo
+<p class="byline">
+  <span class="avatar" aria-hidden="true">AV</span>
+  <span><strong>Anne-Sophie Vandenbroucke-Delacourt</strong><small>Owner of the space</small></span>
+</p>
+```
+
 **Without a name beside it.** When there is really no room, the avatar carries the full name. The name is read, and shown on hover, but not by touch: it must be found elsewhere on the page.
 
 ```html demo
@@ -106,12 +115,14 @@ In a table without a frame, it is level with the text of the page.
 
 | Class or attribute | Role |
 |---|---|
-| `<span class="avatar">` | Required. First child of what carries the name: the `<div>` of a [row](rows.md), the `<th scope="row">` cell of a [table](table.md), the `account` link. |
+| `<span class="avatar">` | Required. First child of what carries the name: the `<div>` of a [row](rows.md), the `<th scope="row">` cell of a [table](table.md), the `account` link, a `byline`. |
 | Text | Required, even with an image: one or two letters. |
 | `avatar-group` | Added for a group. |
 | `<img src="…" alt="">` | Optional, after the initials. `alt` is always empty. |
 | `aria-hidden="true"` | Required next to the written name. |
 | `role="img"` and `title` | In place of `aria-hidden`, only without a name beside it. `title` is the full name. |
+
+`byline` holds the avatar, then a `<span>` with the name in a `<strong>` and the rest in a `<small>`. In a list, it goes on the `<li>`.
 
 The size depends on the place: 24 px for the account, 32 px elsewhere.
 
