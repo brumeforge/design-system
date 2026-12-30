@@ -9,8 +9,8 @@ A complete page: a header with its menu, a title, a form.
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profile | Harbor</title>
-  <link rel="stylesheet" href="/static/brume/brume.css">
-  <script src="/static/brume/brume.js"></script>
+  <link rel="stylesheet" href="/static/brume/brume.min.css">
+  <script src="/static/brume/brume.min.js"></script>
 </head>
 <body class="page-top">
   <a class="skip-link" href="#content">Skip to content</a>

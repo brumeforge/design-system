@@ -20,6 +20,7 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | `brume.css` | Couleurs, base et composants |
 | `brume.js` | Thème et comportements des [composants](components/README.md) |
 | `charts.js` | Les graphiques, dessinés à partir des tableaux de la page. À charger seulement là où il y en a. |
+| `brume.min.css`, `brume.min.js`, `charts.min.js` | Les mêmes, minifiés : ce que les applications chargent. Écrits par une version, jamais dans une branche. |
 | `icons.svg` | Les icônes Tabler retenues, dans un seul fichier |
 | `drawings.svg` | Les dessins des pages d'erreur, aux couleurs du thème |
 | `fonts/` | Geist et JetBrains Mono |

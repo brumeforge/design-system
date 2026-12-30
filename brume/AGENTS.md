@@ -20,8 +20,8 @@ A page starts like this:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Devices | Harbor</title>
-  <link rel="stylesheet" href="/static/brume/brume.css">
-  <script src="/static/brume/brume.js"></script>
+  <link rel="stylesheet" href="/static/brume/brume.min.css">
+  <script src="/static/brume/brume.min.js"></script>
 </head>
 ```
 

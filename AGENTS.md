@@ -80,8 +80,9 @@ one in a page of `docs/templates/`, with its code. ` ```mail colors ` shows it i
   down. Do not propose a rejected direction again.
 - **Designing, adding or changing a component goes through `.claude/skills/component/SKILL.md`**: proposal shown first,
   checks, review.
-- **Never touch `brume/VERSION` or `brume/SHA256SUMS` in a branch**: every pull request would conflict with the others.
-  Only a release changes them.
+- **Never touch `brume/VERSION`, `brume/SHA256SUMS` or the `.min` files in a branch**: every pull request would conflict
+  with the others. Only a release changes them. The site minifies its own copy, so the tests run on what apps load, and
+  `tests/minify.spec.js` limits its weight.
 - If the HTML of apps must change, add the HTML before and after to `CHANGELOG.md`, under `## Unreleased`, at the top. The
   release gives that section its number.
 
@@ -94,7 +95,7 @@ first.
 A release is made on the user's request, from an up-to-date `main`:
 
 ```sh
-npm run release -- minor    # or patch, major: version, checksums, changelog, commit and tag; pushes nothing
+npm run release -- minor    # or patch, major: version, minified files, checksums, changelog, commit and tag; pushes nothing
 ```
 
 Corrections only: `patch`. Something new: `minor`. HTML that apps must change: `minor` before 1.0, `major` after. The command

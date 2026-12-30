@@ -20,7 +20,7 @@ A component is three things that agree: its look in `brume.css`, its page with t
 
 - Open an issue first for a new component or a change of look.
 - Keep one subject per pull request, with its tests.
-- Leave `brume/VERSION` and `brume/SHA256SUMS` alone: only a release changes them.
+- Leave `brume/VERSION`, `brume/SHA256SUMS` and the `.min` files alone: only a release changes them.
 - Add no inline style and no inline script: the tests refuse them.
 
 `AGENTS.md` holds the complete rules, for people as well as for agents.

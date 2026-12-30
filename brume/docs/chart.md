@@ -8,7 +8,7 @@ Show how a measure changes, spreads or compares over time.
 The application writes a table. `charts.js` draws it, and "View as table" brings it back. It is separate from `brume.js`, so that only the pages with charts load it, after `brume.js`, which it needs:
 
 ```html
-<script src="/static/brume/charts.js"></script>
+<script src="/static/brume/charts.min.js"></script>
 ```
 
 ## Example

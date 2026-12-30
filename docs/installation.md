@@ -13,25 +13,26 @@ cp -r design-system/brume my-app/static/
 ## Load it
 
 ```html
-<link rel="stylesheet" href="/static/brume/brume.css">
-<script src="/static/brume/brume.js"></script>
+<link rel="stylesheet" href="/static/brume/brume.min.css">
+<script src="/static/brume/brume.min.js"></script>
 ```
 
 Both go in `<head>`, with the other [head tags](head.md). The script has no `defer`: a theme chosen earlier then applies before the first paint.
 
-A page with [charts](components/chart.md) also loads `charts.js`, after `brume.js`:
+A page with [charts](components/chart.md) also loads `charts.min.js`, after `brume.min.js`:
 
 ```html
-<script src="/static/brume/charts.js"></script>
+<script src="/static/brume/charts.min.js"></script>
 ```
 
 ## What is in the folder
 
 | File | Role |
 |---|---|
-| `brume.css` | Colors, base and components |
-| `brume.js` | Theme, forms, menus, filters, players |
-| `charts.js` | Charts, drawn from the tables of the page |
+| `brume.min.css` | Colors, base and components |
+| `brume.min.js` | Theme, forms, menus, filters, players |
+| `charts.min.js` | Charts, drawn from the tables of the page |
+| `brume.css`, `brume.js`, `charts.js` | The same code, readable, with its comments |
 | `icons.svg`, `drawings.svg` | [Icons](icons.md) and [illustrations](illustrations.md) |
 | `AGENTS.md`, `docs/` | A guide for [AI agents](ai-agents.md), and the page of every component |
 | `fonts/`, `licenses/` | Geist and JetBrains Mono, with their licenses |
