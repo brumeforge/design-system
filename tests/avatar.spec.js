@@ -29,7 +29,7 @@ test("is silent beside a name, and says the whole name when alone", async ({ pag
 
 test("an image fills the shape without being stretched, whatever its proportions", async ({ page }) => {
   await page.goto(CARD);
-  const avatar = page.locator('.avatar:has(img[src*="portrait-haut"])').first();
+  const avatar = page.locator('.avatar:has(img[src*="portrait-tall"])').first();
   expect(await avatar.evaluate((element) => [element.offsetWidth, element.offsetHeight])).toEqual([32, 32]);
   const image = avatar.locator("img");
   expect(await image.boundingBox()).toEqual(await avatar.boundingBox());

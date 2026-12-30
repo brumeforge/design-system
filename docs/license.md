@@ -13,3 +13,15 @@ Brume is released under the [MIT license](https://github.com/brumeforge/design-s
 ## Logos
 
 The cloud logos are part of the repository and under the same license.
+
+## Photos, music and film
+
+The examples and the templates use known works. The kit does not contain them.
+
+### In the examples
+
+{{credits examples/media}}
+
+### In the blog template
+
+{{credits templates/blog}}

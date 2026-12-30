@@ -7,19 +7,19 @@ Listen to a recording without leaving the page.
 
 ## Example
 
-The shape of the sound shows the silences, and a click jumps to any place in it. The settings are below, then the transcript, which unfolds.
+The shape of the sound shows the silences, and a click jumps to any place in it. The settings are below.
 
 ```html
 <figure class="player">
   <figcaption>
-    <strong>Monday meeting</strong>
-    <p>December 28, 2026, with Camille and Sacha</p>
+    <strong>Goldberg Variations, Aria</strong>
+    <p>Johann Sebastian Bach, played by Kimiko Ishizaka</p>
   </figcaption>
-  <audio controls preload="metadata" src="/media/reunion.mp3"></audio>
+  <audio controls preload="metadata" src="/media/aria.mp3"></audio>
   <div class="player-bar" role="group" aria-label="Playback controls" hidden>
     <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
     <div class="player-wave">
-      <svg viewBox="-0.5 0 96 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10v80M1 6v88M2 34v32M3 41v17M4 7v85M5 4v92M6 21v58M7 2v95M8 24v51M9 25v50M10 23v54M11 48v4M12 48v4M13 48v4M14 18v63M15 7v85M16 3v94M17 11v78M18 8v83M19 29v42M20 19v62M21 24v52M22 15v69M23 13v73M24 28v43M25 16v67M26 29v42M27 48v4M28 48v4M29 48v4M30 8v84M31 10v79M32 15v70M33 12v76M34 13v73M35 12v75M36 18v63M37 15v70M38 27v46M39 9v82M40 4v91M41 12v75M42 7v85M43 48v4M44 48v4M45 48v4M46 18v64M47 16v67M48 11v77M49 42v15M50 18v63M51 9v81M52 13v74M53 48v4M54 27v46M55 16v67M56 13v74M57 18v63M58 0v100M59 42v16M60 48v4M61 48v4M62 32v36M63 17v66M64 11v78M65 22v55M66 14v72M67 6v88M68 12v76M69 32v35M70 19v62M71 10v79M72 9v81M73 23v54M74 22v55M75 16v68M76 22v55M77 48v4M78 48v4M79 48v4M80 22v56M81 16v67M82 12v75M83 21v57M84 10v80M85 2v95M86 23v54M87 44v12M88 19v62M89 25v49M90 10v79M91 23v53M92 19v61M93 48v4M94 48v4M95 48v4"/></svg>
+      <svg viewBox="-0.5 0 96 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48v4M1 48v4M2 48v4M3 48v4M4 48v4M5 37v26M6 38v23M7 43v13M8 48v4M9 48v4M10 32v35M11 36v28M12 40v20M13 41v17M14 27v45M15 23v53M16 38v23M17 44v12M18 30v40M19 26v48M20 37v25M21 40v20M22 37v26M23 37v25M24 35v29M25 37v25M26 42v15M27 45v9M28 45v10M29 41v18M30 44v12M31 46v7M32 48v4M33 6v87M34 5v89M35 33v34M36 41v17M37 35v29M38 7v85M39 5v89M40 18v63M41 17v66M42 34v32M43 8v83M44 19v62M45 22v55M46 0v100M47 5v89M48 18v64M49 30v39M50 35v29M51 40v20M52 36v28M53 41v18M54 43v13M55 43v13M56 36v28M57 37v26M58 35v30M59 26v48M60 33v34M61 39v22M62 42v15M63 40v20M64 28v43M65 34v31M66 40v20M67 43v13M68 34v31M69 33v34M70 43v13M71 46v7M72 40v20M73 38v24M74 37v25M75 36v27M76 29v41M77 28v43M78 32v36M79 39v22M80 44v11M81 47v6M82 47v5M83 45v10M84 44v11M85 35v30M86 23v53M87 22v55M88 34v32M89 21v57M90 26v47M91 35v30M92 38v24M93 43v13M94 43v13M95 47v5"/></svg>
       <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
     </div>
     <span class="player-time"></span>
@@ -37,30 +37,64 @@ The shape of the sound shows the silences, and a click jumps to any place in it.
   </div>
   <div class="message message-danger player-error" hidden>
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    <div><p>This browser cannot play the recording. <a href="/media/reunion.mp3" download>Download it (MP3, 122 KB)</a></p></div>
+    <div><p>This browser cannot play the recording. <a href="/media/aria.mp3" download>Download it (MP3, 304 KB)</a></p></div>
   </div>
-  <details>
-    <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Transcript</summary>
-    <div class="prose prose-small">
-      <p>Hello everyone. Let’s start with last night’s backup. It stopped at 3:12, because the remote disk was full. Camille freed forty gigabytes this morning, and started it again at nine.</p>
-      <p>Second point: the summer photos. Everyone can see them now. The names of the folders are still to be checked. Sacha will do it by Friday.</p>
-      <p>We meet again on Monday, at the same time. Thank you, and have a good day.</p>
-    </div>
-  </details>
 </figure>
 ```
 
 ## Variants and states
+
+**With speech.** The transcript follows, folded.
+
+```html
+<figure class="player">
+  <figcaption>
+    <strong>First words on the Moon</strong>
+    <p>Neil Armstrong, July 20, 1969. NASA</p>
+  </figcaption>
+  <audio controls preload="metadata" src="/media/one-small-step.mp3"></audio>
+  <div class="player-bar" role="group" aria-label="Playback controls" hidden>
+    <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
+    <div class="player-wave">
+      <svg viewBox="-0.5 0 96 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 37v25M1 36v27M2 35v29M3 35v30M4 35v29M5 34v32M6 33v33M7 33v34M8 33v34M9 33v34M10 33v34M11 32v35M12 33v34M13 33v33M14 34v32M15 5v89M16 14v71M17 8v83M18 19v62M19 17v66M20 28v43M21 34v31M22 28v44M23 38v23M24 38v24M25 37v26M26 36v28M27 35v29M28 35v29M29 35v30M30 34v32M31 34v32M32 34v31M33 34v32M34 34v32M35 33v33M36 33v33M37 34v32M38 34v32M39 32v35M40 32v35M41 33v34M42 34v32M43 33v34M44 32v35M45 33v34M46 33v33M47 33v34M48 32v36M49 32v36M50 33v33M51 34v32M52 32v35M53 32v36M54 33v34M55 34v32M56 33v33M57 32v35M58 32v35M59 34v32M60 34v31M61 14v71M62 6v87M63 24v52M64 25v49M65 0v100M66 26v48M67 26v48M68 23v53M69 19v61M70 34v32M71 35v30M72 37v25M73 37v25M74 38v23M75 38v24M76 38v24M77 38v24M78 38v24M79 37v25M80 37v25M81 38v23M82 14v71M83 26v48M84 40v19M85 40v19M86 34v32M87 12v76M88 14v72M89 30v39M90 19v61M91 14v72M92 17v66M93 23v54M94 32v36M95 37v25"/></svg>
+      <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
+    </div>
+    <span class="player-time"></span>
+    <div class="player-options">
+      <select class="input" aria-label="Speed">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2×</option>
+      </select>
+      <button class="btn btn-quiet btn-icon" type="button" data-player="mute" data-label="Unmute" aria-label="Mute"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#volume"/></svg></button>
+      <input type="range" min="0" max="100" step="5" value="100" aria-label="Volume" data-player="volume">
+    </div>
+  </div>
+  <div class="message message-danger player-error" hidden>
+    <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
+    <div><p>This browser cannot play the recording. <a href="/media/one-small-step.mp3" download>Download it (MP3, 121 KB)</a></p></div>
+  </div>
+  <details>
+    <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Transcript</summary>
+    <div class="prose prose-small">
+      <p>I’m going to step off the LM now.</p>
+      <p>That’s one small step for man, one giant leap for mankind.</p>
+    </div>
+  </details>
+</figure>
+```
 
 **Without the shape of the sound.** A line of the same height takes its place: for a file that is not analyzed yet, or that the server cannot analyze. Only the slider changes in the HTML.
 
 ```html
 <figure class="player">
   <figcaption>
-    <strong>Board_2026-12-14_full-recording_track-1.mp3</strong>
+    <strong>Kimiko-Ishizaka_Open-Goldberg-Variations_BWV-988_track-01.mp3</strong>
     <p>Added yesterday by Anne-Sophie Vandenbroucke</p>
   </figcaption>
-  <audio controls preload="metadata" src="/media/reunion.mp3"></audio>
+  <audio controls preload="metadata" src="/media/aria.mp3"></audio>
   <div class="player-bar" role="group" aria-label="Playback controls" hidden>
     <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
     <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
@@ -79,7 +113,7 @@ The shape of the sound shows the silences, and a click jumps to any place in it.
   </div>
   <div class="message message-danger player-error" hidden>
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    <div><p>This browser cannot play the recording. <a href="/media/reunion.mp3" download>Download it (MP3, 122 KB)</a></p></div>
+    <div><p>This browser cannot play the recording. <a href="/media/aria.mp3" download>Download it (MP3, 304 KB)</a></p></div>
   </div>
 </figure>
 ```
@@ -89,9 +123,9 @@ The shape of the sound shows the silences, and a click jumps to any place in it.
 ```html
 <figure class="player">
   <figcaption>
-    <strong>Excerpt of the Monday meeting</strong>
+    <strong>Excerpt of the Aria</strong>
   </figcaption>
-  <audio controls preload="metadata" src="/media/reunion.mp3"></audio>
+  <audio controls preload="metadata" src="/media/aria.mp3"></audio>
   <div class="player-bar" role="group" aria-label="Playback controls" hidden>
     <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
     <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
@@ -99,7 +133,7 @@ The shape of the sound shows the silences, and a click jumps to any place in it.
   </div>
   <div class="message message-danger player-error" hidden>
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    <div><p>This browser cannot play the recording. <a href="/media/reunion.mp3" download>Download it (MP3, 122 KB)</a></p></div>
+    <div><p>This browser cannot play the recording. <a href="/media/aria.mp3" download>Download it (MP3, 304 KB)</a></p></div>
   </div>
 </figure>
 ```
@@ -109,10 +143,10 @@ The shape of the sound shows the silences, and a click jumps to any place in it.
 ```html
 <figure class="player">
   <figcaption>
-    <strong>Voice message</strong>
+    <strong>Goldberg Variations, Aria</strong>
   </figcaption>
   <!-- `aria-busy` and `preload="none"` are only here to keep this example waiting. -->
-  <audio controls preload="none" src="/media/reunion.mp3"></audio>
+  <audio controls preload="none" src="/media/aria.mp3"></audio>
   <div class="player-bar" role="group" aria-label="Playback controls" hidden>
     <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play" aria-busy="true"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
     <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
@@ -120,7 +154,7 @@ The shape of the sound shows the silences, and a click jumps to any place in it.
   </div>
   <div class="message message-danger player-error" hidden>
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    <div><p>This browser cannot play the recording. <a href="/media/reunion.mp3" download>Download it (MP3, 122 KB)</a></p></div>
+    <div><p>This browser cannot play the recording. <a href="/media/aria.mp3" download>Download it (MP3, 304 KB)</a></p></div>
   </div>
 </figure>
 ```
@@ -132,10 +166,10 @@ The shape of the sound shows the silences, and a click jumps to any place in it.
 ```html
 <figure class="player">
   <figcaption>
-    <strong>Voice message</strong>
+    <strong>Goldberg Variations, Aria</strong>
   </figcaption>
   <!-- This file is not a sound: it shows what happens when the browser cannot play one. -->
-  <audio controls preload="metadata" src="/media/nuages.vtt"></audio>
+  <audio controls preload="metadata" src="/media/big-buck-bunny.vtt"></audio>
   <div class="player-bar" role="group" aria-label="Playback controls" hidden>
     <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
     <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
@@ -143,7 +177,7 @@ The shape of the sound shows the silences, and a click jumps to any place in it.
   </div>
   <div class="message message-danger player-error" hidden>
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    <div><p>This browser cannot play the recording. <a href="/media/reunion.mp3" download>Download it (MP3, 122 KB)</a></p></div>
+    <div><p>This browser cannot play the recording. <a href="/media/aria.mp3" download>Download it (MP3, 304 KB)</a></p></div>
   </div>
 </figure>
 ```

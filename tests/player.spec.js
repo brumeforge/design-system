@@ -7,7 +7,7 @@ const button = (player, name) => player.getByRole("button", { name, exact: true 
 const slider = (player) => player.getByRole("slider", { name: "Position" });
 const volume = (player) => player.getByRole("slider", { name: "Volume" });
 const state = (player, name) => media(player).evaluate((media, name) => media[name], name);
-const ready = async (player) => expect.poll(() => state(player, "duration")).toBeGreaterThan(29);
+const ready = async (player) => expect.poll(() => state(player, "duration")).toBeGreaterThan(20);
 
 test.beforeEach(async ({ page }) => {
   await page.goto(CARD);
@@ -166,8 +166,8 @@ test("an icon says its name clear of the slider, and the new one once it changes
 test("takes the same room with and without the shape of the sound", async ({ page }) => {
   for (const width of [1200, 320]) {
     await page.setViewportSize({ width, height: 700 });
-    const heights = await page.locator(".demo .player-bar").evaluateAll((bars) => bars.map((bar) => bar.offsetHeight));
-    expect(heights[0]).toBe(heights[1]);
+    const height = (player) => page.locator(player).locator(".player-bar").first().evaluate((bar) => bar.offsetHeight);
+    expect(await height(".demo .player:has(.player-wave)")).toBe(await height(".demo .player:not(:has(.player-wave))"));
   }
 });
 
@@ -253,7 +253,7 @@ test("follows a change of file", async ({ page }) => {
   await button(player(page), "Play").click();
   await media(player(page)).evaluate((media) => (media.src = "missing.mp3"));
   await expect(player(page).getByRole("link")).toBeVisible();
-  await media(player(page)).evaluate((media) => (media.src = "../../examples/media/reunion.mp3"));
+  await media(player(page)).evaluate((media) => (media.src = "../../examples/media/aria.mp3"));
   await expect(button(player(page), "Play")).toBeVisible();
   await expect(player(page).getByRole("link")).toBeHidden();
 });
@@ -273,7 +273,7 @@ test("offers the file when it cannot be read", async ({ page }) => {
   await media(player(page)).evaluate((media) => (media.src = "missing.mp3"));
   const error = player(page).getByText("This browser cannot play the recording.");
   await expect(error).toBeVisible();
-  await expect(player(page).getByRole("link")).toHaveText("Download it (MP3, 122 KB)");
+  await expect(player(page).getByRole("link")).toHaveText("Download it (MP3, 304 KB)");
   await expect(player(page).getByRole("group", { name: "Playback controls" })).toBeHidden();
   await expect(media(player(page))).toBeHidden();
 });

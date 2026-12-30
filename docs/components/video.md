@@ -13,10 +13,13 @@ A single button at first. Then the bar lies over the picture and fades after thr
 
 ```html demo
 <figure class="player">
-  <figcaption><strong>Recognize four clouds</strong></figcaption>
+  <figcaption>
+    <strong>Big Buck Bunny</strong>
+    <p>An excerpt of the film. © 2008, Blender Foundation / www.bigbuckbunny.org, CC BY 3.0</p>
+  </figcaption>
   <div class="player-screen">
-    <video controls playsinline preload="metadata" width="960" height="540" poster="../../examples/media/nuages.webp" src="../../examples/media/nuages.webm">
-      <track kind="captions" srclang="fr" label="Français" src="../../examples/media/nuages.vtt" default>
+    <video controls playsinline preload="metadata" width="640" height="360" poster="../../examples/media/big-buck-bunny.webp" src="../../examples/media/big-buck-bunny.webm">
+      <track kind="captions" srclang="en" label="English" src="../../examples/media/big-buck-bunny.vtt" default>
     </video>
     <button class="btn" type="button" data-player="start" hidden><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Play video</button>
     <div class="player-bar" role="group" aria-label="Playback controls" hidden>
@@ -37,15 +40,13 @@ A single button at first. Then the bar lies over the picture and fades after thr
         <button class="btn btn-quiet btn-icon" type="button" data-player="fullscreen" data-label="Exit full screen" aria-label="Full screen"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#maximize"/></svg></button>
       </div>
     </div>
-    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/nuages.webm" download>Download it (WebM, 264 KB)</a></p>
+    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/big-buck-bunny.webm" download>Download it (WebM, 532 KB)</a></p>
   </div>
   <details>
     <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Transcript</summary>
     <div class="prose prose-small">
-      <p>At the very top, cirrus. Their strands are made of ice crystals.</p>
-      <p>Above the mountains, a lenticularis. It has the shape of a lens and hardly moves.</p>
-      <p>The cumulonimbus brings the storm. Go home before it arrives.</p>
-      <p>At the very bottom, stratus. Seen from the inside, it is mist.</p>
+      <p>A big gray rabbit comes out of its burrow, stretches and yawns. It walks into the sun, breathes in and smiles.</p>
+      <p>It passes under a tree, comes close to the daisies, sniffs them, then bends over the meadow. Nobody speaks: there is only music.</p>
     </div>
   </details>
 </figure>
@@ -59,13 +60,16 @@ A single button at first. Then the bar lies over the picture and fades after thr
 
 **Vertical video.** The picture is whole, on a dark ground, and never takes more than three quarters of the screen.
 
-**Without captions.** Remove the `<track>` and its button. Only for a video without speech.
+**Without captions.** Remove the `<track>` and its button. Only for a video whose sound says nothing.
 
 ```html demo
 <figure class="player">
-  <figcaption><strong>Four clouds, from the top down</strong></figcaption>
+  <figcaption>
+    <strong>Big Buck Bunny, without captions</strong>
+    <p>An excerpt of the film. © 2008, Blender Foundation / www.bigbuckbunny.org, CC BY 3.0</p>
+  </figcaption>
   <div class="player-screen">
-    <video controls playsinline preload="metadata" width="960" height="540" poster="../../examples/media/nuages.webp" src="../../examples/media/nuages.webm"></video>
+    <video controls playsinline preload="metadata" width="640" height="360" poster="../../examples/media/big-buck-bunny.webp" src="../../examples/media/big-buck-bunny.webm"></video>
     <button class="btn" type="button" data-player="start" hidden><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Play video</button>
     <div class="player-bar" role="group" aria-label="Playback controls" hidden>
       <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
@@ -84,7 +88,7 @@ A single button at first. Then the bar lies over the picture and fades after thr
         <button class="btn btn-quiet btn-icon" type="button" data-player="fullscreen" data-label="Exit full screen" aria-label="Full screen"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#maximize"/></svg></button>
       </div>
     </div>
-    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/nuages.webm" download>Download it (WebM, 264 KB)</a></p>
+    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/big-buck-bunny.webm" download>Download it (WebM, 532 KB)</a></p>
   </div>
 </figure>
 ```
@@ -93,17 +97,20 @@ A single button at first. Then the bar lies over the picture and fades after thr
 
 ```html demo
 <figure class="player">
-  <figcaption><strong>Recognize four clouds, second version</strong></figcaption>
+  <figcaption>
+    <strong>Big Buck Bunny, unreadable file</strong>
+    <p>An excerpt of the film. © 2008, Blender Foundation / www.bigbuckbunny.org, CC BY 3.0</p>
+  </figcaption>
   <div class="player-screen">
     <!-- This file is not a video: it shows what happens when the browser cannot play one. -->
-    <video controls playsinline preload="metadata" width="960" height="540" poster="../../examples/media/nuages.webp" src="../../examples/media/nuages.vtt"></video>
+    <video controls playsinline preload="metadata" width="640" height="360" poster="../../examples/media/big-buck-bunny.webp" src="../../examples/media/big-buck-bunny.vtt"></video>
     <button class="btn" type="button" data-player="start" hidden><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg>Play video</button>
     <div class="player-bar" role="group" aria-label="Playback controls" hidden>
       <input type="range" step="any" value="0" aria-label="Position" data-position="{at} of {duration}">
       <button class="btn btn-icon" type="button" data-player="play" data-label="Pause" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#player-play"/></svg></button>
       <span class="player-time"></span>
     </div>
-    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/nuages.webm" download>Download it (WebM, 264 KB)</a></p>
+    <p class="player-error" hidden>This browser cannot play the video. <a href="../../examples/media/big-buck-bunny.webm" download>Download it (WebM, 532 KB)</a></p>
   </div>
 </figure>
 ```

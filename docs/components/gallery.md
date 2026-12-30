@@ -13,8 +13,8 @@ The thumbnails all have the same size. The edges of an image are cut: it shows w
 
 ```html demo
 <ul class="gallery" data-viewer="viewer">
-  <li><a href="../../examples/media/journal.webp" data-file="WebP, 38 KB"><img src="../../examples/media/journal.webp" width="1200" height="800" alt="" loading="lazy"><span>The sign-ins of the week</span></a></li>
-  <li><a href="../../examples/media/journal-telephone.webp" data-file="WebP, 38 KB"><img src="../../examples/media/journal-telephone.webp" width="780" height="1560" alt="" loading="lazy"><span>The same screen on a phone</span></a></li>
+  <li><a href="../../templates/blog/lenticular-vrana.webp" data-file="WebP, 132 KB"><img src="../../templates/blog/lenticular-vrana.webp" width="1600" height="823" alt="" loading="lazy"><span>Lenticular cloud, Lake Vrana</span></a></li>
+  <li><a href="../../examples/media/young-woman.webp" data-file="WebP, 46 KB"><img src="../../examples/media/young-woman.webp" width="780" height="873" alt="" loading="lazy"><span>Study of a Young Woman</span></a></li>
   <li><a href="../../logos/cirrus.svg" data-file="SVG, 2 KB"><img src="../../logos/cirrus.svg" width="512" height="512" alt="" loading="lazy"><span>Cirrus</span></a></li>
   <li><a href="../../logos/lenticularis.svg" data-file="SVG, 1 KB"><img src="../../logos/lenticularis.svg" width="512" height="512" alt="" loading="lazy"><span>2026-08-24_lenticularis_final-version_retouched.svg</span></a></li>
   <li><a href="../../logos/cumulonimbus.svg" data-file="SVG, 3 KB"><img src="../../logos/cumulonimbus.svg" width="512" height="512" alt="" loading="lazy"><span>Cumulonimbus</span></a></li>
@@ -53,7 +53,7 @@ The thumbnails all have the same size. The edges of an image are cut: it shows w
 ```html demo
 <ul class="gallery" data-viewer="viewer">
   <!-- The first file is not an image: it shows what a missing thumbnail looks like. -->
-  <li><a href="../../logos/altostratus.svg" data-file="SVG, 3 KB"><img src="../../examples/media/nuages.vtt" width="512" height="512" alt=""><span>Altostratus</span></a></li>
+  <li><a href="../../logos/altostratus.svg" data-file="SVG, 3 KB"><img src="../../examples/media/big-buck-bunny.vtt" width="512" height="512" alt=""><span>Altostratus</span></a></li>
   <li><a href="../../logos/cumulus.svg" data-file="SVG, 2 KB"><img src="../../logos/cumulus.svg" width="512" height="512" alt=""><span>Cumulus</span></a></li>
 </ul>
 ```

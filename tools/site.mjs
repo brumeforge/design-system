@@ -4,7 +4,7 @@ import { dirname, join, posix, relative } from "node:path";
 import { Marked, Renderer } from "marked";
 import { escape, highlight } from "./highlight.mjs";
 import { inlineSprite } from "./icons.mjs";
-import { about, alsoCalled, CARDS, classesOf, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE } from "./sources.mjs";
+import { about, alsoCalled, CARDS, classesOf, content, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE } from "./sources.mjs";
 
 const OUT = join(ROOT, "_site");
 
@@ -545,7 +545,7 @@ ${segmented("theme", "Theme", [["auto", "Auto"], ["light", "Light"], ["dark", "D
     if (run.some((token) => token.type !== "space")) body += `<div class="prose">\n${marked.parser(run)}</div>\n`;
     run = [];
   };
-  const tokens = marked.lexer(read(source).replaceAll("{{count}}", CARDS.length));
+  const tokens = marked.lexer(content(source));
   marked.walkTokens(tokens, marked.defaults.walkTokens);
   for (const token of tokens) {
     const list = token.type === "html" && token.text.match(/^<!-- (\w+) -->/)?.[1];

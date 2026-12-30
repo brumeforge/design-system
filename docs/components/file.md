@@ -130,17 +130,17 @@ The whole zone can be clicked and takes the files. Their list is drawn from the 
 
 ```html demo
 <div class="field">
-  <label for="kept">Receipts</label>
+  <label for="kept">Trip report</label>
   <div class="file" data-max-size="10000000">
     <ul>
-      <li data-size="38018">
-        <span class="file-sheet" aria-hidden="true"><img src="../../examples/media/journal-telephone.webp" alt="" width="780" height="1560" loading="lazy"></span>
+      <li data-size="47132">
+        <span class="file-sheet" aria-hidden="true"><img src="../../templates/blog/mammatus-hobart.webp" alt="" width="1600" height="1031" loading="lazy"></span>
         <div>
-          <strong><a href="../../examples/media/journal-telephone.webp">IMG_20261212_184502_receipt-restaurant-annual-general-meeting.webp</a></strong>
-          <p>WEBP, 38 KB, added on December 14</p>
+          <strong><a href="../../templates/blog/mammatus-hobart.webp">IMG_20261212_184502_storm-clouds-at-sunset-seen-from-the-harbor.webp</a></strong>
+          <p>WEBP, 47 KB, added on December 14</p>
         </div>
-        <button class="btn btn-quiet btn-icon" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg><span>Remove<span class="visually-hidden"> IMG_20261212_184502_receipt-restaurant-annual-general-meeting.webp</span></span></button>
-        <label class="check no-script"><input type="checkbox" name="kept_ids" value="12" checked>Keep<span class="visually-hidden"> IMG_20261212_184502_receipt-restaurant-annual-general-meeting.webp</span></label>
+        <button class="btn btn-quiet btn-icon" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg><span>Remove<span class="visually-hidden"> IMG_20261212_184502_storm-clouds-at-sunset-seen-from-the-harbor.webp</span></span></button>
+        <label class="check no-script"><input type="checkbox" name="kept_ids" value="12" checked>Keep<span class="visually-hidden"> IMG_20261212_184502_storm-clouds-at-sunset-seen-from-the-harbor.webp</span></label>
       </li>
       <li data-size="1200000">
         <span class="file-sheet" aria-hidden="true">PDF</span>

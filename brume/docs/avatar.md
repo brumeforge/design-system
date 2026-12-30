@@ -13,7 +13,7 @@ Round for a person, a rounded square with `avatar-group` for a group. The initia
 <ul class="rows">
   <li>
     <div>
-      <span class="avatar" aria-hidden="true">CR<img src="/media/portrait.svg" alt=""></span>
+      <span class="avatar" aria-hidden="true">CR<img src="/media/portrait.webp" alt=""></span>
       <strong>Camille Roussel</strong>
       <p>Can edit, since October 3, 2026</p>
     </div>
@@ -56,8 +56,8 @@ Round for a person, a rounded square with `avatar-group` for a group. The initia
       <tr><th scope="col">Name</th><th scope="col">Last sign-in</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><span class="avatar" aria-hidden="true">CR<img src="/media/portrait.svg" alt=""></span><a href="#example">Camille Roussel</a><small>camille@example.org</small></th><td data-label="Seen:"><time datetime="2026-12-28T09:12">Today, 9:12 AM</time></td></tr>
-      <tr><th scope="row"><span class="avatar" aria-hidden="true">TK<img src="/media/portrait-haut.svg" alt=""></span><a href="#example">Théo Kouassi</a><small>theo@example.org</small></th><td data-label="Seen:"><time datetime="2026-12-27T21:03">Yesterday, 9:03 PM</time></td></tr>
+      <tr><th scope="row"><span class="avatar" aria-hidden="true">CR<img src="/media/portrait.webp" alt=""></span><a href="#example">Camille Roussel</a><small>camille@example.org</small></th><td data-label="Seen:"><time datetime="2026-12-28T09:12">Today, 9:12 AM</time></td></tr>
+      <tr><th scope="row"><span class="avatar" aria-hidden="true">TK<img src="/media/portrait-tall.webp" alt=""></span><a href="#example">Théo Kouassi</a><small>theo@example.org</small></th><td data-label="Seen:"><time datetime="2026-12-27T21:03">Yesterday, 9:03 PM</time></td></tr>
       <tr><th scope="row"><span class="avatar" aria-hidden="true">AV</span><a href="#example">Anne-Sophie Vandenbroucke-Delacourt</a><small>anne-sophie@example.org</small></th><td data-label="Seen:"><time datetime="2026-12-10">Dec 10, 2026</time></td></tr>
     </tbody>
   </table>

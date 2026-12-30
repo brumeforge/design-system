@@ -148,6 +148,7 @@ stand-in, no screenshot of Brume as a "photo".
 |---|---|---|
 | Video | *Big Buck Bunny*, a short excerpt | CC BY 3.0, credit « © 2008, Blender Foundation / www.bigbuckbunny.org » |
 | Sound | *The Open Goldberg Variations*, Kimiko Ishizaka | CC0 |
+| Speech | The first words on the Moon, NASA | Public domain |
 | Photos, portraits | A public domain or CC0 collection | To check for each file |
 
 - Files live in the repository, cut and compressed (a few hundred KB each): the strict policy and the tests allow no
