@@ -226,6 +226,35 @@ For a site with many pages, such as a documentation: the sections at the top, th
 </body>
 ```
 
+## Title of a screen
+
+`page-head` holds the title and what one does with the whole screen: the main action first, three buttons at most, the rest in a [menu](menu.md).
+
+```html demo
+<div class="page-head">
+  <h2>Orders</h2>
+  <div class="actions">
+    <a class="btn btn-primary" href="#title-of-a-screen"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg>New order</a>
+    <a class="btn" href="#title-of-a-screen"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>Export orders</a>
+  </div>
+</div>
+```
+
+With a line under the title, the actions come below. In a page, the title is its `<h1>`.
+
+```html demo
+<div class="page-head">
+  <div>
+    <h2>Oak shelves for the reading room <span class="badge badge-warning">Waiting for wood</span></h2>
+    <p>Order 2417 for <a href="#title-of-a-screen">Théo Kouassi</a>, due <time datetime="2027-01-05">Tue, Jan 5</time></p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg>Mark wood received</button>
+    <a class="btn" href="#title-of-a-screen">Edit order</a>
+  </div>
+</div>
+```
+
 ## Contract
 
 | Class or attribute | Role |
@@ -240,6 +269,7 @@ For a site with many pages, such as a documentation: the sections at the top, th
 | `account` | Required. Link to the account of the person, last in `page-menu`: their [avatar](avatar.md), then their name. Without an avatar, the `user-circle` icon takes its place, as on the screen of the [dashboard](board.md). On a public site, a "Sign in" link, with the `login-2` icon, as on the screen of the [footer](footer.md). |
 | `<div class="page-section">` | Optional, in `page-top`, right after the header. The menu of the section: a button, which has its name and only shows on a phone, then a `<div popover>` that holds a second `<nav class="nav">`, with titles and its own `aria-label`. |
 | `<main id="content">` | Required, right after the header, or after `page-section`. Only one per page. |
+| `<div class="page-head">` | Optional, first thing of the screen, after a [back link](back.md) or a [breadcrumb](breadcrumb.md). Holds the title, or a `<div>` with the title and a `<p>`, then the [`actions`](actions.md). |
 | `<footer class="page-footer">` | Optional, right after `<main>`. The [footer](footer.md). |
 
 **Spacing.** In `<main>`, a [message](message.md) and [key figures](figures.md) each keep 16 px from what follows them. An `<h2>` or an `<h3>` placed right before a [table](table.md), [filters](filters.md) or key figures keeps 28 px above it and 10 px below, as before a [dashboard](board.md). Nothing to add in the application. This is also true in a `<div>` or a `<section>` without a class, direct child of `<main>`. Elsewhere (form, cell of a dashboard, dialog), the space comes from what holds the block.
