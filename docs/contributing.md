@@ -10,7 +10,7 @@ npx playwright install
 npm test
 ```
 
-`npm run site` builds this documentation in `_site/`. After adding an icon, changing a color or updating a dependency, run `npm run build`: it refreshes the icons, the fonts, the licenses and the emails.
+`npm run site` builds this documentation in `_site/`. After changing a component page, adding an icon, changing a color or updating a dependency, run `npm run build`: it refreshes the pages that travel with the kit, the icons, the fonts, the licenses and the emails.
 
 ## What a component needs
 

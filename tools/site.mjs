@@ -4,18 +4,11 @@ import { dirname, join, posix, relative } from "node:path";
 import { Marked, Renderer } from "marked";
 import { escape, highlight } from "./highlight.mjs";
 import { inlineSprite } from "./icons.mjs";
+import { about, alsoCalled, CARDS, classesOf, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE } from "./sources.mjs";
 
-const ROOT = join(import.meta.dirname, "..");
 const OUT = join(ROOT, "_site");
-const REPOSITORY = "https://github.com/brumeforge/design-system";
 
-const read = (path) => readFileSync(join(ROOT, path), "utf8");
-const names = (folder, extension) =>
-  readdirSync(join(ROOT, folder)).filter((file) => file.endsWith(extension)).map((file) => file.slice(0, -extension.length));
-
-const INVENTORY = "docs/components/README.md";
 const TEMPLATES = "docs/templates/README.md";
-const CARDS = names("docs/components", ".md").filter((name) => name !== "README").map((name) => `docs/components/${name}.md`);
 const COPIES = ["brume", "examples", "logos", "mails", "templates"];
 // The icon of each component in the menu of the site, any of Tabler: apps do not receive them.
 const CARD_ICONS = {
@@ -94,13 +87,16 @@ const CARD_ICONS = {
 };
 
 const FAMILIES = Object.fromEntries(
-  [...read(INVENTORY).matchAll(/^## (.*)\n([^#]*)/gm)].map(([, family, rows]) => {
-    const cards = [...rows.matchAll(/^\| \[.*?\]\((.*?)\.md\)/gm)].map(([, name]) => {
-      if (!CARD_ICONS[name]) throw new Error(`${name} has no icon in CARD_ICONS`);
-      return [`docs/components/${name}.md`, CARD_ICONS[name]];
-    });
-    return [family, Object.fromEntries(cards)];
-  }),
+  Object.entries(CARDS_BY_FAMILY).map(([family, cards]) => [
+    family,
+    Object.fromEntries(
+      cards.map((card) => {
+        const name = posix.basename(card, ".md");
+        if (!CARD_ICONS[name]) throw new Error(`${name} has no icon in CARD_ICONS`);
+        return [card, CARD_ICONS[name]];
+      }),
+    ),
+  ]),
 );
 
 // The bar holds the sections. The menu on the left holds the pages of one section, by group, each with its icon.
@@ -115,6 +111,7 @@ const SECTIONS = {
         "docs/csp.md": "shield-lock",
         "docs/accessibility.md": "accessible",
         "docs/browser-support.md": "browser-check",
+        "docs/ai-agents.md": "robot",
       },
       Project: {
         "docs/upgrading.md": "arrow-up-circle",
@@ -178,13 +175,6 @@ PAGES["CHANGELOG.md"] = "docs/changelog.html";
 PAGES[INVENTORY] = "docs/components/index.html";
 PAGES[TEMPLATES] = "docs/templates/index.html";
 for (const card of CARDS) if (!PAGES[card]) throw new Error(`${card} is in no family of ${INVENTORY}`);
-
-// Links and code marks out: these words go into attributes and lists.
-const plain = (markdown) => markdown.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*]/g, "");
-const about = (source) => {
-  const [title, lead] = read(source).split("\n\n");
-  return { title: title.replace(/^# /, ""), lead: plain(lead) };
-};
 
 const slug = (text) =>
   text
@@ -324,17 +314,27 @@ ${list}<div class="empty" data-filters-none hidden>
 </div>\n`;
 }
 
+function colors() {
+  // The first block of tokens only: the main colours of the logos come after it.
+  const css = read("brume/brume.css").split("[data-accent")[0];
+  const values = new Map([...css.matchAll(/^    --([\w-]+): light-dark\((#\w+), (#\w+)\);/gm)].map(([, name, light, dark]) => [name, { light, dark }]));
+  const roles = Object.values(ROLES).flatMap(Object.keys);
+  for (const name of values.keys()) if (!roles.includes(name)) throw new Error(`--${name} has no role in ROLES`);
+  return Object.entries(ROLES).flatMap(([group, tokens]) => Object.entries(tokens).map(([name, role]) => ({ name, role, group, ...values.get(name) })));
+}
+
+// The icons that apps receive, with the category and the tags of Tabler.
+function icons() {
+  const known = JSON.parse(read("node_modules/@tabler/icons/icons.json"));
+  const all = [...read("brume/icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, name]) => name).sort();
+  return all.map((name) => ({ name, ...known[name] }));
+}
+
 // Lists that a page asks for with `<!-- name -->`, made from the files that define them.
 const LISTS = {
   colors() {
-    // The first block of tokens only: the main colours of the logos come after it.
-    const css = read("brume/brume.css").split("[data-accent")[0];
-    const values = new Map([...css.matchAll(/^    --([\w-]+): light-dark\((#\w+), (#\w+)\);/gm)].map(([, name, ...both]) => [name, both]));
-    const roles = Object.values(ROLES).flatMap(Object.keys);
-    for (const name of values.keys()) if (!roles.includes(name)) throw new Error(`--${name} has no role in ROLES`);
-    const all = Object.entries(ROLES).flatMap(([group, tokens]) => Object.entries(tokens).map(([name, role]) => ({ name, role, group })));
-    const swatch = ({ name, role, group }) => {
-      const [light, dark] = values.get(name);
+    const all = colors();
+    const swatch = ({ name, role, group, light, dark }) => {
       const view = `<svg width="176" height="72" viewBox="0 0 176 72"><rect width="88" height="72" fill="${light}"/><rect x="88" width="88" height="72" fill="${dark}"/><rect x="0.5" y="0.5" width="175" height="71" fill="none" stroke="currentColor" stroke-opacity="0.2"/></svg>`;
       return tile(view, `<code>--${name}</code><small>${role}</small><small><code>${light}</code> <code>${dark}</code></small>`, facts("", { group }));
     };
@@ -342,13 +342,10 @@ const LISTS = {
     return [[null, filtered("colors-list", "colors", "Name, use or value", criteria, all.length, tiles(all.map(swatch)))]];
   },
   icons(kit) {
-    const known = JSON.parse(read("node_modules/@tabler/icons/icons.json"));
-    const all = [...read("brume/icons.svg").matchAll(/<symbol id="([\w-]+)"/g)].map(([, name]) => name).sort();
-    const item = (name) => {
-      const { category, tags } = known[name];
-      return tile(`<svg class="icon"><use href="${kit}icons.svg#${name}"/></svg>`, `<code>${name}</code>`, facts(tags.join(" "), { category }));
-    };
-    const criteria = { category: ["Category", all.map((name) => known[name].category)] };
+    const all = icons();
+    const item = ({ name, category, tags }) =>
+      tile(`<svg class="icon"><use href="${kit}icons.svg#${name}"/></svg>`, `<code>${name}</code>`, facts(tags.join(" "), { category }));
+    const criteria = { category: ["Category", all.map(({ category }) => category)] };
     return [[null, filtered("icons-list", "icons", "Name or meaning: bin, person", criteria, all.length, tiles(all.map(item), " tiles-small"))]];
   },
   logos(kit) {
@@ -393,6 +390,50 @@ const LISTS = {
     return [[null, tiles(Object.entries(DRAWINGS).map(drawing))]];
   },
 };
+
+// The same lists in Markdown, for a reader who sees no picture.
+const table = (titles, rows) => [titles, titles.map(() => "---"), ...rows].map((cells) => `| ${cells.join(" | ")} |`).join("\n");
+const TABLES = {
+  colors: () => table(["Token", "Use", "Light", "Dark"], colors().map(({ name, role, light, dark }) => [`\`--${name}\``, role, `\`${light}\``, `\`${dark}\``])),
+  icons: () => table(["Icon", "Category", "Other words"], icons().map(({ name, category, tags }) => [`\`${name}\``, category, tags.join(", ")])),
+  logos: () => table(["Logo", "Shape", "Level", "Color"], Object.entries(CLOUDS).map(([name, { look, level, color }]) => [`[${capital(name)}](${SITE}/logos/${name}.svg)`, look, level, color])),
+  accents: () => Object.keys(CLOUDS).map((name) => `- \`data-accent="${name}"\``).join("\n"),
+  templates() {
+    const { Templates, ...groups } = SECTIONS.Templates.groups;
+    return Object.entries(groups).map(([group, all]) => `## ${group}\n\n${Object.keys(all).map(listed).join("\n")}`).join("\n\n");
+  },
+  drawings: () => table(["Name", "Meaning"], Object.entries(DRAWINGS).map(([name, meaning]) => [`\`${name}\``, meaning])),
+};
+const markdownPage = (source) => PAGES[source].replace(/html$/, "md");
+const listed = (source) => {
+  const { title, lead } = described(source);
+  return `- [${title}](${SITE}/${markdownPage(source)}): ${lead}`;
+};
+const described = (source) => (source === INVENTORY ? { title: "Components", lead: "The components of Brume, by use." } : about(source));
+
+// The Markdown of a page of the site. Its links work from anywhere: it is made to be copied.
+function text(source) {
+  if (source === INVENTORY) return `# Components\n\n${Object.entries(CARDS_BY_FAMILY).map(([family, cards]) => `## ${family}\n\n${cards.map(listed).join("\n")}`).join("\n\n")}\n`;
+  const file = (path, name) => `- [${name}](https://raw.githubusercontent.com/brumeforge/design-system/main/${path})`;
+  const link = (href) => {
+    const target = resolve(href, source);
+    if (/^(https:|#)/.test(target)) return target;
+    const path = posix.join(posix.dirname(PAGES[source]), target);
+    const [page] = path.split("#");
+    return `${SITE}/${Object.values(PAGES).includes(page) ? path.replace(".html", ".md") : path}`;
+  };
+  return markdown(source, link, ({ type, text, lang }) => {
+    if (type === "html") return TABLES[text.match(/^<!-- (\w+) -->/)?.[1]]?.();
+    if (type !== "code") return undefined;
+    if (lang === "template")
+      return `The files to copy:\n\n${text.split("\n").map((line) => line.split(" | ")).map(([path, name]) => file(`templates/${path}.html`, name)).join("\n")}`;
+    if (/^mail\b/.test(lang)) {
+      const [name, title] = text.split(" | ");
+      if (lang === "mail colors") return `In the color of each logo:\n\n${Object.keys(CLOUDS).map((cloud) => file(`mails/${cloud}/${name}.html`, capital(cloud))).join("\n")}`;
+      return `The files to copy:\n\n${file(`mails/cumulus/${name}.html`, title)}\n${file(`mails/cumulus/${name}.txt`, `${title}, plain text`)}`;
+    }
+  });
+}
 
 // The icons around the content are in the page: from a file, they would blink at each reload.
 const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
@@ -520,12 +561,6 @@ ${segmented("theme", "Theme", [["auto", "Auto"], ["light", "Light"], ["dark", "D
   return { body, contents };
 }
 
-const classesOf = (card) => {
-  const row = read(INVENTORY).split("\n").find((line) => line.includes(`(${posix.basename(card)})`));
-  return row.split("|")[2].match(/[\w-]+/g);
-};
-const alsoCalled = (source) => read(source).split("\n\n")[2]?.match(/^<!-- Also called: (.*) -->$/)?.[1] ?? "";
-
 // The first example of a card, as a picture: nothing in it can be reached, sent, or found by its id.
 // The names stay, for the scripts and the radio buttons, but no two cards share one.
 function miniature(source, kit) {
@@ -632,10 +667,25 @@ ${groups.join("\n")}
 </dialog>`;
 }
 
+// The title of the page, beside the button that copies it all in Markdown.
+function headed(body, source) {
+  const [, title, rest] = body.match(/^<div class="prose">\n(<h1.*<\/h1>)\n([^]*)$/);
+  return `<div class="page-head">
+${title}
+<div class="actions">
+<button class="btn btn-quiet" type="button" data-copy="page-source" data-copied="Copied">${icon("copy")}Copy page</button>
+<p class="visually-hidden" role="status"></p>
+</div>
+</div>
+<div class="prose">
+${rest}
+<pre id="page-source" hidden>${escape(text(source))}</pre>`;
+}
+
 function layout(source) {
   const page = PAGES[source];
   const { body, contents } = source === INVENTORY ? overview() : render(source);
-  const { title, lead } = source === INVENTORY ? { title: "Components", lead: "The components of Brume, by use." } : about(source);
+  const { title, lead } = described(source);
   const root = relative(dirname(page), ".") || ".";
   const section = sectionOf(source);
   const html = `<!DOCTYPE html>
@@ -646,6 +696,7 @@ function layout(source) {
 <title>${page === "index.html" ? "Brume, a design system in plain HTML and CSS" : `${escape(title)} | Brume`}</title>
 <meta name="description" content="${escape(lead).replaceAll('"', "&quot;")}">
 <link rel="icon" href="${root}/logos/cumulus.svg">
+<link rel="alternate" type="text/markdown" href="${posix.basename(markdownPage(source))}">
 <link rel="stylesheet" href="${root}/brume/brume.css">
 <script src="${root}/brume/brume.js"></script>
 <script src="${root}/brume/charts.js"></script>
@@ -707,7 +758,7 @@ ${pages(source)}
 <main id="content">
 <div class="reading">
 <article>
-${body}${neighbours(source)}
+${headed(body, source)}${neighbours(source)}
 </article>
 ${
   contents.length > 1
@@ -745,4 +796,18 @@ for (const file of readdirSync(join(OUT, "templates"), { recursive: true }).filt
 for (const [source, page] of Object.entries(PAGES)) {
   mkdirSync(dirname(join(OUT, page)), { recursive: true });
   writeFileSync(join(OUT, page), layout(source));
+  writeFileSync(join(OUT, markdownPage(source)), text(source));
 }
+const everything = Object.keys(SECTIONS).flatMap(sources);
+writeFileSync(
+  join(OUT, "llms.txt"),
+  `# Brume
+
+> ${about("docs/introduction.md").lead}
+
+Copy the HTML of a component as it is, and never edit the folder \`brume/\`. That folder carries the same component pages for the version of an application, with a guide: \`brume/AGENTS.md\`. All the pages below in one file: [llms-full.txt](${SITE}/llms-full.txt).
+
+${Object.keys(SECTIONS).map((section) => `## ${section}\n\n${sources(section).map(listed).join("\n")}`).join("\n\n")}
+`,
+);
+writeFileSync(join(OUT, "llms-full.txt"), everything.map(text).join("\n---\n\n"));

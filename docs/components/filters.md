@@ -4,8 +4,8 @@ Narrow a list down to what one is looking for.
 
 <!-- Also called: filter facet facets faceted search refine sort query token bar -->
 
-- **Use it** above a [table](table.md), with a [period](period.md) if the list has dates. Buttons for everyone. A [bar](#bar-for-experts) for administration and for people who filter all day.
-- **Use something else** for two to four short options, when they are the only filter of the list ([segmented control](segmented.md)). Under ten items, put nothing.
+- **Use it** above a [table](table.md), with a [period](period.md) if people look for a date. Buttons for everyone. A [bar](#bar-for-experts) for administration and for people who filter all day.
+- **Use something else** for two to four short options, when they are the only filter of the list, with or without a search field ([segmented control](segmented.md)). Under ten items, put nothing.
 
 ## Example
 
@@ -165,7 +165,7 @@ From five on, the three most common stay visible and "All filters" gathers them 
 </form>
 ```
 
-On a phone, a single "Filters" button opens this same drawer from the bottom, and only the filters in use stay visible. With four filters or fewer, add this button and the drawer too: without them, a phone keeps all the buttons.
+On a phone, a single "Filters" button opens this same drawer from the bottom, and only the filters in use stay visible. With four filters or fewer, the button and the drawer are optional: without them, a phone keeps all the buttons.
 
 ## Sent without a button
 

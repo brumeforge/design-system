@@ -129,7 +129,7 @@ Numbered rules keep the identifiers of the mockup (`BTN-02`); a new family takes
 and a retired number is never used again, because reviews and agents quote them.
 
 **Version**: leave `brume/VERSION` and `brume/SHA256SUMS` alone, only a release changes them. After adding
-an icon or changing a colour, run `npm run build`.
+an icon, a card or changing a colour, run `npm run build`.
 
 ## 5. Check
 
