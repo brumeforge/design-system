@@ -52,6 +52,8 @@ The script draws the calendar and keeps the text of the button up to date: the n
 
 On a computer, the two dates are written in the language of the page and for the country of the browser, as in the [date](date.md) field: "31/12/2026" in French, even in a browser in English. The server always receives `2026-12-31`. A phone follows its own settings.
 
+The calendar, on a phone too, starts the week as in that country: on Sunday in the United States, on Monday in France, and on Monday where the [browser does not know](../browser-support.md). A shortcut about weeks, such as "This week", must start on the same day, and the server works out its dates. With such a shortcut, say the country in `<html lang>`, `en-US` or `fr-FR`: the calendar and the server then agree.
+
 ## Variants
 
 **The last hour.** For measurements taken every minute. A shortcut holds hours on top of its dates, and a hidden field sends them. The arrows then move from one hour to the next, even at midnight. Any other choice gives whole days again.
@@ -199,7 +201,7 @@ A month or a year under way runs to its last day, even one to come: the arrow th
 
 ## Keyboard and screen readers
 
-- In the calendar, the arrows go from one day or week to another, <kbd>Home</kbd> and <kbd>End</kbd> to the ends of the week, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to the month before or after. <kbd>Enter</kbd> chooses the first day, then the second one, in any order.
+- In the calendar, the arrows go from one day or week to another, <kbd>Home</kbd> and <kbd>End</kbd> to the ends of the week as the calendar shows it, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to the month before or after. <kbd>Enter</kbd> chooses the first day, then the second one, in any order.
 - <kbd>Esc</kbd> closes the panel and gives the focus back to the button.
 - Each day is read in full: "Saturday, December 12, 2026".
 

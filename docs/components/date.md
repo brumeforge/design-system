@@ -197,13 +197,13 @@ The [field](field.md) gives the label, the hint and the error. To these are adde
 
 The browser writes a date in the language of its menus: in a browser in English, a page in French would show `01/15/2027` and `02:30 PM`. On a computer, the script therefore follows the language of the page (`<html lang>`), for the country set in the browser.
 
-| Page | Browser | Date | Time |
-|---|---|---|---|
-| `fr` | in English | `15/01/2027` | `14:30` |
-| `en` | `en-GB` | `15/01/2027` | `14:30` |
-| `en` | `en-US` | `01/15/2027` | the one of the browser, most often `02:30 PM` |
+| Page | Browser | Date | Time | First day of the week |
+|---|---|---|---|---|
+| `fr` | in English | `15/01/2027` | `14:30` | Monday |
+| `en` | `en-GB` | `15/01/2027` | `14:30` | Monday |
+| `en` | `en-US` | `01/15/2027` | the browser's, often `02:30 PM` | Sunday |
 
-A `lang` that says the country, such as `en-GB`, wins over the browser. A phone keeps its own calendar and settings.
+A `lang` that says the country, such as `en-GB`, wins over the browser. A browser that lists no form of the language of the page gives no country: `en` then counts as the United States, `fr` as France. A phone keeps its own calendar and settings. In a browser that does not know the first day of the week of a country, the calendar starts on Monday.
 
 The form always sends `2027-01-15` and `14:30`. For that, the script keeps the `<input>` of the page, hidden, and puts over it a text field that has no `name`. An application therefore reads and changes its `<input>` as usual, by its `id`, and dispatches `change` after changing it.
 
@@ -225,7 +225,7 @@ An incomplete or impossible entry, such as `02/31/2027`, leaves with the form as
 ## Keyboard and screen readers
 
 - A date is typed `01/15/2027`, `1 15 27` or `01152027`, in the order that the field shows. Where the hours run to 24, a time is typed `14:30`, `14h30` or `1430`. The field tidies it up when one leaves it. Pasting works.
-- The button opens the calendar and puts the focus in it, on the chosen day, otherwise on today. The arrows go from one day or week to another, <kbd>Home</kbd> and <kbd>End</kbd> to the ends of the week, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to the month before or after.
+- The button opens the calendar and puts the focus in it, on the chosen day, otherwise on today. The arrows go from one day or week to another, <kbd>Home</kbd> and <kbd>End</kbd> to the ends of the week as the calendar shows it, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to the month before or after.
 - <kbd>Enter</kbd> chooses the day and closes. <kbd>Esc</kbd> closes without changing anything. The focus returns to the button.
 - Each day is read in full: "Friday, January 15, 2027". The day in words is read with the field.
 

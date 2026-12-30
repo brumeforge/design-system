@@ -1787,9 +1787,9 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const today = write(new Date());
 
     const weekdays = [...Array(7).keys()].map((i) => {
-      const monday = at(2024, 0, 1 + i);
-      const label = { scope: "col", abbr: format({ weekday: "long" }).format(monday) };
-      return element("th", label, format({ weekday: "short" }).format(monday).slice(0, 2));
+      const date = at(2024, 0, firstDay() + i); // January 1, 2024 is a Monday.
+      const label = { scope: "col", abbr: format({ weekday: "long" }).format(date) };
+      return element("th", label, format({ weekday: "short" }).format(date).slice(0, 2));
     });
     const days = Array.from({ length: endOfMonth(month).getDate() }, (_, i) => {
       const date = move(month, 0, i);
@@ -1799,7 +1799,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
       if (write(date) === today) day.setAttribute("aria-current", "date");
       return element("td", {}, day);
     });
-    const cells = [...Array.from({ length: (month.getDay() + 6) % 7 }, () => element("td", {})), ...days];
+    const cells = [...Array.from({ length: weekdayOf(month) }, () => element("td", {})), ...days];
     const weeks = [];
     while (cells.length) weeks.push(element("tr", {}, ...cells.splice(0, 7)));
     return element(
@@ -1969,7 +1969,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const host = day.closest(HOST);
     const view = views.get(host);
     const date = read(day.dataset.day);
-    view.focus = clamp(host, move(date, ...STEPS[event.key]((date.getDay() + 6) % 7)));
+    view.focus = clamp(host, move(date, ...STEPS[event.key](weekdayOf(date))));
     // One month only shows on a phone: the one of the day in focus.
     const alone = !host.querySelector(".calendar table").checkVisibility();
     if (alone || view.focus > endOfMonth(view.month) || view.focus < firstMonth(host)) {
@@ -2042,6 +2042,13 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     const { lang } = document.documentElement;
     return navigator.languages.find((language) => language.split("-")[0] === lang) ?? (lang || undefined);
   }
+  // From 1, Monday, to 7, Sunday. Chrome had a property before the method, Firefox had nothing before its version 153.
+  function firstDay() {
+    const language = new Intl.Locale(locale() ?? navigator.language);
+    return (language.getWeekInfo?.() ?? language.weekInfo)?.firstDay ?? 1;
+  }
+  // The place of a day in its week, from 0 to 6.
+  const weekdayOf = (date) => (date.getDay() - firstDay() + 7) % 7;
   const DIGITS = { calendar: "gregory", numberingSystem: "latn" };
   const numeric = (options) => new Intl.DateTimeFormat(locale(), { ...options, ...DIGITS });
   const days = () => numeric({ day: "2-digit", month: "2-digit", year: "numeric" });
