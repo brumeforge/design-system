@@ -1,120 +1,143 @@
-# Champ
+# Field
 
-Saisir un texte ou choisir dans une liste, avec une étiquette, une aide et une erreur.
+Enter text or choose in a list, with a label, a hint and an error.
 
-<!-- Autres noms : input textarea select formulaire saisie -->
+<!-- Also called: input textbox textarea select dropdown form entry -->
 
-- **À employer** pour un texte court, un texte long, ou un choix parmi cinq options ou plus.
-- **Prendre plutôt** le [mot de passe](password.md), le [code à usage unique](code.md), la [date ou l'heure](date.md), des [boutons radio](check.md) jusqu'à quatre options, le [champ avec suggestions](suggest.md) au-delà d'une vingtaine, un [choix segmenté](segmented.md) pour changer une vue.
+- **Use it** for a short text, a long text, or a choice among five options or more.
+- **Use something else** for a [password](password.md), a [one-time code](code.md), a [date or a time](date.md), a choice among up to four options ([radio buttons](check.md)) or more than about twenty ([field with suggestions](suggest.md)), or to change a view ([segmented control](segmented.md)).
 
-## Exemple
+## Example
 
 ```html demo
 <div class="field">
-  <label for="name">Nom affiché</label>
+  <label for="name">Display name</label>
   <input class="input" id="name" name="name" autocomplete="name" required>
 </div>
 ```
 
-## Variantes
+## Variants
 
-Avec une **aide**, courte et sans lien.
+With a **hint**, short and without a link.
 
 ```html demo
 <div class="field">
-  <label for="address">Adresse de l’espace</label>
-  <p class="hint" id="address-hint">La changer coupe les liens déjà envoyés.</p>
+  <label for="address">Address of the space</label>
+  <p class="hint" id="address-hint">Changing it breaks the links already sent.</p>
   <input class="input" id="address" name="address" type="url" aria-describedby="address-hint" required>
 </div>
 ```
 
-Un **texte long**, ici facultatif.
+A **long text**, optional here.
 
 ```html demo
 <div class="field">
-  <label for="welcome">Mot d’accueil <span class="optional">(facultatif)</span></label>
+  <label for="welcome">Welcome message <span class="optional">(optional)</span></label>
   <textarea class="input" id="welcome" name="welcome"></textarea>
 </div>
 ```
 
-Une **liste**.
+A **select**.
 
 ```html demo
 <div class="field">
-  <label for="zone">Fuseau horaire</label>
+  <label for="zone">Time zone</label>
   <select class="input" id="zone" name="zone">
     <option value="Europe/Paris">Paris (UTC+1)</option>
-    <option value="Indian/Reunion">La Réunion (UTC+4)</option>
+    <option value="Indian/Reunion">Réunion (UTC+4)</option>
   </select>
 </div>
 ```
 
-## États
-
-**En erreur.** Le serveur renvoie le champ avec la saisie, `aria-invalid` et le message.
+A **sample text** shows what an entry looks like. It goes away with the first character, so the label stays.
 
 ```html demo
 <div class="field">
-  <label for="email">Adresse e-mail</label>
+  <label for="reference">Invoice number</label>
+  <input class="input" id="reference" name="reference" placeholder="2026-0418" required>
+</div>
+```
+
+## States
+
+**In error.** The server sends the field back with what was entered, `aria-invalid` and the message.
+
+```html demo
+<div class="field">
+  <label for="email">Email address</label>
   <input class="input" id="email" name="email" type="email" value="camille" required aria-invalid="true" aria-describedby="email-error">
   <p class="error" id="email-error">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    Complétez l’adresse e-mail, par exemple nom@exemple.fr
+    Complete the email address, for example name@example.org
   </p>
 </div>
 ```
 
-**En lecture seule.** La valeur se lit et se copie, mais ne se modifie pas.
+**In error, with a link.** The message is then in a `<span>`. With a hint, `aria-describedby` names the hint, then the error.
 
 ```html demo
 <div class="field">
-  <label for="identifier">Identifiant</label>
+  <label for="username">Username</label>
+  <p class="hint" id="username-hint">Everyone in the space can see it.</p>
+  <input class="input" id="username" name="username" value="camille" autocomplete="username" required aria-invalid="true" aria-describedby="username-hint username-error">
+  <p class="error" id="username-error">
+    <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
+    <span>This username is already taken. Choose another one, or <a href="#example">sign in</a>.</span>
+  </p>
+</div>
+```
+
+**Read-only.** The value can be read and copied, but not changed.
+
+```html demo
+<div class="field">
+  <label for="identifier">Identifier</label>
   <input class="input" id="identifier" value="esp_7KQF4MRN" readonly>
 </div>
 ```
 
-**Désactivé.** L'aide dit pourquoi.
+**Disabled.** The hint says why.
 
 ```html demo
 <div class="field">
-  <label for="domain">Domaine</label>
-  <p class="hint" id="domain-hint">Fixé par la configuration du serveur.</p>
+  <label for="domain">Domain</label>
+  <p class="hint" id="domain-hint">Set by the configuration of the server.</p>
   <input class="input" id="domain" value="associations.example" disabled aria-describedby="domain-hint">
 </div>
 ```
 
-## Contrat
+## Contract
 
-| Classe, élément ou attribut | Rôle |
+| Class, element or attribute | Role |
 |---|---|
-| `<div class="field">` | Obligatoire. Contient, dans l'ordre : étiquette, aide, contrôle, erreur. Pour un groupe de [cases ou de boutons radio](check.md), c'est un `<fieldset>`. |
-| `<label for="…">` | Obligatoire, sans classe. |
-| `optional` | La mention « (facultatif) », dans l'étiquette ou la légende. |
-| `hint` | L'aide. Son `id` est dans `aria-describedby`. |
-| `input` | Obligatoire sur `<input>`, `<textarea>` et `<select>`. |
-| `error` | Le message d'erreur. Son `id` est aussi dans `aria-describedby`, après celui de l'aide. L'icône, puis le texte, dans un `<span>` s'il contient un lien. |
-| `aria-invalid="true"` | Dessine l'erreur. À ne pas mettre sur un champ juste. |
-| `required`, `type`, `minlength`… | Les règles que le navigateur connaît. `brume.js` s'en sert pour savoir si la correction suffit. |
-| `novalidate` | Sur le `<form>` : le navigateur n'affiche pas ses propres bulles. |
+| `<div class="field">` | Required. Holds, in this order: label, hint, control, error. For a group of [checkboxes or radio buttons](check.md), it is a `<fieldset>`. |
+| `<label for="…">` | Required, without a class. |
+| `optional` | The words "(optional)", in the label or the legend. |
+| `hint` | The hint. Its `id` is in `aria-describedby`. |
+| `input` | Required on `<input>`, `<textarea>` and `<select>`. |
+| `error` | The error message. Its `id` is in `aria-describedby` too, after the one of the hint. The icon, then the text, in a `<span>` if it holds a link. |
+| `aria-invalid="true"` | Draws the error. Never on a field that is right. |
+| `required`, `type`, `minlength`… | The rules that the browser knows. `brume.js` uses them to tell whether the correction is enough. |
+| `novalidate` | On the `<form>`: the browser does not show its own bubbles. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **CHP-01** | Chaque champ a une étiquette visible. Un texte d'exemple (`placeholder`) ne la remplace pas. | axe, relecture |
-| **CHP-02** | Aucune erreur avant l'envoi. Elle s'efface dès la correction. | test |
-| **CHP-03** | Une erreur nomme le champ et dit comment corriger, sans « invalide » ni « Veuillez ». À l'envoi, un [récapitulatif](errors.md) reçoit le focus. | relecture |
-| **CHP-04** | Les champs facultatifs sont signalés, pas les obligatoires. | relecture |
-| **CHP-07** | Un champ sur la personne porte le bon `autocomplete` : `name`, `email`, `username`… | relecture |
-| **CHP-08** | Pas de `maxlength` : il coupe un texte collé sans le dire. Le serveur contrôle la longueur. | relecture |
-| **CHP-09** | Un champ désactivé dit pourquoi dans son aide. Si la valeur est utile à copier, prendre `readonly`. | relecture |
+| **CHP-01** | Each field has a visible label. A sample text (`placeholder`) does not replace it. | axe, review |
+| **CHP-02** | No error before the form is sent. It goes away as soon as the entry is corrected. | test |
+| **CHP-03** | An error names the field and says how to correct it, without "invalid" or "please". When the form is sent, an [error summary](errors.md) takes the focus. | review |
+| **CHP-04** | Optional fields are marked, required ones are not. | review |
+| **CHP-07** | A field about the person has the right `autocomplete`: `name`, `email`, `username`… | review |
+| **CHP-08** | No `maxlength`: it cuts a pasted text without saying so. The server checks the length. | review |
+| **CHP-09** | A disabled field says why in its hint. If the value is worth copying, use `readonly`. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Le comportement est celui du navigateur. L'aide et l'erreur sont lues après l'étiquette, grâce à `aria-describedby`. Tab saute un champ désactivé, pas un champ en lecture seule.
+The behavior is the one of the browser. The hint and the error are read after the label, thanks to `aria-describedby`. Tab skips a disabled field, not a read-only one.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, l'erreur reste affichée jusqu'au prochain envoi.
+Without a script, the error stays until the form is sent again.
 
-Avec `brume.js`, l'erreur disparaît quand la saisie respecte les attributs du champ. Une règle que seul le serveur connaît (un nom déjà pris) s'efface à la première modification, et le serveur la vérifie de nouveau à l'envoi. Rien à régler pour un champ inséré plus tard.
+With `brume.js`, the error goes away when the entry follows the attributes of the field. A rule that only the server knows (a name already taken) goes away at the first change, and the server checks it again when the form is sent. There is nothing to set for a field inserted later.

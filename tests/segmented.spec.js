@@ -2,12 +2,12 @@ import { expect, test } from "@playwright/test";
 
 // The radio buttons are transparent: their label has to show both the choice and the focus.
 const group = (page, name) => page.locator(".demo").getByRole("group", { name, exact: true });
-const period = (page) => group(page, "Période");
+const period = (page) => group(page, "Period");
 const style = (locator, property) => locator.evaluate((element, name) => getComputedStyle(element)[name], property);
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/_site/docs/composants/segmented.html");
-  await period(page).getByRole("radio", { name: "24 heures" }).focus();
+  await period(page).getByRole("radio", { name: "24 hours" }).focus();
 });
 
 test("shows the choice while the arrow keys move", async ({ page }) => {
@@ -17,7 +17,7 @@ test("shows the choice while the arrow keys move", async ({ page }) => {
 
   await page.keyboard.press("ArrowRight");
 
-  await expect(period(page).getByRole("radio", { name: "7 jours" })).toBeChecked();
+  await expect(period(page).getByRole("radio", { name: "7 days" })).toBeChecked();
   await expect(second).toHaveCSS("background-color", pill);
   await expect(first).not.toHaveCSS("background-color", pill);
 });
@@ -34,13 +34,13 @@ test("shows the focus while the arrow keys move", async ({ page }) => {
 
 test("the track stands out from the side menu", async ({ page }) => {
   await period(page).evaluate((element) => document.querySelector("body > header").append(element));
-  const track = page.getByRole("group", { name: "Période" });
+  const track = page.getByRole("group", { name: "Period" });
   await expect(track).toHaveCSS("border-style", "solid");
   await expect(track).not.toHaveCSS("border-color", await style(page.locator("body > header"), "backgroundColor"));
 });
 
 test("a disabled group is dashed and keeps its choice", async ({ page }) => {
-  const track = group(page, "Fréquence du résumé").locator(".segmented");
+  const track = group(page, "Frequency of the summary").locator(".segmented");
   const [chosen, other] = await track.locator("label").all();
   await expect(track).toHaveCSS("border-style", "dashed");
   await expect(chosen).toHaveCSS("color", await style(other, "color"));
@@ -49,7 +49,7 @@ test("a disabled group is dashed and keeps its choice", async ({ page }) => {
 });
 
 test("a single disabled option is dashed, and does not react to the pointer", async ({ page }) => {
-  const track = group(page, "Historique").locator(".segmented");
+  const track = group(page, "History").locator(".segmented");
   const [, available, disabled] = await track.locator("label").all();
   await expect(track).toHaveCSS("border-style", "solid");
   await expect(available).toHaveCSS("border-style", "solid");
@@ -62,7 +62,7 @@ test("a single disabled option is dashed, and does not react to the pointer", as
 
 test("long labels wrap inside the track on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  const track = group(page, "Demandes");
+  const track = group(page, "Requests");
   const { x, width } = await track.boundingBox();
   expect(x + width).toBeLessThanOrEqual(320);
   for (const label of await track.locator("label").all()) {
@@ -73,8 +73,8 @@ test("long labels wrap inside the track on a phone", async ({ page }) => {
 });
 
 test("a visible title sits above the track", async ({ page }) => {
-  const field = group(page, "Résultat");
-  const title = await field.getByText("Résultat").boundingBox();
+  const field = group(page, "Result");
+  const title = await field.getByText("Result").boundingBox();
   const track = await field.locator(".segmented").boundingBox();
   expect(title.y + title.height).toBeLessThanOrEqual(track.y);
 });
@@ -88,11 +88,11 @@ test("a legend without its class does not stretch the track", async ({ page }) =
 test("the choice and the disabled options stand out in forced colours", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "WebKit has no forced colours");
   await page.emulateMedia({ forcedColors: "active" });
-  const [chosen, other, disabled] = await group(page, "Historique").locator("label").all();
+  const [chosen, other, disabled] = await group(page, "History").locator("label").all();
   await expect(chosen).not.toHaveCSS("background-color", await style(other, "backgroundColor"));
   await expect(disabled).not.toHaveCSS("color", await style(other, "color"));
 
-  const [kept, off] = await group(page, "Fréquence du résumé").locator("label").all();
+  const [kept, off] = await group(page, "Frequency of the summary").locator("label").all();
   await expect(kept).not.toHaveCSS("background-color", await style(off, "backgroundColor"));
   await expect(kept).not.toHaveCSS("background-color", await style(chosen, "backgroundColor"));
 });

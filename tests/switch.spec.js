@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("the thumb follows the state", async ({ page }) => {
-  const [on, off] = [setting(page, /^Connexion/), setting(page, /^Résumé/)];
+  const [on, off] = [setting(page, /^Sign-in/), setting(page, /^Weekly summary/)];
   await expect(on).toBeChecked();
   await expect(off).not.toBeChecked();
   const [right, left] = [await thumb(on), await thumb(off)];
@@ -24,11 +24,11 @@ test("the thumb follows the state", async ({ page }) => {
 });
 
 test("the state is printed even without backgrounds", async ({ page }) => {
-  await expect(setting(page, /^Connexion/)).toHaveCSS("print-color-adjust", "exact");
+  await expect(setting(page, /^Sign-in/)).toHaveCSS("print-color-adjust", "exact");
 });
 
 test("on and off differ in forced colours", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "WebKit has no forced colours");
   await page.emulateMedia({ forcedColors: "active" });
-  expect(await fill(setting(page, /^Connexion/))).not.toBe(await fill(setting(page, /^Résumé/)));
+  expect(await fill(setting(page, /^Sign-in/))).not.toBe(await fill(setting(page, /^Weekly summary/)));
 });

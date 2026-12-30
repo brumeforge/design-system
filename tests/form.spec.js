@@ -21,7 +21,7 @@ test("the actions of a long form line up with its fields", async ({ page }) => {
   const form = page.locator(".demo .form:has(.form-section)");
   const left = async (locator) => (await locator.boundingBox()).x;
   const aligned = async () =>
-    (await left(form.getByRole("button", { name: "Enregistrer les réglages" }))) - (await left(form.locator(".field").first()));
+    (await left(form.getByRole("button", { name: "Save settings" }))) - (await left(form.locator(".field").first()));
   expect(await aligned()).toBeCloseTo(0, 0);
 
   await page.setViewportSize({ width: 320, height: 640 });

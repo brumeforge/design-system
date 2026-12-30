@@ -1,101 +1,150 @@
-# Case et bouton radio
+# Checkbox and radio
 
-Cocher une ou plusieurs options, ou en choisir une seule, dans un formulaire à enregistrer.
+Tick one or more options, or pick a single one, in a form to save.
 
-<!-- Autres noms : checkbox coche -->
+<!-- Also called: checkbox tick box radio button option consent -->
 
-- **À employer** : la case pour accepter ou choisir plusieurs options, le bouton radio pour une seule parmi deux à quatre.
-- **Prendre plutôt** un [interrupteur](switch.md) quand l'effet est immédiat, une liste ([champ](field.md)) à partir de cinq options, un [choix segmenté](segmented.md) pour changer une vue.
+- **Use it** to accept something or choose several options (checkbox), or to pick a single one among two to four (radio button).
+- **Use something else** when the effect is immediate ([switch](switch.md)), from five options on (a select, see [field](field.md)), or to change a view ([segmented control](segmented.md)).
 
-## Exemple
+## Example
 
 ```html demo
 <fieldset class="field">
   <legend>Applications</legend>
   <label class="check"><input type="checkbox" name="apps" value="photos" checked>Photos</label>
-  <label class="check"><input type="checkbox" name="apps" value="documents">Documents partagés</label>
+  <label class="check"><input type="checkbox" name="apps" value="documents">Shared documents</label>
 </fieldset>
 ```
 
-## Variantes et états
+## Variants and states
 
-**Boutons radio**, avec une explication sous le libellé.
+```html view
+<div class="table table-plain">
+  <table>
+    <caption class="visually-hidden">States of the checkbox and of the radio button</caption>
+    <thead>
+      <tr><th scope="col">Control</th><th scope="col">Not ticked</th><th scope="col">Ticked</th><th scope="col">In error</th><th scope="col">Disabled</th><th scope="col">Disabled, ticked</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Checkbox</th>
+        <td data-label="Not ticked"><label class="check"><input type="checkbox" name="view-box-off">Email</label></td>
+        <td data-label="Ticked"><label class="check"><input type="checkbox" name="view-box-on" checked>Email</label></td>
+        <td data-label="In error"><label class="check"><input type="checkbox" name="view-box-error" aria-invalid="true">Email</label></td>
+        <td data-label="Disabled"><label class="check"><input type="checkbox" name="view-box-disabled" disabled>Email</label></td>
+        <td data-label="Disabled, ticked"><label class="check"><input type="checkbox" name="view-box-kept" checked disabled>Email</label></td>
+      </tr>
+      <tr>
+        <th scope="row">Radio button</th>
+        <td data-label="Not ticked"><label class="check"><input type="radio" name="view-radio-off">Daily</label></td>
+        <td data-label="Ticked"><label class="check"><input type="radio" name="view-radio-on" checked>Daily</label></td>
+        <td data-label="In error"><label class="check"><input type="radio" name="view-radio-error" aria-invalid="true">Daily</label></td>
+        <td data-label="Disabled"><label class="check"><input type="radio" name="view-radio-disabled" disabled>Daily</label></td>
+        <td data-label="Disabled, ticked"><label class="check"><input type="radio" name="view-radio-kept" checked disabled>Daily</label></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+**Radio buttons**, with an explanation under the label.
 
 ```html demo
 <fieldset class="field">
-  <legend>L’invitation expire</legend>
-  <label class="check"><input type="radio" name="expiry" value="7" checked><span>7 jours<span class="hint">Un rappel part la veille.</span></span></label>
-  <label class="check"><input type="radio" name="expiry" value="30"><span>30 jours<span class="hint">Pour une personne absente en ce moment.</span></span></label>
+  <legend>The invitation expires in</legend>
+  <label class="check"><input type="radio" name="expiry" value="7" checked><span>7 days<span class="hint">A reminder is sent the day before.</span></span></label>
+  <label class="check"><input type="radio" name="expiry" value="30"><span>30 days<span class="hint">For a person who is away at the moment.</span></span></label>
 </fieldset>
 ```
 
-**Seule**, une case n'a pas besoin de `<fieldset>`.
+**Optional**, a group says so in its legend, like any [field](field.md).
 
 ```html demo
-<label class="check"><input type="checkbox" name="remember">Rester connecté sur cet appareil</label>
+<fieldset class="field">
+  <legend>Interests <span class="optional">(optional)</span></legend>
+  <label class="check"><input type="checkbox" name="interests" value="music">Music</label>
+  <label class="check"><input type="checkbox" name="interests" value="sports">Sports</label>
+</fieldset>
 ```
 
-**En erreur**, dans un groupe. Chaque case du groupe porte `aria-invalid`.
+**Alone**, a checkbox needs no `<fieldset>`.
+
+```html demo
+<label class="check"><input type="checkbox" name="remember">Stay signed in on this device</label>
+```
+
+**In error**, in a group. Each checkbox of the group has `aria-invalid`.
 
 ```html demo
 <fieldset class="field" aria-describedby="groups-error">
-  <legend>Groupes</legend>
-  <label class="check"><input type="checkbox" id="groups" name="groups" value="volunteers" aria-invalid="true">Bénévoles</label>
-  <label class="check"><input type="checkbox" name="groups" value="treasury" aria-invalid="true">Trésorerie</label>
+  <legend>Groups</legend>
+  <label class="check"><input type="checkbox" id="groups" name="groups" value="volunteers" aria-invalid="true">Volunteers</label>
+  <label class="check"><input type="checkbox" name="groups" value="treasury" aria-invalid="true">Treasury</label>
   <p class="error" id="groups-error">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    Choisissez au moins un groupe
+    Choose at least one group
   </p>
 </fieldset>
 ```
 
-**Seule et en erreur**, elle est dans un `field`, qui place le message.
+**Alone and in error**, it sits in a `field`, which places the message.
 
 ```html demo
 <div class="field">
-  <label class="check"><input type="checkbox" name="charter" required aria-invalid="true" aria-describedby="charter-error"><span>J’accepte la <a href="#exemple">charte</a> de l’espace</span></label>
+  <label class="check"><input type="checkbox" name="charter" required aria-invalid="true" aria-describedby="charter-error"><span>I accept the <a href="#example">charter</a> of the space</span></label>
   <p class="error" id="charter-error">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    Acceptez la charte pour continuer
+    Accept the charter to continue
   </p>
 </div>
 ```
 
-**Désactivée.** L'explication dit pourquoi.
+**Disabled.** The explanation says why.
 
 ```html demo
-<label class="check"><input type="checkbox" checked disabled><span>Compte rendu mensuel<span class="hint">Obligatoire pour les personnes qui administrent l’espace.</span></span></label>
+<label class="check"><input type="checkbox" checked disabled><span>Monthly report<span class="hint">Required for the people who manage the space.</span></span></label>
 ```
 
-## Contrat
+## Contract
 
-| Classe, élément ou attribut | Rôle |
+| Class, element or attribute | Role |
 |---|---|
-| `<label class="check">` | Obligatoire, un par option. Il contient le contrôle, puis le libellé. |
-| `<span>` | Obligatoire autour du libellé dès qu'il contient autre chose que du texte : une explication, un lien. |
-| `hint` | L'explication, dans ce `<span>`. |
-| `<fieldset class="field">` et `<legend>` | Obligatoires pour un groupe. La légende est la question. |
-| `name` | Le même pour toutes les options d'un groupe. |
-| `checked` | Dessine la coche ou le point : aucune classe à ajouter. |
-| `<div class="field">` | Obligatoire autour d'une case seule qui peut être refusée. |
-| `aria-invalid="true"` | Sur chaque contrôle du groupe. `aria-describedby` désigne le message : sur le `<fieldset>`, ou sur la case seule. |
+| `<label class="check">` | Required, one per option. It holds the control, then the label. |
+| `<span>` | Required around the label as soon as it holds more than text: an explanation, a link. |
+| `hint` | The explanation, in this `<span>`. |
+| `<fieldset class="field">` and `<legend>` | Required for a group. The legend is the question. |
+| `name` | The same for all the options of a group. |
+| `checked` | Draws the tick or the dot: no class to add. |
+| `<div class="field">` | Required around a single checkbox that can be refused. |
+| `aria-invalid="true"` | On each control of the group. `aria-describedby` names the message: on the `<fieldset>`, or on the single checkbox. |
 
-L'état partiel, « une partie des lignes est choisie », se pose en JavaScript avec `indeterminate = true`. Le HTML ne peut pas l'écrire.
+The partial state, "some of the rows are selected", is set in JavaScript with `indeterminate = true`. HTML cannot write it. The checkbox that selects all the rows of a [table](table.md) shows it.
 
-Dans un tableau, le libellé d'une case est en `visually-hidden` : « Choisir Camille Roussel ».
+In a table, the label of a checkbox is in `visually-hidden`: "Select Camille Roussel".
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **CHP-16** | Le libellé d'une case est affirmatif : cocher veut dire oui. | relecture |
-| **CHP-17** | Un groupe de boutons radio a une option cochée dès l'affichage, sauf si aucune ne peut être supposée. | relecture |
-| **CHP-18** | Une case qui engage la personne (accepter, consentir) n'est jamais cochée d'avance. | relecture |
+| **CHP-16** | The label of a checkbox is affirmative: ticking means yes. | review |
+| **CHP-17** | A group of radio buttons has an option ticked from the start, unless none can be assumed. | review |
+| **CHP-18** | A checkbox that commits the person (accept, consent) is never ticked in advance. | review |
 
-## Clavier et lecteurs d'écran
+## Common mistakes
 
-Espace coche une case. Dans un groupe de boutons radio, Tab mène à l'option cochée et les flèches changent d'option. Le contour de focus d'un bouton radio reste visible après un clic, pour ne pas disparaître dans Safari après une flèche. Le libellé entier est cliquable.
+```html
+<!-- Wrong: without a <span>, the link leaves the sentence and makes a column of its own -->
+<label class="check"><input type="checkbox" name="terms">I accept the <a href="/terms">terms</a></label>
 
-## Sans JavaScript, avec htmx
+<!-- Right -->
+<label class="check"><input type="checkbox" name="terms"><span>I accept the <a href="/terms">terms</a></span></label>
+```
 
-Tout fonctionne sans script. Avec `brume.js`, l'erreur d'un groupe s'efface au premier choix.
+## Keyboard and screen readers
+
+Space ticks a checkbox. In a group of radio buttons, Tab leads to the ticked option and the arrow keys change the option. The focus outline of a radio button stays visible after a click, so that it does not disappear in Safari after an arrow key. The whole label can be clicked.
+
+## Without JavaScript, with htmx
+
+Everything works without a script. With `brume.js`, the error of a group goes away at the first choice.

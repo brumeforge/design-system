@@ -1,76 +1,76 @@
-# Récapitulatif d'erreurs
+# Error summary
 
-Dire qu'un formulaire n'est pas parti, et mener à chaque champ à corriger.
+Say that a form was refused, and lead to each field to correct.
 
-<!-- Autres noms : validation -->
+<!-- Also called: validation form errors -->
 
-- **À employer** en tête d'un formulaire que le serveur a refusé, même pour une seule erreur.
-- **Prendre plutôt** un [message](message.md) quand la cause n'est pas un champ : panne, session expirée, identifiants refusés. Dans une [fenêtre](dialog.md), l'erreur sous le champ suffit.
+- **Use it** at the top of a form that the server refused, even for a single error.
+- **Use something else** when the cause is not a field: a [message](message.md) for an outage, an expired session or refused credentials. In a [dialog](dialog.md), the error under the field is enough.
 
-## Exemple
+## Example
 
 ```html demo
 <form class="form" method="post" novalidate>
   <div class="errors" role="group" tabindex="-1" aria-labelledby="errors-title">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
     <div>
-      <h2 id="errors-title">L’invitation n’est pas partie</h2>
+      <h2 id="errors-title">The invitation was not sent</h2>
       <ul>
-        <li><a href="#guest">Complétez l’adresse e-mail, par exemple nom@exemple.fr</a></li>
-        <li><a href="#teams">Choisissez au moins un groupe</a></li>
+        <li><a href="#guest">Complete the email address, for example name@example.org</a></li>
+        <li><a href="#teams">Choose at least one group</a></li>
       </ul>
     </div>
   </div>
   <div class="fields">
     <div class="field">
-      <label for="guest">E-mail</label>
+      <label for="guest">Email address</label>
       <input class="input" id="guest" name="guest" type="email" value="anne-sophie@" required aria-invalid="true" aria-describedby="guest-error">
       <p class="error" id="guest-error">
         <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-        Complétez l’adresse e-mail, par exemple nom@exemple.fr
+        Complete the email address, for example name@example.org
       </p>
     </div>
     <fieldset class="field" aria-describedby="teams-error">
-      <legend>Groupes</legend>
-      <label class="check"><input type="checkbox" id="teams" name="teams" value="volunteers" aria-invalid="true">Bénévoles</label>
-      <label class="check"><input type="checkbox" name="teams" value="treasury" aria-invalid="true">Trésorerie</label>
+      <legend>Groups</legend>
+      <label class="check"><input type="checkbox" id="teams" name="teams" value="volunteers" aria-invalid="true">Volunteers</label>
+      <label class="check"><input type="checkbox" name="teams" value="treasury" aria-invalid="true">Treasury</label>
       <p class="error" id="teams-error">
         <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-        Choisissez au moins un groupe
+        Choose at least one group
       </p>
     </fieldset>
   </div>
   <div class="actions">
-    <button class="btn btn-primary" type="submit">Envoyer l’invitation</button>
+    <button class="btn btn-primary" type="submit">Send the invitation</button>
   </div>
 </form>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `errors` | Obligatoire. Premier enfant du [formulaire](form.md). |
-| `role="group"` et `aria-labelledby` | Obligatoires. Le titre est lu quand le récapitulatif reçoit le focus. |
-| `tabindex="-1"` | Obligatoire. Permet de recevoir le focus sans ajouter un arrêt à la touche Tab. |
-| `autofocus` | À ajouter dans la réponse du serveur, absent de l'exemple pour ne pas déplacer cette page. Un seul par page. |
-| `<a href="#…">` | L'`id` du contrôle, pas celui du message. Pour un groupe, celui de la première option. |
+| `errors` | Required. First child of the [form](form.md). |
+| `role="group"` and `aria-labelledby` | Required. The title is read when the summary takes the focus. |
+| `tabindex="-1"` | Required. Lets it take the focus without adding a stop for the Tab key. |
+| `autofocus` | To add in the answer of the server. The example leaves it out so that this page does not scroll. Only one per page. |
+| `<a href="#…">` | The `id` of the control, not the one of the message. For a group, the one of the first option. |
 
-Le niveau du titre suit celui de la page. Son apparence ne change pas.
+The level of the title follows the page. Its look does not change.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **CHP-21** | Le titre dit ce qui n'a pas eu lieu, pas « Erreur ». | relecture |
-| **CHP-22** | Une ligne par champ, dans l'ordre du formulaire, avec le même texte qu'à côté du champ. | relecture |
-| **CHP-23** | Le titre de la page (`<title>`) commence par « Erreur : ». | relecture |
-| **CHP-24** | La saisie est conservée, sauf les mots de passe et les codes. | relecture |
+| **CHP-21** | The title says what did not happen, not "Error". | review |
+| **CHP-22** | One line per field, in the order of the form, with the same text as next to the field. | review |
+| **CHP-23** | The title of the page (`<title>`) starts with "Error:". | review |
+| **CHP-24** | What was entered is kept, except passwords and codes. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Le récapitulatif reçoit le focus, puis Tab passe d'une ligne à l'autre. Entrée mène au champ, dont l'étiquette reste visible. Ne pas ajouter `role="alert"` : le message serait lu deux fois.
+The summary takes the focus, then Tab goes from one line to the next. Enter leads to the field, whose label stays in sight. Do not add `role="alert"`: the message would be read twice.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Rien ne dépend d'un script. Le serveur répond 422 avec le formulaire complet, et htmx 4 l'insère. `autofocus` agit dans les deux cas. Une ligne reste affichée après la correction de son champ, jusqu'au prochain envoi.
+Nothing depends on a script. The server answers 422 with the whole form, and htmx 4 inserts it. `autofocus` works in both cases. A line stays after its field is corrected, until the form is sent again.

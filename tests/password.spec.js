@@ -2,17 +2,17 @@ import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/password.html";
 const demo = (page) => page.locator(".demo").first();
-const input = (page) => demo(page).getByLabel("Mot de passe", { exact: true });
-const show = (page) => demo(page).getByRole("button", { name: "Afficher le mot de passe" });
-const hide = (page) => demo(page).getByRole("button", { name: "Masquer le mot de passe" });
+const input = (page) => demo(page).getByLabel("Password", { exact: true });
+const show = (page) => demo(page).getByRole("button", { name: "Show the password" });
+const hide = (page) => demo(page).getByRole("button", { name: "Hide the password" });
 
 test("shows then hides the password, and the button says what it will do", async ({ page }) => {
   await page.goto(CARD);
-  await input(page).fill("trois nuages");
+  await input(page).fill("three clouds");
 
   await show(page).press("Enter");
   await expect(input(page)).toHaveAttribute("type", "text");
-  await expect(input(page)).toHaveValue("trois nuages");
+  await expect(input(page)).toHaveValue("three clouds");
   await expect(hide(page)).toBeFocused();
 
   await hide(page).press("Space");
@@ -26,7 +26,7 @@ test("works when inserted later, and hides the password before sending it", asyn
     element.innerHTML = `<form>${element.innerHTML}</form>`;
     element.addEventListener("submit", (event) => event.preventDefault());
   });
-  await input(page).fill("trois nuages");
+  await input(page).fill("three clouds");
   await show(page).click();
   await expect(input(page)).toHaveAttribute("type", "text");
 
@@ -43,7 +43,7 @@ test("draws the focus around the box, and leaves room for a long label", async (
   await input(page).focus();
   await expect(box).toHaveCSS("outline-style", "solid");
   await show(page).evaluate((button) => {
-    button.firstChild.data = "Afficher en toutes lettres";
+    button.firstChild.data = "Show it in plain characters";
   });
 
   const [text, button, frame] = await Promise.all([input(page), box.getByRole("button"), box].map((l) => l.boundingBox()));

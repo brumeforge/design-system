@@ -1,57 +1,57 @@
-# Code à usage unique
+# One-time code
 
-Saisir ou coller le code court d'une application d'authentification ou d'un message.
+Type or paste the short code of an authenticator or a message.
 
-<!-- Autres noms : otp 2fa -->
+<!-- Also called: otp 2fa mfa pin verification -->
 
-- **À employer** pour un second facteur, ou pour confirmer une adresse.
-- **Prendre plutôt** un [champ](field.md) pour un code de secours avec des lettres.
+- **Use it** for a second factor, or to confirm an address.
+- **Use something else** for a backup code with letters: a [field](field.md).
 
-## Exemple
+## Example
 
 ```html demo
 <div class="field">
-  <label for="code">Code à 6 chiffres</label>
-  <p class="hint" id="code-hint">Dans votre application d’authentification.</p>
+  <label for="code">6-digit code</label>
+  <p class="hint" id="code-hint">In your authenticator app.</p>
   <input class="input input-code" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-hint" required>
 </div>
 ```
 
-## En erreur
+## In error
 
-Le serveur renvoie le champ vide : le code refusé ne servira plus.
+The server sends the field back empty: the refused code will not be used again.
 
 ```html demo
 <div class="field">
-  <label for="old-code">Code à 6 chiffres</label>
+  <label for="old-code">6-digit code</label>
   <input class="input input-code" id="old-code" name="old-code" inputmode="numeric" autocomplete="one-time-code" required aria-invalid="true" aria-describedby="old-code-error">
   <p class="error" id="old-code-error">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
-    Ce code a expiré. Saisissez le suivant.
+    This code has expired. Enter the next one.
   </p>
 </div>
 ```
 
-## Contrat
+## Contract
 
-Le [champ](field.md) donne l'étiquette, l'aide et l'erreur. S'y ajoutent :
+The [field](field.md) gives the label, the hint and the error. In addition:
 
-| Classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `input-code` | Avec `input`. Agrandit les chiffres, leur donne une largeur fixe et les centre. |
-| `inputmode="numeric"` | Ouvre le clavier à chiffres d'un téléphone. Jamais `type="number"`, qui perd les zéros du début. |
-| `autocomplete="one-time-code"` | Le téléphone propose le code reçu. |
+| `input-code` | With `input`. Makes the digits larger, gives them a fixed width and centers them. |
+| `inputmode="numeric"` | Opens the number pad of a phone. Never `type="number"`, which loses the leading zeros. |
+| `autocomplete="one-time-code"` | The phone offers the code it received. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **CHP-05** | Un code tient dans un seul champ, qui accepte le collage. | test |
-| **CHP-14** | Le serveur retire les espaces et les tirets avant de vérifier. Pas de `maxlength` : « 204 815 » serait coupé. | relecture |
-| **CHP-15** | L'étiquette dit combien de chiffres sont attendus. | relecture |
+| **CHP-05** | A code fits in a single field, which accepts pasting. | test |
+| **CHP-14** | The server removes spaces and hyphens before it checks. No `maxlength`: "204 815" would be cut. | review |
+| **CHP-15** | The label says how many digits are expected. | review |
 
-Pas de case par chiffre : un lecteur d'écran annoncerait autant de champs, et un espacement du texte modifié par la personne décalerait les chiffres.
+No box for each digit: a screen reader would announce as many fields, and the digits would shift when a person changes the spacing of the text.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Rien à régler : c'est un champ ordinaire.
+There is nothing to set: it is an ordinary field.

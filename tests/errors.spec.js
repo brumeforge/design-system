@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/errors.html";
-const summary = (page) => page.locator(".demo").getByRole("group", { name: "L’invitation n’est pas partie" });
+const summary = (page) => page.locator(".demo").getByRole("group", { name: "The invitation was not sent" });
 
 test("each link leads to its field, with the label in sight", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 300 });
   await page.goto(CARD);
   for (const [link, field] of [
-    ["Complétez l’adresse e-mail", "E-mail"],
-    ["Choisissez au moins un groupe", "Bénévoles"],
+    ["Complete the email address", "Email address"],
+    ["Choose at least one group", "Volunteers"],
   ]) {
     await summary(page).getByRole("link", { name: link }).press("Enter");
 
