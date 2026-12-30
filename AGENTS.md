@@ -51,6 +51,10 @@ always wins without `!important`.
 visible text: words come from the HTML, so the kit has no language. `charts.js` draws the charts from the tables of the
 page, and only pages with charts load it.
 
+The templates, whole screens to copy, are complete files in `templates/<name>/`, with the addresses of an app (`/static/brume/`,
+`/static/logo.svg`). A ` ```template ` block lists them in a page of `docs/templates/`, which shows them in a
+[preview](docs/components/preview.md). They use delivered components only: a missing piece goes to Brume first.
+
 Mails are apart, in `mails/<cloud>/`: complete files, HTML and plain text, that an app takes from the folder of its cloud.
 `tools/mails.mjs` writes them during `npm run build`, with the colours of `brume.css`; never edit them by hand.
 `mails/images.py` draws their images, to run again when a logo or an accent changes. A ` ```mail ` block shows

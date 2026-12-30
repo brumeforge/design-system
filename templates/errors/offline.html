@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cumulus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No connection to Daybook | Daybook</title>
+  <!-- Shown by a service worker when a page can’t be fetched: keep this file, brume.css, the fonts, the logo and
+       drawings.svg in its cache. No script. -->
+  <!-- Shown at any address: once copied, make every path start with "/". -->
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/brume/brume.css">
+</head>
+<body class="error-page">
+  <main>
+    <div>
+      <p class="brand"><img src="/static/logo.svg" width="32" height="32" alt="">Daybook</p>
+      <h1>No connection to Daybook</h1>
+      <p>Check your Wi-Fi or mobile data, then try again. If other sites load, the trouble may be on our side. Your last change may not have been sent: check it once you’re back.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="">Try again</a>
+      </div>
+    </div>
+    <svg class="error-drawing" width="340" height="320" aria-hidden="true"><use href="/static/brume/drawings.svg#waiting"/></svg>
+  </main>
+</body>
+</html>

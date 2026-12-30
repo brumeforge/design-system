@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cumulus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You don’t have access to this page | Daybook</title>
+  <!-- Response code 403, signed-in person only: send a visitor to the sign-in page, then on to the page asked for.
+       Name who really can give access. If the page’s existence is itself confidential, answer with the 404 instead. -->
+  <!-- Shown at any address: once copied, make every path start with "/". -->
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/brume/brume.css">
+  <script src="/static/brume/brume.js"></script>
+</head>
+<body class="error-page">
+  <main>
+    <div>
+      <p class="brand"><img src="/static/logo.svg" width="32" height="32" alt="">Daybook</p>
+      <h1>You don’t have access to this page</h1>
+      <p>Only people who manage billing can open it. Priyanka Venkataraghavan-Oyelaran can give you access: send her the address of this page.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/projects">Go to your projects</a>
+        <a class="btn" href="/sign-in">Switch account</a>
+      </div>
+    </div>
+    <svg class="error-drawing" width="340" height="320" aria-hidden="true"><use href="/static/brume/drawings.svg#locked"/></svg>
+  </main>
+</body>
+</html>

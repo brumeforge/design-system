@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="stratocumulus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security | Trestle</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/brume/brume.css">
+  <script src="/static/brume/brume.js"></script>
+</head>
+<body class="page-side">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="page-header">
+    <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Trestle</a>
+    <button class="btn" type="button" popovertarget="menu">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
+      Menu
+    </button>
+    <div class="page-menu" id="menu" popover>
+    <nav class="nav" aria-label="Main">
+      <p id="nav-bookings">Bookings</p>
+      <ul aria-labelledby="nav-bookings">
+        <li><a href="#schedule"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>Schedule</a></li>
+        <li><a href="#machines"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#tool"/></svg>Machines<span class="nav-count">12</span></a></li>
+      </ul>
+      <p id="nav-manage">Manage</p>
+      <ul aria-labelledby="nav-manage">
+        <li><a href="#members"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Members<span class="nav-count">38</span></a></li>
+        <li><a href="space.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>Workshop</a></li>
+      </ul>
+      <p id="nav-you">Your account</p>
+      <ul aria-labelledby="nav-you">
+        <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg>Profile</a></li>
+        <li><a href="security.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#lock"/></svg>Security</a></li>
+        <li><a href="notifications.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#bell"/></svg>Notifications</a></li>
+      </ul>
+    </nav>
+    <div class="theme" data-theme-switch hidden>
+      <button class="btn btn-quiet" type="button" popovertarget="theme">
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+        <span>Theme</span>
+      </button>
+      <div id="theme" popover>
+        <fieldset>
+          <legend class="visually-hidden">Theme</legend>
+          <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+          <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+          <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+        </fieldset>
+      </div>
+    </div>
+      <a class="account" href="index.html"><span class="avatar" aria-hidden="true">MQ</span>Marisol Quintero</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="form">
+      <header>
+        <h1>Security</h1>
+        <p class="muted">How you prove it is you. A change takes effect as soon as you confirm it.</p>
+      </header>
+      <section class="form-section" aria-labelledby="password">
+        <header>
+          <h2 id="password">Password</h2>
+          <p>Changing it signs out your other devices.</p>
+        </header>
+        <form class="form" method="post" action="security-refused.html" novalidate>
+          <div class="fields">
+          
+            <div class="field">
+              <label for="current-password">Current password</label>
+              
+              <div class="password">
+                <input class="input" id="current-password" name="current-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+                <button type="button" data-password-toggle="Hide">Show<span class="visually-hidden"> current password</span></button>
+              </div>
+              
+            </div>
+            <div class="field">
+              <label for="new-password">New password</label>
+              <p class="hint" id="new-password-hint">15 characters at least. A short sentence works.</p>
+              <div class="password">
+                <input class="input" id="new-password" name="new-password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" required minlength="15" aria-describedby="new-password-hint">
+                <button type="button" data-password-toggle="Hide">Show<span class="visually-hidden"> new password</span></button>
+              </div>
+              
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-busy="Changing">Change password</button>
+          </div>
+        </form>
+      </section>
+      <section class="form-section" aria-labelledby="passkeys">
+        <header>
+          <h2 id="passkeys">Passkeys</h2>
+          <p>Sign in with your fingerprint, your face or a key, without a password.</p>
+        </header>
+        <div class="fields">
+          <ul class="rows">
+            <li>
+              <div>
+                <strong>MacBook Air, Touch ID</strong>
+                <p>Added October 3, 2026. Used today at 9:04 AM.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="rename-air">Rename<span class="visually-hidden"> MacBook Air, Touch ID</span></button>
+                <button class="btn" type="button" command="show-modal" commandfor="remove-air">Remove<span class="visually-hidden"> MacBook Air, Touch ID</span></button>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Pixel 8</strong>
+                <p>Added June 19, 2026. Used December 21.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="rename-pixel">Rename<span class="visually-hidden"> Pixel 8</span></button>
+                <button class="btn" type="button" command="show-modal" commandfor="remove-pixel">Remove<span class="visually-hidden"> Pixel 8</span></button>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Spare security key in the drawer of the office desk, second from the top</strong>
+                <p>Added March 8, 2025. Never used.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="rename-spare">Rename<span class="visually-hidden"> Spare security key in the drawer of the office desk, second from the top</span></button>
+                <button class="btn" type="button" command="show-modal" commandfor="remove-spare">Remove<span class="visually-hidden"> Spare security key in the drawer of the office desk, second from the top</span></button>
+              </div>
+            </li>
+          </ul>
+          <div class="actions">
+            <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg>Add a passkey</button>
+          </div>
+        </div>
+      </section>
+      <section class="form-section" aria-labelledby="second">
+        <header>
+          <h2 id="second">Second step</h2>
+          <p>Asked after your password, never after a passkey.</p>
+        </header>
+        <div class="fields">
+          <ul class="rows">
+            <li>
+              <div>
+                <strong>Authenticator app</strong> <span class="badge badge-success">On</span>
+                <p>A 6-digit code from your phone. Set up March 8, 2025.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="totp-off">Turn off<span class="visually-hidden"> the authenticator app</span></button>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Backup codes</strong> <span class="badge badge-warning">2 of 10 left</span>
+                <p>For the day you do not have your phone. Each works once.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="new-codes-ask">Make new codes</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="form-section" aria-labelledby="devices">
+        <header>
+          <h2 id="devices">Signed-in devices</h2>
+          <p>Do not recognize one? Sign it out, then change your password.</p>
+        </header>
+        <div class="fields">
+          <ul class="rows">
+            <li>
+              <div>
+                <strong>Firefox on a Linux laptop</strong> <span class="badge badge-info">This device</span>
+                <p>Portland, Oregon, <code>198.51.100.62</code>. Active now.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Safari on iPhone</strong>
+                <p>Portland, Oregon, <code>198.51.100.7</code>. Active 2 hours ago.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="out-iphone">Sign out<span class="visually-hidden"> Safari on iPhone</span></button>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Chrome on the workshop kiosk</strong> <span class="badge badge-warning">Shared computer</span>
+                <p>Harbor Lane, bay 2, <code>203.0.113.24</code>. December 26 at 5:48 PM.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="out-kiosk">Sign out<span class="visually-hidden"> Chrome on the workshop kiosk</span></button>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Edge on Windows</strong>
+                <p>Boise, Idaho, <code>192.0.2.133</code>. November 30.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="out-edge">Sign out<span class="visually-hidden"> Edge on Windows</span></button>
+              </div>
+            </li>
+          </ul>
+          <div class="actions">
+            <button class="btn" type="button" command="show-modal" commandfor="out-all">Sign out all other devices</button>
+          </div>
+        </div>
+      </section>
+      <dialog class="dialog" id="rename-air" aria-labelledby="rename-air-title">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="rename-air-title">Rename this passkey</h2>
+          
+          <div class="field">
+              <label for="name-air">Name</label>
+              
+              <input class="input" id="name-air" name="name-air" type="text" value="MacBook Air, Touch ID" autocomplete="off" required>
+            </div>
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="rename-air">Cancel</button>
+            <button class="btn btn-primary" type="submit" data-busy="Renaming">Rename passkey</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="remove-air" aria-labelledby="remove-air-title" aria-describedby="remove-air-text">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="remove-air-title">Remove “MacBook Air, Touch ID”?</h2>
+          <p id="remove-air-text">It will no longer sign you in. You keep 2 other passkeys and your password.</p>
+          
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="remove-air">Keep the passkey</button>
+            <button class="btn btn-danger" type="submit" data-busy="Removing">Remove passkey</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="rename-pixel" aria-labelledby="rename-pixel-title">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="rename-pixel-title">Rename this passkey</h2>
+          
+          <div class="field">
+              <label for="name-pixel">Name</label>
+              
+              <input class="input" id="name-pixel" name="name-pixel" type="text" value="Pixel 8" autocomplete="off" required>
+            </div>
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="rename-pixel">Cancel</button>
+            <button class="btn btn-primary" type="submit" data-busy="Renaming">Rename passkey</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="remove-pixel" aria-labelledby="remove-pixel-title" aria-describedby="remove-pixel-text">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="remove-pixel-title">Remove “Pixel 8”?</h2>
+          <p id="remove-pixel-text">It will no longer sign you in. You keep 2 other passkeys and your password.</p>
+          
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="remove-pixel">Keep the passkey</button>
+            <button class="btn btn-danger" type="submit" data-busy="Removing">Remove passkey</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="rename-spare" aria-labelledby="rename-spare-title">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="rename-spare-title">Rename this passkey</h2>
+          
+          <div class="field">
+              <label for="name-spare">Name</label>
+              
+              <input class="input" id="name-spare" name="name-spare" type="text" value="Spare security key in the drawer of the office desk, second from the top" autocomplete="off" required>
+            </div>
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="rename-spare">Cancel</button>
+            <button class="btn btn-primary" type="submit" data-busy="Renaming">Rename passkey</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="remove-spare" aria-labelledby="remove-spare-title" aria-describedby="remove-spare-text">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="remove-spare-title">Remove “Spare security key in the drawer of the office desk, second from the top”?</h2>
+          <p id="remove-spare-text">It will no longer sign you in. You keep 2 other passkeys and your password.</p>
+          
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="remove-spare">Keep the passkey</button>
+            <button class="btn btn-danger" type="submit" data-busy="Removing">Remove passkey</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="totp-off" aria-labelledby="totp-off-title" aria-describedby="totp-off-text">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="totp-off-title">Turn off the authenticator app?</h2>
+          <p id="totp-off-text">Your password alone will then sign you in. Your backup codes stop working.</p>
+          <div class="field">
+            <label for="totp-code">6-digit code</label>
+            <p class="hint" id="totp-code-hint">From your authenticator app.</p>
+            <input class="input input-code" id="totp-code" name="totp-code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="totp-code-hint" required>
+          </div>
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="totp-off">Keep it on</button>
+            <button class="btn btn-danger" type="submit" data-busy="Turning off">Turn off authenticator</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="new-codes-ask" aria-labelledby="new-codes-ask-title" aria-describedby="new-codes-ask-text">
+        <form method="post" action="security-codes.html">
+          <h2 id="new-codes-ask-title">Make new backup codes?</h2>
+          <p id="new-codes-ask-text">The 2 codes you have left stop working at once.</p>
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="new-codes-ask">Keep my codes</button>
+            <button class="btn btn-primary" type="submit" data-busy="Making">Make new codes</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="out-iphone" aria-labelledby="out-iphone-title" aria-describedby="out-iphone-text">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="out-iphone-title">Sign out Safari on iPhone?</h2>
+          <p id="out-iphone-text">Last seen in Portland, Oregon, active 2 hours ago. Signing in there again will need your password or a passkey.</p>
+          
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="out-iphone">Stay signed in</button>
+            <button class="btn btn-primary" type="submit" data-busy="Signing out">Sign out device</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="out-kiosk" aria-labelledby="out-kiosk-title" aria-describedby="out-kiosk-text">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="out-kiosk-title">Sign out Chrome on the workshop kiosk?</h2>
+          <p id="out-kiosk-text">Last seen in Harbor Lane, bay 2, December 26 at 5:48 PM. Signing in there again will need your password or a passkey.</p>
+          
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="out-kiosk">Stay signed in</button>
+            <button class="btn btn-primary" type="submit" data-busy="Signing out">Sign out device</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="out-edge" aria-labelledby="out-edge-title" aria-describedby="out-edge-text">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="out-edge-title">Sign out Edge on Windows?</h2>
+          <p id="out-edge-text">Last seen in Boise, Idaho, November 30. Signing in there again will need your password or a passkey.</p>
+          
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="out-edge">Stay signed in</button>
+            <button class="btn btn-primary" type="submit" data-busy="Signing out">Sign out device</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog class="dialog" id="out-all" aria-labelledby="out-all-title" aria-describedby="out-all-text">
+        <form method="post" action="security.html" novalidate>
+          <h2 id="out-all-title">Sign out all other devices?</h2>
+          <p id="out-all-text">3 devices will be signed out. This one stays signed in.</p>
+          
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="out-all">Stay signed in</button>
+            <button class="btn btn-primary" type="submit" data-busy="Signing out">Sign out 3 devices</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>

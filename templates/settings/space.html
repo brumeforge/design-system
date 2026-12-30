@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="stratocumulus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop | Trestle</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/brume/brume.css">
+  <script src="/static/brume/brume.js"></script>
+</head>
+<body class="page-side">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="page-header">
+    <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Trestle</a>
+    <button class="btn" type="button" popovertarget="menu">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
+      Menu
+    </button>
+    <div class="page-menu" id="menu" popover>
+    <nav class="nav" aria-label="Main">
+      <p id="nav-bookings">Bookings</p>
+      <ul aria-labelledby="nav-bookings">
+        <li><a href="#schedule"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>Schedule</a></li>
+        <li><a href="#machines"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#tool"/></svg>Machines<span class="nav-count">12</span></a></li>
+      </ul>
+      <p id="nav-manage">Manage</p>
+      <ul aria-labelledby="nav-manage">
+        <li><a href="#members"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Members<span class="nav-count">38</span></a></li>
+        <li><a href="space.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>Workshop</a></li>
+      </ul>
+      <p id="nav-you">Your account</p>
+      <ul aria-labelledby="nav-you">
+        <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg>Profile</a></li>
+        <li><a href="security.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#lock"/></svg>Security</a></li>
+        <li><a href="notifications.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#bell"/></svg>Notifications</a></li>
+      </ul>
+    </nav>
+    <div class="theme" data-theme-switch hidden>
+      <button class="btn btn-quiet" type="button" popovertarget="theme">
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+        <span>Theme</span>
+      </button>
+      <div id="theme" popover>
+        <fieldset>
+          <legend class="visually-hidden">Theme</legend>
+          <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+          <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+          <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+        </fieldset>
+      </div>
+    </div>
+      <a class="account" href="index.html"><span class="avatar" aria-hidden="true">MQ</span>Marisol Quintero</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="form">
+      <header>
+        <h1>Workshop</h1>
+        <p class="muted">Harbor Lane Tool Library. What you change here applies to all 38 members.</p>
+      </header>
+      <section class="form-section" aria-labelledby="glance">
+        <header>
+          <h2 id="glance">At a glance</h2>
+          <p>Read only.</p>
+        </header>
+        <div class="fields">
+          <dl class="facts">
+            <div><dt>Opened</dt><dd><time datetime="2025-03-08">March 8, 2025</time>, by you</dd></div>
+            <div><dt>Members</dt><dd>38, with <a href="#members">1 admin</a></dd></div>
+            <div><dt>Machines</dt><dd>12, 1 out of service</dd></div>
+            <div><dt>Bookings</dt><dd>1,204 since it opened</dd></div>
+            <div><dt>Invoices</dt><dd class="muted">None, the workshop is free</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section class="form-section" aria-labelledby="identity">
+        <header>
+          <h2 id="identity">Name and address</h2>
+          <p>What people see when you invite them.</p>
+        </header>
+        <form class="form" method="post" action="space.html" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="workshop-name">Name of the workshop</label>
+              
+              <input class="input" id="workshop-name" name="workshop-name" type="text" value="Harbor Lane Tool Library" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="address">Web address</label>
+              <p class="hint" id="address-hint">Changing it breaks the invitations already sent.</p>
+              <input class="input" id="address" name="address" type="url" value="https://trestle.example/harbor-lane" aria-describedby="address-hint" required>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-busy="Saving">Save name and address</button>
+          </div>
+        </form>
+      </section>
+      <section class="form-section" aria-labelledby="rules">
+        <header>
+          <h2 id="rules">Booking rules</h2>
+          <p>Bookings already made stay as they are.</p>
+        </header>
+        <form class="form" method="post" action="space.html" novalidate>
+          <div class="fields">
+            <fieldset class="field">
+              <legend>Who can book a machine</legend>
+              <label class="check"><input type="radio" name="who" value="certified" checked><span>Certified members<span class="hint">Each machine asks for its safety course.</span></span></label>
+              <label class="check"><input type="radio" name="who" value="all"><span>Every member<span class="hint">Courses are advised, not checked.</span></span></label>
+            </fieldset>
+            <div class="fields-row">
+              <div class="field">
+                <label for="ahead">How far ahead</label>
+                <select class="input" id="ahead" name="ahead">
+                  <option>1 week</option>
+                  <option selected>2 weeks</option>
+                  <option>1 month</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hours">Hours per week</label>
+                <input class="input" id="hours" name="hours" type="number" min="1" max="40" value="8" required>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit" data-busy="Saving">Save booking rules</button>
+          </div>
+        </form>
+      </section>
+      <section class="form-section" aria-labelledby="leave">
+        <header>
+          <h2 id="leave">Leave or delete</h2>
+          <p>Leaving keeps the workshop. Deleting ends it for everyone.</p>
+        </header>
+        <div class="fields">
+          <ul class="rows">
+            <li>
+              <div>
+                <strong>Leave the workshop</strong>
+                <p id="leave-why">You are its only admin. Give that role to someone else first, in <a href="#members">Members</a>.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" aria-disabled="true" aria-describedby="leave-why">Leave the workshop</button>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Delete the workshop</strong>
+                <p>The schedule, 12 machines, 1,204 bookings and the access of 38 members. This cannot be undone.</p>
+              </div>
+              <div class="actions">
+                <button class="btn" type="button" command="show-modal" commandfor="delete">Delete workshop</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <dialog class="dialog" id="delete" aria-labelledby="delete-title" aria-describedby="delete-text">
+        <form method="post" action="space.html" novalidate>
+          <h2 id="delete-title">Delete Harbor Lane Tool Library?</h2>
+          <p id="delete-text">38 members lose their access, and 17 upcoming bookings are canceled. Each member gets an email. This cannot be undone.</p>
+          <div class="field">
+              <label for="confirm-name">Type “Harbor Lane Tool Library” to confirm</label>
+              
+              <input class="input" id="confirm-name" name="confirm-name" type="text" value="" autocomplete="off" required>
+            </div>
+          <div class="actions">
+            <button class="btn btn-quiet" type="button" command="close" commandfor="delete">Keep the workshop</button>
+            <button class="btn btn-danger" type="submit" data-busy="Deleting">Delete workshop</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>

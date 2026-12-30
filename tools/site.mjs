@@ -16,7 +16,7 @@ const names = (folder, extension) =>
 const INVENTORY = "docs/components/README.md";
 const TEMPLATES = "docs/templates/README.md";
 const CARDS = names("docs/components", ".md").filter((name) => name !== "README").map((name) => `docs/components/${name}.md`);
-const COPIES = ["brume", "examples", "logos", "mails"];
+const COPIES = ["brume", "examples", "logos", "mails", "templates"];
 // The icon of each component in the menu of the site, any of Tabler: apps do not receive them.
 const CARD_ICONS = {
   actions: "layout-distribute-vertical",
@@ -130,6 +130,8 @@ const SECTIONS = {
     icon: "device-desktop",
     groups: {
       Templates: { [TEMPLATES]: "layout-2" },
+      Applications: { "docs/templates/dashboard.md": "layout-dashboard", "docs/templates/settings.md": "settings" },
+      Access: { "docs/templates/errors.md": "error-404" },
       Emails: {
         "docs/templates/emails.md": "mail",
         "docs/templates/email-code.md": "number-123",
@@ -178,8 +180,9 @@ function resolve(href, source) {
   return `${REPOSITORY}/tree/main/${target}${hash}`;
 }
 
-const assets = (html, kit) =>
-  html.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/cumulus.svg`);
+const assets = (html, kit, cloud = "cumulus") =>
+  html.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/${cloud}.svg`);
+const accentOf = (html) => html.match(/<html [^>]*data-accent="(\w+)"/)[1];
 
 // A whole screen does not fit in a card: it gets a page of its own, made from the HTML of the card.
 function standalone(body, kit) {
@@ -385,6 +388,36 @@ ${folded ? `<details${group}><summary${name}>${icon("chevron-right")}${file ? `<
 </div>\n`;
   }
 
+  // A whole screen, or several: tried in a frame, then copied file by file. A line of the block gives a file and its name.
+  function template(text) {
+    const pages = text.split("\n").map((line) => line.split(" | "));
+    const url = (file) => `${kit}../templates/${file}.html`;
+    const [name] = pages[0][0].split("/");
+    const first = accentOf(read(`templates/${pages[0][0]}.html`));
+    const radios = (what, options) =>
+      options
+        .map(([value, label], index) => `<label><input type="radio" name="preview-${what}" value="${value}"${index ? "" : " checked"}>${label}</label>`)
+        .join("");
+    const segmented = (what, legend, options) =>
+      `<fieldset class="segmented" data-preview-${what}><legend class="visually-hidden">${legend}</legend>${radios(what, options)}</fieldset>`;
+    const logo = (cloud) => `<img src="${kit}../logos/${cloud}.svg" width="18" height="18" alt="">`;
+    const cloud = (cloud) =>
+      `<label><input type="radio" name="preview-accent" value="${cloud}"${cloud === first ? " checked" : ""}>${logo(cloud)}${capital(cloud)}</label>`;
+    const codes = pages.map(([file]) => snippet(read(`templates/${file}.html`).trimEnd(), "html", true, { group: `${name}-files`, name: `${file}.html` }));
+    return `<div class="preview">
+<div class="preview-tools" data-preview="template">
+${pages.length > 1 ? `<select class="input" data-preview-page aria-label="Page">${pages.map(([file, label]) => `<option value="${url(file)}">${label}</option>`).join("")}</select>` : ""}
+${segmented("width", "Size", [["", "Desktop"], [768, "Tablet"], [390, "Phone"]])}
+${segmented("theme", "Theme", [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]])}
+<div class="theme theme-accent" data-preview-accent><button class="btn" type="button" popovertarget="preview-accents">${logo(first)}<span class="visually-hidden">Main color:</span> <span>${capital(first)}</span>${icon("chevron-down")}</button>
+<div id="preview-accents" popover><fieldset><legend class="visually-hidden">Main color</legend>${Object.keys(CLOUDS).map(cloud).join("")}</fieldset></div></div>
+</div>
+<iframe id="template" src="${url(pages[0][0])}" title="${escape(about(source).title)}"></iframe>
+</div>
+<div class="prose"><p>Full size: ${pages.map(([file, label]) => `<a href="${url(file)}">${label}</a>`).join(" · ")}</p></div>
+<div class="snippets">\n${codes.join("")}</div>\n`;
+  }
+
   function example({ text, lang = "" }) {
     const [language] = lang.split(" ");
     const screen = lang.match(/^html page (\S+)$/)?.[1];
@@ -409,6 +442,7 @@ ${folded ? `<details${group}><summary${name}>${icon("chevron-right")}${file ? `<
         snippet(read(`mails/cumulus/${name}.${extension}`).trimEnd(), language, true, { group: name, name: `${name}.${extension}` });
       return `<div class="snippets">\n<div class="snippets-result">${frame("cumulus")}</div>\n${file("html", "html")}${file("txt", "text")}</div>\n`;
     }
+    if (lang === "template") return template(text);
     // All the variants side by side: a view to compare them, not a code to copy.
     if (lang === "html view") return `<div class="demo">${assets(text, kit)}</div>\n`;
     if (lang !== "html demo") return snippet(text, language, false);
@@ -659,6 +693,14 @@ for (const copy of COPIES) cpSync(join(ROOT, copy), join(OUT, copy), { recursive
 for (const file of readdirSync(join(OUT, "mails"), { recursive: true }).filter((file) => file.endsWith(".html"))) {
   const path = join(OUT, "mails", file);
   writeFileSync(path, readFileSync(path, "utf8").replaceAll("https://example.org/static/mail/", ""));
+}
+// A template is written for an application: here, its addresses lead to the files of the site. Without a server,
+// a form that posts would leave for an error page, and one that goes by itself would only undo the choice.
+for (const file of readdirSync(join(OUT, "templates"), { recursive: true }).filter((file) => file.endsWith(".html"))) {
+  const path = join(OUT, "templates", file);
+  const html = readFileSync(path, "utf8");
+  const still = html.replaceAll('method="post"', 'method="get"').replaceAll(" data-submit", "");
+  writeFileSync(path, assets(still, "../../brume/", accentOf(html)));
 }
 for (const [source, page] of Object.entries(PAGES)) {
   mkdirSync(dirname(join(OUT, page)), { recursive: true });

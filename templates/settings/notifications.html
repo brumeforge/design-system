@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="stratocumulus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications | Trestle</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/brume/brume.css">
+  <script src="/static/brume/brume.js"></script>
+</head>
+<body class="page-side">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="page-header">
+    <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Trestle</a>
+    <button class="btn" type="button" popovertarget="menu">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
+      Menu
+    </button>
+    <div class="page-menu" id="menu" popover>
+    <nav class="nav" aria-label="Main">
+      <p id="nav-bookings">Bookings</p>
+      <ul aria-labelledby="nav-bookings">
+        <li><a href="#schedule"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>Schedule</a></li>
+        <li><a href="#machines"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#tool"/></svg>Machines<span class="nav-count">12</span></a></li>
+      </ul>
+      <p id="nav-manage">Manage</p>
+      <ul aria-labelledby="nav-manage">
+        <li><a href="#members"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Members<span class="nav-count">38</span></a></li>
+        <li><a href="space.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>Workshop</a></li>
+      </ul>
+      <p id="nav-you">Your account</p>
+      <ul aria-labelledby="nav-you">
+        <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg>Profile</a></li>
+        <li><a href="security.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#lock"/></svg>Security</a></li>
+        <li><a href="notifications.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#bell"/></svg>Notifications</a></li>
+      </ul>
+    </nav>
+    <div class="theme" data-theme-switch hidden>
+      <button class="btn btn-quiet" type="button" popovertarget="theme">
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+        <span>Theme</span>
+      </button>
+      <div id="theme" popover>
+        <fieldset>
+          <legend class="visually-hidden">Theme</legend>
+          <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+          <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+          <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+        </fieldset>
+      </div>
+    </div>
+      <a class="account" href="index.html"><span class="avatar" aria-hidden="true">MQ</span>Marisol Quintero</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="form">
+      <header>
+        <h1>Notifications</h1>
+        <p class="muted">The pause switch works at once. The rest waits for its Save button.</p>
+      </header>
+      <section class="form-section" aria-labelledby="pause">
+        <header>
+          <h2 id="pause">Pause</h2>
+          <p>No button: it applies as soon as you switch it.</p>
+        </header>
+        <form class="fields" method="post" action="notifications.html">
+          <label class="switch"><input type="checkbox" role="switch" name="pause" data-submit><span>Pause all notifications<span class="hint">Sign-in alerts still arrive by email.</span></span></label>
+          <p class="visually-hidden" role="status"></p>
+          <noscript><button class="btn" type="submit">Save</button></noscript>
+        </form>
+      </section>
+      <section class="form-section" aria-labelledby="what">
+        <header>
+          <h2 id="what">What is sent</h2>
+          <p>Email to marisol.quintero@example.org, texts to +1&nbsp;503&nbsp;555&nbsp;0142, app on your Pixel 8. <a href="index.html#email">Change the email address</a></p>
+        </header>
+        <form class="form" method="post" action="notifications-saved.html">
+          <div class="table">
+            <table>
+              <caption class="visually-hidden">What is sent, and where</caption>
+              <thead>
+                <tr><th scope="col">When</th><th scope="col">Email</th><th scope="col">Text</th><th scope="col">App</th></tr>
+              </thead>
+              <tbody>
+                <tr class="table-group"><th scope="rowgroup" colspan="4">Your bookings <span>4 events</span></th></tr>
+                <tr><th scope="row">A booking is confirmed</th><td data-label="Email"><label class="check"><input type="checkbox" name="confirmed-email" checked><span class="visually-hidden">Email: A booking is confirmed</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="confirmed-text"><span class="visually-hidden">Text message: A booking is confirmed</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="confirmed-app" checked><span class="visually-hidden">App: A booking is confirmed</span></label></td></tr>
+                <tr><th scope="row">Someone else cancels or moves your booking</th><td data-label="Email"><label class="check"><input type="checkbox" name="moved-email" checked><span class="visually-hidden">Email: Someone else cancels or moves your booking</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="moved-text" checked><span class="visually-hidden">Text message: Someone else cancels or moves your booking</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="moved-app" checked><span class="visually-hidden">App: Someone else cancels or moves your booking</span></label></td></tr>
+                <tr><th scope="row">A slot you are waiting for opens up</th><td data-label="Email"><label class="check"><input type="checkbox" name="slot-email"><span class="visually-hidden">Email: A slot you are waiting for opens up</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="slot-text" checked><span class="visually-hidden">Text message: A slot you are waiting for opens up</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="slot-app" checked><span class="visually-hidden">App: A slot you are waiting for opens up</span></label></td></tr>
+                <tr><th scope="row">Reminder, 1 hour before</th><td data-label="Email"><label class="check"><input type="checkbox" name="reminder-email"><span class="visually-hidden">Email: Reminder, 1 hour before</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="reminder-text"><span class="visually-hidden">Text message: Reminder, 1 hour before</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="reminder-app" checked><span class="visually-hidden">App: Reminder, 1 hour before</span></label></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="table-group"><th scope="rowgroup" colspan="4">Machines and safety <span>3 events</span></th></tr>
+                <tr><th scope="row">A machine you booked is out of service</th><td data-label="Email"><label class="check"><input type="checkbox" name="down-email" checked><span class="visually-hidden">Email: A machine you booked is out of service</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="down-text" checked><span class="visually-hidden">Text message: A machine you booked is out of service</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="down-app" checked><span class="visually-hidden">App: A machine you booked is out of service</span></label></td></tr>
+                <tr><th scope="row">Your safety certification is about to expire<small>30 days before</small></th><td data-label="Email"><label class="check"><input type="checkbox" name="certification-email" checked><span class="visually-hidden">Email: Your safety certification is about to expire</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="certification-text"><span class="visually-hidden">Text message: Your safety certification is about to expire</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="certification-app"><span class="visually-hidden">App: Your safety certification is about to expire</span></label></td></tr>
+                <tr><th scope="row">Sign-in from a new device<small>The email is always sent</small></th><td data-label="Email"><label class="check"><input type="checkbox" name="sign-in-email" checked disabled><span class="visually-hidden">Email: Sign-in from a new device, always sent</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="sign-in-text"><span class="visually-hidden">Text message: Sign-in from a new device</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="sign-in-app" checked><span class="visually-hidden">App: Sign-in from a new device</span></label></td></tr>
+              </tbody>
+              <tbody>
+                <tr class="table-group"><th scope="rowgroup" colspan="4">Running the workshop <span>2 events</span></th></tr>
+                <tr><th scope="row">Someone asks to join<small>Because you are an admin</small></th><td data-label="Email"><label class="check"><input type="checkbox" name="join-email" checked><span class="visually-hidden">Email: Someone asks to join</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="join-text"><span class="visually-hidden">Text message: Someone asks to join</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="join-app" checked><span class="visually-hidden">App: Someone asks to join</span></label></td></tr>
+                <tr><th scope="row">Weekly summary<small>Mondays. Too long for a text</small></th><td data-label="Email"><label class="check"><input type="checkbox" name="digest-email" checked><span class="visually-hidden">Email: Weekly summary</span></label></td><td data-label="Text"><label class="check"><input type="checkbox" name="digest-text" disabled><span class="visually-hidden">Text message: Weekly summary, not available</span></label></td><td data-label="App"><label class="check"><input type="checkbox" name="digest-app"><span class="visually-hidden">App: Weekly summary</span></label></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-busy="Saving">Save notifications</button>
+          </div>
+        </form>
+      </section>
+      <section class="form-section" aria-labelledby="quiet">
+        <header>
+          <h2 id="quiet">Quiet hours</h2>
+          <p>Texts and app alerts wait until morning. Emails still go out.</p>
+        </header>
+        <form class="form" method="post" action="notifications-saved.html" novalidate>
+          <div class="fields">
+            <label class="check"><input type="checkbox" name="quiet" checked>Hold alerts at night</label>
+            <fieldset class="field" aria-describedby="hours-hint">
+              <legend>Night hours</legend>
+              <p class="hint" id="hours-hint">Your time zone, Los Angeles. Held alerts arrive when the night ends.</p>
+              <div class="fields-row">
+                <div class="field">
+                <label for="quiet-from">From</label>
+                <input class="input" type="time" id="quiet-from" name="quiet-from" value="22:00" required>
+              </div>
+                <div class="field">
+                <label for="quiet-until">Until</label>
+                <input class="input" type="time" id="quiet-until" name="quiet-until" value="07:00" required>
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Also</legend>
+              <label class="check"><input type="checkbox" name="sunday">Hold them all day on Sunday</label>
+              <label class="check"><input type="checkbox" name="urgent" checked><span>Let a cancellation through<span class="hint">When the booking starts within 2 hours.</span></span></label>
+            </fieldset>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit" data-busy="Saving">Save quiet hours</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cumulus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>checkout-api | Tidewater</title>
+<link rel="stylesheet" href="/static/brume/brume.css">
+<script src="/static/brume/brume.js"></script>
+<script src="/static/brume/charts.js"></script>
+</head>
+<body class="page-side">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="page-header">
+  <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Tidewater</a>
+  <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+  <div class="page-menu" id="menu" popover>
+    <nav class="nav" aria-label="Main">
+      <p id="nav-monitor">Monitor</p>
+      <ul aria-labelledby="nav-monitor">
+          <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#activity"/></svg>Overview</a></li>
+          <li><a href="index.html#services" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#apps"/></svg>Services<span class="nav-count">7</span></a></li>
+          <li><a href="index.html#incident"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>Incidents<span class="nav-count">1</span></a></li>
+          <li><a href="#logs"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>Logs</a></li>
+      </ul>
+      <p id="nav-project">Project</p>
+      <ul aria-labelledby="nav-project">
+          <li><a href="index.html#limits"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#category"/></svg>Usage</a></li>
+          <li><a href="#members"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Members<span class="nav-count">9</span></a></li>
+          <li><a href="#settings"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>Settings</a></li>
+      </ul>
+    </nav>
+    <div class="theme" data-theme-switch hidden>
+      <button class="btn btn-quiet" type="button" popovertarget="theme"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg><span>Theme</span></button>
+      <div id="theme" popover>
+        <fieldset>
+          <legend class="visually-hidden">Theme</legend>
+          <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+          <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+          <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+        </fieldset>
+      </div>
+    </div>
+    <a class="account" href="#account"><span class="avatar" aria-hidden="true">NO</span>Nadia Okafor</a>
+  </div>
+</header>
+<main id="content">
+<div class="message message-warning">
+  <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-triangle"/></svg>
+  <div>
+    <p><strong>Slow since 1:20 PM: requests wait for a database connection</strong></p>
+    <p>It started 8 minutes after version 232 was deployed. Version 231 ran for 20 hours without this.</p>
+  </div>
+  <button class="btn" type="button" command="show-modal" commandfor="rollback">Roll back to 231</button>
+</div>
+<a class="back" href="index.html#services"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-left"/></svg>Back to services</a>
+<form class="board-top" method="get" aria-label="Grouping and dates" data-submit>
+  <h1>checkout-api <span class="badge badge-warning">Slow</span></h1>
+  <div class="board-by" role="radiogroup" aria-labelledby="group-by">
+    <span id="group-by">Group by</span>
+    <div class="segmented">
+      <label><input type="radio" name="group" value="quarter" data-submit checked>15 minutes</label>
+      <label><input type="radio" name="group" value="hour" data-submit>Hour</label>
+    </div>
+  </div>
+  <div class="period" role="group" aria-label="Period" data-max="2026-12-29">
+    <input type="hidden" name="hours" data-period-hours value="14:00-14:00">
+    <button type="button" data-period-step="-1" aria-label="Previous period"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+    <button type="button" popovertarget="service-period">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>
+      <span class="period-value">Last 24 hours</span>
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg>
+    </button>
+    <button type="button" data-period-step="1" aria-label="Next period"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+    <div class="panel period-panel" popover id="service-period" role="dialog" aria-label="Choose a period">
+      <div class="period-presets">
+          <button type="button" data-from="2026-12-29" data-to="2026-12-29" data-hours="13:00-14:00">Last hour</button>
+          <button type="button" data-from="2026-12-28" data-to="2026-12-29" data-hours="14:00-14:00">Last 24 hours</button>
+          <button type="button" data-from="2026-12-23" data-to="2026-12-29">Last 7 days</button>
+          <button type="button" data-from="2026-11-30" data-to="2026-12-29">Last 30 days</button>
+      </div>
+      <div class="period-custom">
+        <div class="period-dates">
+          <div class="field"><label for="service-period-from">From</label><input class="input" type="date" id="service-period-from" name="from" value="2026-12-28"></div>
+          <div class="field"><label for="service-period-to">To</label><input class="input" type="date" id="service-period-to" name="to" value="2026-12-29" aria-describedby="service-period-error"></div>
+        </div>
+        <p class="error" id="service-period-error" role="alert"><span hidden>The end date is before the start date</span></p>
+        <div class="calendar">
+          <button type="button" data-month-step="-1" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+          <button type="button" data-month-step="1" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+        </div>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="service-period" popovertargetaction="hide">Show metrics</button>
+      </div>
+    </div>
+  </div>
+  <button class="btn no-script" type="submit">Apply</button>
+</form>
+<div id="service">
+  <div class="figures">
+    <div><span>Response time now</span><strong>2,140 ms</strong><span data-trend="207 218 223 199 230 226 209 222 234 234 241 241 241 250 230 244 251 246 258 230 242 234 258 256 245 890 1760 2140"></span><small><b class="figures-bad">5.4 times</b> the 400 ms target</small></div>
+    <div><span>Requests</span><strong>272k</strong><span data-trend="3873 4089 3386 3349 3685 4046 4623 4311 3381 2657 2193 1519 1139 837 666 601 741 1213 2047 3280 4037 3956 4275 4117"></span><small>in the last 24 hours</small></div>
+    <div><span>Failed requests</span><strong>2,623</strong><span data-trend="2 1 3 4 4 5 2 6 6 7 3 4 10 8 3 5 5 5 4 10 10 9 6 7 9 318 871 1012"></span><small><b class="figures-bad">84%</b> of them since 1:15 PM</small></div>
+    <div><span>Instances</span><strong>4 of 4</strong><small>running, none restarted</small></div>
+  </div>
+
+  <h2>Response and load</h2>
+  <div class="board" data-chart-together>
+    <figure class="chart chart-tall board-main" data-chart="lines" data-unit="ms" data-limit="400">
+      <figcaption>
+        <h3>Response time</h3>
+        <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
+      </figcaption>
+      <div class="chart-table" role="region" tabindex="0" aria-label="Response time, as a table">
+        <table>
+          <caption>Target: 400 ms</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">95% of requests</th><th scope="col">Median</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-short="2 PM">Dec 28, 2 PM to 2:15 PM</th><td data-value="252">252 ms</td><td data-value="99">99 ms</td></tr>
+          <tr><th scope="row" data-short="2:15 PM">Dec 28, 2:15 PM to 2:30 PM</th><td data-value="252">252 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="2:30 PM">Dec 28, 2:30 PM to 2:45 PM</th><td data-value="238">238 ms</td><td data-value="89">89 ms</td></tr>
+          <tr><th scope="row" data-short="2:45 PM">Dec 28, 2:45 PM to 3 PM</th><td data-value="235">235 ms</td><td data-value="96">96 ms</td></tr>
+          <tr><th scope="row" data-short="3 PM">Dec 28, 3 PM to 3:15 PM</th><td data-value="255">255 ms</td><td data-value="99">99 ms</td></tr>
+          <tr><th scope="row" data-short="3:15 PM">Dec 28, 3:15 PM to 3:30 PM</th><td data-value="232">232 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="3:30 PM">Dec 28, 3:30 PM to 3:45 PM</th><td data-value="245">245 ms</td><td data-value="98">98 ms</td></tr>
+          <tr><th scope="row" data-short="3:45 PM">Dec 28, 3:45 PM to 4 PM</th><td data-value="246">246 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="4 PM">Dec 28, 4 PM to 4:15 PM</th><td data-value="251">251 ms</td><td data-value="96">96 ms</td></tr>
+          <tr><th scope="row" data-short="4:15 PM">Dec 28, 4:15 PM to 4:30 PM</th><td data-value="228">228 ms</td><td data-value="96">96 ms</td></tr>
+          <tr><th scope="row" data-short="4:30 PM">Dec 28, 4:30 PM to 4:45 PM</th><td data-value="253">253 ms</td><td data-value="91">91 ms</td></tr>
+          <tr><th scope="row" data-short="4:45 PM">Dec 28, 4:45 PM to 5 PM</th><td data-value="245">245 ms</td><td data-value="89">89 ms</td></tr>
+          <tr><th scope="row" data-short="5 PM">Dec 28, 5 PM to 5:15 PM</th><td data-value="250">250 ms</td><td data-value="96">96 ms</td></tr>
+          <tr><th scope="row" data-short="5:15 PM">Dec 28, 5:15 PM to 5:30 PM</th><td data-value="253">253 ms</td><td data-value="94">94 ms</td></tr>
+          <tr><th scope="row" data-short="5:30 PM">Dec 28, 5:30 PM to 5:45 PM<small>Version 231</small></th><td data-value="226">226 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="5:45 PM">Dec 28, 5:45 PM to 6 PM</th><td data-value="238">238 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="6 PM">Dec 28, 6 PM to 6:15 PM</th><td data-value="250">250 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="6:15 PM">Dec 28, 6:15 PM to 6:30 PM</th><td data-value="231">231 ms</td><td data-value="94">94 ms</td></tr>
+          <tr><th scope="row" data-short="6:30 PM">Dec 28, 6:30 PM to 6:45 PM</th><td data-value="228">228 ms</td><td data-value="98">98 ms</td></tr>
+          <tr><th scope="row" data-short="6:45 PM">Dec 28, 6:45 PM to 7 PM</th><td data-value="242">242 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="7 PM">Dec 28, 7 PM to 7:15 PM</th><td data-value="244">244 ms</td><td data-value="95">95 ms</td></tr>
+          <tr><th scope="row" data-short="7:15 PM">Dec 28, 7:15 PM to 7:30 PM</th><td data-value="242">242 ms</td><td data-value="91">91 ms</td></tr>
+          <tr><th scope="row" data-short="7:30 PM">Dec 28, 7:30 PM to 7:45 PM</th><td data-value="233">233 ms</td><td data-value="94">94 ms</td></tr>
+          <tr><th scope="row" data-short="7:45 PM">Dec 28, 7:45 PM to 8 PM</th><td data-value="238">238 ms</td><td data-value="95">95 ms</td></tr>
+          <tr><th scope="row" data-short="8 PM">Dec 28, 8 PM to 8:15 PM</th><td data-value="237">237 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="8:15 PM">Dec 28, 8:15 PM to 8:30 PM</th><td data-value="258">258 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="8:30 PM">Dec 28, 8:30 PM to 8:45 PM</th><td data-value="262">262 ms</td><td data-value="96">96 ms</td></tr>
+          <tr><th scope="row" data-short="8:45 PM">Dec 28, 8:45 PM to 9 PM</th><td data-value="250">250 ms</td><td data-value="99">99 ms</td></tr>
+          <tr><th scope="row" data-short="9 PM">Dec 28, 9 PM to 9:15 PM</th><td data-value="246">246 ms</td><td data-value="100">100 ms</td></tr>
+          <tr><th scope="row" data-short="9:15 PM">Dec 28, 9:15 PM to 9:30 PM</th><td data-value="261">261 ms</td><td data-value="93">93 ms</td></tr>
+          <tr><th scope="row" data-short="9:30 PM">Dec 28, 9:30 PM to 9:45 PM</th><td data-value="257">257 ms</td><td data-value="92">92 ms</td></tr>
+          <tr><th scope="row" data-short="9:45 PM">Dec 28, 9:45 PM to 10 PM</th><td data-value="233">233 ms</td><td data-value="93">93 ms</td></tr>
+          <tr><th scope="row" data-short="10 PM">Dec 28, 10 PM to 10:15 PM</th><td data-value="247">247 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="10:15 PM">Dec 28, 10:15 PM to 10:30 PM</th><td data-value="243">243 ms</td><td data-value="89">89 ms</td></tr>
+          <tr><th scope="row" data-short="10:30 PM">Dec 28, 10:30 PM to 10:45 PM</th><td data-value="229">229 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="10:45 PM">Dec 28, 10:45 PM to 11 PM</th><td data-value="254">254 ms</td><td data-value="96">96 ms</td></tr>
+          <tr><th scope="row" data-short="11 PM">Dec 28, 11 PM to 11:15 PM</th><td data-value="229">229 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="11:15 PM">Dec 28, 11:15 PM to 11:30 PM</th><td data-value="236">236 ms</td><td data-value="84">84 ms</td></tr>
+          <tr><th scope="row" data-short="11:30 PM">Dec 28, 11:30 PM to 11:45 PM</th><td data-value="214">214 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="11:45 PM">Dec 28, 11:45 PM to 12 AM</th><td data-value="215">215 ms</td><td data-value="95">95 ms</td></tr>
+          <tr><th scope="row" data-short="12 AM">Dec 29, 12 AM to 12:15 AM</th><td data-value="209">209 ms</td><td data-value="84">84 ms</td></tr>
+          <tr><th scope="row" data-short="12:15 AM">Dec 29, 12:15 AM to 12:30 AM</th><td data-value="214">214 ms</td><td data-value="82">82 ms</td></tr>
+          <tr><th scope="row" data-short="12:30 AM">Dec 29, 12:30 AM to 12:45 AM</th><td data-value="232">232 ms</td><td data-value="84">84 ms</td></tr>
+          <tr><th scope="row" data-short="12:45 AM">Dec 29, 12:45 AM to 1 AM</th><td data-value="224">224 ms</td><td data-value="89">89 ms</td></tr>
+          <tr><th scope="row" data-short="1 AM">Dec 29, 1 AM to 1:15 AM</th><td data-value="222">222 ms</td><td data-value="84">84 ms</td></tr>
+          <tr><th scope="row" data-short="1:15 AM">Dec 29, 1:15 AM to 1:30 AM</th><td data-value="220">220 ms</td><td data-value="88">88 ms</td></tr>
+          <tr><th scope="row" data-short="1:30 AM">Dec 29, 1:30 AM to 1:45 AM</th><td data-value="202">202 ms</td><td data-value="88">88 ms</td></tr>
+          <tr><th scope="row" data-short="1:45 AM">Dec 29, 1:45 AM to 2 AM</th><td data-value="217">217 ms</td><td data-value="89">89 ms</td></tr>
+          <tr><th scope="row" data-short="2 AM">Dec 29, 2 AM to 2:15 AM</th><td data-value="212">212 ms</td><td data-value="80">80 ms</td></tr>
+          <tr><th scope="row" data-short="2:15 AM">Dec 29, 2:15 AM to 2:30 AM</th><td data-value="196">196 ms</td><td data-value="79">79 ms</td></tr>
+          <tr><th scope="row" data-short="2:30 AM">Dec 29, 2:30 AM to 2:45 AM</th><td data-value="219">219 ms</td><td data-value="80">80 ms</td></tr>
+          <tr><th scope="row" data-short="2:45 AM">Dec 29, 2:45 AM to 3 AM</th><td data-value="206">206 ms</td><td data-value="77">77 ms</td></tr>
+          <tr><th scope="row" data-short="3 AM">Dec 29, 3 AM to 3:15 AM</th><td data-value="215">215 ms</td><td data-value="82">82 ms</td></tr>
+          <tr><th scope="row" data-short="3:15 AM">Dec 29, 3:15 AM to 3:30 AM</th><td data-value="221">221 ms</td><td data-value="77">77 ms</td></tr>
+          <tr><th scope="row" data-short="3:30 AM">Dec 29, 3:30 AM to 3:45 AM</th><td data-value="207">207 ms</td><td data-value="85">85 ms</td></tr>
+          <tr><th scope="row" data-short="3:45 AM">Dec 29, 3:45 AM to 4 AM</th><td data-value="213">213 ms</td><td data-value="87">87 ms</td></tr>
+          <tr><th scope="row" data-short="4 AM">Dec 29, 4 AM to 4:15 AM</th><td data-value="212">212 ms</td><td data-value="82">82 ms</td></tr>
+          <tr><th scope="row" data-short="4:15 AM">Dec 29, 4:15 AM to 4:30 AM</th><td data-value="191">191 ms</td><td data-value="77">77 ms</td></tr>
+          <tr><th scope="row" data-short="4:30 AM">Dec 29, 4:30 AM to 4:45 AM</th><td data-value="197">197 ms</td><td data-value="77">77 ms</td></tr>
+          <tr><th scope="row" data-short="4:45 AM">Dec 29, 4:45 AM to 5 AM</th><td data-value="217">217 ms</td><td data-value="83">83 ms</td></tr>
+          <tr><th scope="row" data-short="5 AM">Dec 29, 5 AM to 5:15 AM</th><td data-value="198">198 ms</td><td data-value="80">80 ms</td></tr>
+          <tr><th scope="row" data-short="5:15 AM">Dec 29, 5:15 AM to 5:30 AM</th><td data-value="197">197 ms</td><td data-value="86">86 ms</td></tr>
+          <tr><th scope="row" data-short="5:30 AM">Dec 29, 5:30 AM to 5:45 AM</th><td data-value="196">196 ms</td><td data-value="86">86 ms</td></tr>
+          <tr><th scope="row" data-short="5:45 AM">Dec 29, 5:45 AM to 6 AM</th><td data-value="189">189 ms</td><td data-value="79">79 ms</td></tr>
+          <tr><th scope="row" data-short="6 AM">Dec 29, 6 AM to 6:15 AM</th><td data-value="196">196 ms</td><td data-value="81">81 ms</td></tr>
+          <tr><th scope="row" data-short="6:15 AM">Dec 29, 6:15 AM to 6:30 AM</th><td data-value="193">193 ms</td><td data-value="80">80 ms</td></tr>
+          <tr><th scope="row" data-short="6:30 AM">Dec 29, 6:30 AM to 6:45 AM</th><td data-value="200">200 ms</td><td data-value="78">78 ms</td></tr>
+          <tr><th scope="row" data-short="6:45 AM">Dec 29, 6:45 AM to 7 AM</th><td data-value="214">214 ms</td><td data-value="83">83 ms</td></tr>
+          <tr><th scope="row" data-short="7 AM">Dec 29, 7 AM to 7:15 AM</th><td data-value="207">207 ms</td><td data-value="81">81 ms</td></tr>
+          <tr><th scope="row" data-short="7:15 AM">Dec 29, 7:15 AM to 7:30 AM</th><td data-value="218">218 ms</td><td data-value="84">84 ms</td></tr>
+          <tr><th scope="row" data-short="7:30 AM">Dec 29, 7:30 AM to 7:45 AM</th><td data-value="223">223 ms</td><td data-value="84">84 ms</td></tr>
+          <tr><th scope="row" data-short="7:45 AM">Dec 29, 7:45 AM to 8 AM</th><td data-value="199">199 ms</td><td data-value="83">83 ms</td></tr>
+          <tr><th scope="row" data-short="8 AM">Dec 29, 8 AM to 8:15 AM</th><td data-value="230">230 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="8:15 AM">Dec 29, 8:15 AM to 8:30 AM</th><td data-value="226">226 ms</td><td data-value="88">88 ms</td></tr>
+          <tr><th scope="row" data-short="8:30 AM">Dec 29, 8:30 AM to 8:45 AM</th><td data-value="209">209 ms</td><td data-value="85">85 ms</td></tr>
+          <tr><th scope="row" data-short="8:45 AM">Dec 29, 8:45 AM to 9 AM</th><td data-value="222">222 ms</td><td data-value="88">88 ms</td></tr>
+          <tr><th scope="row" data-short="9 AM">Dec 29, 9 AM to 9:15 AM</th><td data-value="234">234 ms</td><td data-value="86">86 ms</td></tr>
+          <tr><th scope="row" data-short="9:15 AM">Dec 29, 9:15 AM to 9:30 AM</th><td data-value="234">234 ms</td><td data-value="91">91 ms</td></tr>
+          <tr><th scope="row" data-short="9:30 AM">Dec 29, 9:30 AM to 9:45 AM</th><td data-value="241">241 ms</td><td data-value="88">88 ms</td></tr>
+          <tr><th scope="row" data-short="9:45 AM">Dec 29, 9:45 AM to 10 AM</th><td data-value="241">241 ms</td><td data-value="88">88 ms</td></tr>
+          <tr><th scope="row" data-short="10 AM">Dec 29, 10 AM to 10:15 AM</th><td data-value="241">241 ms</td><td data-value="92">92 ms</td></tr>
+          <tr><th scope="row" data-short="10:15 AM">Dec 29, 10:15 AM to 10:30 AM</th><td data-value="250">250 ms</td><td data-value="95">95 ms</td></tr>
+          <tr><th scope="row" data-short="10:30 AM">Dec 29, 10:30 AM to 10:45 AM</th><td data-value="230">230 ms</td><td data-value="91">91 ms</td></tr>
+          <tr><th scope="row" data-short="10:45 AM">Dec 29, 10:45 AM to 11 AM</th><td data-value="244">244 ms</td><td data-value="88">88 ms</td></tr>
+          <tr><th scope="row" data-short="11 AM">Dec 29, 11 AM to 11:15 AM</th><td data-value="251">251 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="11:15 AM">Dec 29, 11:15 AM to 11:30 AM</th><td data-value="246">246 ms</td><td data-value="95">95 ms</td></tr>
+          <tr><th scope="row" data-short="11:30 AM">Dec 29, 11:30 AM to 11:45 AM</th><td data-value="258">258 ms</td><td data-value="92">92 ms</td></tr>
+          <tr><th scope="row" data-short="11:45 AM">Dec 29, 11:45 AM to 12 PM</th><td data-value="230">230 ms</td><td data-value="95">95 ms</td></tr>
+          <tr><th scope="row" data-short="12 PM">Dec 29, 12 PM to 12:15 PM</th><td data-value="242">242 ms</td><td data-value="92">92 ms</td></tr>
+          <tr><th scope="row" data-short="12:15 PM">Dec 29, 12:15 PM to 12:30 PM</th><td data-value="234">234 ms</td><td data-value="95">95 ms</td></tr>
+          <tr><th scope="row" data-short="12:30 PM">Dec 29, 12:30 PM to 12:45 PM</th><td data-value="258">258 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="12:45 PM">Dec 29, 12:45 PM to 1 PM</th><td data-value="256">256 ms</td><td data-value="97">97 ms</td></tr>
+          <tr><th scope="row" data-short="1 PM">Dec 29, 1 PM to 1:15 PM<small>Version 232</small></th><td data-value="245">245 ms</td><td data-value="90">90 ms</td></tr>
+          <tr><th scope="row" data-short="1:15 PM">Dec 29, 1:15 PM to 1:30 PM</th><td data-value="890">890 ms</td><td data-value="212">212 ms</td></tr>
+          <tr><th scope="row" data-short="1:30 PM">Dec 29, 1:30 PM to 1:45 PM</th><td data-value="1760">1,760 ms</td><td data-value="540">540 ms</td></tr>
+          <tr><th scope="row" data-short="1:45 PM">Dec 29, 1:45 PM to 2 PM</th><td data-value="2140">2,140 ms</td><td data-value="690">690 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <section class="board-side">
+      <h3>Slowest routes</h3>
+      <p>Since 1:15 PM, against the day before</p>
+      <table class="ranking">
+        <caption class="visually-hidden">Slowest routes</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Route</span></th><th scope="col"><span class="visually-hidden">Response time</span></th><th scope="col" class="ranking-note">Times</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>POST /cart/confirm</code></th><td data-value="4820">4,820 ms</td><td class="ranking-note">×8.3</td></tr>
+          <tr><th scope="row"><code>POST /cart/pay</code></th><td data-value="2310">2,310 ms</td><td class="ranking-note">×5.6</td></tr>
+          <tr><th scope="row"><code>GET /cart</code></th><td data-value="1940">1,940 ms</td><td class="ranking-note">×11</td></tr>
+          <tr><th scope="row"><code>GET /cart/shipping</code></th><td data-value="610">610 ms</td><td class="ranking-note">×2.1</td></tr>
+          <tr><th scope="row"><code>GET /health</code></th><td data-value="12">12 ms</td><td class="ranking-note">×1.0</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <figure class="chart board-main" data-chart="bars">
+      <figcaption>
+        <h3>Requests per 15 minutes</h3>
+        <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
+      </figcaption>
+      <div class="chart-table" role="region" tabindex="0" aria-label="Requests per 15 minutes, as a table">
+        <table>
+          <thead><tr><th scope="col">Time</th><th scope="col">Successful</th><th scope="col" data-series="fail">Failed</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" data-short="2 PM">Dec 28, 2 PM to 2:15 PM</th><td data-value="3869">3,869</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="2:15 PM">Dec 28, 2:15 PM to 2:30 PM</th><td data-value="4122">4,122</td><td data-value="9">9</td></tr>
+          <tr><th scope="row" data-short="2:30 PM">Dec 28, 2:30 PM to 2:45 PM</th><td data-value="3750">3,750</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="2:45 PM">Dec 28, 2:45 PM to 3 PM</th><td data-value="3614">3,614</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="3 PM">Dec 28, 3 PM to 3:15 PM</th><td data-value="4083">4,083</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="3:15 PM">Dec 28, 3:15 PM to 3:30 PM</th><td data-value="4017">4,017</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="3:30 PM">Dec 28, 3:30 PM to 3:45 PM</th><td data-value="3558">3,558</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="3:45 PM">Dec 28, 3:45 PM to 4 PM</th><td data-value="3826">3,826</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="4 PM">Dec 28, 4 PM to 4:15 PM</th><td data-value="3380">3,380</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="4:15 PM">Dec 28, 4:15 PM to 4:30 PM</th><td data-value="3699">3,699</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="4:30 PM">Dec 28, 4:30 PM to 4:45 PM</th><td data-value="3474">3,474</td><td data-value="7">7</td></tr>
+          <tr><th scope="row" data-short="4:45 PM">Dec 28, 4:45 PM to 5 PM</th><td data-value="3492">3,492</td><td data-value="8">8</td></tr>
+          <tr><th scope="row" data-short="5 PM">Dec 28, 5 PM to 5:15 PM</th><td data-value="3346">3,346</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="5:15 PM">Dec 28, 5:15 PM to 5:30 PM</th><td data-value="3396">3,396</td><td data-value="7">7</td></tr>
+          <tr><th scope="row" data-short="5:30 PM">Dec 28, 5:30 PM to 5:45 PM<small>Version 231</small></th><td data-value="3545">3,545</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="5:45 PM">Dec 28, 5:45 PM to 6 PM</th><td data-value="3908">3,908</td><td data-value="7">7</td></tr>
+          <tr><th scope="row" data-short="6 PM">Dec 28, 6 PM to 6:15 PM</th><td data-value="3677">3,677</td><td data-value="8">8</td></tr>
+          <tr><th scope="row" data-short="6:15 PM">Dec 28, 6:15 PM to 6:30 PM</th><td data-value="3676">3,676</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="6:30 PM">Dec 28, 6:30 PM to 6:45 PM</th><td data-value="3769">3,769</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="6:45 PM">Dec 28, 6:45 PM to 7 PM</th><td data-value="3911">3,911</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="7 PM">Dec 28, 7 PM to 7:15 PM</th><td data-value="4037">4,037</td><td data-value="9">9</td></tr>
+          <tr><th scope="row" data-short="7:15 PM">Dec 28, 7:15 PM to 7:30 PM</th><td data-value="4226">4,226</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="7:30 PM">Dec 28, 7:30 PM to 7:45 PM</th><td data-value="4029">4,029</td><td data-value="9">9</td></tr>
+          <tr><th scope="row" data-short="7:45 PM">Dec 28, 7:45 PM to 8 PM</th><td data-value="4596">4,596</td><td data-value="8">8</td></tr>
+          <tr><th scope="row" data-short="8 PM">Dec 28, 8 PM to 8:15 PM</th><td data-value="4613">4,613</td><td data-value="10">10</td></tr>
+          <tr><th scope="row" data-short="8:15 PM">Dec 28, 8:15 PM to 8:30 PM</th><td data-value="4361">4,361</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="8:30 PM">Dec 28, 8:30 PM to 8:45 PM</th><td data-value="4493">4,493</td><td data-value="9">9</td></tr>
+          <tr><th scope="row" data-short="8:45 PM">Dec 28, 8:45 PM to 9 PM</th><td data-value="4464">4,464</td><td data-value="7">7</td></tr>
+          <tr><th scope="row" data-short="9 PM">Dec 28, 9 PM to 9:15 PM</th><td data-value="4304">4,304</td><td data-value="7">7</td></tr>
+          <tr><th scope="row" data-short="9:15 PM">Dec 28, 9:15 PM to 9:30 PM</th><td data-value="4259">4,259</td><td data-value="10">10</td></tr>
+          <tr><th scope="row" data-short="9:30 PM">Dec 28, 9:30 PM to 9:45 PM</th><td data-value="3992">3,992</td><td data-value="9">9</td></tr>
+          <tr><th scope="row" data-short="9:45 PM">Dec 28, 9:45 PM to 10 PM</th><td data-value="3576">3,576</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="10 PM">Dec 28, 10 PM to 10:15 PM</th><td data-value="3375">3,375</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="10:15 PM">Dec 28, 10:15 PM to 10:30 PM</th><td data-value="3224">3,224</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="10:30 PM">Dec 28, 10:30 PM to 10:45 PM</th><td data-value="3356">3,356</td><td data-value="8">8</td></tr>
+          <tr><th scope="row" data-short="10:45 PM">Dec 28, 10:45 PM to 11 PM</th><td data-value="2944">2,944</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="11 PM">Dec 28, 11 PM to 11:15 PM</th><td data-value="2653">2,653</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="11:15 PM">Dec 28, 11:15 PM to 11:30 PM</th><td data-value="2504">2,504</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="11:30 PM">Dec 28, 11:30 PM to 11:45 PM</th><td data-value="2464">2,464</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="11:45 PM">Dec 28, 11:45 PM to 12 AM</th><td data-value="2315">2,315</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="12 AM">Dec 29, 12 AM to 12:15 AM</th><td data-value="2188">2,188</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="12:15 AM">Dec 29, 12:15 AM to 12:30 AM</th><td data-value="1852">1,852</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="12:30 AM">Dec 29, 12:30 AM to 12:45 AM</th><td data-value="1835">1,835</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="12:45 AM">Dec 29, 12:45 AM to 1 AM</th><td data-value="1646">1,646</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="1 AM">Dec 29, 1 AM to 1:15 AM</th><td data-value="1518">1,518</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="1:15 AM">Dec 29, 1:15 AM to 1:30 AM</th><td data-value="1410">1,410</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="1:30 AM">Dec 29, 1:30 AM to 1:45 AM</th><td data-value="1310">1,310</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="1:45 AM">Dec 29, 1:45 AM to 2 AM</th><td data-value="1277">1,277</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="2 AM">Dec 29, 2 AM to 2:15 AM</th><td data-value="1138">1,138</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="2:15 AM">Dec 29, 2:15 AM to 2:30 AM</th><td data-value="1039">1,039</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="2:30 AM">Dec 29, 2:30 AM to 2:45 AM</th><td data-value="995">995</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="2:45 AM">Dec 29, 2:45 AM to 3 AM</th><td data-value="944">944</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="3 AM">Dec 29, 3 AM to 3:15 AM</th><td data-value="837">837</td><td data-value="0">0</td></tr>
+          <tr><th scope="row" data-short="3:15 AM">Dec 29, 3:15 AM to 3:30 AM</th><td data-value="784">784</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="3:30 AM">Dec 29, 3:30 AM to 3:45 AM</th><td data-value="808">808</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="3:45 AM">Dec 29, 3:45 AM to 4 AM</th><td data-value="716">716</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="4 AM">Dec 29, 4 AM to 4:15 AM</th><td data-value="665">665</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="4:15 AM">Dec 29, 4:15 AM to 4:30 AM</th><td data-value="657">657</td><td data-value="0">0</td></tr>
+          <tr><th scope="row" data-short="4:30 AM">Dec 29, 4:30 AM to 4:45 AM</th><td data-value="610">610</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="4:45 AM">Dec 29, 4:45 AM to 5 AM</th><td data-value="597">597</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="5 AM">Dec 29, 5 AM to 5:15 AM</th><td data-value="601">601</td><td data-value="0">0</td></tr>
+          <tr><th scope="row" data-short="5:15 AM">Dec 29, 5:15 AM to 5:30 AM</th><td data-value="619">619</td><td data-value="0">0</td></tr>
+          <tr><th scope="row" data-short="5:30 AM">Dec 29, 5:30 AM to 5:45 AM</th><td data-value="726">726</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="5:45 AM">Dec 29, 5:45 AM to 6 AM</th><td data-value="693">693</td><td data-value="0">0</td></tr>
+          <tr><th scope="row" data-short="6 AM">Dec 29, 6 AM to 6:15 AM</th><td data-value="740">740</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="6:15 AM">Dec 29, 6:15 AM to 6:30 AM</th><td data-value="792">792</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="6:30 AM">Dec 29, 6:30 AM to 6:45 AM</th><td data-value="899">899</td><td data-value="0">0</td></tr>
+          <tr><th scope="row" data-short="6:45 AM">Dec 29, 6:45 AM to 7 AM</th><td data-value="1081">1,081</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="7 AM">Dec 29, 7 AM to 7:15 AM</th><td data-value="1211">1,211</td><td data-value="2">2</td></tr>
+          <tr><th scope="row" data-short="7:15 AM">Dec 29, 7:15 AM to 7:30 AM</th><td data-value="1488">1,488</td><td data-value="1">1</td></tr>
+          <tr><th scope="row" data-short="7:30 AM">Dec 29, 7:30 AM to 7:45 AM</th><td data-value="1506">1,506</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="7:45 AM">Dec 29, 7:45 AM to 8 AM</th><td data-value="1884">1,884</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="8 AM">Dec 29, 8 AM to 8:15 AM</th><td data-value="2043">2,043</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="8:15 AM">Dec 29, 8:15 AM to 8:30 AM</th><td data-value="2363">2,363</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="8:30 AM">Dec 29, 8:30 AM to 8:45 AM</th><td data-value="2533">2,533</td><td data-value="2">2</td></tr>
+          <tr><th scope="row" data-short="8:45 AM">Dec 29, 8:45 AM to 9 AM</th><td data-value="2761">2,761</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="9 AM">Dec 29, 9 AM to 9:15 AM</th><td data-value="3274">3,274</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="9:15 AM">Dec 29, 9:15 AM to 9:30 AM</th><td data-value="3528">3,528</td><td data-value="7">7</td></tr>
+          <tr><th scope="row" data-short="9:30 AM">Dec 29, 9:30 AM to 9:45 AM</th><td data-value="3641">3,641</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="9:45 AM">Dec 29, 9:45 AM to 10 AM</th><td data-value="3508">3,508</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="10 AM">Dec 29, 10 AM to 10:15 AM</th><td data-value="4027">4,027</td><td data-value="10">10</td></tr>
+          <tr><th scope="row" data-short="10:15 AM">Dec 29, 10:15 AM to 10:30 AM</th><td data-value="3963">3,963</td><td data-value="8">8</td></tr>
+          <tr><th scope="row" data-short="10:30 AM">Dec 29, 10:30 AM to 10:45 AM</th><td data-value="4139">4,139</td><td data-value="3">3</td></tr>
+          <tr><th scope="row" data-short="10:45 AM">Dec 29, 10:45 AM to 11 AM</th><td data-value="4274">4,274</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="11 AM">Dec 29, 11 AM to 11:15 AM</th><td data-value="3951">3,951</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="11:15 AM">Dec 29, 11:15 AM to 11:30 AM</th><td data-value="4282">4,282</td><td data-value="5">5</td></tr>
+          <tr><th scope="row" data-short="11:30 AM">Dec 29, 11:30 AM to 11:45 AM</th><td data-value="4130">4,130</td><td data-value="4">4</td></tr>
+          <tr><th scope="row" data-short="11:45 AM">Dec 29, 11:45 AM to 12 PM</th><td data-value="4388">4,388</td><td data-value="10">10</td></tr>
+          <tr><th scope="row" data-short="12 PM">Dec 29, 12 PM to 12:15 PM</th><td data-value="4265">4,265</td><td data-value="10">10</td></tr>
+          <tr><th scope="row" data-short="12:15 PM">Dec 29, 12:15 PM to 12:30 PM</th><td data-value="3961">3,961</td><td data-value="9">9</td></tr>
+          <tr><th scope="row" data-short="12:30 PM">Dec 29, 12:30 PM to 12:45 PM</th><td data-value="3969">3,969</td><td data-value="6">6</td></tr>
+          <tr><th scope="row" data-short="12:45 PM">Dec 29, 12:45 PM to 1 PM</th><td data-value="4414">4,414</td><td data-value="7">7</td></tr>
+          <tr><th scope="row" data-short="1 PM">Dec 29, 1 PM to 1:15 PM<small>Version 232</small></th><td data-value="4108">4,108</td><td data-value="9">9</td></tr>
+          <tr><th scope="row" data-short="1:15 PM">Dec 29, 1:15 PM to 1:30 PM</th><td data-value="3590">3,590</td><td data-value="318">318</td></tr>
+          <tr><th scope="row" data-short="1:30 PM">Dec 29, 1:30 PM to 1:45 PM</th><td data-value="3044">3,044</td><td data-value="871">871</td></tr>
+          <tr><th scope="row" data-short="1:45 PM">Dec 29, 1:45 PM to 2 PM</th><td data-value="2751">2,751</td><td data-value="1012">1,012</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <section class="board-side">
+      <h3>Capacity</h3>
+      <p>December 29, 2 PM</p>
+      <div class="quota">
+        <label for="quota-pool">Database connections</label>
+        <p><strong>100</strong> of 100</p>
+        <meter id="quota-pool" min="0" max="100" low="75" high="90" optimum="0" value="100">100 of 100</meter>
+        <small>Full since 1:20 PM. New requests wait.</small>
+      </div>
+      <div class="quota">
+        <label for="quota-cpu">Processor</label>
+        <p><strong>38%</strong> of 4 instances</p>
+        <meter id="quota-cpu" min="0" max="100" low="70" high="90" optimum="0" value="38">38% of 4 instances</meter>
+      </div>
+      <div class="quota">
+        <label for="quota-ram">Memory per instance</label>
+        <p><strong>1.1</strong> of 2 GB</p>
+        <meter id="quota-ram" min="0" max="2" low="1.5" high="1.8" optimum="0" value="1.1">1.1 of 2 GB</meter>
+      </div>
+    </section>
+  </div>
+
+  <h2>What happened</h2>
+  <div class="board">
+    <section class="board-main">
+      <h3>Recent events</h3>
+      <p>Alerts, scaling and deployments of this service</p>
+      <div class="timeline">
+        <h4>Today</h4>
+        <ol>
+          <li><time datetime="2026-12-29T13:44">1:44 PM</time><div><p><strong>Alert taken by Priya Raman</strong></p><p>“Looks like 232 opens one connection per cart line. Rolling back if the fix is not ready by 2:30 PM.”</p></div></li>
+          <li><time datetime="2026-12-29T13:35">1:35 PM</time><div><p><strong>Response time</strong> <span class="badge badge-warning">Over target</span></p><p>More than 400 ms for 15 minutes. Priya Raman, on call, was paged.</p></div></li>
+          <li><time datetime="2026-12-29T13:20">1:20 PM</time><div><p><strong>Database connections</strong> <span class="badge badge-danger">All in use</span></p><p>100 of 100. The first requests gave up after 5 seconds.</p></div></li>
+          <li><time datetime="2026-12-29T13:12">1:12 PM</time><div><p><strong>Version 232 deployed</strong></p><p>Compute cart taxes line by line, by Jonas Weber</p></div></li>
+          <li><time datetime="2026-12-29T09:05">9:05 AM</time><div><p><strong>Scaled from 3 to 4 instances</strong></p><p>Automatically, as traffic rose</p></div></li>
+        </ol>
+        <h4>Yesterday</h4>
+        <ol>
+          <li><time datetime="2026-12-28T17:30">5:30 PM</time><div><p><strong>Version 231 deployed</strong></p><p>Update the payment library to 8.4, by Release bot</p></div></li>
+        </ol>
+      </div>
+      <p><a class="link" href="#earlier-events">Show earlier events</a></p>
+    </section>
+    <section class="board-side">
+      <h3>Why requests fail</h3>
+      <p>2,201 failed requests since 1:15 PM</p>
+      <table class="ranking">
+        <caption class="visually-hidden">Why requests fail</caption>
+        <tbody>
+          <tr><th scope="row">No free database connection after 5 s</th><td data-value="2007">2,007</td></tr>
+          <tr><th scope="row">Payment provider did not answer in time</th><td data-value="112">112</td></tr>
+          <tr><th scope="row">Cart total does not match its lines</th><td data-value="46">46</td></tr>
+          <tr><th scope="row">Everything else</th><td data-value="36">36</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <h2>Setup</h2>
+  <div class="board">
+    <section>
+      <h3>Running now</h3>
+      <dl class="facts">
+        <div><dt>Version</dt><dd>232, commit <code>9c41e7d</code></dd></div>
+        <div><dt>Deployed</dt><dd>Today at 1:12 PM, by Jonas Weber</dd></div>
+        <div><dt>Repository</dt><dd><a href="#repository">tidewater-shop/checkout-api</a></dd></div>
+        <div><dt>On call</dt><dd>Priya Raman, until January 4</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Where it runs</h3>
+      <dl class="facts">
+        <div><dt>Region</dt><dd>Central Europe, Frankfurt</dd></div>
+        <div><dt>Instances</dt><dd>4, from 2 to 8 as traffic asks</dd></div>
+        <div><dt>Address</dt><dd><code>checkout.internal.tidewater-shop.example:8443</code></dd></div>
+        <div><dt>Public domain</dt><dd class="muted">None</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <h2>Deployments</h2>
+  <div class="board">
+    <section class="board-wide">
+      <h3>Last 30 days</h3>
+      <p>Not changed by the period above.</p>
+  <form class="filters" method="get" role="search" aria-label="Deployments" data-submit>
+    <div class="filters-search">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
+      <input class="input" type="search" name="q" aria-label="Search deployments" placeholder="Version or commit">
+    </div>
+    <div class="filter">
+      <button type="button" popovertarget="deploy-status"><span class="filter-name">Status</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+      <button type="button" data-filter-clear aria-label="Remove the Status filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+      <div class="panel" popover id="deploy-status" role="dialog" aria-label="Status">
+        <fieldset>
+          <legend class="visually-hidden">Status</legend>
+          <label class="check"><input type="checkbox" name="status" value="live">Live<span class="check-count">1</span></label>
+          <label class="check"><input type="checkbox" name="status" value="replaced">Replaced<span class="check-count">5</span></label>
+          <label class="check"><input type="checkbox" name="status" value="failed">Failed<span class="check-count">1</span></label>
+          <label class="check"><input type="checkbox" name="status" value="rolled back">Rolled back<span class="check-count">1</span></label>
+        </fieldset>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="deploy-status" popovertargetaction="hide">Show deployments</button>
+      </div>
+    </div>
+    <div class="filter">
+      <button type="button" popovertarget="deploy-author"><span class="filter-name">Author</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+      <button type="button" data-filter-clear aria-label="Remove the Author filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+      <div class="panel" popover id="deploy-author" role="dialog" aria-label="Author">
+        <fieldset>
+          <legend class="visually-hidden">Author</legend>
+          <label class="check"><input type="checkbox" name="author" value="jonas">Jonas Weber<span class="check-count">2</span></label>
+          <label class="check"><input type="checkbox" name="author" value="maren">Maren Lindqvist-Oyelaran<span class="check-count">2</span></label>
+          <label class="check"><input type="checkbox" name="author" value="priya">Priya Raman<span class="check-count">2</span></label>
+          <label class="check"><input type="checkbox" name="author" value="release">Release bot<span class="check-count">2</span></label>
+        </fieldset>
+        <button class="btn btn-primary panel-done" type="button" popovertarget="deploy-author" popovertargetaction="hide">Show deployments</button>
+      </div>
+    </div>
+    <button class="btn btn-quiet" type="button" data-filters-all>
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#adjustments-horizontal"/></svg>
+      <span class="filters-wide">All filters</span><span class="filters-narrow">Filters</span>
+      <span class="filters-count"></span>
+    </button>
+    <button class="btn no-script" type="submit">Filter</button>
+    <dialog class="drawer" aria-labelledby="deploy-filters-title">
+      <header>
+        <h2 id="deploy-filters-title">Filter deployments</h2>
+        <button class="btn btn-quiet btn-icon" type="button" data-filters-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+      </header>
+      <div class="drawer-body"></div>
+      <footer>
+        <button class="btn" type="button" data-filters-clear>Remove all</button>
+        <button class="btn btn-primary" type="button" data-filters-close>Show 8 deployments</button>
+      </footer>
+    </dialog>
+  </form>
+  <div class="results"><p role="status">8 deployments</p></div>
+  <div class="table table-plain">
+    <table>
+      <caption class="visually-hidden">Deployments of checkout-api</caption>
+      <thead>
+        <tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">By</th><th scope="col" aria-sort="descending"><a href="?sort=date">Deployed<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-down"/></svg></a></th><th scope="col" class="number">Build time</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><a href="#version-232">Version 232</a><small>Compute cart taxes line by line</small></th><td>Live</td><td data-label="By">Jonas Weber</td><td><time datetime="2026-12-29T13:12">Today, 1:12 PM</time></td><td class="number" data-label="Build:">3:12</td></tr>
+        <tr><th scope="row"><a href="#version-231">Version 231</a><small>Update the payment library to 8.4</small></th><td>Replaced</td><td data-label="By">Release bot</td><td><time datetime="2026-12-28T17:30">Yesterday, 5:30 PM</time></td><td class="number" data-label="Build:">2:58</td></tr>
+        <tr><th scope="row"><a href="#version-230">Version 230</a><small>Retry calls to the payment provider twice, and log its request number so support can trace a charge</small></th><td>Replaced</td><td data-label="By">Maren Lindqvist-Oyelaran</td><td><time datetime="2026-12-22T10:04">Dec 22, 10:04 AM</time></td><td class="number" data-label="Build:">3:05</td></tr>
+        <tr><th scope="row"><a href="#version-229">Version 229</a><small>Accept bank transfers from the Netherlands</small></th><td><span class="badge badge-danger">Failed</span></td><td data-label="By">Priya Raman</td><td><time datetime="2026-12-21T16:47">Dec 21, 4:47 PM</time></td><td class="number" data-label="Build:">1:04</td></tr>
+        <tr><th scope="row"><a href="#version-228">Version 228</a><small>Keep the cart for 30 days</small></th><td><span class="badge badge-warning">Rolled&nbsp;back</span></td><td data-label="By">Jonas Weber</td><td><time datetime="2026-12-18T09:31">Dec 18, 9:31 AM</time></td><td class="number" data-label="Build:">3:21</td></tr>
+        <tr><th scope="row"><a href="#version-227">Version 227</a><small>Round discounts once, on the total</small></th><td>Replaced</td><td data-label="By">Priya Raman</td><td><time datetime="2026-12-15T11:20">Dec 15, 11:20 AM</time></td><td class="number" data-label="Build:">2:49</td></tr>
+        <tr><th scope="row"><a href="#version-226">Version 226</a><small>Update dependencies</small></th><td>Replaced</td><td data-label="By">Release bot</td><td><time datetime="2026-12-07T06:00">Dec 7, 6 AM</time></td><td class="number" data-label="Build:">2:51</td></tr>
+        <tr><th scope="row"><a href="#version-225">Version 225</a><small>Show the delivery date before payment</small></th><td>Replaced</td><td data-label="By">Maren Lindqvist-Oyelaran</td><td><time datetime="2026-12-01T14:36">Dec 1, 2:36 PM</time></td><td class="number" data-label="Build:">3:40</td></tr>
+      </tbody>
+    </table>
+  </div>
+    </section>
+  </div>
+</div>
+</main>
+<dialog class="dialog" id="rollback" aria-labelledby="rollback-title" aria-describedby="rollback-text">
+  <form method="dialog">
+    <h2 id="rollback-title">Roll back to version 231?</h2>
+    <p id="rollback-text">The 4 instances of checkout-api restart one at a time, in about 2 minutes. Version 232 stays in the list and can be deployed again.</p>
+    <div class="actions">
+      <button class="btn btn-quiet" type="button" command="close" commandfor="rollback">Keep version 232</button>
+      <button class="btn btn-primary" type="submit">Roll back to 231</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
