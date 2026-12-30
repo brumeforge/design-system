@@ -112,8 +112,8 @@ test.describe("theme", () => {
   test("shows the theme in use after a return with the Back button", async ({ page }) => {
     await page.goto(PAGE);
     await page.goto("/_site/docs/composants/segmented.html");
-    await page.getByRole("button", { name: "Thème" }).click();
-    await choose(page, "Sombre");
+    await page.getByRole("button", { name: "Theme" }).click();
+    await choose(page, "Dark");
     await page.goBack();
     expect(await background(page)).toBe(DARK);
     await expect(page.getByRole("radio", { name: "Sombre" })).toBeChecked();

@@ -41,6 +41,8 @@ test("a click on the picture pauses, and plays again", async ({ page }) => {
 test("the name of an icon leaves the slider alone", async ({ page }) => {
   await play(page);
   const mute = button(page, "Couper le son");
+  // At the very bottom of the window, there is no room under the bar.
+  await player(page).evaluate((element) => element.scrollIntoView({ block: "center" }));
   await mute.hover();
   const name = player(page).locator(".tooltip");
   await expect(name).toHaveText("Couper le son");

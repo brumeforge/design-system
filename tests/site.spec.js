@@ -3,10 +3,14 @@ import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const CARDS = readdirSync(join(import.meta.dirname, "../docs/composants")).map(
-  (file) => `docs/composants/${file.replace("README", "index").replace(/md$/, "html")}`,
-);
-const PAGES = ["index.html", "docs/direction-artistique.html", "docs/technique.html", "logos/index.html", ...CARDS];
+const docs = (folder) => readdirSync(join(import.meta.dirname, "..", folder)).filter((file) => file.endsWith(".md"));
+const CARDS = docs("docs/composants").map((file) => `docs/composants/${file.replace("README", "index").replace(/md$/, "html")}`);
+// For those who work on Brume: they stay in the repository.
+const INTERNAL = ["README.md", "direction-artistique.md", "technique.md"];
+const GUIDES = docs("docs")
+  .filter((file) => !INTERNAL.includes(file))
+  .map((file) => (file === "introduction.md" ? "index.html" : `docs/${file.replace(/md$/, "html")}`));
+const PAGES = [...GUIDES, "docs/changelog.html", ...CARDS];
 
 for (const path of PAGES) {
   test.describe(path, () => {
@@ -57,25 +61,56 @@ for (const path of PAGES) {
   });
 }
 
-test("the menu puts every component under its family", async ({ page }) => {
-  await page.goto("/_site/index.html");
-  const menu = page.getByRole("navigation", { name: "Documentation" });
-  const cards = CARDS.filter((path) => !path.endsWith("/index.html"));
-  await expect(menu.locator('a[href^="docs/composants/"]:not([href$="/index.html"])')).toHaveCount(cards.length);
+const bar = (page) => page.getByRole("navigation", { name: "Sections" });
+const hrefs = (links) => links.evaluateAll((all) => all.map((link) => new URL(link.href).pathname.replace("/_site/", "")));
 
+test("the menus reach every page, and mark the section and the page", async ({ page }) => {
+  await page.goto("/_site/index.html");
+  const reached = [];
+  for (const start of await hrefs(bar(page).getByRole("link"))) {
+    await page.goto(`/_site/${start}`);
+    const section = await bar(page).locator("[aria-current]").textContent();
+    const menu = page.getByRole("navigation", { name: section.trim(), exact: true });
+    expect(await hrefs(menu.locator("[aria-current]"))).toEqual([start]);
+    reached.push(...(await hrefs(menu.getByRole("link"))));
+  }
+  expect(reached.toSorted()).toEqual(PAGES.toSorted());
+});
+
+test("the menu puts every component under its family", async ({ page }) => {
+  await page.goto("/_site/docs/composants/index.html");
+  const menu = page.getByRole("navigation", { name: "Components", exact: true });
   const inventory = readFileSync(join(import.meta.dirname, "../docs/composants/README.md"), "utf8");
-  for (const [, family, rows] of inventory.matchAll(/^## \d+\. (.*)\n([^#]*)/gm)) {
+  for (const [, family, rows] of inventory.matchAll(/^## (.*)\n([^#]*)/gm)) {
     const files = [...rows.matchAll(/^\| \[.*?\]\((.*?)\.md\)/gm)].map(([, name]) => `docs/composants/${name}.html`);
-    const links = menu.getByRole("list", { name: family, exact: true }).getByRole("link");
-    expect(await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")))).toEqual(files);
+    expect(await hrefs(menu.getByRole("list", { name: family, exact: true }).getByRole("link"))).toEqual(files);
+  }
+});
+
+test("the site has no style of its own", async ({ page }) => {
+  for (const path of PAGES) {
+    const html = await (await page.request.get(`/_site/${path}`)).text();
+    expect(html.match(/<link rel="stylesheet" href="[^"]*"/g)).toEqual([expect.stringMatching(/brume\/brume\.css"$/)]);
+    expect(html).not.toMatch(/<style|\sstyle=/);
   }
 });
 
 // In a file apart, they would show after the text, and blink each time the page is reloaded.
 test("the icons around the page are there with its text", async ({ page }) => {
   await page.route("**/icons.svg", (route) => route.abort());
-  await page.goto("/_site/index.html");
-  const icons = page.locator("body > header .icon:visible");
+  await page.goto("/_site/docs/composants/index.html");
+  const icons = page.locator(":is(.page-header, .page-section) .icon:visible");
   expect(await icons.count()).toBeGreaterThan(CARDS.length);
   expect(await icons.evaluateAll((all) => all.filter((icon) => !icon.getBBox().width).length)).toBe(0);
+});
+
+test("in the menu of a phone, the search is as wide as the entries and apart from them", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/_site/index.html");
+  await page.getByRole("button", { name: "Menu" }).click();
+  const [entry, search] = await Promise.all(
+    [bar(page).getByRole("link").last(), page.locator(".search-open")].map((part) => part.boundingBox()),
+  );
+  expect(search.width).toBe(entry.width);
+  expect(search.y - entry.y - entry.height).toBe(12);
 });

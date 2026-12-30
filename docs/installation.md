@@ -1,0 +1,47 @@
+# Installation
+
+Copy one folder and add two lines to your pages.
+
+## Copy the folder
+
+Download the latest [version](https://github.com/brumeforge/design-system/tags) and copy its `brume/` into the static files of your application.
+
+```sh
+cp -r design-system/brume my-app/static/
+```
+
+## Load it
+
+```html
+<link rel="stylesheet" href="/static/brume/brume.css">
+<script src="/static/brume/brume.js"></script>
+```
+
+Both go in `<head>`. The script has no `defer`: a theme chosen earlier then applies before the first paint.
+
+A page with [charts](composants/chart.md) also loads `charts.js`:
+
+```html
+<script src="/static/brume/charts.js"></script>
+```
+
+## What is in the folder
+
+| File | Role |
+|---|---|
+| `brume.css` | Colors, base and components |
+| `brume.js` | Theme, forms, menus, filters, players |
+| `charts.js` | Charts, drawn from the tables of the page |
+| `icons.svg`, `drawings.svg` | [Icons](icons.md) and [illustrations](illustrations.md) |
+| `fonts/`, `licenses/` | Geist and JetBrains Mono, with their licenses |
+| `VERSION`, `SHA256SUMS` | The version, and the checksum of each file |
+
+## Never edit the copy
+
+Override Brume from your own stylesheet instead: it always wins, without `!important`. The next update replaces the whole folder. To find an edit made by mistake:
+
+```sh
+cd static/brume && sha256sum -c SHA256SUMS
+```
+
+If your application has a security policy, read [Content Security Policy](csp.md) before the first test.

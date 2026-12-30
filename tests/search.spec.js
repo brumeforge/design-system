@@ -212,7 +212,7 @@ test.describe("the shortcut", () => {
 
   test("from an open panel, gives the focus back to the button of the panel", async ({ page }) => {
     await page.goto(CARD);
-    const theme = page.getByRole("button", { name: "Thème" });
+    const theme = page.getByRole("button", { name: "Theme" });
     await theme.press("Enter");
     await page.keyboard.press("Tab");
     await page.keyboard.press("ControlOrMeta+k");

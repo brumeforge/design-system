@@ -1,5 +1,7 @@
 # Documentation du design system
 
+Les pages du site sont les fichiers en anglais de ce dossier et les fiches de `composants/`. Les documents ci-dessous servent à travailler sur Brume : le site ne les montre pas.
+
 | Document | Contenu |
 |---|---|
 | [direction-artistique.md](direction-artistique.md) | Les décisions, les couleurs, ce qui reste ouvert. **À lire en premier.** |

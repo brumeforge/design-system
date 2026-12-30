@@ -177,11 +177,11 @@ test.describe("without JavaScript", () => {
 test("the site folds the code of each example, exactly as the card writes it", async ({ page }) => {
   await setClipboard(page, WORKING);
   await page.goto("/_site/docs/composants/switch.html");
-  const block = page.locator("main > .snippets").first();
+  const block = page.locator("main .snippets").first();
   await expect(block.getByRole("switch").first()).toBeVisible();
   await expect(block.locator("pre")).toBeHidden();
-  await copy(block).click();
-  await expect(copied(block)).toBeVisible();
+  await block.getByRole("button", { name: "Copy" }).click();
+  await expect(block.getByRole("button", { name: "Copied" })).toBeVisible();
   expect(await page.evaluate(() => window.copied)).toMatch(
     /^<label class="switch"><input type="checkbox" role="switch" name="new-device" checked><span>[^]*<\/label>$/,
   );
