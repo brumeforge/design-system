@@ -1501,7 +1501,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   function writeCaption(line, track) {
     const text = document.createElement("span");
-    text.textContent = [...track.activeCues].map((cue) => cue.getCueAsHTML().textContent).join("\n");
+    text.textContent = [...(track.activeCues ?? [])].map((cue) => cue.getCueAsHTML().textContent).join("\n");
     line.replaceChildren(...(text.textContent ? [text] : []));
   }
 

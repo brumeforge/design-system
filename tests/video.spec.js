@@ -227,3 +227,19 @@ test.describe("without JavaScript", () => {
     await expect(bar(page)).toBeHidden();
   });
 });
+
+// Safari has no list of cues until the file of the captions is read.
+test("a video whose captions are not read yet raises no error", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.evaluate(() => {
+    const player = document.querySelector(".player:has(track)");
+    const copy = player.cloneNode(true);
+    delete copy.dataset.ready;
+    copy.querySelector("track").removeAttribute("src");
+    player.after(copy);
+    document.dispatchEvent(new CustomEvent("htmx:after:swap"));
+  });
+  await expect(page.locator(".player[data-ready]:has(track:not([src]))")).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
