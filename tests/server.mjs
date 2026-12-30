@@ -20,6 +20,7 @@ const MAIL_POLICY = POLICY.replace("style-src 'self'", "style-src 'unsafe-inline
 const TYPES = {
   ".css": "text/css",
   ".html": "text/html; charset=utf-8",
+  ".ico": "image/x-icon",
   ".js": "text/javascript",
   ".png": "image/png",
   ".txt": "text/plain; charset=utf-8",

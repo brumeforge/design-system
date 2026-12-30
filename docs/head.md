@@ -69,7 +69,7 @@ Every page has the first six lines and the icons. The rest depends on the page:
 |---|---|---|---|
 | Home, product, article, documentation | Yes | Yes | Nothing to write |
 | Page 2 of a public list | Yes, canonical to itself | Yes | Nothing to write |
-| Sign-in | Yes | Yes | Nothing to write |
+| Sign-in | Yes | Yes, an image is optional | Nothing to write |
 | Behind the sign-in | No | No | Nothing to write: the sign-in protects it |
 | Opened by a private link: invitation, new password | No | No | `noindex` |
 | Results of a search, filtered or sorted list | No | No | `noindex` |
@@ -176,11 +176,9 @@ The attribute is `property` for `og:` and `article:`, and `name` for the others.
 
 Keep `sizes="48x48"` on the ICO file: with `any` or nothing, Chrome takes it instead of the SVG.
 
-To make the files from your logo, with `rsvg-convert` and ImageMagick:
+Each [logo of Brume](logos.md) has these files ready in `logos/icons/`. From another logo, make them with `rsvg-convert` and ImageMagick, where `square.svg` is the logo on a full square:
 
 ```sh
-# The logos of Brume have rounded corners: take them off for the home screen.
-sed 's/ rx="14"//' logo.svg > square.svg
 rsvg-convert -w 180 -h 180 square.svg -o apple-touch-icon.png
 
 for size in 16 32 48; do rsvg-convert -w $size -h $size logo.svg -o icon-$size.png; done
@@ -210,7 +208,7 @@ For an application opened every day, a manifest gives its name, its icon and a w
 }
 ```
 
-- The `maskable` icon fills the square, without transparency. Android cuts its edges: keep the drawing in a centered circle, 80% as wide as the image. Make it from `square.svg` as above, at 512 px, and the two others from `logo.svg`.
+- The `maskable` icon fills the square, without transparency. Android cuts its edges: keep the drawing in a centered circle, 80% as wide as the image. Make it with `rsvg-convert` from the logo on a full square, and the two others from `logo.svg`. For a logo of Brume, `sed 's/ rx="14"//' logo.svg > square.svg` takes the round corners off.
 - Serve the file as `application/manifest+json`, without a sign-in: browsers ask for it without cookies. If that is not possible, add `crossorigin="use-credentials"` to its link.
 - Add `manifest-src 'self'` to the [security policy](csp.md).
 

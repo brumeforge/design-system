@@ -20,7 +20,7 @@ Douze nuages, chacun dans son ciel. Les deux bandes du bas sont la brume, signat
 
 ## Modifier un dessin
 
-`build.py` dessine tous les fichiers. Après une modification : `python3 logos/build.py`, puis `python3 mails/images.py` pour les images des mails.
+`build.py` dessine tous les fichiers. Après une modification : `python3 logos/build.py`, puis `python3 logos/icons.py` pour les icônes d'onglet et d'écran d'accueil (`icons/`), et `python3 mails/images.py` pour les images des mails.
 
 ## Non vérifié
 
