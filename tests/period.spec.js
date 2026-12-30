@@ -93,11 +93,12 @@ test("the keyboard goes through the calendar, one stop for all the days", async 
   for (const [key, name] of [
     ["ArrowRight", "Monday, December 28, 2026"],
     ["ArrowUp", "Monday, December 21, 2026"],
-    ["End", "Sunday, December 27, 2026"],
-    ["Home", "Monday, December 21, 2026"],
-    ["PageUp", "Saturday, November 21, 2026"],
-    ["PageUp", "Wednesday, October 21, 2026"],
-    ["ArrowLeft", "Tuesday, October 20, 2026"],
+    ["End", "Saturday, December 26, 2026"],
+    ["Home", "Sunday, December 20, 2026"],
+    ["PageUp", "Friday, November 20, 2026"],
+    ["PageUp", "Tuesday, October 20, 2026"],
+    ["ArrowLeft", "Monday, October 19, 2026"],
+    ["ArrowRight", "Tuesday, October 20, 2026"],
   ]) {
     await page.keyboard.press(key);
     await expect(day(page, name)).toBeFocused();

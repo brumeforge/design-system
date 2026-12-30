@@ -43,6 +43,27 @@ async function open(page) {
   await page.goto(CARD);
 }
 
+// Home, End, and each day under its name.
+async function expectWeek(page, first, last) {
+  const focused = panel(page).locator("[data-day]:focus");
+  await expect(focused).toHaveAttribute("data-day", "2027-01-15");
+  await page.keyboard.press("Home");
+  await expect(focused).toHaveAttribute("data-day", first);
+  await page.keyboard.press("End");
+  await expect(focused).toHaveAttribute("data-day", last);
+  const columns = await panel(page).locator("[data-day]").evaluateAll((days) =>
+    days.map((day) => {
+      const cell = day.closest("td");
+      const names = [...cell.closest("table").querySelectorAll("th")].map((name) => name.abbr);
+      return { day: day.dataset.day, column: cell.cellIndex, spoken: day.ariaLabel, name: names[cell.cellIndex] };
+    }),
+  );
+  expect(columns).toHaveLength(31);
+  for (const { spoken, name } of columns) expect(spoken).toContain(name);
+  expect(columns.find(({ day }) => day === first).column).toBe(0);
+  expect(columns.find(({ day }) => day === last).column).toBe(6);
+}
+
 test.describe("on a page in French, in a browser in English", () => {
   test.use({ locale: "en-US" });
   test.beforeEach(async ({ page }) => {
@@ -434,6 +455,43 @@ for (const [lang, locale, date, time] of [
     await field(page).fill(date);
     expect(await sent(page.locator("#closing"))).toEqual({ closing: "2027-01-15" });
     await context.close();
+  });
+}
+
+// The ends of the week of January 15, 2027, a Friday.
+for (const [lang, locale, first, last] of [
+  ["en", "en-US", "2027-01-10", "2027-01-16"],
+  ["en-US", "fr-FR", "2027-01-10", "2027-01-16"],
+  ["", "en-US", "2027-01-10", "2027-01-16"],
+  ["fr", "en-US", "2027-01-11", "2027-01-17"],
+  ["en", "en-GB", "2027-01-11", "2027-01-17"],
+  ["en-GB", "en-US", "2027-01-11", "2027-01-17"],
+  ["en", "en-EG", "2027-01-09", "2027-01-15"],
+]) {
+  test.describe(`on a page in « ${lang} », in a browser in ${locale}`, () => {
+    test.use({ locale });
+
+    test(`the week starts on ${first}`, async ({ page }) => {
+      await speak(page, lang);
+      await open(page);
+      await button(page).click();
+      await expectWeek(page, first, last);
+    });
+  });
+}
+
+for (const [weekInfo, first, last] of [
+  [{ firstDay: 7 }, "2027-01-10", "2027-01-16"],
+  [undefined, "2027-01-11", "2027-01-17"],
+]) {
+  test(`the week starts on ${first} in an older browser ${weekInfo ? "with" : "without"} weekInfo`, async ({ page }) => {
+    await page.addInitScript((weekInfo) => {
+      delete Intl.Locale.prototype.getWeekInfo;
+      Object.defineProperty(Intl.Locale.prototype, "weekInfo", { get: () => weekInfo });
+    }, weekInfo);
+    await open(page);
+    await button(page).click();
+    await expectWeek(page, first, last);
   });
 }
 
