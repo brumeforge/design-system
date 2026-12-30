@@ -6946,14 +6946,15 @@
     --bar: calc(var(--control-size) + 19px);
   }
 
-  /* A top bar has the main colour of the app. What opens from it keeps the colours of the page. */
+  /* The menu has the main colour of the app, on top and on the left. What opens from it keeps the colours of the page. */
   .page-header {
+    --sky: var(--accent);
     --shade: color-mix(in oklab, var(--accent) 86%, black);
     --shade-deep: color-mix(in oklab, var(--accent) 72%, black);
     display: flex;
     align-items: center;
     border-bottom: 1px solid var(--shade-deep);
-    background: var(--accent);
+    background: var(--sky);
   }
 
   .page-header > :is(.brand, .btn) {
@@ -7105,7 +7106,12 @@
       max-width: 1400px;
     }
 
+    /* A whole column: at night, the main colour would dazzle next to the data, and what stands out is lighter. */
     .page-side > .page-header {
+      --night: color-mix(in oklab, var(--accent), var(--canvas));
+      --sky: light-dark(var(--accent), var(--night));
+      --shade: light-dark(color-mix(in oklab, var(--accent) 86%, black), color-mix(in oklab, var(--night) 92%, white));
+      --shade-deep: light-dark(color-mix(in oklab, var(--accent) 72%, black), color-mix(in oklab, var(--night) 82%, white));
       position: sticky;
       top: 0;
       flex-direction: column;
@@ -7114,14 +7120,8 @@
       height: 100dvh;
       padding: 12px 10px;
       overflow-y: auto;
-      border-right: 1px solid var(--line);
+      border-right: 1px solid var(--shade);
       border-bottom: 0;
-      background: var(--ground-muted);
-    }
-
-    .page-side > .page-header > .brand {
-      color: inherit;
-      outline-color: var(--link);
     }
 
     .page-side .page-menu {
@@ -7751,43 +7751,67 @@
     }
   }
 
-  /* What the menu puts in the top bar takes its colours. */
+  /* What the menu holds takes its colours. */
   @media (min-width: 760.02px) and (forced-colors: none) {
-    .page-top > .page-header > .page-menu:popover-open {
-      background: var(--accent);
+    .page-side .page-menu {
+      background: none;
     }
 
-    .page-top > .page-header :is(.nav a, .account, .theme > .btn, .search-open) {
+    .page-header > .page-menu:popover-open {
+      background: var(--sky);
+    }
+
+    .page-header :is(.nav p, .nav a, .account, .theme > .btn, .search-open) {
       color: var(--on-accent);
       outline-color: var(--on-accent);
     }
 
-    .page-top > .page-header :is(.nav a, .account, .theme > .btn):hover {
+    .page-header :is(.nav a, .account, .theme > .btn):hover {
       background: var(--shade);
     }
 
-    .page-top > .page-header .theme > .btn:has(+ :popover-open) {
+    .page-header .theme > .btn:has(+ :popover-open) {
       background: var(--shade-deep);
     }
 
-    .page-top > .page-header .nav a > .icon {
+    .page-header .nav a > .icon {
       color: inherit;
     }
 
-    .page-top > .page-header .nav a[aria-current]::after {
+    /* At night, a step back from the titles. */
+    .page-side > .page-header :is(.nav a:not([aria-current]), .account, .theme > .btn):not(:hover) {
+      color: light-dark(var(--on-accent), color-mix(in oklab, var(--night) 18%, white));
+    }
+
+    .page-side > .page-header .nav a[aria-current] {
+      border-color: transparent;
+      background: light-dark(var(--ground), var(--shade-deep));
+      color: light-dark(var(--ink), var(--on-accent));
+    }
+
+    .page-side > .page-header .nav a[aria-current] > .icon {
+      color: light-dark(var(--link), var(--on-accent));
+    }
+
+    .page-side > .page-header .avatar {
+      background: var(--shade-deep);
+      color: var(--on-accent);
+    }
+
+    .page-header .nav a[aria-current]::after {
       border-color: var(--on-accent);
     }
 
-    .page-top > .page-header .search-open {
+    .page-header .search-open {
       border-color: transparent;
       background: var(--shade-deep);
     }
 
-    .page-top > .page-header .search-open:hover {
+    .page-header .search-open:hover {
       border-color: var(--on-accent);
     }
 
-    .page-top > .page-header .search-open > kbd {
+    .page-header .search-open > kbd {
       border-color: currentColor;
       background: none;
     }

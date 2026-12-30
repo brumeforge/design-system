@@ -30,7 +30,7 @@ To see it in place: [menu at the top](page.md#menu-at-the-top), [menu on the lef
 
 ## Variants and states
 
-In the menu on the left, **titles** sort the entries. Each title names its list. It is bold and dark, without an icon; the entries stay gray.
+In the menu on the left, **titles** sort the entries. Each title names its list. It is bold, without an icon; the entries are lighter and have one.
 
 A **number** on the right says how many items the screen holds. It does not announce something new.
 
@@ -80,7 +80,7 @@ The **current page** has a white line in the bar at the top, and a light pill in
 | **NAV-03** | A single entry has `aria-current`, and it shows which one in both themes and in high contrast. | test |
 | **NAV-04** | A label is a noun, of one or two words, the same as the title of the screen. | review |
 | **NAV-05** | The entries keep the same order on every page. | review |
-| **NAV-06** | A title does not look like an entry: neither the same color nor the same weight. | test |
+| **NAV-06** | A title does not look like an entry: it is bolder and has no icon. On a gray ground, it is also darker. | test |
 
 ## Keyboard and screen readers
 
