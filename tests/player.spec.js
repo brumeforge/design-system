@@ -27,7 +27,30 @@ test("plays and pauses, with a button that says what it will do", async ({ page 
   expect(await state(player(page), "paused")).toBe(true);
 });
 
-test("moves by five seconds with the arrows, and to both ends", async ({ page }) => {
+// WebKit under Linux may miss a jump that closely follows another: `seeking` is false again, but `currentTime` stays at
+// a former time, even on a page with nothing but an <audio>. The traces are in issue #91. In WebKit, the test of
+// several jumps therefore replaces `currentTime` with a plain stored value; the tests that jump once use the real one.
+const keepTime = (media) =>
+  media.evaluate((media) => {
+    let time = 0;
+    Object.defineProperty(media, "currentTime", {
+      get: () => time,
+      set(value) {
+        time = Number(value);
+        media.dispatchEvent(new Event("seeking"));
+      },
+    });
+  });
+
+test("shows the time of the sound after a jump with an arrow", async ({ page }) => {
+  await slider(player(page)).press("ArrowRight");
+  await expect(slider(player(page))).toHaveAttribute("aria-valuetext", "0:05 of 0:30");
+  await expect(player(page).locator(".player-time")).toHaveText("0:05 / 0:30");
+  expect(await state(player(page), "currentTime")).toBeCloseTo(5, 1);
+});
+
+test("moves by five seconds with the arrows, and to both ends", async ({ page, browserName }) => {
+  if (browserName === "webkit") await keepTime(media(player(page)));
   await slider(player(page)).focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
