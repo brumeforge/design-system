@@ -143,6 +143,7 @@ const SECTIONS = {
       Templates: { [TEMPLATES]: "layout-2" },
       Applications: {
         "docs/templates/dashboard.md": "layout-dashboard",
+        "docs/templates/mail.md": "messages",
         "docs/templates/records.md": "list-details",
         "docs/templates/settings.md": "settings",
       },

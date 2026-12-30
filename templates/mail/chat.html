@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-accent="cumulus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat · Postbox</title>
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="page-side">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="page-header">
+      <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Postbox</a>
+      <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+      <div class="page-menu" id="menu" popover>
+        <nav class="nav" aria-label="Main">
+          <p id="nav-0">Chat</p>
+          <ul aria-labelledby="nav-0">
+            <li><a href="chats.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#messages"/></svg>All conversations</a></li>
+            <li><a href="chats.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail-opened"/></svg>Unread <span class="nav-count">2</span></a></li>
+            <li><a href="chats.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#at"/></svg>Mentions <span class="nav-count">0</span></a></li>
+            <li><a href="chats.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#bookmark"/></svg>Saved</a></li>
+          </ul>
+          <p id="nav-1">Switch to</p>
+          <ul aria-labelledby="nav-1">
+            <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Mail <span class="nav-count">3</span></a></li>
+          </ul>
+        </nav>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg><span>Theme</span></button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+        <a class="account" href="#account"><span class="avatar" aria-hidden="true">AM</span>Alex Morgan</a>
+      </div>
+    </header>
+    <main class="panes" id="content" data-reading>
+      <h1 class="visually-hidden">Chat</h1>
+      <section class="pane pane-list" aria-labelledby="list-title">
+        <header class="pane-head">
+          <div>
+            <h2 id="list-title">All conversations</h2>
+            <button class="btn btn-icon" type="button" command="show-modal" commandfor="write" aria-label="New conversation"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#pencil"/></svg></button>
+          </div>
+          <button class="btn search-open" type="button" command="show-modal" commandfor="quick-search"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>Search chat<kbd>Ctrl K</kbd></button>
+        </header>
+        <div class="pane-body convos">
+          <h3 id="day-0">Channels</h3>
+          <ul aria-labelledby="day-0">
+            <li><a href="chat.html" aria-current="true">
+                <span class="avatar avatar-group" aria-hidden="true">H</span>
+                <span class="convo-who"><span>haul-out</span></span>
+                <time datetime="2026-12-29T10:44">10:44 AM</time>
+                <span class="convo-extract">Jonas: Moisture meter is charged, I will bring it.</span>
+            </a></li>
+            <li data-unread><a href="chat.html">
+                <span class="avatar avatar-group" aria-hidden="true">W</span>
+                <span class="convo-who"><span class="visually-hidden">Unread. </span><span>workshop</span></span>
+                <time datetime="2026-12-29T10:12">10:12 AM</time>
+                <span class="convo-extract">Tomasz: The big sander is back from repair.</span>
+            </a></li>
+            <li><a href="chat.html">
+                <span class="avatar avatar-group" aria-hidden="true">F</span>
+                <span class="convo-who"><span>front-desk</span></span>
+                <time datetime="2026-12-28T17:30">Mon</time>
+                <span class="convo-extract">Noor: Keys for the fuel shed are on the hook.</span>
+            </a></li>
+            <li><a href="chat.html">
+                <span class="avatar avatar-group" aria-hidden="true">I</span>
+                <span class="convo-who"><span>insurance-and-compliance-paperwork-2027</span></span>
+                <time datetime="2026-12-22T14:00">Dec 22</time>
+                <span class="convo-extract">Mira: Page 7, both signatures, before the 31st.</span>
+            </a></li>
+          </ul>
+          <h3 id="day-1">Direct messages</h3>
+          <ul aria-labelledby="day-1">
+            <li data-unread><a href="chat.html">
+                <span class="avatar" aria-hidden="true">PR</span>
+                <span class="convo-who"><span class="visually-hidden">Unread. </span><span>Priya Raman</span></span>
+                <time datetime="2026-12-29T10:50">10:50 AM</time>
+                <span class="convo-extract">Can you cover the gate at seven on Thursday?</span>
+            </a></li>
+            <li><a href="chat.html">
+                <span class="avatar" aria-hidden="true">OA</span>
+                <span class="convo-who"><span>Oluwaseun Adebayo-Fitzgerald</span></span>
+                <time datetime="2026-12-29T09:20">9:20 AM</time>
+                <span class="convo-extract">You: Thanks, revision 4 reads well.</span>
+            </a></li>
+            <li><a href="chat.html">
+                <span class="avatar" aria-hidden="true">NH</span>
+                <span class="convo-who"><span>Noor Haddad</span></span>
+                <time datetime="2026-12-28T12:06">Mon</time>
+                <span class="convo-extract">Half past twelve it is.</span>
+            </a></li>
+            <li><a href="chat.html">
+                <span class="avatar" aria-hidden="true">TW</span>
+                <span class="convo-who"><span>Tomasz Wrona</span></span>
+                <time datetime="2026-12-21T08:15">Dec 21</time>
+                <span class="convo-extract">You: One bent length is fine to send back.</span>
+            </a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="pane pane-read" aria-labelledby="channel">
+        <header class="pane-head">
+          <a class="btn btn-quiet btn-icon pane-back" href="chats.html" aria-label="Back to all conversations"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-left"/></svg></a>
+          <div class="pane-name">
+            <h2 id="channel">haul-out</h2>
+            <p class="muted">12 members · Winter lift-out, bay plan and tides</p>
+          </div>
+          <form class="actions" method="get">
+            <button class="btn btn-quiet btn-icon" type="submit" name="show" value="members" aria-label="Show members"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></button>
+            <button class="btn btn-quiet btn-icon" type="submit" name="show" value="saved" aria-label="Saved in this channel"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#bookmark"/></svg></button>
+          </form>
+        </header>
+        <div class="pane-body pane-latest" tabindex="0" role="group" aria-label="Messages in haul-out">
+          <ol class="thread">
+            <li class="separator">Monday, December 28</li>
+            <li>
+              <span class="avatar" aria-hidden="true">TW</span>
+              <header><h3>Tomasz Wrona</h3><time datetime="2026-12-28T16:05">4:05 PM</time></header>
+              <p>Cradles for bays 3 and 4 are welded. Primer goes on tonight.</p>
+            </li>
+            <li>
+              <span class="avatar" aria-hidden="true">PR</span>
+              <header><h3>Priya Raman</h3><time datetime="2026-12-28T16:20">4:20 PM</time></header>
+              <p>Good. I will tell the Marigold owners they can stop worrying.</p>
+            </li>
+            <li class="separator">Tuesday, December 29</li>
+            <li>
+              <span class="avatar" aria-hidden="true">OA</span>
+              <header><h3>Oluwaseun Adebayo-Fitzgerald</h3><time datetime="2026-12-29T08:50">8:50 AM</time></header>
+              <p>Thursday’s tides, straight from the harbor feed:</p>
+              <figure class="snippet">
+                <figcaption id="tides-name"><code>tides-2026-12-31.csv</code></figcaption>
+                <pre tabindex="0" id="tides"><code>time,type,height_m
+01:32,low,0.6
+07:48,high,4.9</code></pre>
+                <button type="button" aria-describedby="tides-name" data-copy="tides" data-copied="Copied"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Copy</button>
+                <p class="visually-hidden" role="status"></p>
+              </figure>
+            </li>
+            <li>
+              <span class="avatar" aria-hidden="true">AM</span>
+              <header><h3>Alex Morgan</h3><time datetime="2026-12-29T09:02">9:02 AM</time></header>
+              <blockquote><b>Oluwaseun</b> Thursday’s tides, straight from the harbor feed</blockquote>
+              <p>So the lift has to start by 7:30 AM. Anyone against meeting at seven?</p>
+            </li>
+            <li class="separator thread-new">New messages</li>
+            <li>
+              <span class="avatar" aria-hidden="true">PR</span>
+              <header><h3>Priya Raman</h3><time datetime="2026-12-29T10:41">10:41 AM</time></header>
+              <p>The operator sent his method statement.</p>
+              <div class="file file-small">
+                <ul aria-label="File">
+                  <li><span class="file-sheet" aria-hidden="true">PDF</span><div><strong>crane-method-statement-v3.pdf</strong><p>620 KB</p></div><div class="actions"><a class="btn btn-quiet btn-icon" href="#file" aria-label="Download crane-method-statement-v3.pdf"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg></a></div></li>
+                </ul>
+              </div>
+            </li>
+            <li class="thread-more">
+              <h3 class="visually-hidden">Priya Raman</h3>
+              <p>Crane is confirmed for Thursday 7:30 AM. Seven works.</p>
+            </li>
+            <li>
+              <span class="avatar" aria-hidden="true">JL</span>
+              <header><h3>Jonas Lindqvist</h3><time datetime="2026-12-29T10:44">10:44 AM</time></header>
+              <p>Moisture meter is charged, I will bring it.</p>
+            </li>
+          </ol>
+        </div>
+        <p class="typing" role="status">Tomasz Wrona is typing…</p>
+        <form class="composer" method="post">
+          <label class="visually-hidden" for="draft">Message to haul-out</label>
+          <textarea id="draft" name="message" rows="1" placeholder="Message haul-out" required></textarea>
+          <div>
+            <button class="btn btn-quiet btn-icon" type="submit" name="add" value="file" formnovalidate aria-label="Attach a file"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#paperclip"/></svg></button>
+            <button class="btn btn-primary" type="submit" data-busy="Sending"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#send"/></svg>Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <dialog class="dialog search" id="quick-search" closedby="any" aria-label="Search chat">
+      <div class="search-field">
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
+        <input type="text" role="combobox" aria-expanded="false" aria-controls="quick-search-list" aria-autocomplete="list" aria-label="Channel, person or word" placeholder="Channel, person or word" autocomplete="off" spellcheck="false" autofocus>
+        <button class="btn btn-quiet" type="button" command="close" commandfor="quick-search">Close</button>
+      </div>
+      <div role="listbox" id="quick-search-list" aria-label="Results">
+        <div role="group" aria-label="Channels">
+          <a role="option" href="chat.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#messages"/></svg><span><strong>haul-out</strong><small>Winter lift-out, bay plan and tides</small></span></a>
+          <a role="option" href="chat.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#messages"/></svg><span><strong>workshop</strong><small>Tools, stock and repairs</small></span></a>
+        </div>
+        <div role="group" aria-label="People">
+          <a role="option" href="chat.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg><span><strong>Priya Raman</strong><small>Yard manager</small></span></a>
+          <a role="option" href="chat.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg><span><strong>Jonas Lindqvist</strong><small>Surveyor</small></span></a>
+        </div>
+      </div>
+      <div class="search-none" role="status"><p hidden><strong>Nothing for “<span></span>”</strong> Try another word, or the name of a person.</p></div>
+    </dialog>
+    <dialog class="dialog" id="write" aria-labelledby="write-title">
+      <form method="post" novalidate>
+        <h2 id="write-title">New conversation</h2>
+        <div class="field">
+          <label for="write-to">Person or channel</label>
+          <input class="input" id="write-to" name="to" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="write-message">Message</label>
+          <textarea class="input" id="write-message" name="message" rows="6" required></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn btn-quiet" type="button" command="close" commandfor="write">Close</button>
+          <button class="btn btn-primary" type="submit" data-busy="Sending"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#send"/></svg>Send</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
