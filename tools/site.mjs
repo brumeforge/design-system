@@ -718,6 +718,11 @@ function layout(source) {
 <meta property="og:title" content="${name.replaceAll('"', "&quot;")}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${address}">
+<meta property="og:image" content="${SITE}/logos/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brume, a design system in plain HTML and CSS: twelve clouds, each in the color of its sky, above the same mist">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${root}/logos/icons/cumulus.ico" sizes="48x48">
 <link rel="icon" href="${root}/logos/cumulus.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="${root}/logos/icons/cumulus.png">

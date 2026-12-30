@@ -38,6 +38,5 @@ Prouvé par `tests/head.spec.js` : les exemples de la page, JSON-LD compris, ne 
 
 ## Reste ouvert
 
-- **Safari 27.3 et le thème clair forcé.** Avec « Adaptive Dark Mode », `color-scheme: light` ne suffirait pas à garder une page claire ; `brume.css` l'écrit pour `data-theme="light"`. À essayer sur un vrai Safari, puis corriger en `only light` si le défaut se confirme.
-- **Le site de la documentation** n'a pas encore d'image de partage.
+- **Safari 27.3 et le thème clair forcé.** Avec « Adaptive Dark Mode », `color-scheme: light` ne suffirait pas à garder une page claire ; `brume.css` écrit donc `only light` pour `data-theme="light"`, comme WebKit le documente. Pas essayé sur un vrai Safari.
 - **Aucun aperçu réel** n'a été essayé dans les messageries.
