@@ -2247,6 +2247,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   const CHOICES = '[type="checkbox"], [type="radio"]';
   const parts = new WeakMap(); // While the drawer is open: where the fields of each filter are.
   const bars = new WeakMap();
+  const totals = new WeakMap(); // What the count of a list says before any filter.
 
   const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const filtersOf = (form) => [...form.querySelectorAll(".filter")];
@@ -2304,6 +2305,60 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     if (count) count.textContent = filters.filter(valueOf).length || "";
     const bar = form.querySelector(".query");
     if (bar) draw(barOf(bar));
+    if (form.dataset.filters) sift(form);
+  }
+
+  // What a preview holds is a sample: it says nothing of the item.
+  const textOf = (node) =>
+    node.nodeType === Node.TEXT_NODE
+      ? node.data
+      : node.ariaHidden === "true"
+        ? ""
+        : [...node.childNodes].map(textOf).join("");
+
+  // A list already in the page: what does not match hides.
+  function sift(form) {
+    const list = document.getElementById(form.dataset.filters);
+    if (!list) return;
+    const words = plain(form.querySelector(".filters-search input")?.value ?? "").split(/\s+/);
+    const inputs = filtersOf(form).flatMap(fieldsOf).filter((input) => input.matches(CHOICES) && input.value);
+    const chosen = Map.groupBy(inputs.filter((input) => input.checked), (input) => input.name);
+    const holds = (item, { name, value }) => item.getAttribute(`data-${name}`) === value;
+    const items = [...list.querySelectorAll("[data-words]")];
+    const found = items.filter((item) => {
+      const text = plain(`${textOf(item)} ${item.dataset.words}`);
+      return words.every((word) => text.includes(word));
+    });
+    // Without the filter of that name, for the numbers beside its own values.
+    const kept = (except) =>
+      found.filter((item) => [...chosen].every(([name, any]) => name === except || any.some((input) => holds(item, input))));
+
+    const shown = new Set(kept());
+    for (const item of items) item.hidden = !shown.has(item);
+    for (const group of list.querySelectorAll("[data-filters-group]")) {
+      group.hidden = !group.querySelector("[data-words]:not([hidden])");
+    }
+    for (const [name, values] of Map.groupBy(inputs, (input) => input.name)) {
+      const left = kept(name);
+      for (const input of values) {
+        const number = input.closest("label").querySelector(".check-count");
+        if (number) number.textContent = left.filter((item) => holds(item, input)).length;
+      }
+    }
+    const none = list.querySelector("[data-filters-none]");
+    if (none) none.hidden = shown.size > 0;
+    const count = list.querySelector("[data-filters-shown]");
+    if (count) tally(count, shown.size, items.length);
+  }
+
+  // Any other text than the last one written here is a new total, from the server.
+  function tally(count, shown, total) {
+    const last = totals.get(count);
+    const whole = last?.written === count.textContent ? last.whole : count.textContent;
+    const part = count.dataset.filtersShown.replace("{shown}", shown).replace("{total}", total);
+    const written = shown === total ? whole : part;
+    if (count.textContent !== written) count.textContent = written;
+    totals.set(count, { whole, written });
   }
 
   // As if by hand, for the form, for htmx and for the text of the button.
@@ -2626,9 +2681,22 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     );
   }
 
+  // The fields take their first values after this event. A button that goes with the empty state hands the focus over.
+  document.addEventListener("reset", ({ target }) => {
+    if (!target.matches(".filters[data-filters]")) return;
+    const byKeyboard = document.activeElement.matches('[type="reset"]:focus-visible');
+    setTimeout(() => {
+      target.querySelectorAll("[data-filter-find]").forEach(find);
+      refresh(target);
+      if (byKeyboard) target.querySelector(".filters-search input")?.focus();
+    });
+  });
+
   // Sent with Enter: what was open has served.
-  document.addEventListener("submit", ({ target }) => {
+  document.addEventListener("submit", (event) => {
+    const { target } = event;
     if (!target.matches(".filters")) return;
+    if (target.dataset.filters) event.preventDefault();
     for (const panel of target.querySelectorAll(":popover-open")) panel.hidePopover();
     target.querySelector(".drawer[open]")?.close();
     if (bars.has(target.querySelector(".query"))) hide(bars.get(target.querySelector(".query")));

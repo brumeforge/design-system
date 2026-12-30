@@ -4905,6 +4905,13 @@
     }
   }
 
+  /* What acts on the page itself, and would do nothing. */
+  @media (scripting: none) {
+    .filters[data-filters] {
+      display: none;
+    }
+  }
+
   /* What a button opens next to it, or from the bottom of a phone. */
   .panel {
     width: 296px;
