@@ -99,8 +99,7 @@ The site is the first user of Brume. If a page cannot be built with Brume, Brume
   this rule and on its way out: never add a line to it.
 - **Its own rules apply to it.** The site follows the numbered rules of the cards it publishes: page layout, menu,
   heading order, waiting states.
-- **English only**: pages, cards, examples, search. Issues and pull requests stay in French. The cards still in French
-  wait for their translation: the site marks their language, see `isFrench` in `tools/site.mjs`.
+- **English only**: pages, cards, examples, search. Issues and pull requests stay in French.
 - **Two levels of navigation.** The bar holds the four sections: Getting started, Foundations, Components, Templates. The
   menu on the left holds the pages of the section, under titles, each with its icon. A section with two entries is not
   finished.

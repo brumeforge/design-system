@@ -26,7 +26,7 @@ const SHEETS = {
 function keepExamples() {
   if (!document.querySelector(".demo")) return;
   const main = document.querySelector("main");
-  const kept = [...main.querySelectorAll(".prose > :is(h2, h3), article > .snippets > .demo")];
+  const kept = [...main.querySelectorAll(".prose > :is(h2, h3), article > .demo, article > .snippets > .demo")];
   main.replaceChildren(...kept.filter((part, index) => part.matches(".demo") || kept[index + 1]?.matches(".demo")));
   for (const element of document.querySelectorAll("body > :not(main)")) element.remove();
 }

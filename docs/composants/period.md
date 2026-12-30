@@ -200,7 +200,7 @@ A month or a year under way runs to its last day, even one to come: the arrow th
 ## Keyboard and screen readers
 
 - In the calendar, the arrows go from one day or week to another, <kbd>Home</kbd> and <kbd>End</kbd> to the ends of the week, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to the month before or after. <kbd>Enter</kbd> chooses the first day, then the second one, in any order.
-- <kbd>Escape</kbd> closes the panel and gives the focus back to the button.
+- <kbd>Esc</kbd> closes the panel and gives the focus back to the button.
 - Each day is read in full: "Saturday, December 12, 2026".
 
 ## Without JavaScript, with htmx

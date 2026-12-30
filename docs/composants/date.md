@@ -226,7 +226,7 @@ An incomplete or impossible entry, such as `02/31/2027`, leaves with the form as
 
 - A date is typed `01/15/2027`, `1 15 27` or `01152027`, in the order that the field shows. Where the hours run to 24, a time is typed `14:30`, `14h30` or `1430`. The field tidies it up when one leaves it. Pasting works.
 - The button opens the calendar and puts the focus in it, on the chosen day, otherwise on today. The arrows go from one day or week to another, <kbd>Home</kbd> and <kbd>End</kbd> to the ends of the week, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to the month before or after.
-- <kbd>Enter</kbd> chooses the day and closes. <kbd>Escape</kbd> closes without changing anything. The focus returns to the button.
+- <kbd>Enter</kbd> chooses the day and closes. <kbd>Esc</kbd> closes without changing anything. The focus returns to the button.
 - Each day is read in full: "Friday, January 15, 2027". The day in words is read with the field.
 
 ## Without JavaScript, with htmx

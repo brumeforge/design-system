@@ -52,7 +52,7 @@ Answer these for yourself, and tell the user only what is surprising:
   loading, empty, very long text, text twice as long (translations), many items, 320 px wide,
   touch, dark theme, forced colours, no JavaScript. Keep those that apply.
   In an existing component, a missing or broken state is a defect: fix it when it belongs to the
-  request, otherwise list it under "À corriger" in the inventory and tell the user. The card never
+  request, otherwise list it under "To fix" in the inventory and tell the user. The card never
   passes a defect off as a rule.
 - **What do the keyboard and a screen reader get?** Start from the native element, otherwise from
   the matching pattern of the ARIA Authoring Practices Guide.
@@ -123,8 +123,8 @@ nothing stays `hidden` until the script shows it.
 of the site, in `CARD_ICONS` of `tools/site.mjs`; its family comes from the inventory.
 
 **Card**: `docs/composants/<name>.md`, from [card.md](card.md). `segmented.md` shows the expected
-length and tone. In the inventory, link the name to the card and set the state to `Livré`, or to
-`Livré, à corriger` when a defect remains listed.
+length and tone. In the inventory, link the name to the card and set the state to `Delivered`, or to
+`Delivered, to fix` when a defect remains listed.
 Numbered rules keep the identifiers of the mockup (`BTN-02`); a new family takes three letters,
 and a retired number is never used again, because reviews and agents quote them.
 

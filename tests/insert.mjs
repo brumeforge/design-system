@@ -11,15 +11,15 @@ export async function insert(page, html) {
   return page.locator("#inserted");
 }
 
-// A chart of the given rows: { "lundi": [1, null] }.
+// A chart of the given rows: { "Monday": [1, null] }.
 export function chart(kind, series, rows, attributes = "", caption = "") {
   const cell = (value) => (value === null ? "<td></td>" : `<td data-value="${value}">${value}</td>`);
   const row = ([name, values]) =>
     `<tr${name.endsWith("*") ? " data-partial" : ""}><th scope="row">${name}</th>${values.map(cell).join("")}</tr>`;
   return `<figure class="chart" data-chart="${kind}" ${attributes}>
-    <figcaption><h3>Essai</h3></figcaption>
-    <div class="chart-table" role="region" tabindex="0" aria-label="Essai, en tableau"><table>${caption}
-      <thead><tr><th scope="col">Jour</th>${series.map((name) => `<th scope="col">${name}</th>`).join("")}</tr></thead>
+    <figcaption><h3>Trial</h3></figcaption>
+    <div class="chart-table" role="region" tabindex="0" aria-label="Trial, as a table"><table>${caption}
+      <thead><tr><th scope="col">Day</th>${series.map((name) => `<th scope="col">${name}</th>`).join("")}</tr></thead>
       <tbody>${Object.entries(rows).map(row).join("")}</tbody>
     </table></div>
   </figure>`;
