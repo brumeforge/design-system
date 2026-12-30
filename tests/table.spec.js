@@ -171,7 +171,7 @@ test("the current page is the only one with a frame, in forced colours too", asy
 
 test("without a frame, the text lines up with the page around it", async ({ page }) => {
   await page.goto(CARD);
-  const plain = page.locator(".demo .table-plain:not(:has(.table-detail))");
+  const plain = page.locator(".demo .table-plain:not(:has(.table-detail, tfoot))");
   for (const width of [1000, 320]) {
     await page.setViewportSize({ width, height: 640 });
     const { x } = await plain.boundingBox();
@@ -534,4 +534,35 @@ test.describe("a detail that htmx brings", () => {
     await expect(cell.getByText("Loading the details")).toHaveCount(0);
     await expect(title).toBeFocused();
   });
+});
+
+test("sets the sums against the amounts, in columns and in blocks", async ({ page }) => {
+  await page.goto(CARD);
+  const sums = page.locator("table", { has: page.locator("tfoot") });
+  const right = (locator) => locator.evaluate((el) => el.getBoundingClientRect().right - parseFloat(getComputedStyle(el).paddingRight));
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const amounts = await sums.locator("tr > td:last-child").all();
+    expect(amounts).toHaveLength(7);
+    const edge = await right(amounts.at(-1));
+    for (const amount of amounts.slice(width === 320 ? 2 : 0)) expect(await right(amount), `${width} px`).toBeCloseTo(edge, 0);
+    const [name, amount] = await sums.locator(".table-sum").last().locator("> *").evaluateAll((all) => all.map((el) => el.getBoundingClientRect().toJSON()));
+    expect(name.right).toBeLessThanOrEqual(amount.left + 1);
+    if (width === 1280) await expect(sums.locator(".table-sum > th").last()).toHaveCSS("text-align", "end");
+    expect(name.top).toBe(amount.top);
+  }
+});
+
+test("leaves alone a last row that sums each column", async ({ page }) => {
+  await page.goto(CARD);
+  const plain = page.locator(".table-plain:has(tfoot)");
+  await plain.locator("tfoot").evaluate((foot) => {
+    foot.innerHTML = '<tr><th scope="row">Total</th><td>1 done</td><td class="number">128.5</td><td class="number">$12,480.00</td></tr>';
+  });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(plain.locator("tfoot td").first()).toHaveCSS("text-align", "start");
+  await page.setViewportSize({ width: 320, height: 800 });
+  await plain.locator("tfoot tr").evaluate((row) => row.insertAdjacentHTML("beforeend", "<td>Six workshops</td><td>Two in progress</td>"));
+  const cells = await plain.locator("tfoot td").evaluateAll((all) => all.map((el) => el.getBoundingClientRect().right));
+  expect(Math.max(...cells)).toBeLessThanOrEqual(320);
 });
