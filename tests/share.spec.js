@@ -30,6 +30,6 @@ test("a name stays beside its colour in a narrow column", async ({ page }) => {
 
 test("a share without rows does not stop the others", async ({ page }) => {
   await page.goto("/_site/docs/composants/figures.html");
-  const block = await insert(page, '<table class="share"><caption>Rien</caption></table><span data-trend="1 2"></span>');
+  const block = await insert(page, '<table class="share"><caption>Nothing</caption></table><span data-trend="1 2"></span>');
   await expect(block.locator("[data-trend] svg")).toHaveCount(1);
 });

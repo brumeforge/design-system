@@ -1,39 +1,50 @@
-# Liste de faits
+# Fact list
 
-Montrer ce que l'on sait d'une chose : des noms et leurs valeurs.
+Show what is known about one thing: names and their values.
 
-<!-- Autres noms : description définition -->
+<!-- Also called: description list definition key value properties -->
 
-- **À employer** dans une fiche ou un récapitulatif, pour lire.
-- **Prendre plutôt** un [tableau](table.md) pour comparer plusieurs choses, des champs pour modifier.
+- **Use it** on the page of an item or in a summary, to read.
+- **Use something else** to compare several things ([table](table.md)), or to edit (fields).
 
-## Exemple
+## Example
 
 ```html demo
 <dl class="facts">
   <div><dt>Application</dt><dd>Photos</dd></div>
-  <div><dt>Contenu</dt><dd>18 204 fichiers, 96,4 Go</dd></div>
-  <div><dt>Empreinte</dt><dd><code>9f2c41d07be85a3361c0e4d2f7a98b15c6e03d7f24ab9180</code></dd></div>
-  <div><dt>Restaurée par</dt><dd class="muted">Personne</dd></div>
+  <div><dt>Content</dt><dd>18,204 files, 96.4 GB</dd></div>
+  <div><dt>Checksum</dt><dd><code>9f2c41d07be85a3361c0e4d2f7a98b15c6e03d7f24ab9180</code></dd></div>
+  <div><dt>Restored by</dt><dd class="muted">Nobody</dd></div>
 </dl>
 ```
 
-## Contrat
+## Variants
 
-| Classe ou élément | Rôle |
+**With a link or a badge.** The value leads to another page, or gives a state.
+
+```html demo
+<dl class="facts">
+  <div><dt>Started by</dt><dd><a href="#example">Camille Roussel</a></dd></div>
+  <div><dt>State</dt><dd><span class="badge badge-danger">Failed</span></dd></div>
+</dl>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `<dl class="facts">` | Obligatoire. |
-| `<div>` | Obligatoire, un par fait. Il contient un `<dt>`, puis un `<dd>`. |
-| `<dt>` | Le nom, en gris. Deux ou trois mots. |
-| `<dd>` | La valeur. Un [lien](link.md), un [code](text.md#codes-et-touches) ou un [badge](badge.md) peuvent s'y trouver. |
-| `muted` | Sur le `<dd>` d'une valeur absente. |
+| `<dl class="facts">` | Required. |
+| `<div>` | Required, one per fact. It holds a `<dt>`, then a `<dd>`. |
+| `<dt>` | The name, in gray. Two or three words. |
+| `<dd>` | The value. It can hold a [link](link.md), a [code](text.md#code-and-keys) or a [badge](badge.md). |
+| `muted` | On the `<dd>` of a missing value. |
 
-Quand la place manque, la valeur passe sous le nom. Une valeur trop longue passe à la ligne, sans être coupée.
+When room is short, the value goes under the name. A value that is too long wraps, without being cut.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **FAI-01** | Une valeur absente s'écrit : « Personne », « Jamais », « Non renseigné ». Ni case vide, ni tiret. | relecture |
-| **FAI-02** | L'ordre est le même sur toutes les fiches du même type, le plus consulté d'abord. | relecture |
-| **FAI-03** | Le nom ne répète pas le titre de la fiche : « Contenu », pas « Contenu de la sauvegarde ». | relecture |
+| **FAI-01** | A missing value is written: "Nobody", "Never", "Not provided". No empty cell, no dash. | review |
+| **FAI-02** | The order is the same on all the pages of the same kind, the most consulted fact first. | review |
+| **FAI-03** | The name does not repeat the title of the page: "Content", not "Content of the backup". | review |

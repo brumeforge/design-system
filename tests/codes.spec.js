@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/codes.html";
 const LINES = "7KQF-4MRN\nX2PD-9HTW\nB6VC-3JLG\nN8RY-5SKE";
-const demo = (page) => page.locator(".demo");
-const copy = (page) => demo(page).getByRole("button", { name: "Copier les codes" });
-const copied = (page) => demo(page).getByRole("button", { name: "Codes copiés" });
+const demo = (page) => page.locator(".demo").first();
+const copy = (page) => demo(page).getByRole("button", { name: "Copy the codes" });
+const copied = (page) => demo(page).getByRole("button", { name: "Codes copied" });
 
 // The clipboard belongs to the machine: the page gets another one.
 const setClipboard = (page, clipboard) =>
@@ -17,7 +17,7 @@ test("copies one code per line, and says so", async ({ page }) => {
   await copy(page).press("Enter");
 
   await expect(copied(page)).toBeFocused();
-  await expect(demo(page).getByRole("status")).toHaveText("Codes copiés");
+  await expect(demo(page).getByRole("status")).toHaveText("Codes copied");
   expect(await page.evaluate(() => window.copied)).toBe(LINES);
 });
 

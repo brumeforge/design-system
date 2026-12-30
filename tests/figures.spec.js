@@ -21,7 +21,7 @@ test("short of room, the trend goes and the figure stays", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(CARD);
   await expect(page.locator(".figures [data-trend] > svg").first()).toBeHidden();
-  await expect(page.locator(".figures").getByText("1 190 €")).toBeVisible();
+  await expect(page.locator(".figures").getByText("€1,190")).toBeVisible();
   await expect(page.locator(".table [data-trend]").first()).toBeVisible();
 });
 
@@ -30,7 +30,7 @@ for (const figure of ["48,253,114", "1 245 853", "12 345 678,90 €"]) {
     await page.goto(CARD);
     const block = await insert(
       page,
-      `<div class="figures"><div><span>Requêtes</span><strong>${figure}</strong><span data-trend="10 20 15"></span><small>cette semaine</small></div></div>`,
+      `<div class="figures"><div><span>Requests</span><strong>${figure}</strong><span data-trend="10 20 15"></span><small>this week</small></div></div>`,
     );
     const seen = new Set();
     for (let width = 150; width <= 360; width += 10) {

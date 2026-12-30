@@ -1,15 +1,15 @@
 # Avatar
 
-Reconnaître une personne ou un groupe d'un coup d'œil, par une image ou par ses initiales.
+Recognize a person or a group at a glance, by an image or initials.
 
-<!-- Autres noms : photo portrait profil initiales persona -->
+<!-- Also called: photo portrait profile picture initials persona -->
 
-- **À employer** devant le nom d'une personne ou d'un groupe, là où l'on en cherche un parmi d'autres, et pour le compte dans le menu.
-- **Prendre plutôt** une [image](image.md) pour une photo que l'on regarde, une [étiquette](badge.md) pour nommer un groupe dans une cellule. Pas d'avatar dans un journal : il répéterait les mêmes visages à chaque ligne.
+- **Use it** before the name of a person or a group, where people look for one among others, and for the account in the menu.
+- **Use something else** for a photo to look at ([image](image.md)), or to name a group in a cell ([tag](badge.md)). No avatar in a log: it would repeat the same faces on every row.
 
-## Exemple
+## Example
 
-Rond pour une personne, carré arrondi avec `avatar-group` pour un groupe. Les initiales sont toujours écrites ; l'image, s'il y en a une, les recouvre.
+Round for a person, a rounded square with `avatar-group` for a group. The initials are always written; the image, if there is one, covers them.
 
 ```html demo
 <ul class="rows">
@@ -17,121 +17,121 @@ Rond pour une personne, carré arrondi avec `avatar-group` pour un groupe. Les i
     <div>
       <span class="avatar" aria-hidden="true">CR<img src="../../examples/media/portrait.svg" alt=""></span>
       <strong>Camille Roussel</strong>
-      <p>Peut modifier, depuis le 3 octobre 2026</p>
+      <p>Can edit, since October 3, 2026</p>
     </div>
     <div class="actions">
-      <button class="btn" type="button">Retirer<span class="visually-hidden"> Camille Roussel</span></button>
+      <button class="btn" type="button">Remove<span class="visually-hidden"> Camille Roussel</span></button>
     </div>
   </li>
   <li>
     <div>
       <span class="avatar avatar-group" aria-hidden="true">F</span>
-      <strong>Famille</strong>
-      <p>Groupe de 6 personnes, peut voir</p>
+      <strong>Family</strong>
+      <p>Group of 6 people, can view</p>
     </div>
     <div class="actions">
-      <button class="btn" type="button">Retirer<span class="visually-hidden"> Famille</span></button>
+      <button class="btn" type="button">Remove<span class="visually-hidden"> Family</span></button>
     </div>
   </li>
   <li>
     <div>
       <span class="avatar" aria-hidden="true">AV</span>
       <strong>Anne-Sophie Vandenbroucke-Delacourt</strong>
-      <p>Peut modifier, depuis le 8 mars 2025</p>
+      <p>Can edit, since March 8, 2025</p>
     </div>
     <div class="actions">
-      <button class="btn" type="button">Retirer<span class="visually-hidden"> Anne-Sophie Vandenbroucke-Delacourt</span></button>
+      <button class="btn" type="button">Remove<span class="visually-hidden"> Anne-Sophie Vandenbroucke-Delacourt</span></button>
     </div>
   </li>
 </ul>
 ```
 
-## Variantes et états
+## Variants and states
 
-**Dans un tableau.** Avant le nom, dans la cellule qui nomme la ligne.
+**In a table.** Before the name, in the cell that names the row.
 
 ```html demo
 <div class="table">
   <table>
-    <caption class="visually-hidden">Personnes</caption>
+    <caption class="visually-hidden">People</caption>
     <thead>
-      <tr><th scope="col">Nom</th><th scope="col">Dernière connexion</th></tr>
+      <tr><th scope="col">Name</th><th scope="col">Last sign-in</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><span class="avatar" aria-hidden="true">CR<img src="../../examples/media/portrait.svg" alt=""></span><a href="#exemple">Camille Roussel</a><small>camille@maison.example</small></th><td data-label="Vue :"><time datetime="2026-12-28T09:12">Aujourd’hui, 09:12</time></td></tr>
-      <tr><th scope="row"><span class="avatar" aria-hidden="true">TK<img src="../../examples/media/portrait-haut.svg" alt=""></span><a href="#exemple">Théo Kouassi</a><small>theo@maison.example</small></th><td data-label="Vue :"><time datetime="2026-12-27T21:03">Hier, 21:03</time></td></tr>
-      <tr><th scope="row"><span class="avatar" aria-hidden="true">AV</span><a href="#exemple">Anne-Sophie Vandenbroucke-Delacourt</a><small>anne-sophie@maison.example</small></th><td data-label="Vue :"><time datetime="2026-12-10">10 déc. 2026</time></td></tr>
+      <tr><th scope="row"><span class="avatar" aria-hidden="true">CR<img src="../../examples/media/portrait.svg" alt=""></span><a href="#example">Camille Roussel</a><small>camille@maison.example</small></th><td data-label="Seen:"><time datetime="2026-12-28T09:12">Today, 9:12 AM</time></td></tr>
+      <tr><th scope="row"><span class="avatar" aria-hidden="true">TK<img src="../../examples/media/portrait-haut.svg" alt=""></span><a href="#example">Théo Kouassi</a><small>theo@maison.example</small></th><td data-label="Seen:"><time datetime="2026-12-27T21:03">Yesterday, 9:03 PM</time></td></tr>
+      <tr><th scope="row"><span class="avatar" aria-hidden="true">AV</span><a href="#example">Anne-Sophie Vandenbroucke-Delacourt</a><small>anne-sophie@maison.example</small></th><td data-label="Seen:"><time datetime="2026-12-10">Dec 10, 2026</time></td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-Dans un tableau sans cadre, il s'aligne sur le texte de la page.
+In a table without a frame, it is level with the text of the page.
 
 ```html demo
 <div class="table table-plain">
   <table>
-    <caption class="visually-hidden">Groupes de Camille Roussel</caption>
+    <caption class="visually-hidden">Groups of Camille Roussel</caption>
     <thead>
-      <tr><th scope="col">Groupe</th><th scope="col" class="number">Personnes</th></tr>
+      <tr><th scope="col">Group</th><th scope="col" class="number">People</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><span class="avatar avatar-group" aria-hidden="true">N<img src="../../logos/cirrus.svg" alt=""></span><a href="#exemple">Nuages</a></th><td class="number" data-label="Personnes :">24</td></tr>
-      <tr><th scope="row"><span class="avatar avatar-group" aria-hidden="true">ÉN</span><a href="#exemple">Équipe de nuit</a></th><td class="number" data-label="Personnes :">4</td></tr>
+      <tr><th scope="row"><span class="avatar avatar-group" aria-hidden="true">C<img src="../../logos/cirrus.svg" alt=""></span><a href="#example">Clouds</a></th><td class="number" data-label="People:">24</td></tr>
+      <tr><th scope="row"><span class="avatar avatar-group" aria-hidden="true">NS</span><a href="#example">Night shift</a></th><td class="number" data-label="People:">4</td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-**Pour le compte.** Dans le lien `account` de la [mise en page](page.md), il est plus petit, sans rien ajouter.
+**For the account.** In the `account` link of the [page layout](page.md), it is smaller, with nothing to add.
 
 ```html
-<a class="account" href="/compte">
+<a class="account" href="/account">
   <span class="avatar" aria-hidden="true">CR</span>
   Camille Roussel
 </a>
 ```
 
-**Sans nom à côté.** Quand la place manque vraiment, l'avatar porte le nom entier. Il est lu, et montré au survol, mais pas sous un doigt : ce nom doit se trouver ailleurs dans la page.
+**Without a name beside it.** When there is really no room, the avatar carries the full name. The name is read, and shown on hover, but not by touch: it must be found elsewhere on the page.
 
 ```html demo
 <span class="avatar" role="img" title="Sacha Morel">SM</span>
 ```
 
-**Image en chargement.** Un fond uni garde la place, et le nom se lit à côté.
+**Image loading.** A plain ground holds the place, and the name is read beside it.
 
-**Image introuvable.** Les initiales reviennent.
+**Image not found.** The initials come back, as for a person without an image.
 
-## Contrat
+## Contract
 
-| Élément, classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<span class="avatar">` | Obligatoire. Premier enfant de ce qui porte le nom : le `<div>` d'une [ligne](rows.md), la cellule `<th scope="row">` d'un [tableau](table.md), le lien `account`. |
-| Texte | Obligatoire, même avec une image : une ou deux lettres. |
-| `avatar-group` | S'ajoute pour un groupe. |
-| `<img src="…" alt="">` | Facultatif, après les initiales. `alt` est toujours vide. |
-| `aria-hidden="true"` | Obligatoire à côté du nom écrit. |
-| `role="img"` et `title` | À la place d'`aria-hidden`, seulement sans nom à côté. `title` est le nom entier. |
+| `<span class="avatar">` | Required. First child of what carries the name: the `<div>` of a [row](rows.md), the `<th scope="row">` cell of a [table](table.md), the `account` link. |
+| Text | Required, even with an image: one or two letters. |
+| `avatar-group` | Added for a group. |
+| `<img src="…" alt="">` | Optional, after the initials. `alt` is always empty. |
+| `aria-hidden="true"` | Required next to the written name. |
+| `role="img"` and `title` | In place of `aria-hidden`, only without a name beside it. `title` is the full name. |
 
-La taille dépend de l'endroit : 24 px pour le compte, 32 px ailleurs.
+The size depends on the place: 24 px for the account, 32 px elsewhere.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **AVA-01** | Rond pour une personne, carré pour un groupe, dans toute l'application. | relecture |
-| **AVA-02** | Initiales : la première lettre du premier et du dernier mot, en capitales, accents gardés. Un seul mot donne une seule lettre. | relecture |
-| **AVA-03** | Aucune couleur tirée du nom : elle passerait pour un état. | relecture |
-| **AVA-04** | Le nom est écrit à côté, et l'avatar se tait. Seul, il dit le nom entier. | test |
-| **AVA-05** | Une image introuvable laisse voir les initiales. | test |
-| **AVA-06** | L'image est recadrée au centre, jamais étirée. En fournir une version carrée d'au moins 96 px, pas la photo entière. | test, relecture |
-| **AVA-07** | L'image vient de l'application. Un service extérieur saurait qui regarde qui. | relecture |
-| **AVA-08** | Dans une liste, toutes les lignes ont un avatar, ou aucune. | relecture |
+| **AVA-01** | Round for a person, square for a group, in the whole application. | review |
+| **AVA-02** | Initials: the first letter of the first and the last word, in capitals, with their accents. A single word gives a single letter. | review |
+| **AVA-03** | No color drawn from the name: it would pass for a state. | review |
+| **AVA-04** | The name is written beside it, and the avatar stays silent. Alone, it says the full name. | test |
+| **AVA-05** | An image that is not found leaves the initials in sight. | test |
+| **AVA-06** | The image is cropped to its center, never stretched. Provide a square version of at least 96 px, not the whole photo. | test, review |
+| **AVA-07** | The image comes from the application. An outside service would know who looks at whom. | review |
+| **AVA-08** | In a list, every row has an avatar, or none does. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-L'avatar ne reçoit pas le focus : c'est le nom qui porte le lien. Un lecteur d'écran lit « Camille Roussel », sans les initiales.
+The avatar does not take the focus: the name carries the link. A screen reader says "Camille Roussel", without the initials.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Tout s'affiche sans script, sauf une image introuvable : elle cache alors les initiales, et le nom reste à côté. `brume.js` la retire, aussi dans un fragment ajouté plus tard. Quand il n'y a pas d'image, ne pas écrire de `<img>`.
+Everything shows without a script, except when an image is not found: it then hides the initials, and the name stays beside it. `brume.js` removes that image, also in a fragment added later. When there is no image, do not write an `<img>`.

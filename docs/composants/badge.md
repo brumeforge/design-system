@@ -1,63 +1,63 @@
-# Badge d'état, étiquette
+# Badge and tag
 
-Le badge dit dans quel état est une chose. L'étiquette dit à quel groupe elle appartient.
+The badge gives the state of a thing. The tag gives the group it belongs to.
 
-<!-- Autres noms : statut pastille chip -->
+<!-- Also called: status pill chip label -->
 
-- **À employer** à côté d'un nom, dans une ligne de liste ou de tableau, dans l'en-tête d'une fiche.
-- **Prendre plutôt** du texte simple pour l'état normal, un [message](message.md) quand il faut expliquer ou faire agir.
+- **Use it** next to a name, in the row of a list or a table, in the header of a page.
+- **Use something else** for the normal state (plain text), or when something must be explained or done ([message](message.md)).
 
-## Badge d'état
-
-```html demo
-<span class="badge badge-danger">Échouée</span>
-```
-
-La couleur suit la gravité.
+## Badge
 
 ```html demo
-<span class="badge badge-danger">Suspendue</span>
-<span class="badge badge-warning">Sans second facteur</span>
-<span class="badge badge-success">Vérifiée</span>
-<span class="badge badge-info">En cours</span>
-<span class="badge">Annulée</span>
+<span class="badge badge-danger">Failed</span>
 ```
 
-## Étiquette
-
-Un groupe ou une catégorie, toujours neutre.
+The color follows the severity.
 
 ```html demo
-<span class="tag">Famille</span>
-<span class="tag">Archives de l’association</span>
+<span class="badge badge-danger">Suspended</span>
+<span class="badge badge-warning">No second factor</span>
+<span class="badge badge-success">Verified</span>
+<span class="badge badge-info">In progress</span>
+<span class="badge">Canceled</span>
 ```
 
-## Contrat
+## Tag
 
-| Classe | Rôle |
+A group or a category, always neutral.
+
+```html demo
+<span class="tag">Family</span>
+<span class="tag">Archives of the association</span>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `badge` | Obligatoire. Seule, elle dessine un état sans gravité : annulé, archivé, désactivé. |
-| `badge-danger` | Échec, blocage, accès retiré. |
-| `badge-warning` | À surveiller, incomplet. |
-| `badge-success` | Résultat attendu, quand il mérite d'être signalé. |
-| `badge-info` | En cours, à venir. |
-| `tag` | Étiquette. Ne se combine pas avec `badge`. |
+| `badge` | Required. Alone, it draws a state without severity: canceled, archived, disabled. |
+| `badge-danger` | Failure, block, access removed. |
+| `badge-warning` | To watch, incomplete. |
+| `badge-success` | Expected result, when it deserves to be pointed out. |
+| `badge-info` | In progress, upcoming. |
+| `tag` | Tag. Does not combine with `badge`. |
 
-Un texte trop long passe à la ligne, sans être coupé. Dans une colonne de [tableau](table.md), le badge garde une seule ligne jusqu'à 200 px de large, soit une petite trentaine de caractères : les autres cellules lui laissent la place. Sur la ligne choisie, le bleu de `badge-info` devient plus soutenu, pour rester visible.
+A text that is too long wraps, without being cut. In a column of a [table](table.md), the badge stays on one line up to 200 px wide, a little under thirty characters: the other cells give way to it. On a selected row, the blue of `badge-info` gets deeper, to stay visible.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **ETA-01** | Le badge est réservé aux états. Un groupe ou une catégorie reste une étiquette neutre. | relecture |
-| **ETA-02** | Le mot suffit pour comprendre, sans la couleur. | relecture |
-| **ETA-03** | Dans une liste, l'état normal reste en texte simple : seules les exceptions portent un badge. | relecture |
-| **ETA-04** | Un à trois mots. | relecture |
-| **ETA-05** | Un même état a le même mot et la même couleur dans toute l'application. | relecture |
-| **ETA-06** | Ni l'un ni l'autre ne se clique. | relecture |
+| **ETA-01** | The badge is kept for states. A group or a category stays a neutral tag. | review |
+| **ETA-02** | The word is enough to understand, without the color. | review |
+| **ETA-03** | In a list, the normal state stays in plain text: only the exceptions carry a badge. | review |
+| **ETA-04** | One to three words. | review |
+| **ETA-05** | The same state has the same word and the same color in the whole application. | review |
+| **ETA-06** | Neither one can be clicked. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Le mot est lu à sa place, dans la phrase, la ligne ou la colonne. Là où rien ne dit de quoi on parle, ajouter le contexte : `<span class="visually-hidden">État : </span>` avant le badge.
+The word is read in its place, in the sentence, the row or the column. Where nothing says what it is about, add the context: `<span class="visually-hidden">State: </span>` before the badge.
 
-Un badge qui change sous les yeux n'est pas annoncé. Si la personne attend ce changement, l'annoncer avec un [message](message.md).
+A badge that changes while the person looks at it is not announced. If the person is waiting for that change, announce it with a [message](message.md).

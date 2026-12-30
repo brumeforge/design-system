@@ -36,7 +36,7 @@ test("a long title wraps beside the arrow, level with the content", async ({ pag
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(CARD);
   const block = blocks(page, 1).first();
-  await block.locator("summary").evaluate((title) => title.lastChild.replaceWith("sauvegarde-".repeat(12)));
+  await block.locator("summary").evaluate((title) => title.lastChild.replaceWith("backup-".repeat(19)));
   await block.locator("summary").click();
   const edges = await block.evaluate((details) => {
     const [title, content] = [document.createRange(), document.createRange()];

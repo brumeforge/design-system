@@ -9,7 +9,7 @@ for (const name of ["badge", "tag"]) {
     const label = page.locator(`.demo .${name}`).first();
     const oneLine = (await label.boundingBox()).height;
     await label.evaluate((element) => {
-      element.textContent = "En attente de la confirmation de l’adresse e-mail";
+      element.textContent = "Waiting for the confirmation of the email address";
       element.parentElement.style.cssText = "display: flex; width: 160px";
     });
     const { width, height } = await label.boundingBox();

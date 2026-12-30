@@ -1,144 +1,164 @@
 # Timeline
 
-Raconter ce qui est arrivé à une seule chose, dans l'ordre.
+Tell what happened to one thing, in order.
 
-- **À employer** dans la fiche d'une sauvegarde, d'un accès, d'une demande : ce qui s'est passé, quand, par qui.
-- **Prendre plutôt** un [tableau](table.md) pour un journal où l'on cherche, trie ou compare, une [liste de lignes](rows.md) quand chaque élément a ses actions.
+- **Use it** on the page of a backup, an access, a request: what happened, when, by whom.
+- **Use something else** for a log to search, sort or compare ([table](table.md)), or when each item has its actions ([row list](rows.md)).
 
-## Exemple
+## Example
 
-L'événement le plus récent est en haut. Chaque jour a son titre et sa liste.
+The most recent event is at the top. Each day has its title and its list.
 
 ```html demo
 <div class="timeline">
-  <h3>Aujourd’hui</h3>
+  <h3>Today</h3>
   <ol>
     <li>
-      <time datetime="2026-12-29T09:12">09:12</time>
+      <time datetime="2026-12-29T09:12">9:12 AM</time>
       <div>
-        <p><strong>Sauvegarde relancée</strong> <span class="badge badge-info">En cours</span></p>
-        <p>Par Camille Roussel</p>
+        <p><strong>Backup restarted</strong> <span class="badge badge-info">In progress</span></p>
+        <p>By Camille Roussel</p>
       </div>
     </li>
     <li>
-      <time datetime="2026-12-29T03:12">03:12</time>
+      <time datetime="2026-12-29T03:12">3:12 AM</time>
       <div>
-        <p><strong>Sauvegarde</strong> <span class="badge badge-danger">Échouée</span></p>
-        <p>Il manquait 6,2 Go sur le disque distant. <a href="#exemple">Lire le rapport</a></p>
+        <p><strong>Backup</strong> <span class="badge badge-danger">Failed</span></p>
+        <p>The remote disk was 6.2 GB short. <a href="#example">Read the report</a></p>
       </div>
     </li>
   </ol>
-  <h3>Hier</h3>
+  <h3>Yesterday</h3>
   <ol>
     <li>
-      <time datetime="2026-12-28T18:40">18:40</time>
+      <time datetime="2026-12-28T18:40">6:40 PM</time>
       <div>
-        <p><strong>Conservation portée de 30 à 90 jours</strong></p>
-        <p>Par Anne-Sophie Vandenbroucke-Delacourt</p>
+        <p><strong>Retention raised from 30 to 90 days</strong></p>
+        <p>By Anne-Sophie Vandenbroucke-Delacourt</p>
       </div>
     </li>
     <li>
-      <time datetime="2026-12-28T03:08">03:08</time>
+      <time datetime="2026-12-28T03:08">3:08 AM</time>
       <div>
-        <p><strong>Sauvegarde terminée</strong></p>
-        <p>18 190 fichiers, 96,4 Go</p>
+        <p><strong>Backup finished</strong></p>
+        <p>18,190 files, 96.4 GB</p>
       </div>
     </li>
   </ol>
 </div>
 ```
 
-## Variantes et états
+## Variants and states
 
-**Événements espacés.** Quand il y a rarement deux événements le même jour, une seule liste, sans titre. La date prend la place de l'heure, qui passe dessous.
+**Events far apart.** When two events rarely fall on the same day, a single list, without a title. The date takes the place of the hour, which goes under it.
 
 ```html demo
 <div class="timeline">
   <ol>
     <li>
-      <time datetime="2026-12-12T14:05">12 déc. 2026<small>14:05</small></time>
+      <time datetime="2026-12-12T14:05">Dec 12, 2026<small>2:05 PM</small></time>
       <div>
-        <p><strong>Accès rendu à Noé Lambert</strong></p>
-        <p>Par Camille Roussel</p>
+        <p><strong>Access given back to Noé Lambert</strong></p>
+        <p>By Camille Roussel</p>
       </div>
     </li>
     <li>
-      <time datetime="2026-10-03T09:41">3 oct. 2026<small>09:41</small></time>
+      <time datetime="2026-10-03T09:41">Oct 3, 2026<small>9:41 AM</small></time>
       <div>
-        <p><strong>Accès retiré à Noé Lambert</strong></p>
-        <p>Par Camille Roussel</p>
+        <p><strong>Access removed from Noé Lambert</strong></p>
+        <p>By Camille Roussel</p>
       </div>
     </li>
   </ol>
 </div>
 ```
 
-**Avec un état.** Le point prend la couleur du [badge](badge.md). Sans badge, il est gris.
+**With a state.** The dot takes the color of the [badge](badge.md). Without a badge, it is gray.
 
 ```html demo
 <div class="timeline">
   <ol>
     <li>
-      <time datetime="2026-12-29T09:12">09:12</time>
-      <div><p><strong>Vérification des fichiers</strong> <span class="badge badge-info">En cours</span></p></div>
+      <time datetime="2026-12-29T09:12">9:12 AM</time>
+      <div><p><strong>File check</strong> <span class="badge badge-info">In progress</span></p></div>
     </li>
     <li>
-      <time datetime="2026-12-29T08:55">08:55</time>
-      <div><p><strong>Disque distant</strong> <span class="badge badge-success">Rétabli</span></p></div>
+      <time datetime="2026-12-29T08:55">8:55 AM</time>
+      <div><p><strong>Remote disk</strong> <span class="badge badge-success">Restored</span></p></div>
     </li>
     <li>
-      <time datetime="2026-12-29T03:15">03:15</time>
-      <div><p><strong>Disque distant</strong> <span class="badge badge-danger">Injoignable</span></p></div>
+      <time datetime="2026-12-29T03:15">3:15 AM</time>
+      <div><p><strong>Remote disk</strong> <span class="badge badge-danger">Unreachable</span></p></div>
     </li>
     <li>
-      <time datetime="2026-12-29T03:02">03:02</time>
-      <div><p><strong>Disque distant</strong> <span class="badge badge-warning">Presque plein</span></p></div>
+      <time datetime="2026-12-29T03:02">3:02 AM</time>
+      <div><p><strong>Remote disk</strong> <span class="badge badge-warning">Almost full</span></p></div>
     </li>
     <li>
-      <time datetime="2026-12-29T03:00">03:00</time>
-      <div><p><strong>Sauvegarde commencée</strong></p></div>
+      <time datetime="2026-12-29T03:00">3:00 AM</time>
+      <div><p><strong>Backup started</strong></p></div>
     </li>
   </ol>
 </div>
 ```
 
-## Contrat
+**With a link.** What happened can lead to its page.
 
-| Classe ou élément | Rôle |
+```html demo
+<div class="timeline">
+  <ol>
+    <li>
+      <time datetime="2026-12-29T09:41">9:41 AM</time>
+      <div>
+        <p><strong><a href="#example">Report sent</a></strong></p>
+        <p>To Sacha Morel</p>
+      </div>
+    </li>
+    <li>
+      <time datetime="2026-12-29T09:30">9:30 AM</time>
+      <div><p><strong><a href="#example">Restore finished</a></strong></p></div>
+    </li>
+  </ol>
+</div>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `<div class="timeline">` | Obligatoire. |
-| Un titre | Un par jour, avant sa liste. `<h2>`, `<h3>` ou `<h4>` selon la page : l'apparence ne change pas. Aucun quand les événements sont espacés. |
-| `<ol>` | Obligatoire. Un `<li>` par événement. |
-| `<time datetime="…">` | Obligatoire, premier enfant du `<li>`. L'heure sous un titre de jour, sinon la date. |
-| `<small>` | Dans le `<time>` d'une date : l'heure. |
-| `<div>` | Obligatoire, après le `<time>`. Un ou plusieurs `<p>`. |
-| `<strong>` | Obligatoire, dans le premier `<p>`. Ce qui s'est passé. Il peut contenir un [lien](link.md). |
-| `badge` | Facultatif, après le `<strong>`. L'état, qui donne aussi sa couleur au point : aucune classe à ajouter. |
-| Les `<p>` suivants | Facultatifs. Qui, combien, pourquoi, en gris. |
+| `<div class="timeline">` | Required. |
+| A title | One per day, before its list. `<h2>`, `<h3>` or `<h4>` depending on the page: the look does not change. None when the events are far apart. |
+| `<ol>` | Required. One `<li>` per event. |
+| `<time datetime="…">` | Required, first child of the `<li>`. The hour under the title of a day, otherwise the date. |
+| `<small>` | In the `<time>` of a date: the hour. |
+| `<div>` | Required, after the `<time>`. One or more `<p>`. |
+| `<strong>` | Required, in the first `<p>`. What happened. It can hold a [link](link.md). |
+| `badge` | Optional, after the `<strong>`. The state, which also gives its color to the dot: no class to add. |
+| The next `<p>` elements | Optional. Who, how many, why, in gray. |
 
-La colonne des heures prend la largeur de la plus longue. Un texte trop long passe à la ligne, sans être coupé.
+The column of hours is as wide as the longest one. A text that is too long wraps, without being cut.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **TIM-01** | Une timeline parle d'une seule chose, celle de la fiche. Les événements de plusieurs choses vont dans un tableau. | relecture |
-| **TIM-02** | Le plus récent en haut, les jours comme les heures. | relecture |
-| **TIM-03** | Seule une exception, ou ce qui est en cours, porte un badge. L'ordinaire s'écrit en toutes lettres : « Sauvegarde terminée ». | relecture |
-| **TIM-04** | Avec un badge, le titre nomme la chose et le badge dit son état, sans le répéter : « Sauvegarde », puis « Échouée ». | relecture |
-| **TIM-05** | Un badge au plus par événement. | relecture |
-| **TIM-06** | Le point a la même taille pour tous les événements, et la couleur du badge. | test |
-| **TIM-07** | « Aujourd'hui » et « Hier », puis la date : « Dimanche 27 décembre ». L'année s'ajoute si ce n'est pas celle en cours. | relecture |
-| **TIM-08** | Une heure exacte, jamais « il y a 2 heures » : elle resterait fausse sur une page ouverte. | relecture |
-| **TIM-09** | Vingt événements au plus, puis un [lien](link.md) « Afficher les événements précédents » sous la timeline. | relecture |
-| **TIM-10** | Sans aucun événement, un [état vide](empty.md) prend la place. | relecture |
+| **TIM-01** | A timeline is about one thing, the one of the page. The events of several things go in a table. | review |
+| **TIM-02** | The most recent at the top, for days as for hours. | review |
+| **TIM-03** | Only an exception, or what is in progress, carries a badge. The ordinary is written in full: "Backup finished". | review |
+| **TIM-04** | With a badge, the title names the thing and the badge gives its state, without repeating it: "Backup", then "Failed". | review |
+| **TIM-05** | One badge per event at most. | review |
+| **TIM-06** | The dot has the same size for every event, and the color of the badge. | test |
+| **TIM-07** | "Today" and "Yesterday", then the date: "Sunday, December 27". Add the year if it is not the current one. | review |
+| **TIM-08** | An exact hour, never "2 hours ago": it would become wrong on a page left open. | review |
+| **TIM-09** | Twenty events at most, then a [link](link.md) "Show earlier events" under the timeline. | review |
+| **TIM-10** | Without any event, an [empty state](empty.md) takes the place. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Les titres de jour permettent de sauter d'un jour à l'autre. L'heure est lue avant l'événement. Le fil et les points ne sont pas annoncés : le badge dit déjà l'état.
+The titles of the days let people jump from one day to another. The hour is read before the event. The thread and the dots are not announced: the badge already gives the state.
 
-Un événement ajouté sous les yeux n'est pas annoncé. Si la personne l'attend, le dire avec un [message](message.md).
+An event added while the person looks at the page is not announced. If the person is waiting for it, say so with a [message](message.md).
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Rien ne demande de script. « Afficher les événements précédents » est un lien vers une page qui les montre. Avec htmx, la réponse ajoute des `<li>` à la dernière liste si elle continue le même jour, sinon un titre et une liste. Le lien reste alors à sa place, pour garder le focus. Au dernier envoi, il disparaît : mettre le focus sur le premier événement ajouté, avec `tabindex="-1" autofocus`.
+Nothing needs a script. "Show earlier events" is a link to a page that shows them. With htmx, the response adds `<li>` elements to the last list if it continues the same day, otherwise a title and a list. The link then stays in its place, to keep the focus. With the last batch, it goes away: move the focus to the first event added, with `tabindex="-1" autofocus`.

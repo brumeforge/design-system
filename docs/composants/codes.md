@@ -1,11 +1,13 @@
-# Codes à garder
+# Codes to keep
 
-Montrer des codes à mettre en lieu sûr, et les copier d'un geste.
+Show codes to store in a safe place, and copy them at once.
 
-- **À employer** pour des codes de secours, une clé d'API, un secret affiché une seule fois.
-- **Prendre plutôt** un [code dans le texte](text.md#codes-et-touches) pour une valeur que l'on peut relire à tout moment.
+<!-- Also called: backup recovery codes api key token secret -->
 
-## Exemple
+- **Use it** for recovery codes, an API key, a secret that is shown only once.
+- **Use something else** for a value that can be read again at any time ([code in the text](text.md#code-and-keys)).
+
+## Example
 
 ```html demo
 <ul class="codes" id="spare-codes">
@@ -15,38 +17,55 @@ Montrer des codes à mettre en lieu sûr, et les copier d'un geste.
   <li><code>N8RY-5SKE</code></li>
 </ul>
 <div class="actions">
-  <button class="btn" type="button" data-copy="spare-codes" data-copied="Codes copiés">
+  <button class="btn" type="button" data-copy="spare-codes" data-copied="Codes copied">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>
-    Copier les codes
+    Copy the codes
   </button>
   <p class="visually-hidden" role="status"></p>
 </div>
 ```
 
-## Contrat
+## Variants
 
-| Classe ou attribut | Rôle |
+**A single long code.** It takes the full width, and wraps when room is short.
+
+```html demo
+<ul class="codes" id="api-key">
+  <li><code>hbr_4f9c1e7a2d8b6035c1fa97e04b3d82c6a5f01e9d7b48c236</code></li>
+</ul>
+<div class="actions">
+  <button class="btn" type="button" data-copy="api-key" data-copied="Key copied">
+    <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>
+    Copy the key
+  </button>
+  <p class="visually-hidden" role="status"></p>
+</div>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `<ul class="codes">` | Obligatoire. Un `<li>` par code, sur deux colonnes au plus. Un code trop long passe à la ligne. |
-| `<code>` | Obligatoire. Distingue le I, le l et le 1. |
-| `data-copy` | Sur le bouton : l'`id` de ce qu'il faut copier. Un code par ligne arrive dans le presse-papiers. |
-| `data-copied` | Obligatoire avec `data-copy`. Le libellé du bouton une fois la copie faite. |
-| `<p class="visually-hidden" role="status">` | Obligatoire, vide, juste après le bouton. `brume.js` y écrit le même libellé pour les lecteurs d'écran. |
+| `<ul class="codes">` | Required. One `<li>` per code, in two columns at most. A code that is too long wraps. |
+| `<code>` | Required. Tells I, l and 1 apart. |
+| `data-copy` | On the button: the `id` of what to copy. One code per line goes to the clipboard. |
+| `data-copied` | Required with `data-copy`. The label of the button once the copy is done. |
+| `<p class="visually-hidden" role="status">` | Required, empty, just after the button. `brume.js` writes the same label in it for screen readers. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **COD-01** | Dire à quoi servent les codes et s'ils seront encore affichés. | relecture |
-| **COD-02** | Des codes affichés une seule fois sont dans une [fenêtre](dialog.md) que seul un bouton ferme, ou sur une page qui demande de confirmer. | relecture |
-| **COD-03** | Le libellé ne change que si la copie a réussi. | test |
+| **COD-01** | Say what the codes are for and whether they will be shown again. | review |
+| **COD-02** | Codes shown only once are in a [dialog](dialog.md) that only a button closes, or on a page that asks to confirm. | review |
+| **COD-03** | The label changes only if the copy succeeded. | test |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab mène au bouton. La copie faite est annoncée, et le focus reste en place.
+Tab leads to the button. Once the copy is done, it is announced, and the focus stays in place.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, le bouton n'est pas affiché : les codes se sélectionnent. Inséré plus tard, il marche sans réglage.
+Without a script, the button is not shown: the codes can be selected. Inserted later, it works with nothing to set.
 
-Hors HTTPS, le navigateur ferme son presse-papiers aux pages : `brume.js` passe alors par l'ancienne méthode. Si elle échoue aussi, les codes restent sélectionnés et le libellé ne change pas.
+Outside HTTPS, the browser closes its clipboard to pages: `brume.js` then uses the older method. If that one fails too, the codes stay selected and the label does not change.

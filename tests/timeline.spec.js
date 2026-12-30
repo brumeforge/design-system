@@ -57,7 +57,7 @@ test("a long name stays inside a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const list = timeline(page, 1);
   await list.locator("strong").first().evaluate((title) => {
-    title.textContent = "2026-08-24_Bretagne_panorama_assemble_version_definitive.tiff";
+    title.textContent = "2026-08-24_Brittany_panorama_assembled_final_version.tiff";
   });
   expect(await list.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
 });

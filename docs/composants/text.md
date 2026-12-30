@@ -1,73 +1,78 @@
-# Texte
+# Text
 
-Les titres, le texte courant, les codes et les touches. Tout vient des éléments HTML, sauf le texte secondaire.
+Titles, body text, codes and keys, all from plain HTML elements.
 
-- **À employer** partout dans l'interface.
-- **Prendre plutôt** un [long texte](prose.md) pour un article, un commentaire ou tout contenu venu de Markdown, une [liste de faits](facts.md) pour des noms et leurs valeurs, un [message](message.md) pour ce qui vient de se passer.
+<!-- Also called: typography heading paragraph kbd rule -->
 
-## Titres
+Only the secondary text needs a class, `muted`.
+
+- **Use it** everywhere in the interface.
+- **Use something else** for an article, a comment or any content that comes from Markdown ([long text](prose.md)), for names and their values ([fact list](facts.md)), or for what has just happened ([message](message.md)).
+
+## Titles
 
 ```html demo
-<h2>Titre de section</h2>
-<h3>Titre de bloc</h3>
+<h2>Section title</h2>
+<h3>Block title</h3>
+<h4>Title inside a block</h4>
 ```
 
-Le titre de la page est un `<h1>` de 24 px. Une section a un `<h2>` de 18 px. Les niveaux suivants ont la taille du texte, 14 px, en gras.
+The title of the page is an `<h1>` of 24 px. A section has an `<h2>` of 18 px. The next levels have the size of the text, 14 px, in bold.
 
-## Texte courant
+## Body text
 
 ```html demo
-<p>La restauration est <strong>définitive</strong> : seuls les <em>fichiers</em> reviennent en arrière.</p>
-<p class="muted">Terminée à 03:14, en 14 minutes</p>
-<p><small class="muted">Au moins douze caractères.</small></p>
+<p>The restore is <strong>permanent</strong>: only the <em>files</em> go back in time.</p>
+<p class="muted">Finished at 3:14 AM, in 14 minutes</p>
+<p><small class="muted">At least twelve characters.</small></p>
 ```
 
-## Codes et touches
+## Code and keys
 
 ```html demo
-<p>L’adresse <code>203.0.113.77</code> est bloquée.</p>
-<p>Chercher : <kbd>Ctrl</kbd> <kbd>K</kbd></p>
+<p>The address <code>203.0.113.77</code> is blocked.</p>
+<p>Search: <kbd>Ctrl</kbd> <kbd>K</kbd></p>
 ```
 
-Un bloc de code garde ses lignes. Trop longues, elles défilent, et le bord droit s'estompe tant qu'il reste quelque chose à voir.
+A block of code keeps its lines. When they are too long, they scroll, and the right edge fades as long as something is left to see.
 
 ```html demo
-<pre tabindex="0"><code>rsync --archive --checksum --dry-run /srv/sauvegardes/2026-12-27/photos/ /srv/restauration/photos/</code></pre>
+<pre tabindex="0"><code>rsync --archive --checksum --dry-run /srv/backups/2026-12-27/photos/ /srv/restore/photos/</code></pre>
 ```
 
-## Séparation
+## Separation
 
-Un filet sépare deux sujets sans titre. Entre deux façons de faire la même chose, prendre le [séparateur « ou »](separator.md).
+A line separates two subjects without a title. Between two ways to do the same thing, use the ["or" separator](separator.md).
 
 ```html demo
-<p>Dernière sauvegarde cette nuit.</p>
+<p>Last backup finished last night.</p>
 <hr>
-<p>Prochaine sauvegarde demain à 03:00.</p>
+<p>Next backup tomorrow at 3:00 AM.</p>
 ```
 
-## Contrat
+## Contract
 
-| Élément ou classe | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<h1>` à `<h6>` | Le niveau suit le plan de la page, jamais la taille voulue. |
-| `<strong>` | Un mot important, en graisse 600. |
-| `<em>` | Une insistance, en italique. |
-| `<small>` | Petit texte, 13 px : l'aide d'un champ, une légende. |
-| `muted` | Texte secondaire, en gris. S'ajoute à n'importe quel élément de texte. |
-| `<code>` | Code, identifiant, adresse IP. |
-| `<kbd>` | Une touche. Un élément par touche, séparés par une espace. |
-| `<pre tabindex="0"><code>` | Bloc de code. `tabindex` permet de le faire défiler au clavier. |
-| `<hr>` | Filet, avec 16 px de part et d'autre. |
+| `<h1>` to `<h6>` | The level follows the outline of the page, never the size one wants. |
+| `<strong>` | An important word, in weight 600. |
+| `<em>` | An emphasis, in italics. |
+| `<small>` | Small text, 13 px: the hint of a field, a caption. |
+| `muted` | Secondary text, in gray. Added to any text element. |
+| `<code>` | Code, identifier, IP address. |
+| `<kbd>` | A key. One element per key, separated by a space. |
+| `<pre tabindex="0"><code>` | Block of code. `tabindex` lets the keyboard scroll it. |
+| `<hr>` | Line, with 16 px on each side. |
 
-Les autres éléments n'ont aucune marge : l'espace entre eux vient de la mise en page.
+The other elements have no margin: the space between them comes from the layout.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **TYP-01** | Codes, identifiants et adresses IP sont en chasse fixe, pour ne pas confondre I, l et 1, ni O et 0. | relecture |
-| **TYP-02** | Graisse 400 pour lire, 500 pour repérer (nom, bouton, menu actif), 600 pour les titres. Pas de 700. | relecture |
-| **TYP-03** | Rien sous 13 px. | test |
-| **TYP-04** | Un seul `<h1>` par page, et aucun niveau sauté. | relecture |
-| **TYP-05** | Le texte en gris reste utile mais secondaire : une consigne ou une erreur n'est jamais en gris. | relecture |
-| **TYP-06** | Les mots sont écrits en minuscules avec leurs accents, jamais tout en capitales. | relecture |
+| **TYP-01** | Codes, identifiers and IP addresses are in a fixed-width font, so that I, l and 1, or O and 0, are not confused. | review |
+| **TYP-02** | Weight 400 to read, 500 to spot (name, button, current menu entry), 600 for titles. No 700. | review |
+| **TYP-03** | Nothing under 13 px. | test |
+| **TYP-04** | A single `<h1>` per page, and no level skipped. | review |
+| **TYP-05** | Gray text stays useful but secondary: an instruction or an error is never in gray. | review |
+| **TYP-06** | Words are written in lowercase, with their accents, never all in capitals. | review |
