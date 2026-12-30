@@ -3851,6 +3851,27 @@
     font-size: 11px;
   }
 
+  /* An avatar, then a name and what goes with it. */
+  .byline {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .byline > :last-child {
+    display: grid;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .byline strong {
+    font-weight: 500;
+  }
+
+  .byline small {
+    color: var(--ink-muted);
+  }
+
   /* In the room made before the text, which keeps one edge however many lines it takes. */
   .rows > li > :first-child:has(> .avatar),
   .table th[scope="row"]:has(> .avatar) {
