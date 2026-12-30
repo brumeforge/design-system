@@ -61,6 +61,7 @@ The families and their order make the menu of the site.
 | [Number and amount](number.md) | `number` | Delivered |
 | [Badge and tag](badge.md) | `badge`, `tag` | Delivered |
 | [Avatar](avatar.md) | `avatar` | Delivered |
+| [Calendar](agenda.md): week, month, events | `week`, `month`, `event`, `cal-list` | Delivered |
 | [Conversations](convos.md), or messages to choose from | `convos` | Delivered |
 | [Message thread](thread.md), and where to write one | `thread`, `composer` | Delivered |
 | [Timeline](timeline.md) | `timeline` | Delivered |

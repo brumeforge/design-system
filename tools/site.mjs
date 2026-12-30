@@ -20,6 +20,7 @@ const COPIES = ["brume", "examples", "logos", "mails", "templates"];
 // The icon of each component in the menu of the site, any of Tabler: apps do not receive them.
 const CARD_ICONS = {
   actions: "layout-distribute-vertical",
+  agenda: "calendar-week",
   audio: "volume",
   avatar: "user-circle",
   back: "arrow-left",

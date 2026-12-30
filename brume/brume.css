@@ -8628,6 +8628,1217 @@
     }
   }
 
+  /* One entry of a calendar, in the colour of its calendar, with its icon and its state. */
+  .event > a {
+    display: block;
+    border: 1px solid transparent;
+    border-inline-start: 3px solid var(--series);
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--series) 16%, var(--ground));
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .event > a:hover {
+    background: color-mix(in oklab, var(--series) 26%, var(--ground));
+    color: var(--ink);
+  }
+
+  .event .icon {
+    display: inline;
+    width: 14px;
+    height: 14px;
+    margin-inline-end: 4px;
+    vertical-align: -2px;
+  }
+
+  .event-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  /* What is over recedes. */
+  .event:is([data-past], .week-day[data-past] *):not([data-state]) > a {
+    background: color-mix(in oklab, var(--series) 7%, var(--ground));
+    border-inline-start-color: color-mix(in oklab, var(--series) 55%, var(--ground));
+    color: var(--ink-muted);
+  }
+
+  .event[data-state="tentative"] > a {
+    border: 1px dashed var(--series);
+    border-inline-start: 3px dashed var(--series);
+    background: var(--ground);
+  }
+
+  .event[data-state="declined"] > a {
+    border-color: var(--line);
+    border-inline-start-color: var(--edge);
+    background: var(--ground);
+    color: var(--ink-muted);
+  }
+
+  .event[data-state="declined"] > a .event-title {
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+
+  @media (forced-colors: active) {
+    .event:not([data-timed]) > a {
+      border-color: CanvasText;
+    }
+  }
+
+  /* Which calendar is which, and the ones to show. Unchecking one hides its events, without a script. */
+  .cal-key {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-inline-start: 3px solid var(--series);
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--series) 16%, var(--ground));
+    color: var(--ink);
+  }
+
+  .cal-key .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .cal-list {
+    padding-block-start: 8px;
+  }
+
+  .cal-list.field > legend {
+    padding-inline: 11px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .cal-list > .check {
+    padding-inline: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  body:has(.cal-list [value="1"]:not(:checked)) :is(.event, .month-marks > span)[data-series="1"],
+  body:has(.cal-list [value="2"]:not(:checked)) :is(.event, .month-marks > span)[data-series="2"],
+  body:has(.cal-list [value="3"]:not(:checked)) :is(.event, .month-marks > span)[data-series="3"],
+  body:has(.cal-list [value="4"]:not(:checked)) :is(.event, .month-marks > span)[data-series="4"] {
+    display: none;
+  }
+
+  /* A week: seven lists, one per day. Narrow, they read as an agenda; wide, each event has its place on the hours. */
+  .week-frame {
+    container: brume-week / inline-size;
+  }
+
+  .week-days {
+    display: grid;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .week-day {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 8px;
+    align-content: start;
+    padding: 8px;
+    scroll-margin-block-start: 8px;
+  }
+
+  .week-day + .week-day {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .week-day > h2 {
+    padding: 6px 4px;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+  }
+
+  .week-day > h2 abbr {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .week-day > h2 .day-full,
+  .week-day > h2 .day-today {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .week-day > ol {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .week-day[data-today] > h2 abbr {
+    color: var(--link);
+  }
+
+  .week-day .day-number {
+    display: inline-block;
+    min-width: 30px;
+    border-radius: var(--radius);
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .week-day[data-today] .day-number {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .week-day .event > a {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    column-gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .week-day .event > a > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .week-day .event > a > .event-time {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    font-size: 13px;
+  }
+
+  .week-day .event-to,
+  .week-day .event-state {
+    display: block;
+    color: var(--ink-muted);
+  }
+
+  .week-day .event-time {
+    display: grid;
+    align-content: start;
+  }
+
+  .week-day .event-state {
+    order: 1;
+  }
+
+  .week-day .event-dash {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .week-day .event-meta {
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .week-day .event-place + .event-cal::before {
+    content: "· ";
+  }
+
+  /* The current time: a line of text in the agenda, a rule across the column in the grid. */
+  .week-day .week-now {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--link);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .week-day .week-now::after {
+    flex: 1;
+    border-top: 2px solid var(--link);
+    content: "";
+  }
+
+  .week-free {
+    padding: 8px 2px;
+    color: var(--ink-muted);
+  }
+
+  .week-days-nav,
+  .week-hours,
+  .week-allday {
+    display: none;
+  }
+
+  /* The server places an event by its hours, rounded to 15 minutes: data-start and data-end. */
+  .week [data-start] {
+    --from: calc(var(--from-ten, 0) + var(--from-one, 0) + var(--from-part, 0));
+  }
+
+  .week [data-start^="1"] {
+    --from-ten: 10;
+  }
+
+  .week [data-start^="2"] {
+    --from-ten: 20;
+  }
+
+  .week [data-start*="1:"] {
+    --from-one: 1;
+  }
+
+  .week [data-start*="2:"] {
+    --from-one: 2;
+  }
+
+  .week [data-start*="3:"] {
+    --from-one: 3;
+  }
+
+  .week [data-start*="4:"] {
+    --from-one: 4;
+  }
+
+  .week [data-start*="5:"] {
+    --from-one: 5;
+  }
+
+  .week [data-start*="6:"] {
+    --from-one: 6;
+  }
+
+  .week [data-start*="7:"] {
+    --from-one: 7;
+  }
+
+  .week [data-start*="8:"] {
+    --from-one: 8;
+  }
+
+  .week [data-start*="9:"] {
+    --from-one: 9;
+  }
+
+  .week [data-start$=":15"] {
+    --from-part: 0.25;
+  }
+
+  .week [data-start$=":30"] {
+    --from-part: 0.5;
+  }
+
+  .week [data-start$=":45"] {
+    --from-part: 0.75;
+  }
+
+  .week [data-end] {
+    --to: calc(var(--to-ten, 0) + var(--to-one, 0) + var(--to-part, 0));
+  }
+
+  .week [data-end^="1"] {
+    --to-ten: 10;
+  }
+
+  .week [data-end^="2"] {
+    --to-ten: 20;
+  }
+
+  .week [data-end*="1:"] {
+    --to-one: 1;
+  }
+
+  .week [data-end*="2:"] {
+    --to-one: 2;
+  }
+
+  .week [data-end*="3:"] {
+    --to-one: 3;
+  }
+
+  .week [data-end*="4:"] {
+    --to-one: 4;
+  }
+
+  .week [data-end*="5:"] {
+    --to-one: 5;
+  }
+
+  .week [data-end*="6:"] {
+    --to-one: 6;
+  }
+
+  .week [data-end*="7:"] {
+    --to-one: 7;
+  }
+
+  .week [data-end*="8:"] {
+    --to-one: 8;
+  }
+
+  .week [data-end*="9:"] {
+    --to-one: 9;
+  }
+
+  .week [data-end$=":15"] {
+    --to-part: 0.25;
+  }
+
+  .week [data-end$=":30"] {
+    --to-part: 0.5;
+  }
+
+  .week [data-end$=":45"] {
+    --to-part: 0.75;
+  }
+
+  .week .event {
+    --lane: 1;
+    --lanes: 1;
+  }
+
+  .week [data-day="1"] {
+    --day: 1;
+  }
+
+  .week [data-day="2"] {
+    --day: 2;
+  }
+
+  .week [data-day="3"] {
+    --day: 3;
+  }
+
+  .week [data-day="4"] {
+    --day: 4;
+  }
+
+  .week [data-day="5"] {
+    --day: 5;
+  }
+
+  .week [data-day="6"] {
+    --day: 6;
+  }
+
+  .week [data-day="7"] {
+    --day: 7;
+  }
+
+  .week [data-days="1"] {
+    --days: 1;
+  }
+
+  .week [data-days="2"] {
+    --days: 2;
+  }
+
+  .week [data-days="3"] {
+    --days: 3;
+  }
+
+  .week [data-days="4"] {
+    --days: 4;
+  }
+
+  .week [data-days="5"] {
+    --days: 5;
+  }
+
+  .week [data-days="6"] {
+    --days: 6;
+  }
+
+  .week [data-days="7"] {
+    --days: 7;
+  }
+
+  .week [data-row="1"] {
+    --at: 1;
+  }
+
+  .week [data-row="2"] {
+    --at: 2;
+  }
+
+  .week [data-row="3"] {
+    --at: 3;
+  }
+
+  .week [data-lane="2"] {
+    --lane: 2;
+  }
+
+  .week [data-lane="3"] {
+    --lane: 3;
+  }
+
+  .week [data-lane="4"] {
+    --lane: 4;
+  }
+
+  .week [data-lanes="2"] {
+    --lanes: 2;
+  }
+
+  .week [data-lanes="3"] {
+    --lanes: 3;
+  }
+
+  .week [data-lanes="4"] {
+    --lanes: 4;
+  }
+
+  .month [data-days="2"] {
+    --days: 2;
+  }
+
+  .month [data-days="3"] {
+    --days: 3;
+  }
+
+  .month [data-days="4"] {
+    --days: 4;
+  }
+
+  .month [data-days="5"] {
+    --days: 5;
+  }
+
+  .month [data-days="6"] {
+    --days: 6;
+  }
+
+  .month [data-days="7"] {
+    --days: 7;
+  }
+
+  @container brume-week (min-width: 700px) {
+    .week {
+      --first: 7;
+      --count: 15;
+      --hour: 48px;
+      --head: 60px;
+      --line-height: 26px;
+      --strip: var(--line-height);
+      display: grid;
+      grid-template-columns: 60px repeat(7, minmax(0, 1fr));
+      grid-template-rows: var(--head) var(--strip) auto;
+      overflow: clip;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--ground);
+    }
+
+    /* The corner stays with the day headers, over the hours that scroll. */
+    .week::before {
+      position: sticky;
+      z-index: 3;
+      top: var(--page-top, 0px);
+      grid-area: 1 / 1 / -1 / 2;
+      align-self: start;
+      height: var(--head);
+      background: var(--ground);
+      content: "";
+    }
+
+    /* From midnight to midnight, when an event is out of the usual hours. */
+    .week[data-hours="all"] {
+      --first: 0;
+      --count: 24;
+    }
+
+    .week[data-rows="2"] {
+      --strip: calc(2 * var(--line-height) + 6px);
+    }
+
+    .week[data-rows="3"] {
+      --strip: calc(3 * var(--line-height) + 6px);
+    }
+
+    .week-days {
+      grid-area: 1 / 1 / -1 / -1;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      border: 0;
+      background: none;
+    }
+
+    .week-day {
+      grid-area: 1 / calc(var(--day) + 1) / -1 / span 1;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      gap: 0;
+      padding: 0;
+      border-inline-start: 1px solid var(--line);
+    }
+
+    .week-day + .week-day {
+      border-block-start: 0;
+    }
+
+    .week-day > h2 {
+      position: sticky;
+      z-index: 3;
+      top: var(--page-top, 0px);
+      grid-area: 1 / 1 / -1 / -1;
+      align-self: start;
+      height: var(--head);
+      padding: 6px 2px 0;
+      background: var(--ground);
+    }
+
+    .week-day > h2 abbr {
+      line-height: 18px;
+    }
+
+    .week-day > ol {
+      position: relative;
+      display: block;
+      grid-area: 3 / 1;
+      height: calc(var(--count) * var(--hour));
+      border-block-start: 1px solid var(--edge);
+      background-image: repeating-linear-gradient(var(--line) 0 1px, transparent 1px var(--hour));
+    }
+
+    .week-day[data-weekend] > :is(h2, ol) {
+      background-color: var(--ground-muted);
+    }
+
+    .week-day[data-today] > ol {
+      background-color: color-mix(in oklab, var(--selection) 45%, var(--ground));
+    }
+
+    .week-day .week-allday-item {
+      display: none;
+    }
+
+    .week-day .event {
+      position: absolute;
+      top: calc((var(--from) - var(--first)) * var(--hour));
+      left: calc((var(--lane) - 1) * 100% / var(--lanes));
+      width: calc(100% / var(--lanes));
+      height: max(22px, (var(--to) - var(--from)) * var(--hour));
+      padding: 1px 2px;
+      container: brume-event / size;
+    }
+
+    .week-day .event:has(:focus-visible) {
+      z-index: 2;
+      left: 0;
+      width: 100%;
+    }
+
+    /* What the keyboard reaches stops under the days and the strip. */
+    .week-day .event > a {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      padding: 0 5px;
+      scroll-margin-block-start: calc(var(--page-top, 0px) + var(--head) + var(--strip) + 4px);
+      font-size: 13px;
+      line-height: 17px;
+    }
+
+    .week-day .event > a > * {
+      flex: none;
+    }
+
+    .week-day .event-time {
+      display: block;
+    }
+
+    .week-day .event-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Read in full, shown when the block is large enough. */
+    .week-day .event :is(.event-time, .event-place, .event-cal) {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .week-day .event-to,
+    .week-day .event-state {
+      display: inline;
+      color: inherit;
+    }
+
+    .week-day .event-dash {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+
+    .week-day .event-meta {
+      color: inherit;
+      line-height: 17px;
+    }
+
+    .week-day .event-state {
+      margin-inline-end: 5px;
+      font-weight: 500;
+    }
+
+    .week-day .week-now {
+      position: absolute;
+      z-index: 1;
+      inset-inline: 0;
+      top: calc((var(--from) - var(--first)) * var(--hour));
+      height: 0;
+      pointer-events: none;
+      border-block-start: 2px solid var(--link);
+    }
+
+    .week-day .week-now::before {
+      position: absolute;
+      top: -5px;
+      left: -4px;
+      border: 4px solid var(--link);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .week-day .week-now::after {
+      content: none;
+    }
+
+    .week-day .week-now span {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @container brume-event (min-height: 38px) {
+      .week-day .event > a {
+        padding-block: 2px;
+      }
+
+      .week-day .event .event-time {
+        position: static;
+        overflow: hidden;
+        width: auto;
+        height: auto;
+        clip-path: none;
+        text-overflow: ellipsis;
+      }
+    }
+
+    @container brume-event (min-height: 56px) {
+      .week-day .event-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal;
+      }
+    }
+
+    @container brume-event (min-height: 80px) {
+      .week-day .event .event-place {
+        position: static;
+        width: auto;
+        height: auto;
+        clip-path: none;
+        text-overflow: ellipsis;
+      }
+    }
+
+    @container brume-event (max-width: 125px) {
+      .week-day .event .event-to {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    /* Side by side: smaller, hyphenated, and the whole width once the keyboard reaches it. */
+    @container brume-event (max-width: 100px) {
+      .week-day .event > a {
+        padding-inline: 2px;
+        font-size: 12px;
+        line-height: 16px;
+        hyphens: auto;
+      }
+
+      .week-day .event :is(.event-time, .event-place) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+      }
+
+      .week-day .event .icon {
+        width: 12px;
+        height: 12px;
+        margin-inline-end: 2px;
+      }
+    }
+
+    @container brume-event (max-width: 100px) and (min-height: 38px) {
+      .week-day .event-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal;
+      }
+    }
+
+    @container brume-event (max-width: 100px) and (min-height: 66px) {
+      .week-day .event-title {
+        -webkit-line-clamp: 4;
+      }
+    }
+
+    .week-free {
+      position: absolute;
+      top: var(--hour);
+      inset-inline: 4px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .week-free .btn {
+      display: none;
+    }
+
+    .week-hours {
+      position: relative;
+      display: block;
+      grid-area: 3 / 1;
+      border-block-start: 1px solid var(--edge);
+      color: var(--ink-muted);
+      font-size: 12px;
+      text-align: end;
+    }
+
+    .week-hours li {
+      height: var(--hour);
+      padding-inline-end: 6px;
+      line-height: 16px;
+      translate: 0 -8px;
+    }
+
+    .week-hours li:first-child {
+      visibility: hidden;
+    }
+
+    .week-hours .week-now {
+      position: absolute;
+      top: calc((var(--from) - var(--first)) * var(--hour));
+      right: 0;
+      height: auto;
+      translate: 0 -90%;
+      background: var(--ground);
+      color: var(--link);
+      font-weight: 600;
+    }
+
+    .week-allday {
+      position: sticky;
+      z-index: 3;
+      top: calc(var(--page-top, 0px) + var(--head));
+      display: grid;
+      grid-area: 2 / 1 / -1 / -1;
+      grid-template-columns: subgrid;
+      grid-auto-rows: var(--line-height);
+      align-self: start;
+      align-content: start;
+      height: var(--strip);
+      padding-block: 3px;
+      background: var(--ground);
+    }
+
+    .week-allday::before {
+      grid-area: 1 / 1;
+      padding-inline-end: 6px;
+      color: var(--ink-muted);
+      content: attr(data-label);
+      font-size: 12px;
+      line-height: 24px;
+      text-align: end;
+    }
+
+    .week-allday > li {
+      grid-row: var(--at);
+      grid-column: calc(var(--day) + 1) / span var(--days);
+      min-width: 0;
+      padding: 1px 2px;
+    }
+
+    .week-allday > li > a {
+      overflow: hidden;
+      padding: 2px 5px;
+      font-size: 13px;
+      line-height: 18px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  /* One day at a time on a phone: the address picks it, otherwise today, or the first day of another week. */
+  @container brume-week (max-width: 440px) {
+    .week-days-nav {
+      display: block;
+      margin-block-end: 8px;
+    }
+
+    .week-days-nav ul {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 2px;
+    }
+
+    .week-days-nav a {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      min-height: 52px;
+      padding: 1px;
+      border-radius: var(--radius);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .week-days-nav abbr {
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      text-decoration: none;
+    }
+
+    .week-days-nav [aria-current] {
+      color: var(--link);
+    }
+
+    .week-days-nav [aria-current] abbr {
+      color: inherit;
+    }
+
+    .week-frame:has(#d1:target) .week-days-nav [href="#d1"],
+    .week-frame:has(#d2:target) .week-days-nav [href="#d2"],
+    .week-frame:has(#d3:target) .week-days-nav [href="#d3"],
+    .week-frame:has(#d4:target) .week-days-nav [href="#d4"],
+    .week-frame:has(#d5:target) .week-days-nav [href="#d5"],
+    .week-frame:has(#d6:target) .week-days-nav [href="#d6"],
+    .week-frame:has(#d7:target) .week-days-nav [href="#d7"],
+    .week-frame:not(:has(.week-day:target)) .week-days-nav [aria-current],
+    .week-frame:not(:has(.week-day:target, [aria-current])) .week-days-nav li:first-child > a {
+      padding: 0;
+      border: 1px solid var(--control);
+      background: var(--selection);
+    }
+
+    .week-day {
+      display: none;
+      grid-template-columns: minmax(0, 1fr);
+      scroll-margin-block-start: 100vh;
+    }
+
+    /* Picking a day keeps the strip in view. */
+    .week-day:target,
+    .week:not(:has(.week-day:target)) .week-day[data-today],
+    .week:not(:has(.week-day:target, .week-day[data-today])) .week-day:first-child {
+      display: grid;
+    }
+
+    .week-day + .week-day {
+      border: 0;
+    }
+
+    .week-day > h2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.3em;
+      align-items: baseline;
+      padding: 2px 4px;
+      text-align: start;
+    }
+
+    .week-day > h2 abbr {
+      display: none;
+    }
+
+    .week-day > h2 .day-full,
+    .week-day > h2 .day-today {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+
+    .week-day > h2 .day-today {
+      margin-inline-start: auto;
+      color: var(--link);
+      font-size: 13px;
+    }
+
+    .week-day .day-number,
+    .week-day[data-today] .day-number {
+      min-width: 0;
+      background: none;
+      color: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+  }
+
+  /* A month: a table, a week per row. Narrow, a day keeps only the icons of its calendars. */
+  .month-frame {
+    container: brume-month / inline-size;
+  }
+
+  .month {
+    width: 100%;
+    overflow: clip;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    border-spacing: 0;
+    background: var(--ground);
+    table-layout: fixed;
+  }
+
+  .month th {
+    padding: 6px 8px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    text-align: start;
+  }
+
+  .month th abbr {
+    text-decoration: none;
+  }
+
+  .month [data-weekend] {
+    background: var(--ground-muted);
+  }
+
+  .month td {
+    position: relative;
+    height: max(116px, (100dvh - 180px) / 5);
+    padding: 4px 4px 6px;
+    border-block-start: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .month :is(th, td) + :is(th, td) {
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .month ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    margin-block-start: 3px;
+  }
+
+  .month .event > a {
+    overflow: hidden;
+    padding: 0 5px;
+    font-size: 13px;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .month .event .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .month time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A timed event is quieter than one that takes the day. */
+  .month .event[data-timed]:not([data-state]) > a {
+    background: none;
+  }
+
+  .month .event[data-timed]:not([data-state]) > a:hover {
+    background: color-mix(in oklab, var(--series) 16%, var(--ground));
+  }
+
+  .month .event[data-timed]:not([data-state]) > a .event-title {
+    font-weight: 400;
+  }
+
+  /* Several days: the bar runs from cell to cell, and names itself again in each week. */
+  .month [data-span="start"],
+  .month [data-span="middle"] {
+    margin-inline-end: -5px;
+  }
+
+  :is(.month [data-span="start"], .month [data-span="middle"]) > a {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .month [data-span="end"],
+  .month [data-span="middle"] {
+    margin-inline-start: -5px;
+  }
+
+  :is(.month [data-span="end"], .month [data-span="middle"]) > a {
+    border-inline-start-width: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .month :is([data-span="middle"], [data-span="end"]):not([data-days]) .icon {
+    visibility: hidden;
+  }
+
+  /* The name runs over the next cells of its bar: they only draw it. */
+  .month [data-days] > a {
+    overflow: visible;
+  }
+
+  .month [data-days] .event-title {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: calc(var(--days) * (100% + 9px) - 9px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .month-date {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 24px;
+    border-radius: 6px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  [data-outside] .month-date {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .month-date:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  .month-date[aria-current] {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+
+  .month-more {
+    display: inline-block;
+    padding-inline: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 24px;
+    text-decoration: none;
+    margin-block-start: 2px;
+  }
+
+  .month-more:hover {
+    text-decoration: underline;
+  }
+
+  .month-marks,
+  .month-today {
+    display: none;
+  }
+
+  /* Today keeps its mark without the colours of the page. */
+  @media (forced-colors: active) {
+    .month-date[aria-current] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    @container brume-week (width > 440px) {
+      .week-day[data-today] .day-number {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+    }
+  }
+
+  @container brume-month (width < 700px) {
+    .month th {
+      padding-inline: 0;
+      text-align: center;
+    }
+
+    .month td {
+      height: 58px;
+      padding: 4px 1px;
+      text-align: center;
+    }
+
+    .month ul,
+    .month .month-more {
+      display: none;
+    }
+
+    /* The whole cell opens the day. */
+    .month-date::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+
+    .month-marks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px 2px;
+      justify-content: center;
+      margin-block-start: 4px;
+    }
+
+    .month-marks > span {
+      color: color-mix(in oklab, var(--series) 70%, var(--ink));
+    }
+
+    .month-marks .icon {
+      width: 11px;
+      height: 11px;
+      stroke-width: 2;
+    }
+
+    .month-today {
+      display: block;
+      margin-block-start: 16px;
+    }
+  }
+
   /* A word longer than the screen breaks, in the grids too. */
   :is(.front, .story-head, .pager, .site, .procedure) {
     overflow-wrap: anywhere;
@@ -9588,6 +10799,25 @@
     .page-side > .page-header .avatar {
       background: var(--shade-deep);
       color: var(--on-accent);
+    }
+
+    .page-header .cal-list {
+      color: var(--on-accent);
+    }
+
+    .page-header .cal-list .hint {
+      color: color-mix(in oklab, var(--on-accent) 84%, var(--sky));
+    }
+
+    .page-header .cal-list input {
+      border-color: var(--on-accent);
+      outline-color: var(--on-accent);
+      background: none;
+    }
+
+    .page-header .cal-list input:checked {
+      --mark: var(--accent);
+      background: var(--on-accent);
     }
 
     .page-header .nav a[aria-current]::after {
