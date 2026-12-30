@@ -7856,6 +7856,15 @@
     }
   }
 
+  /* The parts of a list filtered in the page, each with its title. */
+  [data-filters-group]:not([hidden]) ~ [data-filters-group] {
+    margin-top: 32px;
+  }
+
+  [data-filters-group] > * + * {
+    margin-top: 16px;
+  }
+
   /* A long page to read: its text and components one under the other, and the list of its titles while there is room. */
   .reading {
     display: grid;
@@ -7963,12 +7972,22 @@
 
   .tiles-view {
     display: grid;
+    gap: 8px;
     place-content: center;
     padding: 16px;
     overflow: hidden;
     border-bottom: 1px solid var(--line);
     border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
     background: var(--canvas);
+  }
+
+  /* A component wider than the tile: smaller, seen from its first corner. */
+  .tiles-mini {
+    display: block;
+  }
+
+  .tiles-mini > * {
+    zoom: 0.7;
   }
 
   .tiles-view + div:not(.tiles-view) {
