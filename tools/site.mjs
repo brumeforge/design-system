@@ -145,6 +145,7 @@ const SECTIONS = {
       Applications: {
         "docs/templates/dashboard.md": "layout-dashboard",
         "docs/templates/mail.md": "messages",
+        "docs/templates/calendar.md": "calendar-week",
         "docs/templates/records.md": "list-details",
         "docs/templates/settings.md": "settings",
       },

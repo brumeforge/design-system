@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" data-accent="cumulonimbus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>March 2027 · Almanac</title>
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="page-side">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="page-header">
+      <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Almanac</a>
+      <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+      <div class="page-menu" id="menu" popover>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar-week"/></svg>Week</a></li>
+            <li><a href="month.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar-month"/></svg>Month</a></li>
+          </ul>
+        </nav>
+        <fieldset class="field cal-list">
+          <legend>Calendars</legend>
+          <label class="check"><input type="checkbox" name="calendar" value="1" checked><span class="cal-key" data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span>Work</span></label>
+          <label class="check"><input type="checkbox" name="calendar" value="2" checked><span class="cal-key" data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span>Home</span></label>
+          <label class="check"><input type="checkbox" name="calendar" value="3" checked><span class="cal-key" data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span>Studio<span class="hint">Shared with 6 people</span></span></label>
+          <label class="check"><input type="checkbox" name="calendar" value="4" checked><span class="cal-key" data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span><span>School run<span class="hint">Shared with Theo</span></span></label>
+        </fieldset>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg><span>Theme</span></button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+        <a class="account" href="#account"><span class="avatar" aria-hidden="true">MO</span>Mara Okonjo</a>
+      </div>
+    </header>
+    <main id="content">
+      <div class="board-top">
+        <h1>March 2027</h1>
+        <div class="actions">
+          <div class="actions">
+            <a class="btn btn-icon" href="month.html" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></a>
+            <a class="btn" href="month.html">Today</a>
+            <a class="btn btn-icon" href="month.html" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></a>
+          </div>
+          <button class="btn btn-primary" type="button" command="show-modal" commandfor="new-event"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg>New event</button>
+        </div>
+      </div>
+      <div class="month-frame">
+        <table class="month">
+          <caption class="visually-hidden">March 2027, by week. Each day leads to its events.</caption>
+          <thead>
+            <tr><th scope="col" data-weekend><abbr title="Sunday">Sun</abbr></th><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col" data-weekend><abbr title="Saturday">Sat</abbr></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-weekend data-outside>
+                <a class="month-date" href="index.html"><time datetime="2027-02-28">28</time><span class="visually-hidden">, Sunday, February, nothing planned</span></a>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-01">1</time><span class="visually-hidden">, Monday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="3" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-01T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-02">2</time><span class="visually-hidden">, Tuesday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="1" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><time datetime="2027-03-02T10:00">10 AM</time> Harbor Gardens site walk</strong><span class="visually-hidden">, Work calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-03">3</time><span class="visually-hidden">, Wednesday, March, 2 events</span></a>
+                <ul>
+                  <li class="event" data-series="3" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-03T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                  <li class="event" data-series="1" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><time datetime="2027-03-03T14:00">2 PM</time> Planning officer, Wharf Road</strong><span class="visually-hidden">, Work calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-04">4</time><span class="visually-hidden">, Thursday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="2" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg><time datetime="2027-03-04T18:00">6 PM</time> Yoga</strong><span class="visually-hidden">, Home calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-05">5</time><span class="visually-hidden">, Friday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><time datetime="2027-03-05T08:15">8:15 AM</time> School run</strong><span class="visually-hidden">, School run calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td data-weekend>
+                <a class="month-date" href="index.html"><time datetime="2027-03-06">6</time><span class="visually-hidden">, Saturday, March, nothing planned</span></a>
+              </td>
+            </tr>
+            <tr>
+              <td data-weekend>
+                <a class="month-date" href="index.html"><time datetime="2027-03-07">7</time><span class="visually-hidden">, Sunday, March, nothing planned</span></a>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-08">8</time><span class="visually-hidden">, Monday, March, 2 events</span></a>
+                <ul>
+                  <li class="event" data-series="2" data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg><span>Recycling collection</span></strong><span class="visually-hidden">, all day, Home calendar</span></a></li>
+                  <li class="event" data-series="3" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-08T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-09">9</time><span class="visually-hidden">, Tuesday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="2" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg><time datetime="2027-03-09T13:00">1 PM</time> Dentist, Juno</strong><span class="visually-hidden">, Home calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-10">10</time><span class="visually-hidden">, Wednesday, March, 2 events</span></a>
+                <ul>
+                  <li class="event" data-series="3" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-10T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                  <li class="event" data-series="1" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><time datetime="2027-03-10T14:00">2 PM</time> Marsh Lane, planting list</strong><span class="visually-hidden">, Work calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-11">11</time><span class="visually-hidden">, Thursday, March, 2 events</span></a>
+                <ul>
+                  <li class="event" data-series="3" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-11T11:00">11 AM</time> Portfolio review</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                  <li class="event" data-series="4" data-timed data-state="declined" data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><time datetime="2027-03-11T16:00">4 PM</time> Spring concert rehearsal</strong><span class="visually-hidden">, School run calendar, declined</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-12">12</time><span class="visually-hidden">, Friday, March, 2 events</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><span>Picture day</span></strong><span class="visually-hidden">, all day, School run calendar</span></a></li>
+                  <li class="event" data-series="3" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-12T12:30">12:30 PM</time> Team lunch</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td data-weekend>
+                <a class="month-date" href="index.html"><time datetime="2027-03-13">13</time><span class="visually-hidden">, Saturday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><time datetime="2027-03-13T10:00">10 AM</time> Juno’s swimming</strong><span class="visually-hidden">, School run calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+            </tr>
+            <tr>
+              <td data-weekend>
+                <a class="month-date" href="index.html#d1"><time datetime="2027-03-14">14</time><span class="visually-hidden">, Sunday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="2" data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg><span>Clocks go forward</span></strong><span class="visually-hidden">, all day, Home calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html#d2"><time datetime="2027-03-15">15</time><span class="visually-hidden">, Monday, March, 5 events</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><time datetime="2027-03-15T08:15">8:15 AM</time> School run</strong><span class="visually-hidden">, School run calendar</span></a></li>
+                  <li class="event" data-series="3" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-15T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                </ul>
+                <a class="month-more" href="index.html#d2">+3 more<span class="visually-hidden"> on March 15</span></a>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html#d3"><time datetime="2027-03-16">16</time><span class="visually-hidden">, Tuesday, March, 6 events</span></a>
+                <ul>
+                  <li class="event" data-series="1" data-span="start" data-days="3"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><span>Soil survey at Hollow Reach</span></strong><span class="visually-hidden">, Tuesday, March 16 to Thursday, March 18, Work calendar</span></a></li>
+                  <li class="event" data-series="3" data-timed data-past><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-16T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                </ul>
+                <a class="month-more" href="index.html#d3">+4 more<span class="visually-hidden"> on March 16</span></a>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td data-today>
+                <a class="month-date" href="index.html#d4" aria-current="date"><time datetime="2027-03-17">17</time><span class="visually-hidden">, Wednesday, March, today, 10 events</span></a>
+                <ul>
+                  <li class="event" data-series="1" data-span="middle"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><span class="visually-hidden">Soil survey at Hollow Reach</span></strong><span class="visually-hidden">, Tuesday, March 16 to Thursday, March 18, Work calendar</span></a></li>
+                  <li class="event" data-series="3"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><span>Nadia on leave</span></strong><span class="visually-hidden">, all day, Studio calendar</span></a></li>
+                </ul>
+                <a class="month-more" href="index.html#d4">+8 more<span class="visually-hidden"> on March 17</span></a>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html#d5"><time datetime="2027-03-18">18</time><span class="visually-hidden">, Thursday, March, 5 events</span></a>
+                <ul>
+                  <li class="event" data-series="1" data-span="end"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><span class="visually-hidden">Soil survey at Hollow Reach</span></strong><span class="visually-hidden">, Tuesday, March 16 to Thursday, March 18, Work calendar</span></a></li>
+                  <li class="event" data-series="3" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-18T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                </ul>
+                <a class="month-more" href="index.html#d5">+3 more<span class="visually-hidden"> on March 18</span></a>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html#d6"><time datetime="2027-03-19">19</time><span class="visually-hidden">, Friday, March, 5 events</span></a>
+                <ul>
+                  <li class="event" data-series="2"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg><span>Tax papers due</span></strong><span class="visually-hidden">, all day, Home calendar</span></a></li>
+                  <li class="event" data-series="4" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><time datetime="2027-03-19T08:15">8:15 AM</time> School run</strong><span class="visually-hidden">, School run calendar</span></a></li>
+                </ul>
+                <a class="month-more" href="index.html#d6">+3 more<span class="visually-hidden"> on March 19</span></a>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td data-weekend>
+                <a class="month-date" href="index.html#d7"><time datetime="2027-03-20">20</time><span class="visually-hidden">, Saturday, March, 2 events</span></a>
+                <ul>
+                  <li class="event" data-series="2" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg><time datetime="2027-03-20T09:00">9 AM</time> Allotment: prepare the beds</strong><span class="visually-hidden">, Home calendar</span></a></li>
+                  <li class="event" data-series="4" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><time datetime="2027-03-20T11:30">11:30 AM</time> Juno’s swimming</strong><span class="visually-hidden">, School run calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+            </tr>
+            <tr>
+              <td data-weekend>
+                <a class="month-date" href="index.html"><time datetime="2027-03-21">21</time><span class="visually-hidden">, Sunday, March, nothing planned</span></a>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-22">22</time><span class="visually-hidden">, Monday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="3" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-22T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-23">23</time><span class="visually-hidden">, Tuesday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="1" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><time datetime="2027-03-23T10:00">10 AM</time> Canal Walk, client review</strong><span class="visually-hidden">, Work calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-24">24</time><span class="visually-hidden">, Wednesday, March, 2 events</span></a>
+                <ul>
+                  <li class="event" data-series="3" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-24T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                  <li class="event" data-series="1" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><time datetime="2027-03-24T14:00">2 PM</time> Nursery visit</strong><span class="visually-hidden">, Work calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-25">25</time><span class="visually-hidden">, Thursday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="2" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg><time datetime="2027-03-25T18:00">6 PM</time> Yoga</strong><span class="visually-hidden">, Home calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-26">26</time><span class="visually-hidden">, Friday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="3"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><span>Studio closed: Good Friday</span></strong><span class="visually-hidden">, all day, Studio calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span></span>
+              </td>
+              <td data-weekend>
+                <a class="month-date" href="index.html"><time datetime="2027-03-27">27</time><span class="visually-hidden">, Saturday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><time datetime="2027-03-27T10:00">10 AM</time> Juno’s swimming</strong><span class="visually-hidden">, School run calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+            </tr>
+            <tr>
+              <td data-weekend>
+                <a class="month-date" href="index.html"><time datetime="2027-03-28">28</time><span class="visually-hidden">, Sunday, March, nothing planned</span></a>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-29">29</time><span class="visually-hidden">, Monday, March, 3 events</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-span="start" data-days="6"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><span>Spring break</span></strong><span class="visually-hidden">, Monday, March 29 to Saturday, April 3, School run calendar</span></a></li>
+                  <li class="event" data-series="3"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><span>Studio closed: inventory</span></strong><span class="visually-hidden">, all day, Studio calendar</span></a></li>
+                  <li class="event" data-series="2" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg><time datetime="2027-03-29T11:00">11 AM</time> Boiler service</strong><span class="visually-hidden">, Home calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-30">30</time><span class="visually-hidden">, Tuesday, March, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-span="middle"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><span class="visually-hidden">Spring break</span></strong><span class="visually-hidden">, Monday, March 29 to Saturday, April 3, School run calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td>
+                <a class="month-date" href="index.html"><time datetime="2027-03-31">31</time><span class="visually-hidden">, Wednesday, March, 3 events</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-span="middle"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><span class="visually-hidden">Spring break</span></strong><span class="visually-hidden">, Monday, March 29 to Saturday, April 3, School run calendar</span></a></li>
+                  <li class="event" data-series="3" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg><time datetime="2027-03-31T09:00">9 AM</time> Stand-up</strong><span class="visually-hidden">, Studio calendar</span></a></li>
+                  <li class="event" data-series="1" data-timed><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg><time datetime="2027-03-31T15:00">3 PM</time> Quarter review with Idris</strong><span class="visually-hidden">, Work calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td data-outside>
+                <a class="month-date" href="index.html"><time datetime="2027-04-01">1</time><span class="visually-hidden">, Thursday, April, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-span="middle"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><span class="visually-hidden">Spring break</span></strong><span class="visually-hidden">, Monday, March 29 to Saturday, April 3, School run calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td data-outside>
+                <a class="month-date" href="index.html"><time datetime="2027-04-02">2</time><span class="visually-hidden">, Friday, April, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-span="middle"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><span class="visually-hidden">Spring break</span></strong><span class="visually-hidden">, Monday, March 29 to Saturday, April 3, School run calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+              <td data-weekend data-outside>
+                <a class="month-date" href="index.html"><time datetime="2027-04-03">3</time><span class="visually-hidden">, Saturday, April, 1 event</span></a>
+                <ul>
+                  <li class="event" data-series="4" data-span="end"><a href="event.html"><strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg><span class="visually-hidden">Spring break</span></strong><span class="visually-hidden">, Monday, March 29 to Saturday, April 3, School run calendar</span></a></li>
+                </ul>
+                <span class="month-marks" aria-hidden="true"><span data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="week-frame month-today">
+          <div class="week">
+            <ol class="week-days" aria-label="Today">
+              <li class="week-day" id="today" data-day="4" data-today>
+                <h2><abbr aria-hidden="true">Wed</abbr><span class="day-full">Wednesday, March</span> <span class="day-number">17</span> <span class="day-today">Today</span></h2>
+                <ol>
+                  <li class="event week-allday-item" data-series="1">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg>Soil survey at Hollow Reach</strong>
+                      <span class="event-time">Day 2 of 3</span>
+                      <span class="event-meta"><span class="event-cal">Work<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="event week-allday-item" data-series="3">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Nadia on leave</strong>
+                      <span class="event-time">All day</span>
+                      <span class="event-meta"><span class="event-cal">Studio<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="event" data-series="3" data-start="09:00" data-end="09:15" data-past>
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Stand-up</strong>
+                      <span class="event-time"><time datetime="2027-03-17T09:00">9:00</time> <span class="event-to"><span class="event-dash">– </span><time datetime="2027-03-17T09:15">9:15 AM</time></span></span>
+                      <span class="event-meta"><span class="event-place">Back room</span> <span class="event-cal">Studio<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="event" data-series="1" data-start="10:00" data-end="11:00" data-lane="1" data-lanes="3">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg>Marsh Lane rain garden review</strong>
+                      <span class="event-time"><time datetime="2027-03-17T10:00">10:00</time> <span class="event-to"><span class="event-dash">– </span><time datetime="2027-03-17T11:00">11:00 AM</time></span></span>
+                      <span class="event-meta"><span class="event-place">Meeting room</span> <span class="event-cal">Work<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="event" data-series="3" data-start="10:00" data-end="11:30" data-lane="2" data-lanes="3">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Bare-root stock order</strong>
+                      <span class="event-time"><time datetime="2027-03-17T10:00">10:00</time> <span class="event-to"><span class="event-dash">– </span><time datetime="2027-03-17T11:30">11:30 AM</time></span></span>
+                      <span class="event-meta"><span class="event-place">Phone</span> <span class="event-cal">Studio<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="event" data-series="4" data-start="10:30" data-end="10:45" data-lane="3" data-lanes="3">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg>Call the school</strong>
+                      <span class="event-time"><time datetime="2027-03-17T10:30">10:30</time> <span class="event-to"><span class="event-dash">– </span><time datetime="2027-03-17T10:45">10:45 AM</time></span></span>
+                      <span class="event-meta"><span class="event-cal">School run<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="week-now" data-start="10:45"><span>Now, <time datetime="2027-03-17T10:40">10:40 AM</time></span></li>
+                  <li class="event" data-series="2" data-start="12:00" data-end="12:15">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg>Collect parcel</strong>
+                      <span class="event-time"><time datetime="2027-03-17T12:00">12:00</time> <span class="event-to"><span class="event-dash">– </span><time datetime="2027-03-17T12:15">12:15 PM</time></span></span>
+                      <span class="event-meta"><span class="event-place">Post office</span> <span class="event-cal">Home<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="event" data-series="1" data-start="14:00" data-end="15:30">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg>Alder Court residents’ association: monthly consultation on the courtyard, the drainage and where the bins go</strong>
+                      <span class="event-time"><time datetime="2027-03-17T14:00">2:00</time> <span class="event-to"><span class="event-dash">– </span><time datetime="2027-03-17T15:30">3:30 PM</time></span></span>
+                      <span class="event-meta"><span class="event-place">Alder Court community room</span> <span class="event-cal">Work<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="event" data-series="4" data-start="17:15" data-end="17:45">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg>Pick up Juno</strong>
+                      <span class="event-time"><time datetime="2027-03-17T17:15">5:15</time> <span class="event-to"><span class="event-dash">– </span><time datetime="2027-03-17T17:45">5:45 PM</time></span></span>
+                      <span class="event-meta"><span class="event-place">Fenwick Primary</span> <span class="event-cal">School run<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                  <li class="event" data-series="2" data-start="19:30" data-end="21:00" data-state="tentative">
+                    <a href="event.html">
+                      <strong class="event-title"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg>Choir rehearsal</strong>
+                      <span class="event-time"><span class="event-state">Maybe<span class="visually-hidden">, </span></span><time datetime="2027-03-17T19:30">7:30</time> <span class="event-to"><span class="event-dash">– </span><time datetime="2027-03-17T21:00">9:00 PM</time></span></span>
+                      <span class="event-meta"><span class="event-place">St Anne’s</span> <span class="event-cal">Home<span class="visually-hidden"> calendar</span></span></span>
+                    </a>
+                  </li>
+                </ol>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </main>
+    <dialog class="dialog" id="new-event" aria-labelledby="new-title">
+      <form method="post" action="event.html">
+        <h2 id="new-title">New event</h2>
+        <div class="field">
+          <label for="new-name">Title</label>
+          <input class="input" id="new-name" name="title" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="new-day">Day</label>
+          <div class="date">
+            <input class="input" type="date" id="new-day" name="new-day" value="2027-03-17" aria-describedby="new-day-words" required>
+            <span class="date-words" id="new-day-words"></span>
+            <button type="button" popovertarget="new-day-calendar" aria-label="Open the calendar"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg></button>
+            <div class="panel date-panel" popover id="new-day-calendar" role="dialog" aria-label="Day">
+              <div class="calendar">
+                <button type="button" data-month-step="-1" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+                <button type="button" data-month-step="1" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fields-row">
+          <div class="field"><label for="new-from">Starts</label><input class="input input-time" type="time" id="new-from" name="from" value="11:30" required></div>
+          <div class="field"><label for="new-to">Ends</label><input class="input input-time" type="time" id="new-to" name="to" value="12:00" required></div>
+        </div>
+        <p><a class="link" href="edit.html">More options: guests, repetition, reminder</a></p>
+        <div class="actions">
+          <button class="btn btn-quiet" type="button" command="close" commandfor="new-event">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save event</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
