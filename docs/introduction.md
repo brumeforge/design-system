@@ -7,7 +7,7 @@ Brume is a design system for web applications: one stylesheet, a little JavaScri
 - **Components in plain HTML.** {{count}} of them, from the button to the dashboard. Each one is a documented piece of HTML that you write in the templates of your own language.
 - **A light and a dark theme.** Pages follow the device, or the choice of the person.
 - **One main color for each app**, taken from its logo.
-- **Emails ready to send**, in the same color: [a code, an invitation, an alert, a summary](components/mail.md).
+- **Emails ready to send**, in the same color: [a code, an invitation, an alert, a summary](templates/emails.md).
 - **Rules, not only looks.** Each page says when to use a component, when to take another one, and how to check the result.
 
 ## How it differs

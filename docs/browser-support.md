@@ -16,7 +16,7 @@ Some details show only where the browser knows them, and nothing breaks elsewher
 
 ## Email clients
 
-They follow other rules, and each has its own. See [what to expect in each](components/mail.md#email-clients).
+They follow other rules, and each has its own. See [what to expect in each](templates/email-clients.md).
 
 ## Old browsers
 

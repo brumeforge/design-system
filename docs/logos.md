@@ -6,6 +6,6 @@ One cloud for each application. The color of its sky becomes the [main color](th
 
 ## Use one
 
-- Copy the SVG file as it is: same colors, same proportions. The one exception is the header of an [email](components/mail.md), where the cloud stands on its sky without the tile.
+- Copy the SVG file as it is: same colors, same proportions. The one exception is the header of an [email](templates/emails.md), where the cloud stands on its sky without the tile.
 - Up to 24 px, take the `-small` version of altocumulus and cirrocumulus. The others have a single drawing.
 - Next to the name of the application, the logo is decorative: `alt=""`. Alone, it carries that name.

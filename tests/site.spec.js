@@ -10,7 +10,8 @@ const INTERNAL = ["README.md", "direction-artistique.md", "technique.md"];
 const GUIDES = docs("docs")
   .filter((file) => !INTERNAL.includes(file))
   .map((file) => (file === "introduction.md" ? "index.html" : `docs/${file.replace(/md$/, "html")}`));
-const PAGES = [...GUIDES, "docs/changelog.html", ...CARDS];
+const TEMPLATES = docs("docs/templates").map((file) => `docs/templates/${file.replace("README", "index").replace(/md$/, "html")}`);
+const PAGES = [...GUIDES, "docs/changelog.html", ...CARDS, ...TEMPLATES];
 
 for (const path of PAGES) {
   test.describe(path, () => {

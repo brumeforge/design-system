@@ -10,7 +10,7 @@ The top bar, buttons, links, the selection and charts of one series follow. With
 
 <!-- accents -->
 
-An email cannot read this attribute: its colors are written in the file. Take the [email](components/mail.md) of the same cloud.
+An email cannot read this attribute: its colors are written in the file. Take the [email](templates/emails.md) of the same cloud.
 
 ## Keep the meaning of other colors
 

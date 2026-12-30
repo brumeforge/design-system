@@ -63,7 +63,7 @@ Un nuage par application, à prendre dans [`logos/`](logos/README.md).
 
 ## Mails
 
-Des mails prêts à reprendre, aux couleurs de chaque nuage, dans `mails/`. Copier le dossier du nuage de l'application, et lui seul : voir [la fiche](docs/components/mail.md).
+Des mails prêts à reprendre, aux couleurs de chaque nuage, dans `mails/`. Copier le dossier du nuage de l'application, et lui seul : voir [la page des mails](docs/templates/emails.md).
 
 ## Travailler sur Brume
 
