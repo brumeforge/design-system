@@ -122,6 +122,27 @@ The most recent event is at the top. Each day has its title and its list.
 </div>
 ```
 
+**With earlier events.** A [link](link.md) under the timeline, on its own line.
+
+```html demo
+<div class="timeline">
+  <ol>
+    <li>
+      <time datetime="2026-12-29T03:08">3:08 AM</time>
+      <div>
+        <p><strong>Backup finished</strong></p>
+        <p>18,204 files, 96.6 GB</p>
+      </div>
+    </li>
+    <li>
+      <time datetime="2026-12-29T03:00">3:00 AM</time>
+      <div><p><strong>Backup started</strong></p></div>
+    </li>
+  </ol>
+</div>
+<a class="link" href="#example">Show earlier events</a>
+```
+
 ## Contract
 
 | Class or attribute | Role |
@@ -135,6 +156,7 @@ The most recent event is at the top. Each day has its title and its list.
 | `<strong>` | Required, in the first `<p>`. What happened. It can hold a [link](link.md). |
 | `badge` | Optional, after the `<strong>`. The state, which also gives its color to the dot: no class to add. |
 | The next `<p>` elements | Optional. Who, how many, why, in gray. |
+| `<a class="link">` | Optional, right after the timeline. Leads to the earlier events. |
 
 The column of hours is as wide as the longest one. A text that is too long wraps, without being cut.
 

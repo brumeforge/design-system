@@ -60,6 +60,20 @@ test.describe("on a page without a clipboard", () => {
   });
 });
 
+test("the button keeps clear of the codes", async ({ page }) => {
+  await page.goto(CARD);
+  const gap = (codes) =>
+    codes.evaluate((list) => list.nextElementSibling.getBoundingClientRect().top - list.getBoundingClientRect().bottom);
+  expect(await gap(page.locator("#spare-codes"))).toBe(12);
+
+  // A form and a window have their own spaces.
+  await demo(page).evaluate((element) => (element.innerHTML = `<form class="form">${element.innerHTML}</form>`));
+  expect(await gap(page.locator("#spare-codes"))).toBe(20);
+  await page.goto("/_site/docs/components/dialog.html");
+  await page.getByRole("button", { name: "Show the new codes" }).click();
+  expect(await gap(page.locator("#backup-codes"))).toBe(24);
+});
+
 test("keeps two columns on a narrow phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(CARD);

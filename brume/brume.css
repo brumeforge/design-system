@@ -638,6 +638,11 @@
     overflow-wrap: anywhere;
   }
 
+  /* A form already spaces what it holds. */
+  :where(:not(.form)) > .codes + .actions {
+    margin-top: 12px;
+  }
+
   /* A code and its copy, folded or not. The button shares the first row with what starts it. */
   .snippet,
   .snippets {
@@ -3813,7 +3818,9 @@
     column-gap: 14px;
   }
 
-  .timeline > ol + * {
+  /* Another day, or the link to the earlier events. */
+  .timeline > ol + *,
+  .timeline + .link {
     margin-top: 22px;
   }
 
