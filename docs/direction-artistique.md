@@ -33,6 +33,7 @@
 | Graphiques | La couleur de l'application quand il n'y a qu'une série. À partir de deux, ou à côté d'un échec, une palette fixe qui commence par le bleu : un logo corail passerait pour un échec, un logo vert pour la deuxième série. Quatre couleurs au plus, puis « Autres » en gris. Rouge et orange pour les échecs et les alertes seulement. Chacun se lit aussi en tableau. |
 | Avatars | Ronds pour une personne, carrés arrondis pour un groupe. Sans image, des initiales grises : aucune teinte tirée du nom. |
 | Date et heure | Deux champs, chacun avec son étiquette. Le jour s'écrit aussi en lettres, dans le champ. L'ordre et les 24 heures suivent la langue de la page et le pays, jamais la langue des menus du navigateur. |
+| Nombres et montants | Écrits selon la langue et le pays de la personne, la monnaie étant celle du montant. Monnaie et unité ont le même aspect que le chiffre. Un montant négatif garde la couleur du texte. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. Dans un tableau : flèche bleue, nom en encre, détail sous la ligne, aligné sur le nom. |
 | Envoi de fichiers | Une zone dessinée, avec des feuilles qui citent les formats. Une image montre son aperçu, un document son format. L'avancement se lit sur la ligne de chaque fichier. |
@@ -83,6 +84,7 @@
 | Envoi de fichiers avec un bouton et un texte gris, en champ ou en cadre | Très simple, un peu vieillot |
 | Date et heure dans un seul cadre, avec les heures à côté du calendrier | Les étiquettes « Jour » et « Heure » disparaissent, et une erreur ne désigne plus l'un des deux |
 | Mails en « Lettre » : petit logo, titre noir, texte sur fond uni | « Ciel » lui a été préféré : on y reconnaît l'application avant de lire |
+| Monnaie et unité en gris, à côté du chiffre | Le même aspect leur a été préféré : rendu identique sans script, et deux monnaies voisines se distinguent |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |

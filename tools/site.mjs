@@ -50,6 +50,7 @@ const CARD_ICONS = {
   menu: "dots",
   message: "message",
   nav: "menu-2",
+  number: "decimal",
   page: "layout-sidebar",
   password: "password",
   period: "calendar",

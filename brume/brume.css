@@ -4782,6 +4782,11 @@
     transition: color 0s 1s;
   }
 
+  /* Whole, even « 1,293 GB », whose space could break. */
+  data.number {
+    white-space: nowrap;
+  }
+
   /* A line in the room of a word. */
   [data-trend] {
     display: inline-block;
