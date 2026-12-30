@@ -6302,7 +6302,7 @@
       justify-content: space-between;
     }
 
-    .viewer header .btn {
+    .viewer header .actions > .btn {
       flex: 0 1 auto;
     }
 
