@@ -2324,9 +2324,10 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
       .join("")
       .trim();
 
-  function rangeText({ dataset }, min, max) {
-    const text = min && max ? dataset.between : min ? dataset.from : dataset.upTo;
-    const number = (value) => Number(value).toLocaleString(document.documentElement.lang || undefined);
+  function rangeText(filter, min, max) {
+    const { between, from, upTo, currency, unit } = filter.dataset;
+    const text = min && max ? between : min ? from : upTo;
+    const number = (value) => brume.write(filter, { currency, unit }, value);
     return text.replace("{min}", number(min)).replace("{max}", number(max));
   }
 
@@ -2439,9 +2440,26 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     return bars.get(query);
   }
 
+  // What a person types, « <1,250 » or « >€50 », as « <1250 » and « >50 ». The same comma starts the thousands in English
+  // and the decimals in French: it depends on the page, and on the three digits that follow the thousands.
+  function unformat(text, filter) {
+    const { currency } = filter.dataset;
+    const format = new Intl.NumberFormat(brume.locale(filter), currency ? { style: "currency", currency } : {});
+    const { group, currency: symbol } = Object.fromEntries(format.formatToParts(12345.6).map(({ type, value }) => [type, value]));
+    let typed = text.toUpperCase();
+    if (currency) typed = typed.replaceAll(currency.toUpperCase(), "").replaceAll(symbol.toUpperCase(), "");
+    typed = typed.replace(/[\s'’\p{Sc}]/gu, "");
+    if (group === "," || group === ".") {
+      // By three digits, or by two before the last three, as in India: « 12,34,567 ».
+      const thousands = new RegExp(`(?<![\\d${group}])[1-9]\\d{0,2}(\\${group}\\d{2,3})*\\${group}\\d{3}(?![\\d${group}])`, "g");
+      typed = typed.replace(thousands, (number) => number.replaceAll(group, ""));
+    }
+    return typed.replaceAll(",", ".");
+  }
+
   // « >50 », « <50 », « 50-200 », or « 50 », which may mean either end.
-  function ranges(text) {
-    const typed = text.replace(/\s/g, "").replaceAll(",", ".");
+  function ranges(text, filter) {
+    const typed = unformat(text, filter);
     const number = "(\\d+(?:\\.\\d+)?)";
     const [, sign, first, second] = typed.match(new RegExp(`^([<>]?)${number}(?:[-–]${number})?\\D?$`)) ?? [];
     if (!first) return [];
@@ -2468,7 +2486,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
         const found = fields.filter((field) => plain(labelOf(field)).includes(plain(text)));
         values.push(...found.map((field) => ({ filter, field })));
       } else if (fields.length === 2) {
-        values.unshift(...ranges(text).map((typed) => ({ filter, typed, label: rangeText(filter, ...typed) })));
+        values.unshift(...ranges(text, filter).map((typed) => ({ filter, typed, label: rangeText(filter, ...typed) })));
       } else if (text) {
         texts.push({ filter, typed: [text], label: text });
       }
