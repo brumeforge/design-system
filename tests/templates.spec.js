@@ -20,6 +20,42 @@ test("no template uses an id twice", () => {
   expect(twice).toEqual([]);
 });
 
+const PUBLIC = ["blog/article.html", "blog/index.html", "sign-in/index.html", "site/index.html"];
+
+test("every template has the head of its kind of page", () => {
+  for (const file of FILES) {
+    const [, head] = read(`templates/${file}`).match(/<head>([^]*?)<\/head>/);
+    const values = (pattern) => [...head.matchAll(pattern)].map(([, value]) => value);
+    for (const tag of [
+      '<meta charset="utf-8">',
+      '<meta name="viewport" content="width=device-width, initial-scale=1">',
+      '<meta name="color-scheme" content="light dark">',
+      '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+      '<link rel="icon" href="/static/logo.svg" type="image/svg+xml" sizes="any">',
+      '<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">',
+    ])
+      expect(head, file).toContain(tag);
+    expect(values(/<title>([^<]+)<\/title>/g), file).toHaveLength(1);
+
+    const [canonical] = values(/rel="canonical" href="([^"]*)"/g);
+    const [description] = values(/name="description" content="([^"]*)"/g);
+    expect(Boolean(canonical && description), file).toBe(PUBLIC.includes(file));
+    expect(values(/property="og:url" content="([^"]*)"/g), file).toEqual(canonical ? [canonical] : []);
+    expect(values(/property="og:description" content="([^"]*)"/g), file).toEqual(description ? [description] : []);
+  }
+});
+
+test("the structured data of a template says what its page shows", async ({ page }) => {
+  await page.goto("/_site/templates/blog/article.html");
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(data.headline);
+  await expect(page.locator(".byline").first()).toContainText(data.author.name);
+  await expect(page.locator(".byline time").first()).toHaveAttribute("datetime", data.datePublished);
+  await page.goto("/_site/templates/site/index.html");
+  const [site] = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())["@graph"];
+  await expect(page.locator(".page-header .brand")).toHaveText(site.name);
+});
+
 test("every class of a template belongs to Brume", () => {
   // Some classes are for the script: they have no look of their own.
   const known = new Set([..."brume/brume.css brume/brume.js".split(" ").map(read).join("").matchAll(/\.([a-z][\w-]*)/g)].map(([, name]) => name));
