@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 
 const ROOT = join(import.meta.dirname, "..");
-const NAMES = ["alert", "code", "digest", "invitation"];
+const NAMES = ["alert", "code", "summary", "invitation"];
 const clouds = (folder, pattern) =>
   readdirSync(join(ROOT, folder)).map((file) => file.match(pattern)?.[1]).filter(Boolean).sort();
 const CLOUDS = clouds("logos", /^([a-z]+)\.svg$/);
@@ -126,7 +126,7 @@ for (const name of NAMES) {
 }
 
 test("the name of a bar never touches it", async ({ page }) => {
-  await page.goto("/_site/mails/cumulus/digest.html");
+  await page.goto("/_site/mails/cumulus/summary.html");
   const gaps = await page.locator("th").evaluateAll((names) =>
     names.map((name) => {
       const text = document.createRange();
@@ -174,19 +174,33 @@ test("the mist continues the sky", async ({ page }) => {
   expect(seams.filter(({ sky, mist }) => sky !== mist)).toEqual([]);
 });
 
-test("the card shows each mail, with its HTML and its text to copy", async ({ page }) => {
-  await page.goto("/_site/docs/components/mail.html");
-  for (const name of NAMES) {
-    const example = page.locator(".snippets", { has: page.locator(`iframe[src$="cumulus/${name}.html"]`) });
-    await expect(example).toHaveCount(1);
-    const mail = example.frameLocator("iframe");
-    await expect(mail.getByRole("heading", { level: 1 })).toBeVisible();
-    // The images are there: in the repository their addresses are those of an app.
-    await expect.poll(() => mail.locator("img").evaluateAll((all) => all.every((image) => image.naturalWidth > 0))).toBe(true);
-    await example.getByText(`${name}.html`, { exact: true }).click();
-    await example.getByText(`${name}.txt`, { exact: true }).click();
-    await expect(example.locator("details[open]")).toHaveCount(1);
-    await expect(example.getByRole("button", { name: "Copy" }).last()).toHaveAccessibleDescription(`${name}.txt`);
-    await expect(example.locator("pre")).toHaveText([read("cumulus", `${name}.html`).trimEnd(), read("cumulus", `${name}.txt`).trimEnd()]);
-  }
-});
+for (const name of NAMES) {
+  test.describe(`the page of the ${name}`, () => {
+    test.beforeEach(({ page }) => page.goto(`/_site/docs/templates/email-${name}.html`));
+
+    test("shows the mail, with its HTML and its text to copy", async ({ page }) => {
+      const example = page.locator(".snippets").first();
+      const mail = example.frameLocator("iframe");
+      await expect(mail.getByRole("heading", { level: 1 })).toBeVisible();
+      // The images are there: in the repository their addresses are those of an app.
+      await expect.poll(() => mail.locator("img").evaluateAll((all) => all.every((image) => image.naturalWidth > 0))).toBe(true);
+      await example.getByText(`${name}.html`, { exact: true }).click();
+      await example.getByText(`${name}.txt`, { exact: true }).click();
+      await expect(example.locator("details[open]")).toHaveCount(1);
+      await expect(example.getByRole("button", { name: "Copy" }).last()).toHaveAccessibleDescription(`${name}.txt`);
+      await expect(example.locator("pre")).toHaveText([read("cumulus", `${name}.html`).trimEnd(), read("cumulus", `${name}.txt`).trimEnd()]);
+    });
+
+    test("shows it in the color of each logo, without leaving", async ({ page }) => {
+      const links = page.locator('a[target="colors"]');
+      expect((await links.allTextContents()).map((text) => text.toLowerCase()).sort()).toEqual(CLOUDS);
+      const address = page.url();
+      const sky = page.frameLocator('iframe[name="colors"]').locator("td[bgcolor]").first();
+      for (const cloud of ["Pileus", "Stratus"]) {
+        await links.filter({ hasText: new RegExp(`^${cloud}$`) }).click();
+        await expect(sky).toHaveAttribute("bgcolor", read(cloud.toLowerCase(), `${name}.html`).match(/<!-- Sky -->[^#]*bgcolor="(#\w+)"/)[1]);
+      }
+      expect(page.url()).toBe(address);
+    });
+  });
+}

@@ -14,6 +14,7 @@ const names = (folder, extension) =>
   readdirSync(join(ROOT, folder)).filter((file) => file.endsWith(extension)).map((file) => file.slice(0, -extension.length));
 
 const INVENTORY = "docs/components/README.md";
+const TEMPLATES = "docs/templates/README.md";
 const CARDS = names("docs/components", ".md").filter((name) => name !== "README").map((name) => `docs/components/${name}.md`);
 const COPIES = ["brume", "examples", "logos", "mails"];
 // The icon of each component in the menu of the site, any of Tabler: apps do not receive them.
@@ -46,7 +47,6 @@ const CARD_ICONS = {
   gallery: "layout-grid",
   image: "photo",
   link: "link",
-  mail: "mail",
   menu: "dots",
   message: "message",
   nav: "menu-2",
@@ -124,6 +124,20 @@ const SECTIONS = {
     },
   },
   Components: { icon: "category", groups: { Components: { [INVENTORY]: "list-check" }, ...FAMILIES } },
+  Templates: {
+    icon: "device-desktop",
+    groups: {
+      Templates: { [TEMPLATES]: "layout-2" },
+      Emails: {
+        "docs/templates/emails.md": "mail",
+        "docs/templates/email-code.md": "number-123",
+        "docs/templates/email-invitation.md": "user-plus",
+        "docs/templates/email-alert.md": "alert-triangle",
+        "docs/templates/email-summary.md": "report-analytics",
+        "docs/templates/email-clients.md": "devices",
+      },
+    },
+  },
 };
 const sectionOf = (source) => Object.keys(SECTIONS).find((name) => sources(name).includes(source));
 const sources = (section) => Object.values(SECTIONS[section].groups).flatMap(Object.keys);
@@ -132,6 +146,7 @@ const PAGES = Object.fromEntries(Object.keys(SECTIONS).flatMap(sources).map((sou
 PAGES["docs/introduction.md"] = "index.html";
 PAGES["CHANGELOG.md"] = "docs/changelog.html";
 PAGES[INVENTORY] = "docs/components/index.html";
+PAGES[TEMPLATES] = "docs/templates/index.html";
 for (const card of CARDS) if (!PAGES[card]) throw new Error(`${card} is in no family of ${INVENTORY}`);
 
 // Links and code marks out: these words go into attributes and lists.
@@ -275,6 +290,15 @@ const LISTS = {
       tile(`<img src="${kit}../logos/${name}.svg" width="40" height="40" alt="">`, `<strong>${capital(name)}</strong><small><code>data-accent="${name}"</code></small>`);
     return [[null, tiles(Object.keys(CLOUDS).map(accent))]];
   },
+  templates() {
+    const from = posix.dirname(TEMPLATES);
+    const template = ([source, drawing]) => {
+      const { title, lead } = about(source);
+      return tile(icon(drawing), `<strong><a href="${posix.relative(from, PAGES[source])}">${escape(title)}</a></strong><small>${escape(lead)}</small>`);
+    };
+    const { Templates, ...groups } = SECTIONS.Templates.groups;
+    return Object.entries(groups).map(([group, all]) => [group, tiles(Object.entries(all).map(template))]);
+  },
   drawings(kit) {
     const drawing = ([name, meaning]) =>
       tile(`<svg width="106" height="100" viewBox="0 0 340 320"><use href="${kit}drawings.svg#${name}"/></svg>`, `<code>${name}</code><small>${meaning}</small>`);
@@ -312,15 +336,21 @@ ${folded ? `<details${group}><summary${name}>${icon("chevron-right")}${file ? `<
       return `<p><a class="link" href="${screen}.html">Open this screen</a></p>\n${snippet(text, language, true)}`;
     }
     // A mail has inline styles and a page of its own: it shows in a frame. The text of the block names it.
-    if (lang === "mail") {
-      const [path, title, height] = text.split(" | ");
+    if (language === "mail") {
+      const [name, title, height] = text.split(" | ");
+      const frame = (cloud, more = "") =>
+        `<iframe src="${kit}../mails/${cloud}/${name}.html" title="${title}" width="100%" height="${height}" frameborder="0"${more}></iframe>`;
+      if (lang === "mail colors") {
+        const cloud = (cloud) =>
+          tile(
+            `<img src="${kit}../logos/${cloud}.svg" width="40" height="40" alt="">`,
+            `<strong><a href="${kit}../mails/${cloud}/${name}.html" target="colors">${capital(cloud)}</a></strong>`,
+          );
+        return `${tiles(Object.keys(CLOUDS).map(cloud), " tiles-small")}${frame("cirrus", ' name="colors"')}\n`;
+      }
       const file = (extension, language) =>
-        snippet(read(`mails/${path}.${extension}`).trimEnd(), language, true, {
-          group: path.replace("/", "-"),
-          name: `${posix.basename(path)}.${extension}`,
-        });
-      return `<div class="snippets">\n<div class="snippets-result"><iframe src="${kit}../mails/${path}.html" title="${title}" width="100%" height="${height}" frameborder="0"></iframe></div>
-${file("html", "html")}${file("txt", "text")}</div>\n`;
+        snippet(read(`mails/cumulus/${name}.${extension}`).trimEnd(), language, true, { group: name, name: `${name}.${extension}` });
+      return `<div class="snippets">\n<div class="snippets-result">${frame("cumulus")}</div>\n${file("html", "html")}${file("txt", "text")}</div>\n`;
     }
     // All the variants side by side: a view to compare them, not a code to copy.
     if (lang === "html view") return `<div class="demo">${assets(text, kit)}</div>\n`;
@@ -406,7 +436,7 @@ function pages(source) {
   return Object.entries(SECTIONS[sectionOf(source)].groups)
     .map(([group, all], index) => {
       const id = `site-group-${index + 1}`;
-      const links = Object.entries(all).map(([target, drawing]) => link(source, target, drawing, target === INVENTORY ? "Overview" : about(target).title));
+      const links = Object.entries(all).map(([target, drawing]) => link(source, target, drawing, target === INVENTORY || target === TEMPLATES ? "Overview" : about(target).title));
       return `<p id="${id}">${group}</p>\n<ul aria-labelledby="${id}">${links.join("")}</ul>`;
     })
     .join("\n");

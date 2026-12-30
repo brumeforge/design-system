@@ -38,7 +38,7 @@ A page with [charts](components/chart.md) also loads `charts.js`:
 
 ## Emails
 
-The [emails](components/mail.md) are not in `brume/`. Take the folder of your logo in `mails/`, and only if your application writes to people.
+The [emails](templates/emails.md) are not in `brume/`. Take the folder of your logo in `mails/`, and only if your application writes to people.
 
 ## Never edit the copy
 

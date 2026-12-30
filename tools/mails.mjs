@@ -154,7 +154,7 @@ const MAILS = {
     reason: "You receive the failures of your backups.",
     settings: "Choose my alerts",
   },
-  digest: {
+  summary: {
     subject: "Backups from December 21 to 27: 3 failures",
     preview: "95 backups out of 98 succeeded. One has been failing since Saturday.",
     title: "95 backups out of 98 succeeded",

@@ -39,7 +39,7 @@ A component is three things that must agree:
 fixture and the code people copy. A ` ```html page <name> ` block, a whole screen, becomes a page of its own.
 `tests/site.spec.js` checks every page: links, strict security policy, 320 px, axe in both themes.
 
-The sections of the site and their pages, `docs/*.md`, are listed in `SECTIONS` of `tools/site.mjs`. The components come
+The sections of the site and their pages, `docs/*.md` and `docs/templates/*.md`, are listed in `SECTIONS` of `tools/site.mjs`. The components come
 from the tables of `docs/components/README.md` (families, order) and from `CARD_ICONS`: a new card needs both, or the
 build fails. A page asks for a generated list with a comment, `<!-- colors -->`: see `LISTS`.
 
@@ -53,7 +53,8 @@ page, and only pages with charts load it.
 
 Mails are apart, in `mails/<cloud>/`: complete files, HTML and plain text, that an app takes from the folder of its cloud.
 `tools/mails.mjs` writes them during `npm run build`, with the colours of `brume.css`; never edit them by hand.
-`mails/images.py` draws their images, to run again when a logo or an accent changes. A ` ```mail ` block shows one in a card.
+`mails/images.py` draws their images, to run again when a logo or an accent changes. A ` ```mail ` block shows
+one in a page of `docs/templates/`, with its code. ` ```mail colors ` shows it in the colour of each logo.
 
 ## Rules
 
