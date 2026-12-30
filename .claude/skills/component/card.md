@@ -1,54 +1,60 @@
 # Card template
 
-Copy what follows the line into `docs/composants/<name>.md`, in French. Drop a section that would
+Copy what follows the line into `docs/composants/<name>.md`, in American English. Drop a section that would
 say nothing. The site turns every `html demo` block into a live example with its code folded under it, and
 the tests run on those examples: they are the reference HTML, so keep them minimal and complete.
-A whole screen goes in an `html page <name>` block instead, from `<body>` to `</body>`: the site
-gives it a page of its own, `<name>.html`, next to the card.
+A `html view` block shows its result without its code: a table that compares the variants, when they
+combine with states. A whole screen goes in an `html page <name>` block instead, from `<body>` to `</body>`:
+the site gives it a page of its own, `<name>.html`, next to the card.
 In a block, write asset paths as an app would (`/static/brume/icons.svg#check`); the site adapts
 them. Give each `id` and each radio `name` a value unique to the page; `site-theme` is taken by the
 site's own switch. Link to another card only if it exists, otherwise name the component without a link. An
 example uses delivered components only; what needs another one is described in words until then.
 
+Every class, attribute and state that the component has is shown live at least once.
+
 ---
 
-# Nom
+# Name
 
-Une phrase : à quoi il sert. La recherche de la documentation la montre sous le nom.
+One sentence: what it is for. The search of the documentation shows it under the name.
 
-<!-- Autres noms : ce que les gens tapent sans connaître le nom, séparé par des espaces -->
+<!-- Also called: what people type without knowing the name, separated by spaces -->
 
-- **À employer** pour…
-- **Prendre plutôt** un autre composant quand…
+- **Use it** to…
+- **Use something else** when…
 
-## Exemple
+## Example
 
 ```html demo
-<button class="btn btn-primary" type="submit">Enregistrer le profil</button>
+<button class="btn btn-primary" type="submit">Save profile</button>
 ```
 
-## Variantes et états
+## Variants and states
 
-Un exemple `html demo` par variante ou état qui change le HTML, chacun précédé d'une phrase qui
-dit quand l'employer. Les états de survol et de focus n'en ont pas besoin.
+One `html demo` for each variant or state that changes the HTML, each after a sentence that says when to
+use it. Hover and focus need none.
 
-## Contrat
+## Contract
 
-| Classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `btn` | Obligatoire. |
+| `btn` | Required. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **XXX-01** | Une phrase, à l'impératif ou au présent, qui se vérifie. | test, axe ou relecture |
+| **XXX-01** | One sentence, in the imperative or the present, that can be checked. | test, axe or review |
 
-## Clavier et lecteurs d'écran
+## Common mistakes
 
-Touches, destination du focus, ce qui est annoncé. Seulement ce qui s'ajoute au comportement
-natif.
+The one or two errors that a reader makes most, wrong then right. Only when the rules do not make them obvious.
 
-## Sans JavaScript, avec htmx
+## Keyboard and screen readers
 
-Ce qui reste possible sans script. Ce qu'un fragment inséré doit contenir.
+Keys, where the focus goes, what is announced. Only what adds to the native behavior.
+
+## Without JavaScript, with htmx
+
+What still works without a script. What an inserted fragment must hold.

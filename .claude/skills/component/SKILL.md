@@ -70,7 +70,7 @@ the test server refuses them, as strict apps do.
   a white page, everything looks fine.
 - Two variants at most, and only for a real choice of composition or behaviour, never two shades
   of the same thing. Say which one you recommend and why.
-- Use realistic French text and data, including an awkward case.
+- Use realistic English text and data, including an awkward case.
 
 Look at it before showing it:
 

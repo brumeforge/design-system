@@ -1,105 +1,103 @@
-# Composants
+# Components
 
-Un composant est livré quand il a son CSS dans `brume/`, sa fiche ici et ses tests. La fiche fait foi. D'ici là, la [maquette](../maquettes/composants.html) montre l'apparence validée.
+A component is delivered when it has its CSS in `brume/`, its card here and its tests. The card is the reference.
 
-Les familles et leur ordre font le menu du site.
+The families and their order make the menu of the site.
 
 ## Actions
 
-| Composant | Classe | État |
+| Component | Class | State |
 |---|---|---|
-| [Bouton, lien d'action](btn.md) | `btn` | Livré |
-| [Groupe d'actions](actions.md) | `actions` | Livré |
-| [Menu d'actions](menu.md) | `menu` | Livré |
-| [Lien](link.md) | `link` | Livré |
-| [Infobulle](tooltip.md), le nom d'une icône seule | `tooltip` | Livré |
+| [Button](btn.md), action link | `btn` | Delivered |
+| [Button group](actions.md) | `actions` | Delivered |
+| [Action menu](menu.md) | `menu` | Delivered |
+| [Link](link.md) | `link` | Delivered |
+| [Tooltip](tooltip.md), the name of an icon alone | `tooltip` | Delivered |
 
 ## Forms
 
-| Composant | Classe | État |
+| Component | Class | State |
 |---|---|---|
-| [Formulaire](form.md) | `form` | Livré |
-| [Champ de texte, zone de texte, liste](field.md) | `field` | Livré |
-| [Champ avec suggestions](suggest.md) | `data-suggest` | Livré |
-| [Mot de passe avec « Afficher »](password.md) | `password` | Livré |
-| [Code à usage unique](code.md) | `input-code` | Livré |
-| [Date et heure](date.md) | `date`, `date-parts`, `input-time` | Livré |
-| [Envoi de fichiers](file.md) | `file` | Livré |
-| [Case, bouton radio](check.md) | `check` | Livré |
-| [Interrupteur](switch.md) | `switch` | Livré |
-| [Choix segmenté](segmented.md) | `segmented` | Livré |
-| [Récapitulatif d'erreurs](errors.md) | `errors` | Livré |
+| [Form](form.md) | `form` | Delivered |
+| [Field](field.md): text, long text, list | `field` | Delivered |
+| [Field with suggestions](suggest.md) | `data-suggest` | Delivered |
+| [Password](password.md) | `password` | Delivered |
+| [One-time code](code.md) | `input-code` | Delivered |
+| [Date and time](date.md) | `date`, `date-parts`, `input-time` | Delivered |
+| [File upload](file.md) | `file` | Delivered |
+| [Checkbox and radio](check.md) | `check` | Delivered |
+| [Switch](switch.md) | `switch` | Delivered |
+| [Segmented control](segmented.md) | `segmented` | Delivered |
+| [Error summary](errors.md) | `errors` | Delivered |
 
 ## Navigation
 
-| Composant | Classe | État |
+| Component | Class | State |
 |---|---|---|
-| [Mise en page](page.md), lien d'évitement | `page-top`, `page-side`, `page-section`, `skip-link` | Livré |
-| [Menu](nav.md) en haut, à gauche, sur téléphone | `nav` | Livré |
-| [Lien de retour](back.md) | `back` | Livré |
-| [Fil d'Ariane](breadcrumb.md) | `breadcrumb` | Livré |
-| [Étapes d'un parcours](steps.md) | `steps` | Livré |
-| [Recherche rapide, ou palette de commandes](search.md) | `search` | Livré |
-| [Réglage du thème](theme.md) | `theme` | Livré |
-| [Pied de page](footer.md) | `page-footer` | Livré |
+| [Page layout](page.md), skip link | `page-top`, `page-side`, `page-section`, `skip-link` | Delivered |
+| [Navigation menu](nav.md) at the top, on the left, on a phone | `nav` | Delivered |
+| [Back link](back.md) | `back` | Delivered |
+| [Breadcrumb](breadcrumb.md) | `breadcrumb` | Delivered |
+| [Steps](steps.md) | `steps` | Delivered |
+| [Quick search](search.md), or command palette | `search` | Delivered |
+| [Theme switch](theme.md) | `theme` | Delivered |
+| [Footer](footer.md) | `page-footer` | Delivered |
 
 ## Data
 
-| Composant | Classe | État |
+| Component | Class | State |
 |---|---|---|
-| [Tableau : tri, sélection, pagination, groupes, ligne qui se déplie](table.md) | `table` | Livré |
-| [Liste de lignes avec actions](rows.md) | `rows` | Livré |
-| [Liste de faits](facts.md) | `facts` | Livré |
-| [Filtres : boutons, panneau, barre pour experts](filters.md) | `filters`, `query` | Livré |
-| [Période](period.md) | `period` | Livré |
-| [Badge d'état, étiquette](badge.md) | `badge`, `tag` | Livré |
-| [Avatar](avatar.md) d'une personne ou d'un groupe | `avatar` | Livré |
-| [Timeline](timeline.md) | `timeline` | Livré |
+| [Table](table.md): sorting, selection, pages, groups, unfolding row | `table` | Delivered |
+| [Row list](rows.md) | `rows` | Delivered |
+| [Fact list](facts.md) | `facts` | Delivered |
+| [Filters](filters.md): buttons, panel, bar for experts | `filters`, `query` | Delivered |
+| [Period](period.md) | `period` | Delivered |
+| [Badge and tag](badge.md) | `badge`, `tag` | Delivered |
+| [Avatar](avatar.md) | `avatar` | Delivered |
+| [Timeline](timeline.md) | `timeline` | Delivered |
 
 ## Charts
 
-| Composant | Classe | État |
+| Component | Class | State |
 |---|---|---|
-| [Tableau de bord](board.md) : parties titrées, « Grouper par » | `board` | Livré |
-| [Graphique](chart.md) : barres, courbes, distribution, grille | `chart` | Livré |
-| [Chiffres clés](figures.md), avec une tendance | `figures`, `data-trend` | Livré |
-| [Classement](ranking.md) | `ranking` | Livré |
-| [Répartition](share.md) | `share` | Livré |
-| [Quota](quota.md) | `quota` | Livré |
-| [Disponibilité](uptime.md) | `uptime` | Livré |
+| [Dashboard](board.md): titled parts, “Group by” | `board` | Delivered |
+| [Chart](chart.md): bars, lines, distribution, grid | `chart` | Delivered |
+| [Key figures](figures.md), with a trend | `figures`, `data-trend` | Delivered |
+| [Ranking](ranking.md) | `ranking` | Delivered |
+| [Share of a total](share.md) | `share` | Delivered |
+| [Quota](quota.md) | `quota` | Delivered |
+| [Uptime](uptime.md) | `uptime` | Delivered |
 
 ## Feedback
 
-| Composant | Classe | État |
+| Component | Class | State |
 |---|---|---|
-| [Message](message.md) | `message` | Livré |
-| [Fenêtre](dialog.md) | `dialog` | Livré |
-| [Attente](spinner.md) | `spinner` | Livré |
-| [Progression](progress.md) | `progress` | Livré |
-| [Silhouette](skeleton.md) | `skeleton` | Livré |
-| [État vide](empty.md) | `empty` | Livré |
-| [Page d'erreur](error-page.md) : introuvable, accès refusé, panne, maintenance | `error-page` | Livré |
+| [Message](message.md) | `message` | Delivered |
+| [Dialog](dialog.md) | `dialog` | Delivered |
+| [Spinner](spinner.md) | `spinner` | Delivered |
+| [Progress](progress.md) | `progress` | Delivered |
+| [Skeleton](skeleton.md) | `skeleton` | Delivered |
+| [Empty state](empty.md) | `empty` | Delivered |
+| [Error page](error-page.md): not found, access refused, failure, maintenance | `error-page` | Delivered |
 
 ## Text
 
-| Composant | Classe | État |
+| Component | Class | State |
 |---|---|---|
-| [Page à lire](reading.md), avec son sommaire | `reading`, `contents` | Livré |
-| [Texte : titres, codes, touches, filet](text.md) | `muted` | Livré |
-| [Long texte, venu de Markdown ou d'un éditeur](prose.md) | `prose` | Livré |
-| [Extrait de code](snippet.md), avec son résultat ou en plusieurs fichiers | `snippet`, `snippets` | Livré |
-| [Codes à garder](codes.md) | `codes` | Livré |
-| [Bloc dépliable](disclosure.md) | `disclosure` | Livré |
-| [Séparateur « ou »](separator.md) | `separator` | Livré |
+| [Reading page](reading.md), with the list of its titles | `reading`, `contents` | Delivered |
+| [Text](text.md) | `muted` | Delivered |
+| [Long text](prose.md) | `prose` | Delivered |
+| [Code snippet](snippet.md), with its result or in several files | `snippet`, `snippets` | Delivered |
+| [Codes to keep](codes.md) | `codes` | Delivered |
+| [Disclosure](disclosure.md) | `disclosure` | Delivered |
+| ["Or" separator](separator.md) | `separator` | Delivered |
 
 ## Media
 
-| Composant | Classe | État |
+| Component | Class | State |
 |---|---|---|
-| [Image](image.md), et son affichage en grand | `image`, `viewer` | Livré |
-| [Galerie](gallery.md) | `gallery` | Livré |
-| [Vignettes](tiles.md) | `tiles`, `tiles-small` | Livré |
-| [Audio](audio.md) | `player` | Livré |
-| [Vidéo](video.md) | `player`, `player-screen` | Livré |
-
-Les noms de classe sont indicatifs tant que le composant n'est pas livré.
+| [Image](image.md), and its display in large | `image`, `viewer` | Delivered |
+| [Gallery](gallery.md) | `gallery` | Delivered |
+| [Tiles](tiles.md) | `tiles`, `tiles-small` | Delivered |
+| [Audio](audio.md) | `player` | Delivered |
+| [Video](video.md) | `player`, `player-screen` | Delivered |
