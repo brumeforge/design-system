@@ -1709,6 +1709,11 @@
     border-block-end: 1px solid var(--line);
   }
 
+  /* Files that came, with nowhere to add one. */
+  .file:not(:has(.file-add)) li:last-child {
+    border: 0;
+  }
+
   .file li > div {
     overflow-wrap: anywhere;
   }
@@ -8172,6 +8177,454 @@
     /* The colours of a drawing are not forced. */
     .theme .icon {
       color: inherit;
+    }
+  }
+
+  /* A list and what is open in it, side by side, each scrolling on its own. One at a time when narrow. */
+  .page-header ~ main.panes {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    max-width: none;
+    height: 100dvh;
+    padding: 0;
+    overflow: clip;
+    container: brume-panes / inline-size;
+    background: var(--ground);
+  }
+
+  .page-top > main.panes {
+    height: calc(100dvh - var(--bar));
+  }
+
+  .pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .pane + .pane {
+    border-inline-start: 1px solid var(--line);
+  }
+
+  .pane-head {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    min-height: 56px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pane-head > .actions {
+    flex-wrap: nowrap;
+    margin-inline-start: auto;
+  }
+
+  /* The title of the list and its action, then the search. */
+  .pane-head:has(> .search-open) {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    padding-block: 12px;
+  }
+
+  .pane-head:has(> .search-open) > div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .pane-head:has(> .search-open) > div > :last-child {
+    margin-inline-start: auto;
+  }
+
+  .pane-head > .search-open {
+    max-width: none;
+  }
+
+  /* The name of what is open: one line each, cut at the end. */
+  .pane-name {
+    min-width: 0;
+  }
+
+  .pane-name > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pane-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .pane-body:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .pane-body > .disclosure {
+    padding-inline: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pane-body > .disclosure > :not(summary) {
+    margin-inline: -20px;
+    padding-block: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Read from the latest: it opens at its end, without a script. */
+  .pane-latest {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .pane-title {
+    display: grid;
+    gap: 8px;
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+
+  .pane-title h2 {
+    text-wrap: pretty;
+  }
+
+  .pane-end {
+    padding: 8px 20px 24px 64px;
+  }
+
+  @container brume-panes (min-width: 700.02px) {
+    .pane-head > .pane-back {
+      display: none;
+    }
+  }
+
+  @container brume-panes (max-width: 700px) {
+    .pane {
+      grid-area: 1 / 1 / -1 / -1;
+    }
+
+    .pane + .pane {
+      border: 0;
+    }
+
+    .panes[data-reading] > .pane-list,
+    .panes:not([data-reading]) > .pane-read {
+      display: none;
+    }
+
+    .pane-end {
+      padding-inline-start: 20px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .page-header ~ main.panes {
+      height: calc(100dvh - var(--bar));
+    }
+  }
+
+  /* Conversations to choose from: who, when, the subject and the first words. */
+  .convos h3 {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    padding: 6px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--ground-muted);
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0;
+  }
+
+  .convos li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .convos a {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    padding: 10px 16px 10px 20px;
+    color: inherit;
+    text-decoration: none;
+    scroll-margin-top: 40px;
+  }
+
+  .convos a:has(> .avatar) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .convos a > .avatar {
+    grid-row: span 2;
+    align-self: center;
+    margin-inline-end: 4px;
+  }
+
+  .convos a:hover {
+    background: var(--ground-muted);
+  }
+
+  .convos a[aria-current] {
+    background: var(--selection);
+    box-shadow: inset 3px 0 0 var(--link);
+  }
+
+  .convos a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .convos time {
+    color: var(--ink-muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .convos [data-unread] a::before {
+    position: absolute;
+    top: 16px;
+    left: 7px;
+    border: 4px solid var(--link);
+    border-radius: 50%;
+    content: "";
+  }
+
+  .convos [data-unread] a:has(> .avatar)::before {
+    top: 10px;
+    left: 6px;
+  }
+
+  .convos [data-unread] :is(.convo-who, .convo-subject, time) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .convo-who,
+  .convo-subject {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+    font-weight: 500;
+  }
+
+  :is(.convo-who, .convo-subject) > span:not([class]) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .convo-subject {
+    grid-column: 1 / -1;
+    font-weight: 400;
+  }
+
+  .convo-subject > .icon {
+    width: 15px;
+    height: 15px;
+    margin-inline-start: auto;
+    color: var(--ink-muted);
+  }
+
+  .convo-count {
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .convo-draft {
+    color: var(--danger);
+  }
+
+  .convo-extract {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .avatar ~ :is(.convo-subject, .convo-extract) {
+    grid-column: 2 / -1;
+  }
+
+  @media (forced-colors: active) {
+    .convos a[aria-current]:not(:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  /* Messages in order, each with who wrote it. Open for a chat, ruled for letters. */
+  .thread {
+    padding-block: 8px;
+  }
+
+  .thread > li:not(.separator) {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0 12px;
+    align-content: start;
+    padding: 8px 20px;
+  }
+
+  .thread > li > .avatar {
+    grid-row: 1 / span 6;
+  }
+
+  .thread > li:not(.separator) > :not(.avatar) {
+    grid-column: 2;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .thread > li > :not(.avatar) ~ :not(.avatar) {
+    margin-top: 4px;
+  }
+
+  .thread > li > :is(.snippet, .file) {
+    max-width: 480px;
+  }
+
+  .thread > li.thread-more {
+    padding-top: 0;
+  }
+
+  .thread > .separator {
+    padding: 10px 20px;
+  }
+
+  /* Where the unread part starts. */
+  .thread > .thread-new,
+  .thread > .thread-new::before,
+  .thread > .thread-new::after {
+    border-color: var(--link);
+    color: var(--link);
+    font-weight: 600;
+  }
+
+  .thread header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    align-items: baseline;
+  }
+
+  .thread header :is(time, p) {
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .thread header p {
+    flex-basis: 100%;
+  }
+
+  /* What a message answers. */
+  .thread > li > blockquote {
+    overflow: hidden;
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid var(--edge);
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .thread-ruled {
+    padding-block: 0;
+  }
+
+  .thread-ruled > li:not(.separator) {
+    padding-block: 16px;
+  }
+
+  .thread-ruled > li:not(.separator) + li:not(.separator) {
+    border-top: 1px solid var(--line);
+  }
+
+  .thread-ruled header time {
+    margin-inline-start: auto;
+  }
+
+  /* A message being written, and what can go with it, in one frame. */
+  .composer {
+    flex: none;
+    margin: 0 16px 16px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .composer:has(textarea:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  .composer textarea {
+    display: block;
+    width: 100%;
+    max-height: 160px;
+    padding: 10px 12px 4px;
+    border: 0;
+    outline: 0;
+    background: none;
+    resize: none;
+    field-sizing: content;
+  }
+
+  /* Without a field that grows, three lines and a handle. */
+  @supports not (field-sizing: content) {
+    .composer textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+  }
+
+  .composer textarea::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  .composer > div {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .composer > div > :last-child {
+    margin-inline-start: auto;
+  }
+
+  .typing {
+    flex: none;
+    min-height: 24px;
+    padding: 2px 16px 4px 64px;
+    color: var(--ink-muted);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  @media (max-width: 760px) {
+    .composer {
+      margin: 0 8px 8px;
+    }
+
+    .composer textarea {
+      font-size: 16px;
     }
   }
 
