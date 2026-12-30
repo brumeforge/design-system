@@ -45,6 +45,19 @@ The preview is decorative: the name says the same thing. The link is in the name
 </ul>
 ```
 
+A component wider than the tile takes `tiles-mini`: smaller, and seen from its first corner. What sticks out is cut.
+
+```html demo
+<ul class="tiles">
+  <li>
+    <div class="tiles-view tiles-mini" aria-hidden="true" inert>
+      <div class="message message-success"><svg class="icon"><use href="/static/brume/icons.svg#circle-check"/></svg><div><p>The report is ready. It covers the twelve sites and the last thirty days.</p></div></div>
+    </div>
+    <div><strong><a href="#a-component-as-a-preview">Message</a></strong><small>Say what happened</small></div>
+  </li>
+</ul>
+```
+
 ## A technical name
 
 A name to copy goes in a `<code>`. A second `<small>` leaves room for one more fact. Without a link, a tile does not react to hover.
@@ -90,6 +103,7 @@ A name to copy goes in a `<code>`. A second `<small>` leaves room for one more f
 | `tiles` | Required, on a `<ul>`. The width gives the number of columns. |
 | `tiles-small` | Optional. Narrow tiles, with centered content. |
 | `<div class="tiles-view" aria-hidden="true">` | Required, first. The preview: an image, an icon, a component. What sticks out is cut. |
+| `tiles-mini` | Optional, with `tiles-view`. For a component wider than the tile: smaller, from its first corner. |
 | `inert` | Required on the preview if it holds a component. |
 | `<div>` | Required, after the preview. The name, in a `<strong>` or a `<code>`, then two `<small>` at most. |
 | `<a>` | Optional, in the name. Only one per tile. |

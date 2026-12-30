@@ -12,7 +12,7 @@ These numbers come from the features that Brume cannot do without, `light-dark()
 
 ## Newer features
 
-Some details show only where the browser knows them, and nothing breaks elsewhere: panels attached to their button, an edge that fades while there is more to scroll, a calendar that starts the week on the first day of the country. Firefox knows that day from version 153 on; before, the week starts on Monday.
+Some details show only where the browser knows them, and nothing breaks elsewhere: panels attached to their button, an edge that fades while there is more to scroll, a calendar that starts the week on the first day of the country. Firefox knows that day from version 153 on; before, the week starts on Monday. The [reduced preview of a wide component](components/tiles.md#a-component-as-a-preview) starts at Firefox 126; before, it keeps its full size and is cut.
 
 ## Email clients
 
