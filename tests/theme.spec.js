@@ -30,6 +30,17 @@ test("the keyboard opens the panel, changes the theme at once, and Escape gives 
   await expect(button(page)).toBeFocused();
 });
 
+// Safari can darken the light pages by itself: "light" alone does not prevent it, "only" does.
+test("the light theme that a person chose is not left to the browser", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto(TOP);
+  await button(page).click();
+  await option(page, "Light").click();
+  const scheme = await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+  expect(scheme.split(" ").sort()).toEqual(["light", "only"]);
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(250, 251, 252)");
+});
+
 test("a press changes the theme and leaves the panel open", async ({ page }) => {
   await page.goto(TOP);
   await button(page).click();

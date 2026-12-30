@@ -99,8 +99,9 @@
     --control-size: 38px;
   }
 
+  /* "only": without it, Safari may darken the page that a person wants light. */
   :root[data-theme="light"] {
-    color-scheme: light;
+    color-scheme: only light;
   }
 
   :root[data-theme="dark"] {
