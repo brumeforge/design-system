@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { chart, insert } from "./insert.mjs";
+import { chart, insert, speak } from "./insert.mjs";
 
 const CARD = "/_site/docs/components/number.html";
 const plain = (text) => text.replace(/\s/g, " ");
@@ -8,10 +8,7 @@ const EUR = 'data-currency="EUR"';
 
 // A page as an application would write it, with the language of the profile.
 async function open(page, lang, path = CARD) {
-  await page.route(`**${path}`, async (route) => {
-    const response = await route.fetch();
-    return route.fulfill({ response, body: (await response.text()).replace('<html lang="en"', `<html lang="${lang}"`) });
-  });
+  await speak(page, lang);
   await page.goto(path);
 }
 

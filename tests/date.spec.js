@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { speak } from "./insert.mjs";
 
 const CARD = "/_site/docs/components/date.html";
 const field = (page) => page.getByRole("textbox", { name: "Registration deadline", exact: true });
@@ -31,12 +32,6 @@ const wrap = (page, attributes) =>
       demo.dispatchEvent(new CustomEvent("htmx:after:swap", { bubbles: true }));
       window.htmx?.process(demo);
     }, attributes);
-
-const speak = (page, lang) =>
-  page.route("**/date.html", async (route) => {
-    const response = await route.fetch();
-    await route.fulfill({ response, body: (await response.text()).replace('<html lang="en"', `<html lang="${lang}"`) });
-  });
 
 async function open(page) {
   await page.clock.setFixedTime(new Date("2026-12-29T10:00:00"));
