@@ -152,7 +152,7 @@ The whole list is in the page: beyond a few hundred entries, it weighs on every 
 
 ## Keyboard and screen readers
 
-The focus stays in the field. The up and down arrows change the chosen line, which is announced, and go from one end of the list to the other. <kbd>Enter</kbd> opens it: as soon as one types, the first line is chosen. <kbd>Escape</kbd> closes and gives the focus back. Tab does not go through the results, it leads to "Close".
+The focus stays in the field. The up and down arrows change the chosen line, which is announced, and go from one end of the list to the other. <kbd>Enter</kbd> opens it: as soon as one types, the first line is chosen. <kbd>Esc</kbd> closes and gives the focus back. Tab does not go through the results, it leads to "Close".
 
 The shortcut opens nothing when another dialog is already open. It replaces the one of the browser: in Firefox, <kbd>Ctrl K</kbd> otherwise leads to the search bar.
 

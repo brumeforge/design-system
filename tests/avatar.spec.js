@@ -23,7 +23,7 @@ test("gives the place back to the initials when the image never comes, even one 
 
 test("is silent beside a name, and says the whole name when alone", async ({ page }) => {
   await page.goto(CARD);
-  await expect(page.getByRole("rowheader", { name: "Camille Roussel camille@maison.example", exact: true })).toBeVisible();
+  await expect(page.getByRole("rowheader", { name: "Camille Roussel camille@example.org", exact: true })).toBeVisible();
   await expect(page.getByRole("img", { name: "Sacha Morel", exact: true })).toHaveText("SM");
 });
 

@@ -58,7 +58,7 @@ for (const colorScheme of ["light", "dark"]) {
     // Its ground mixes two colours of the accent: the pairs above do not cover it.
     test("the information badge of a chosen row stays readable", async ({ page }) => {
       await page.goto(CARD);
-      await page.getByRole("checkbox", { name: "Choisir Jeanne Petit" }).check();
+      await page.getByRole("checkbox", { name: "Select Jeanne Petit" }).check();
       for (const accent of CLOUDS) {
         await dress(page, accent);
         const { violations } = await new AxeBuilder({ page }).include("form.table tbody").withRules("color-contrast").analyze();

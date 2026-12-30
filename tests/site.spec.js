@@ -95,6 +95,30 @@ test("the site has no style of its own", async ({ page }) => {
   }
 });
 
+// A title gives its id to its place in the page: "Password" would take the one of the field.
+test("no page uses an id twice", async ({ page }) => {
+  const twice = {};
+  for (const path of PAGES) {
+    const html = await (await page.request.get(`/_site/${path}`)).text();
+    const ids = [...html.matchAll(/<[^<>]* id="([^"]*)"/g)].map(([, id]) => id);
+    const repeated = ids.filter((id, index) => ids.indexOf(id) !== index);
+    if (repeated.length) twice[path] = repeated;
+  }
+  expect(twice).toEqual({});
+});
+
+test("every class of the components is in an example", () => {
+  const read = (path) => readFileSync(join(import.meta.dirname, "..", path), "utf8");
+  const [, components] = read("brume/brume.css").replace(/\/\*[^]*?\*\//g, "").split("@layer brume.components {");
+  const drawn = new Set([...components.replace(/\{[^{}]*\}/g, "{}").matchAll(/\.([a-z][\w-]*)/g)].map(([, name]) => name));
+  const examples = docs("docs/composants").flatMap((file) => read(`docs/composants/${file}`).match(/^```html (demo|view|page)[^]*?^```/gm) ?? []);
+  const shown = new Set(examples.join("").matchAll(/class="([^"]*)"/g).flatMap(([, names]) => names.split(" ")));
+  // What a script adds by itself is not HTML to write.
+  const scripts = read("brume/brume.js") + read("brume/charts.js");
+  const missing = [...drawn].filter((name) => !shown.has(name) && !new RegExp(`\\b${name}\\b`).test(scripts));
+  expect(missing).toEqual([]);
+});
+
 // In a file apart, they would show after the text, and blink each time the page is reloaded.
 test("the icons around the page are there with its text", async ({ page }) => {
   await page.route("**/icons.svg", (route) => route.abort());

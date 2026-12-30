@@ -139,7 +139,6 @@ const about = (source) => {
   const [title, lead] = read(source).split("\n\n");
   return { title: title.replace(/^# /, ""), lead: plain(lead) };
 };
-const isFrench = (source) => CARDS.includes(source) && /^## Contrat$/m.test(read(source));
 
 const slug = (text) =>
   text
@@ -165,9 +164,9 @@ const assets = (html, kit) =>
   html.replaceAll("/static/brume/", kit).replaceAll("/static/logo.svg", `${kit}../logos/cumulus.svg`);
 
 // A whole screen does not fit in a card: it gets a page of its own, made from the HTML of the card.
-function standalone(body, kit, source) {
+function standalone(body, kit) {
   return `<!DOCTYPE html>
-<html lang="${isFrench(source) ? "fr" : "en"}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -306,7 +305,7 @@ ${folded ? `<details><summary>${icon("chevron-right")}HTML</summary>${code}</det
     const [language] = lang.split(" ");
     const screen = lang.match(/^html page (\S+)$/)?.[1];
     if (screen) {
-      writeFileSync(join(OUT, dirname(PAGES[source]), `${screen}.html`), standalone(text, kit, source));
+      writeFileSync(join(OUT, dirname(PAGES[source]), `${screen}.html`), standalone(text, kit));
       return `<p><a class="link" href="${screen}.html">Open this screen</a></p>\n${snippet(text, language, true)}`;
     }
     // All the variants side by side: a view to compare them, not a code to copy.
@@ -363,8 +362,7 @@ function overview() {
   const from = posix.dirname(PAGES[INVENTORY]);
   const card = ([source, drawing]) => {
     const { title, lead } = about(source);
-    const lang = isFrench(source) ? ' lang="fr"' : "";
-    return tile(icon(drawing), `<strong><a href="${posix.relative(from, PAGES[source])}"${lang}>${escape(title)}</a></strong><small${lang}>${escape(lead)}</small>`);
+    return tile(icon(drawing), `<strong><a href="${posix.relative(from, PAGES[source])}">${escape(title)}</a></strong><small>${escape(lead)}</small>`);
   };
   const families = Object.entries(FAMILIES);
   return {
@@ -380,7 +378,7 @@ ${families.map(([family, cards]) => `<div class="prose"><h2 id="${slug(family)}"
 function link(source, target, drawing, label) {
   const current = target === source ? ' aria-current="page"' : "";
   const href = posix.relative(posix.dirname(PAGES[source]), PAGES[target]);
-  return `<li><a href="${href}"${current}${isFrench(target) ? ' lang="fr"' : ""}>${icon(drawing)}${escape(label)}</a></li>`;
+  return `<li><a href="${href}"${current}>${icon(drawing)}${escape(label)}</a></li>`;
 }
 
 function sections(source) {
@@ -406,11 +404,10 @@ function neighbours(source) {
   const near = (target, word) => {
     if (!target) return "";
     const href = posix.relative(posix.dirname(PAGES[source]), PAGES[target]);
-    const french = isFrench(target);
     const title = target === INVENTORY ? "Components" : escape(about(target).title);
-    return `<a class="link" href="${href}"><small>${word}</small>${french ? `<span lang="fr">${title}</span>` : title}</a>\n`;
+    return `<a class="link" href="${href}"><small>${word}</small>${title}</a>\n`;
   };
-  return `<nav class="reading-next" aria-label="Next pages"${isFrench(source) ? ' lang="en"' : ""}>\n${near(all[at - 1], "Previous")}${near(all[at + 1], "Next")}</nav>`;
+  return `<nav class="reading-next" aria-label="Next pages">\n${near(all[at - 1], "Previous")}${near(all[at + 1], "Next")}</nav>`;
 }
 
 function search(source) {
@@ -421,15 +418,15 @@ function search(source) {
     const { title, lead } = target === INVENTORY ? { title: "Components", lead: "All of them, by use." } : about(target);
     const classes = card ? inventory.find((line) => line.includes(`(${posix.basename(target)})`)).split("|")[2].match(/[\w-]+/g) : [];
     const [, , others] = read(target).split("\n\n");
-    const words = [...classes.slice(1), others?.match(/^<!-- (?:Autres noms|Also called) ?: (.*) -->$/)?.[1]].filter(Boolean).join(" ");
-    return `<a role="option" href="${posix.relative(from, PAGES[target])}"${isFrench(target) ? ' lang="fr"' : ""}${words ? ` data-words="${words}"` : ""}>${icon(drawing)}<span><strong>${escape(title)}</strong><small>${escape(lead)}</small></span>${card ? `<code>${classes[0]}</code>` : ""}</a>`;
+    const words = [...classes.slice(1), others?.match(/^<!-- Also called: (.*) -->$/)?.[1]].filter(Boolean).join(" ");
+    return `<a role="option" href="${posix.relative(from, PAGES[target])}"${words ? ` data-words="${words}"` : ""}>${icon(drawing)}<span><strong>${escape(title)}</strong><small>${escape(lead)}</small></span>${card ? `<code>${classes[0]}</code>` : ""}</a>`;
   };
   const groups = Object.entries(SECTIONS).map(
     ([name, { groups }]) => `<div role="group" aria-label="${name}">
 ${Object.values(groups).flatMap(Object.entries).map(option).join("\n")}
 </div>`,
   );
-  return `<dialog class="dialog search" id="site-search" lang="en" closedby="any" aria-label="Search the documentation">
+  return `<dialog class="dialog search" id="site-search" closedby="any" aria-label="Search the documentation">
 <div class="search-field">
 ${icon("search")}
 <input type="text" role="combobox" aria-expanded="false" aria-controls="site-search-list" aria-autocomplete="list" aria-label="Page, component or action" placeholder="Search" autocomplete="off" spellcheck="false" autofocus>
@@ -453,11 +450,8 @@ function layout(source) {
   const { title, lead } = source === INVENTORY ? { title: "Components", lead: "The components of Brume, by use." } : about(source);
   const root = relative(dirname(page), ".") || ".";
   const section = sectionOf(source);
-  // The cards wait for their translation: the page is in French, and its frame in English.
-  const french = isFrench(source);
-  const english = french ? ' lang="en"' : "";
   const html = `<!DOCTYPE html>
-<html lang="${french ? "fr" : "en"}" data-accent="cumulus">
+<html lang="en" data-accent="cumulus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -469,8 +463,8 @@ function layout(source) {
 <script src="${root}/brume/charts.js"></script>
 </head>
 <body class="page-top">
-<a class="skip-link" href="#content"${english}>Skip to content</a>
-<header class="page-header"${english}>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="page-header">
 <a class="brand" href="${root}/index.html"><img src="${root}/logos/cumulus.svg" width="26" height="26" alt="">Brume</a>
 <button class="btn" type="button" popovertarget="site-menu">${icon("menu-2")}Menu</button>
 <div class="page-menu" id="site-menu" popover>
@@ -502,7 +496,7 @@ ${icon("moon")}
 </div>
 </div>
 </header>
-<div class="page-section"${english}>
+<div class="page-section">
 <button class="btn" type="button" popovertarget="site-section">${section}${icon("chevron-down")}</button>
 <div id="site-section" popover>
 <nav class="nav" aria-label="${section}">
@@ -518,7 +512,7 @@ ${body}${neighbours(source)}
 ${
   contents.length > 1
     ? `<nav class="contents" aria-labelledby="site-contents">
-<p id="site-contents"${english}>On this page</p>
+<p id="site-contents">On this page</p>
 <ul>${contents.map(([id, text]) => `<li><a href="#${id}">${escape(text)}</a></li>`).join("")}</ul>
 </nav>`
     : ""
