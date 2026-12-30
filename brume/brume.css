@@ -329,7 +329,8 @@
     line-height: 20px;
   }
 
-  .prose :is(p, ul, ol, dl, blockquote, pre, table, figure, .snippet, .snippets) {
+  /* A class inside :is() would outweigh the rules below. */
+  .prose :is(p, ul, ol, dl, blockquote, pre, table, figure, :where(.snippet, .snippets)) {
     margin-top: 1em;
   }
 
@@ -375,7 +376,7 @@
   }
 
   .prose li + li,
-  .prose li > :is(ul, ol, pre, p + p) {
+  .prose li > :is(ul, ol, pre, p + p, :where(.snippet, .snippets)) {
     margin-top: 0.375em;
   }
 
