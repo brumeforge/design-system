@@ -6,7 +6,7 @@ const boxes = async (page) => {
 };
 
 test("puts the value beside its name, then under it when narrow", async ({ page }) => {
-  await page.goto("/_site/docs/composants/facts.html");
+  await page.goto("/_site/docs/components/facts.html");
   const [name, value] = await boxes(page);
   expect(value.x).toBeGreaterThan(name.x + name.width);
 

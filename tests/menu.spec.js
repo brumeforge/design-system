@@ -6,7 +6,7 @@ const row = (page, name) => page.getByRole("button", { name: `Actions on ${name}
 const opened = (page) => page.locator(".menu:popover-open");
 const action = (page, name) => opened(page).locator("li > *", { hasText: name });
 
-test.beforeEach(({ page }) => page.goto("/_site/docs/composants/menu.html"));
+test.beforeEach(({ page }) => page.goto("/_site/docs/components/menu.html"));
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });

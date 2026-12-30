@@ -12,4 +12,4 @@ Four drawings, for a page that cannot show what was asked. They take the main co
 </svg>
 ```
 
-A drawing never carries the message alone: the title and the text say it. See [Error page](composants/error-page.md).
+A drawing never carries the message alone: the title and the text say it. See [Error page](components/error-page.md).

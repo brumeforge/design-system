@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const demo = (page, index) => page.locator(".demo").nth(index);
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/_site/docs/composants/prose.html");
+  await page.goto("/_site/docs/components/prose.html");
 });
 
 test("gives lists back the marks that the base removes", async ({ page }) => {
@@ -64,6 +64,6 @@ test("draws italics with the font, not with a slant", async ({ page }) => {
       return [...document.fonts].filter((f) => f.style === "italic" && f.status === "loaded").length;
     });
   expect(await italics()).toBe(1);
-  await page.goto("/_site/docs/composants/segmented.html");
+  await page.goto("/_site/docs/components/segmented.html");
   expect(await italics()).toBe(0);
 });

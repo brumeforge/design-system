@@ -7,7 +7,7 @@ const LONG = "Digitization of the slides of Marie-Thérèse, 2026-08-24_Brittany
 const trail = (page) => page.locator(".demo .breadcrumb").first();
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/_site/docs/composants/breadcrumb.html");
+  await page.goto("/_site/docs/components/breadcrumb.html");
 });
 
 test("a wide screen shows every level on one line, with a chevron between two", async ({ page }) => {

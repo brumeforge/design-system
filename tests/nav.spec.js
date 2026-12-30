@@ -11,7 +11,7 @@ for (const colorScheme of ["light", "dark"]) {
   test(`a title of the menu does not look like an entry in the ${colorScheme} theme`, async ({ page }) => {
     await page.setViewportSize(WIDE);
     await page.emulateMedia({ colorScheme });
-    await page.goto("/_site/docs/composants/page-side.html");
+    await page.goto("/_site/docs/components/page-side.html");
 
     const title = await look(page.getByText("System", { exact: true }));
     const entry = await look(page.getByRole("link", { name: "Settings" }));

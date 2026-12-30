@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { insert } from "./insert.mjs";
 
-const CARD = "/_site/docs/composants/table.html";
+const CARD = "/_site/docs/components/table.html";
 const table = (page) => page.locator(".demo form.table:not(:has(.table-detail))");
 const box = (page, name) => table(page).getByRole("checkbox", { name });
 const all = (page) => box(page, "Select all on this page");

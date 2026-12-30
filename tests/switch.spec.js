@@ -6,7 +6,7 @@ const fill = (locator) => locator.evaluate((input) => getComputedStyle(input).ba
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/_site/docs/composants/switch.html");
+  await page.goto("/_site/docs/components/switch.html");
 });
 
 test("the thumb follows the state", async ({ page }) => {

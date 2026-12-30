@@ -48,10 +48,10 @@ A complete page: a header with its menu, a title, a form.
 ## What each part does
 
 - `data-accent` gives the page the [main color](theming.md) of your logo.
-- `page-top` puts the menu in a bar. `page-side` puts it on the left, for longer menus. See [Page layout](composants/page.md).
+- `page-top` puts the menu in a bar. `page-side` puts it on the left, for longer menus. See [Page layout](components/page.md).
 - `skip-link` lets a keyboard jump over the menu.
 - `form`, `field` and `actions` place the fields and the buttons. You never write a margin.
 
 ## Then
 
-Browse the [components](composants/README.md): each page gives the HTML to copy.
+Browse the [components](components/README.md): each page gives the HTML to copy.

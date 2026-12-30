@@ -7,7 +7,7 @@ const creating = (page) => demo(page).getByRole("button", { name: "Creating" });
 // A stopped clock: the ring must wait for one second exactly, whatever the speed of the machine.
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: 0 });
-  await page.goto("/_site/docs/composants/btn.html");
+  await page.goto("/_site/docs/components/btn.html");
   await page.clock.pauseAt(60_000);
 });
 

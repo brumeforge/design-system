@@ -6,7 +6,7 @@ const period = (page) => group(page, "Period");
 const style = (locator, property) => locator.evaluate((element, name) => getComputedStyle(element)[name], property);
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/_site/docs/composants/segmented.html");
+  await page.goto("/_site/docs/components/segmented.html");
   await period(page).getByRole("radio", { name: "24 hours" }).focus();
 });
 

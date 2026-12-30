@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("a long text wraps between two lines that stay visible", async ({ page }) => {
-  await page.goto("/_site/docs/composants/separator.html");
+  await page.goto("/_site/docs/components/separator.html");
   const separator = page.locator(".demo .separator").last();
   const measure = () =>
     separator.evaluate((element) => ({

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/image.html";
+const CARD = "/_site/docs/components/image.html";
 const figure = (page, index = 0) => page.locator(".demo .image").nth(index);
 const viewer = (page) => page.getByRole("dialog");
 

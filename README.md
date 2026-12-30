@@ -4,7 +4,7 @@ Le design system des applications web de Brumeforge : du CSS, un peu de JavaScri
 
 La dépendance va dans un seul sens : une application copie Brume, et ce dépôt ne connaît aucune application.
 
-**État.** Le socle est prêt (couleurs, police, icônes, thème). Les composants arrivent un par un, voir [l'inventaire](docs/composants/README.md).
+**État.** Le socle est prêt (couleurs, police, icônes, thème). Les composants arrivent un par un, voir [l'inventaire](docs/components/README.md).
 
 ## Intégrer Brume
 
@@ -16,15 +16,15 @@ La dépendance va dans un seul sens : une application copie Brume, et ce dépôt
    <script src="/static/brume/brume.js"></script>
    ```
 
-   Le script se place dans `<head>`, sans `defer` : un thème forcé s'applique ainsi avant l'affichage. Une page qui a des [graphiques](docs/composants/chart.md) charge aussi `charts.js`.
+   Le script se place dans `<head>`, sans `defer` : un thème forcé s'applique ainsi avant l'affichage. Une page qui a des [graphiques](docs/components/chart.md) charge aussi `charts.js`.
 
-3. Si l'application a une politique de sécurité (CSP), autoriser `style-src`, `script-src`, `font-src` et `img-src` sur `'self'`. Ajouter `media-src` pour l'[audio](docs/composants/audio.md) et la [vidéo](docs/composants/video.md).
+3. Si l'application a une politique de sécurité (CSP), autoriser `style-src`, `script-src`, `font-src` et `img-src` sur `'self'`. Ajouter `media-src` pour l'[audio](docs/components/audio.md) et la [vidéo](docs/components/video.md).
 
 **Ne jamais modifier le dossier copié.** Pour mettre à jour, le remplacer en entier. Pour détecter une retouche : `cd brume && sha256sum -c SHA256SUMS`. Les empreintes ne sont justes que dans une version : entre deux, celles de `main` ne correspondent pas aux fichiers.
 
 ## Thème
 
-La page suit le système, même sans JavaScript. Pour laisser le choix entre Auto, Clair et Sombre, copier le [réglage du thème](docs/composants/theme.md). `brume.js` l'affiche, coche la bonne option et retient le choix dans le navigateur.
+La page suit le système, même sans JavaScript. Pour laisser le choix entre Auto, Clair et Sombre, copier le [réglage du thème](docs/components/theme.md). `brume.js` l'affiche, coche la bonne option et retient le choix dans le navigateur.
 
 ## Icônes
 

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/errors.html";
+const CARD = "/_site/docs/components/errors.html";
 const summary = (page) => page.locator(".demo").getByRole("group", { name: "The invitation was not sent" });
 
 test("each link leads to its field, with the label in sight", async ({ page }) => {

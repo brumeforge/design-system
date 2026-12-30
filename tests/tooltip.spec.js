@@ -6,7 +6,7 @@ const icon = (page, name) => page.locator(".demo").getByRole("button", { name, e
 const away = (page) => page.mouse.move(0, 0);
 
 async function open(page, card = "tooltip") {
-  await page.goto(`/_site/docs/composants/${card}.html`);
+  await page.goto(`/_site/docs/components/${card}.html`);
 }
 
 async function boxes(control) {
@@ -266,7 +266,7 @@ test("every icon alone has a name, whatever its component, and a word that shows
   await expect(tip(page)).toHaveCount(0);
 
   // The word of the theme button is hidden in the top bar, and shows on a phone.
-  await page.goto("/_site/docs/composants/page-top.html");
+  await page.goto("/_site/docs/components/page-top.html");
   await page.locator(".theme > .btn").hover();
   await expect(tip(page)).toHaveText("Theme");
   await page.setViewportSize({ width: 700, height: 700 });

@@ -1,6 +1,6 @@
 # Card template
 
-Copy what follows the line into `docs/composants/<name>.md`, in American English. Drop a section that would
+Copy what follows the line into `docs/components/<name>.md`, in American English. Drop a section that would
 say nothing. The site turns every `html demo` block into a live example with its code folded under it, and
 the tests run on those examples: they are the reference HTML, so keep them minimal and complete.
 A `html view` block shows its result without its code: a table that compares the variants, when they

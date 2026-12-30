@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/audio.html";
+const CARD = "/_site/docs/components/audio.html";
 const player = (page, index = 0) => page.locator(".demo .player").nth(index);
 const media = (player) => player.locator("audio");
 const button = (player, name) => player.getByRole("button", { name, exact: true });

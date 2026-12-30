@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/gallery.html";
+const CARD = "/_site/docs/components/gallery.html";
 const gallery = (page) => page.locator(".gallery").first();
 const links = (page) => gallery(page).locator("a");
 const viewer = (page) => page.getByRole("dialog");

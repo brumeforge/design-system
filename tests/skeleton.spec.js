@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const skeletons = (page) => page.locator(".demo .skeleton");
 
-test.beforeEach(({ page }) => page.goto("/_site/docs/composants/skeleton.html"));
+test.beforeEach(({ page }) => page.goto("/_site/docs/components/skeleton.html"));
 
 for (const width of [1200, 320]) {
   test(`takes the room of what arrives at ${width} px`, async ({ page }) => {

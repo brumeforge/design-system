@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const right = (locator) => locator.evaluate((element) => element.getBoundingClientRect().right);
 
 test("the buttons fill the line on a phone only", async ({ page }) => {
-  await page.goto("/_site/docs/composants/actions.html");
+  await page.goto("/_site/docs/components/actions.html");
   const group = page.locator(".demo .actions").nth(1);
   const last = group.getByRole("button", { name: "Adjust the display" });
   const { width, height } = await last.boundingBox();

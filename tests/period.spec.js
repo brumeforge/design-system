@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/period.html";
+const CARD = "/_site/docs/components/period.html";
 const form = (page) => page.locator(".demo form").first();
 const button = (page) => form(page).locator("[popovertarget]").first();
 const panel = (page) => form(page).getByRole("dialog", { name: "Choose a period" });

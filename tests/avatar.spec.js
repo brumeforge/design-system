@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/avatar.html";
+const CARD = "/_site/docs/components/avatar.html";
 const left = (locator) => locator.evaluate((element) => {
   const range = document.createRange();
   range.selectNodeContents(element);
@@ -64,7 +64,7 @@ test("in a table without a frame, starts where the text of the page does", async
 for (const [where, width] of [["the menu on the left", 1100], ["the menu of a phone", 320]]) {
   test(`in ${where}, the name of the account is level with the entries`, async ({ page }) => {
     await page.setViewportSize({ width, height: 700 });
-    await page.goto("/_site/docs/composants/page-side.html");
+    await page.goto("/_site/docs/components/page-side.html");
     if (width === 320) await page.getByRole("button", { name: "Menu" }).click();
     const text = (locator) => locator.evaluate((link) => {
       const node = [...link.childNodes].findLast((child) => child.nodeType === 3 && child.data.trim());
@@ -81,7 +81,7 @@ for (const [where, width] of [["the menu on the left", 1100], ["the menu of a ph
 }
 
 test("leaves the name of a group in sight above its rows", async ({ page }) => {
-  await page.goto("/_site/docs/composants/table.html");
+  await page.goto("/_site/docs/components/table.html");
   const group = page.locator(".table-group > th").first();
   await group.evaluate((cell) => cell.insertAdjacentHTML("afterbegin", '<span class="avatar" aria-hidden="true">T</span>'));
   await expect(group).toHaveCSS("position", "sticky");
@@ -89,7 +89,7 @@ test("leaves the name of a group in sight above its rows", async ({ page }) => {
 
 test("on a phone, is level with the box of its row, with or without a detail", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto("/_site/docs/composants/table.html");
+  await page.goto("/_site/docs/components/table.html");
   const rows = page.locator(".table:has([data-select-all]):not(:has(.table-detail)) tbody tr");
   await rows.evaluateAll((all) => {
     for (const row of all) row.querySelector("th").insertAdjacentHTML("afterbegin", '<span class="avatar" aria-hidden="true">CR</span>');

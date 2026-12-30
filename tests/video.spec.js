@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/video.html";
+const CARD = "/_site/docs/components/video.html";
 const player = (page) => page.locator(".demo .player").first();
 const video = (page) => player(page).locator("video");
 const button = (page, name) => player(page).getByRole("button", { name, exact: true });

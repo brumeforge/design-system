@@ -4,7 +4,7 @@ What an application has to change when it moves to a new version. A version that
 
 ## 0.11.0
 
-**Filters.** The row of dropdown lists is replaced by one button for each filter. The old HTML still sends the same data, but has lost its styles. Follow the page of the [filters](docs/composants/filters.md).
+**Filters.** The row of dropdown lists is replaced by one button for each filter. The old HTML still sends the same data, but has lost its styles. Follow the page of the [filters](docs/components/filters.md).
 
 Before:
 
@@ -46,4 +46,4 @@ After:
 
 One filter can now receive several values: the server reads `group=friends&group=family`.
 
-The link “Remove the filters” leaves the form for the `results` line, above the [table](docs/composants/table.md).
+The link “Remove the filters” leaves the form for the `results` line, above the [table](docs/components/table.md).

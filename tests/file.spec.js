@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/file.html";
+const CARD = "/_site/docs/components/file.html";
 const zone = (page, name = "Receipts") => page.locator(".field", { has: page.getByLabel(name, { exact: true }) }).first().locator(".file");
 const input = (zone) => zone.locator('[type="file"]');
 const rows = (zone) => zone.locator("li");

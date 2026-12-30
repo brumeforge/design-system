@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/_site/docs/composants/badge.html");
+  await page.goto("/_site/docs/components/badge.html");
 });
 
 for (const name of ["badge", "tag"]) {

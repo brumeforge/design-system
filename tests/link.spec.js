@@ -5,7 +5,7 @@ const demo = (page, index) => page.locator(".demo").nth(index);
 test.use({ colorScheme: "light" });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/_site/docs/composants/link.html");
+  await page.goto("/_site/docs/components/link.html");
 });
 
 test("a link in a sentence keeps its colour under the pointer, with a thicker line", async ({ page }) => {

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const tile = (page, name) => page.locator(".tiles > li").filter({ has: page.getByRole("link", { name, exact: true }) });
 
-test.beforeEach(({ page }) => page.goto("/_site/docs/composants/tiles.html"));
+test.beforeEach(({ page }) => page.goto("/_site/docs/components/tiles.html"));
 
 test("a press on the preview follows the link of the name", async ({ page }) => {
   await tile(page, "Button").click({ position: { x: 12, y: 12 } });

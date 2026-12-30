@@ -13,7 +13,7 @@ const lines = (page) =>
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize(WIDE);
-  await page.goto("/_site/docs/composants/steps-page.html");
+  await page.goto("/_site/docs/components/steps-page.html");
 });
 
 test("the steps stand beside the form under a top menu, above it next to a menu on the left", async ({ page }) => {
