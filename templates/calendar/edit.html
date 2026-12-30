@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-accent="cumulonimbus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit event · Almanac</title>
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="page-side">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="page-header">
+      <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Almanac</a>
+      <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+      <div class="page-menu" id="menu" popover>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar-week"/></svg>Week</a></li>
+            <li><a href="month.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar-month"/></svg>Month</a></li>
+          </ul>
+        </nav>
+        <fieldset class="field cal-list">
+          <legend>Calendars</legend>
+          <label class="check"><input type="checkbox" name="calendar" value="1" checked><span class="cal-key" data-series="1"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#briefcase"/></svg></span><span>Work</span></label>
+          <label class="check"><input type="checkbox" name="calendar" value="2" checked><span class="cal-key" data-series="2"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#home"/></svg></span><span>Home</span></label>
+          <label class="check"><input type="checkbox" name="calendar" value="3" checked><span class="cal-key" data-series="3"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg></span><span>Studio<span class="hint">Shared with 6 people</span></span></label>
+          <label class="check"><input type="checkbox" name="calendar" value="4" checked><span class="cal-key" data-series="4"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#school"/></svg></span><span>School run<span class="hint">Shared with Theo</span></span></label>
+        </fieldset>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg><span>Theme</span></button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+        <a class="account" href="#account"><span class="avatar" aria-hidden="true">MO</span>Mara Okonjo</a>
+      </div>
+    </header>
+    <main id="content">
+      <a class="back" href="event.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-left"/></svg>Back to the event</a>
+      <div class="page-head"><h1>Edit event</h1></div>
+      <form class="form" method="post" action="event.html">
+        <!-- The Enter key uses the first button of a form: here, not the one that removes a guest. -->
+        <button type="submit" hidden>Save event</button>
+        <section class="form-section">
+          <header><h2>Event</h2></header>
+          <div class="fields">
+            <div class="field">
+              <label for="title">Title</label>
+              <textarea class="input" id="title" name="title" rows="3" required>Alder Court residents’ association: monthly consultation on the courtyard, the drainage and where the bins go</textarea>
+            </div>
+            <div class="field">
+              <label for="calendar">Calendar</label>
+              <select class="input" id="calendar" name="calendar">
+                <option value="1" selected>Work</option>
+                <option value="2">Home</option>
+                <option value="3">Studio</option>
+                <option value="4">School run</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="place">Place</label>
+              <input class="input" id="place" name="place" value="Alder Court community room, 14 Tanner Row">
+            </div>
+          </div>
+        </section>
+        <section class="form-section">
+          <header><h2>Date and time</h2><p>Times are in New York time.</p></header>
+          <div class="fields">
+            <label class="check"><input type="checkbox" name="all-day">All day</label>
+            <fieldset class="field">
+              <legend>Starts</legend>
+              <div class="date-time">
+                <div>
+                  <label for="start-day">Day</label>
+                  <div class="date">
+                    <input class="input" type="date" id="start-day" name="start-day" value="2027-03-17" aria-describedby="start-day-words" required>
+                    <span class="date-words" id="start-day-words"></span>
+                    <button type="button" popovertarget="start-day-calendar" aria-label="Open the calendar"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg></button>
+                    <div class="panel date-panel" popover id="start-day-calendar" role="dialog" aria-label="Starts: day">
+                      <div class="calendar">
+                        <button type="button" data-month-step="-1" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+                        <button type="button" data-month-step="1" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label for="start-time">Time</label>
+                  <input class="input input-time" type="time" id="start-time" name="start-time" value="14:00" required>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Ends</legend>
+              <div class="date-time">
+                <div>
+                  <label for="end-day">Day</label>
+                  <div class="date">
+                    <input class="input" type="date" id="end-day" name="end-day" value="2027-03-17" aria-describedby="end-day-words" required>
+                    <span class="date-words" id="end-day-words"></span>
+                    <button type="button" popovertarget="end-day-calendar" aria-label="Open the calendar"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg></button>
+                    <div class="panel date-panel" popover id="end-day-calendar" role="dialog" aria-label="Ends: day">
+                      <div class="calendar">
+                        <button type="button" data-month-step="-1" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+                        <button type="button" data-month-step="1" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label for="end-time">Time</label>
+                  <input class="input input-time" type="time" id="end-time" name="end-time" value="15:30" required>
+                </div>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="repeat">Repeats</label>
+              <select class="input" id="repeat" name="repeat">
+                <option>Does not repeat</option>
+                <option>Every week on Wednesday</option>
+                <option selected>Every month on the third Wednesday</option>
+                <option>Every month on the 17th</option>
+                <option>Every year on March 17</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="until">Last date</label>
+              <div class="date">
+                <input class="input" type="date" id="until" name="until" value="2027-06-16" aria-describedby="until-words" required>
+                <span class="date-words" id="until-words"></span>
+                <button type="button" popovertarget="until-calendar" aria-label="Open the calendar"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg></button>
+                <div class="panel date-panel" popover id="until-calendar" role="dialog" aria-label="Last date">
+                  <div class="calendar">
+                    <button type="button" data-month-step="-1" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+                    <button type="button" data-month-step="1" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="form-section">
+          <header><h2>Guests</h2><p>They get the changes by email when you save.</p></header>
+          <div class="fields">
+            <div class="message message-warning">
+              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-triangle"/></svg>
+              <div><p><strong>Two guests are busy for part of that time</strong></p><p>Nadia Rahimi is on leave. Sam Teller is taken until 2:30 PM.</p></div>
+            </div>
+            <ul class="rows" aria-label="Guests">
+              <li><div><span class="avatar" aria-hidden="true">IV</span><strong>Idris Vale</strong><p>Organizer</p></div></li>
+              <li><div><span class="avatar" aria-hidden="true">MO</span><strong>Mara Okonjo</strong><p>Takes the drainage questions</p></div><div class="actions"><button class="btn btn-quiet btn-icon" type="submit" name="remove" value="MO" formnovalidate aria-label="Remove Mara Okonjo"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button></div></li>
+              <li><div><span class="avatar" aria-hidden="true">PA</span><strong>Priya Anand</strong><p>Joins at 2:30 PM</p></div><div class="actions"><button class="btn btn-quiet btn-icon" type="submit" name="remove" value="PA" formnovalidate aria-label="Remove Priya Anand"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button></div></li>
+              <li><div><span class="avatar" aria-hidden="true">NR</span><strong>Nadia Rahimi</strong><p>On leave today: “Send me the notes, please.”</p></div><div class="actions"><button class="btn btn-quiet btn-icon" type="submit" name="remove" value="NR" formnovalidate aria-label="Remove Nadia Rahimi"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button></div></li>
+              <li><div><span class="avatar" aria-hidden="true">BO</span><strong>Benedikt Oyelaran-Schwarzkopf</strong><p>benedikt.oyelaran-schwarzkopf@fieldnote.example</p></div><div class="actions"><button class="btn btn-quiet btn-icon" type="submit" name="remove" value="BO" formnovalidate aria-label="Remove Benedikt Oyelaran-Schwarzkopf"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button></div></li>
+              <li><div><span class="avatar avatar-group" aria-hidden="true">AC</span><strong>Alder Court residents</strong><p>14 invited: 8 going, 2 can’t go, 4 have not answered</p></div><div class="actions"><button class="btn btn-quiet btn-icon" type="submit" name="remove" value="AC" formnovalidate aria-label="Remove Alder Court residents"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button></div></li>
+              <li><div><span class="avatar" aria-hidden="true">ST</span><strong>Sam Teller</strong><p>Borough drainage officer</p></div><div class="actions"><button class="btn btn-quiet btn-icon" type="submit" name="remove" value="ST" formnovalidate aria-label="Remove Sam Teller"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button></div></li>
+            </ul>
+            <div class="field">
+              <label for="add-guest">Add a guest</label>
+              <select class="input" id="add-guest" name="add-guest" data-suggest="Nobody matches “{text}”">
+                <option value="">Name or email address</option>
+                <optgroup label="Studio">
+                  <option value="jk">Joanna Kirk</option>
+                  <option value="lm">Luis Montoya</option>
+                  <option value="ab">Ada Bright</option>
+                </optgroup>
+                <optgroup label="Alder Court">
+                  <option value="ek">Mrs. Kowalczyk, number 3</option>
+                  <option value="do">Daniel Osei, chair</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+        </section>
+        <section class="form-section">
+          <header><h2>Reminder and notes</h2><p>The reminder is yours alone. Guests see the notes.</p></header>
+          <div class="fields">
+            <div class="fields-row">
+              <div class="field">
+                <label for="reminder">Remind me</label>
+                <select class="input" id="reminder" name="reminder">
+                  <option>Never</option>
+                  <option>10 minutes before</option>
+                  <option selected>30 minutes before</option>
+                  <option>1 hour before</option>
+                  <option>The day before at 6:00 PM</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="by">By</label>
+                <select class="input" id="by" name="by">
+                  <option selected>Notification</option>
+                  <option>Email</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="notes">Notes</label>
+              <textarea class="input" id="notes" name="notes" rows="6">Bring revision C of the courtyard plan, printed at full size. The residents want to see three things: where the water goes after a heavy shower, whether the bins can move, and who waters the planting in the first summer.</textarea>
+            </div>
+          </div>
+        </section>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Save event</button>
+          <a class="btn btn-quiet" href="event.html">Cancel</a>
+          <button class="btn" type="button" command="show-modal" commandfor="delete"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#trash"/></svg>Delete event</button>
+        </div>
+      </form>
+    </main>
+    <dialog class="dialog" id="delete" aria-labelledby="delete-title" aria-describedby="delete-text">
+      <form method="post" action="index.html">
+        <h2 id="delete-title">Delete this monthly consultation?</h2>
+        <p id="delete-text">Guests are told by email. A deleted event cannot be brought back.</p>
+        <fieldset class="field">
+          <legend>Which dates</legend>
+          <label class="check"><input type="radio" name="scope" value="one" checked>Only March 17</label>
+          <label class="check"><input type="radio" name="scope" value="following">March 17 and the three after it</label>
+          <label class="check"><input type="radio" name="scope" value="all"><span>Every date<span class="hint">Including January and February, with their notes.</span></span></label>
+        </fieldset>
+        <div class="actions">
+          <button class="btn btn-quiet" type="button" command="close" commandfor="delete">Keep the event</button>
+          <button class="btn btn-danger" type="submit">Delete event</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

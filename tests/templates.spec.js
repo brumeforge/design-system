@@ -40,7 +40,7 @@ for (const file of FILES) {
         );
         const silent = [...body.querySelectorAll("form")].filter((form) => {
           const buttons = [...form.elements].filter((control) => control.type === "submit");
-          return buttons.length && buttons.every((button) => button.closest(".no-script, noscript")) && !form.matches(":has([data-submit]), [data-submit]");
+          return buttons.length && buttons.every((button) => button.closest(".no-script, noscript")) && !form.matches(":has([data-submit]), [data-submit]:has(.filter, .period, .drawer)");
         });
         return [...dead.map((button) => button.textContent.trim()), ...silent.map((form) => form.outerHTML.slice(0, 80)), ...(body.textContent.match(/\b(1[3-9]|2[0-4]):\d\d\b(?! UTC)/g) ?? [])];
       }, read(`templates/${file}`));
