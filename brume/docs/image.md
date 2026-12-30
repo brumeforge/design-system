@@ -11,15 +11,15 @@ A click opens the image over the whole window. The viewer is written only once p
 
 ```html
 <article class="prose">
-  <p>The log shows every sign-in of the last seven days. A series of failures goes to the top of the page.</p>
+  <p>A thin veil of cirrostratus is made of ice crystals. They bend the light, and a circle shows around the sun.</p>
   <figure class="image" data-viewer="viewer">
-    <a href="/media/journal.webp" data-file="WebP, 38 KB">
-      <img src="/media/journal.webp" width="1200" height="800" alt="Screen of the sign-ins: a warning, four figures, two charts, then the log">
+    <a href="/media/halo-colorado.webp" data-file="WebP, 27 KB">
+      <img src="/media/halo-colorado.webp" width="1600" height="900" alt="A raised fingertip hides the sun, which is circled by a wide pale ring in a deep blue sky">
       <span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#zoom-in"/></svg>Enlarge</span>
     </a>
-    <figcaption>The sign-ins of the week</figcaption>
+    <figcaption>A solar halo in Colorado</figcaption>
   </figure>
-  <p>Each failure keeps the address that it came from.</p>
+  <p>Rain often follows within a day.</p>
 </article>
 
 <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
@@ -46,11 +46,11 @@ A click opens the image over the whole window. The viewer is written only once p
 
 ```html
 <figure class="image image-tall" data-viewer="viewer">
-  <a href="/media/journal-telephone.webp" data-file="WebP, 38 KB">
-    <img src="/media/journal-telephone.webp" width="780" height="1560" alt="The same screen on a phone: the menu, the warning, then the figures in two columns">
+  <a href="/media/young-woman.webp" data-file="WebP, 46 KB">
+    <img src="/media/young-woman.webp" width="780" height="873" alt="A painting: a smiling young woman turns her head, a light shawl over her shoulder, on a black ground">
     <span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#zoom-in"/></svg>Enlarge</span>
   </a>
-  <figcaption>The same screen on a phone</figcaption>
+  <figcaption><em>Study of a Young Woman</em>, Johannes Vermeer</figcaption>
 </figure>
 ```
 
@@ -68,7 +68,7 @@ A click opens the image over the whole window. The viewer is written only once p
 ```html
 <figure class="image">
   <!-- This file is not an image: it shows what a missing one looks like. -->
-  <img src="/media/nuages.vtt" width="360" height="240" alt="A lens-shaped cloud above a mountain">
+  <img src="/media/big-buck-bunny.vtt" width="360" height="240" alt="A lens-shaped cloud above a mountain">
   <figcaption>Lenticularis, seen from the valley</figcaption>
 </figure>
 ```

@@ -103,9 +103,9 @@ test("keeps its caption, or its absence, through an answer of htmx", async ({ pa
   const refresh = () => player(page).evaluate((target) => window.htmx.ajax("GET", "/player", { target, swap: "outerMorph" }));
   await play(page);
   await pauseAtSecondCaption(page);
-  await expect(captions(page)).toHaveText(/^Au-dessus/);
+  await expect(captions(page)).toHaveText(/^\[The big rabbit stretches/);
   await refresh();
-  await expect(captions(page)).toHaveText(/^Au-dessus/);
+  await expect(captions(page)).toHaveText(/^\[The big rabbit stretches/);
   await button(page, "Captions").click();
   await refresh();
   await expect(button(page, "Captions")).toHaveAttribute("aria-pressed", "false");
@@ -117,7 +117,7 @@ test("writes whole captions above the bar, until they are turned off", async ({ 
   await pauseAtSecondCaption(page);
   for (const width of [1200, 414, 390, 375, 320]) {
     await page.setViewportSize({ width, height: 700 });
-    await expect(captions(page)).toHaveText(/^Au-dessus des montagnes, .* ne bouge presque pas\.$/);
+    await expect(captions(page)).toHaveText(/^\[The big rabbit stretches .* a long yawn\]$/);
     const text = await captions(page).boundingBox();
     const picture = await player(page).locator(".player-screen").boundingBox();
     const slider = await player(page).getByRole("slider", { name: "Position" }).boundingBox();
@@ -156,14 +156,14 @@ test("takes the whole screen, and names the way out", async ({ page }) => {
 test("keeps its place when the file cannot be read, and offers it", async ({ page }) => {
   const before = await player(page).locator(".player-screen").boundingBox();
   await video(page).evaluate((video) => (video.src = "missing.webm"));
-  await expect(player(page).getByRole("link")).toHaveText("Download it (WebM, 264 KB)");
+  await expect(player(page).getByRole("link")).toHaveText("Download it (WebM, 532 KB)");
   await expect(button(page, "Play video")).toBeHidden();
   await expect(bar(page)).toBeHidden();
   expect(await player(page).locator(".player-screen").boundingBox()).toEqual(before);
   // Over the poster, the sentence could not be read.
   expect(await player(page).locator(".player-error").boundingBox()).toEqual(before);
 
-  await video(page).evaluate((video) => (video.src = "../../examples/media/nuages.webm"));
+  await video(page).evaluate((video) => (video.src = "../../examples/media/big-buck-bunny.webm"));
   await expect(button(page, "Play video")).toBeVisible();
   await expect(player(page).getByRole("link")).toBeHidden();
 });

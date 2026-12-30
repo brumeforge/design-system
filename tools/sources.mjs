@@ -34,11 +34,18 @@ export const classesOf = (card) => {
 };
 export const alsoCalled = (source) => read(source).split("\n\n")[2]?.match(/^<!-- Also called: (.*) -->$/)?.[1] ?? "";
 
+// A source, with the facts that other files hold: the number of components, the credits kept next to the media.
+const credits = (folder) => read(`${folder}/CREDITS.md`).replace(/^# .*\n\n/, "").trim();
+export const content = (source) =>
+  read(source)
+    .replaceAll("{{count}}", CARDS.length)
+    .replace(/\{\{credits (\S+)\}\}/g, (_, folder) => credits(folder));
+
 // The Markdown of a page for a reader who has no site: `link` gives the address of a link, `block` replaces what only
 // the site can draw, a list to generate or a code block of its own. Nothing else changes.
 export function markdown(source, link, block = () => undefined) {
   return `${new Marked()
-    .lexer(read(source).replaceAll("{{count}}", CARDS.length))
+    .lexer(content(source))
     .map((token) => {
       const special = block(token);
       if (special !== undefined) return `${special}\n\n`;

@@ -76,6 +76,15 @@ for (const [name, clipboard] of [
   });
 }
 
+test("credits every media of the examples and of the templates", () => {
+  const page = read("_site/docs/license.md");
+  for (const folder of ["examples/media", "templates/blog"]) {
+    const files = readdirSync(join(ROOT, folder)).filter((file) => /\.(webp|webm|mp3)$/.test(file));
+    expect(files.length).toBeGreaterThan(3);
+    expect(files.filter((file) => !page.includes(`\`${file}\``))).toEqual([]);
+  }
+});
+
 test("gives applications the guide and every card, with links that work offline", () => {
   const cards = readdirSync(join(ROOT, "docs/components")).filter((file) => file !== "README.md");
   expect(readdirSync(join(ROOT, "brume/docs")).sort()).toEqual(cards.sort());

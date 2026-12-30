@@ -7,13 +7,13 @@ const viewer = (page) => page.getByRole("dialog");
 test("opens in large with its caption, then gives the focus back", async ({ page }) => {
   await page.goto(CARD);
   const link = figure(page).getByRole("link");
-  await expect(link).toHaveAccessibleName(/^Screen of the sign-ins.*Enlarge$/);
+  await expect(link).toHaveAccessibleName(/^A raised fingertip hides the sun.*Enlarge$/);
   await link.press("Enter");
 
-  await expect(viewer(page)).toHaveAccessibleName("The sign-ins of the week");
-  await expect(viewer(page).getByRole("img")).toHaveAttribute("alt", /^Screen of the sign-ins/);
-  await expect(viewer(page).getByRole("link")).toHaveText("Download (WebP, 38 KB)");
-  await expect(viewer(page).getByRole("link")).toHaveAttribute("href", /journal\.webp$/);
+  await expect(viewer(page)).toHaveAccessibleName("A solar halo in Colorado");
+  await expect(viewer(page).getByRole("img")).toHaveAttribute("alt", /^A raised fingertip hides the sun/);
+  await expect(viewer(page).getByRole("link")).toHaveText("Download (WebP, 27 KB)");
+  await expect(viewer(page).getByRole("link")).toHaveAttribute("href", /halo-colorado\.webp$/);
   await expect(viewer(page).getByRole("button", { name: "Close" })).toBeFocused();
   // Alone, it has no position and no neighbours.
   await expect(viewer(page).getByText(/^Image/)).toHaveCount(0);
@@ -46,16 +46,16 @@ test("shows the window of the image asked for, never the one before", async ({ p
   await figure(page).getByRole("link").click();
   await page.keyboard.press("Escape");
   await figure(page, 1).getByRole("link").click();
-  await expect(viewer(page)).toHaveAccessibleName("The same screen on a phone");
+  await expect(viewer(page)).toHaveAccessibleName("Study of a Young Woman, Johannes Vermeer");
   await expect(viewer(page).getByRole("img")).toHaveCount(1);
-  await expect(viewer(page).getByRole("img")).toHaveAttribute("src", /journal-telephone/);
+  await expect(viewer(page).getByRole("img")).toHaveAttribute("src", /young-woman/);
 });
 
 test("takes its description as a title when it has no caption", async ({ page }) => {
   await page.goto(CARD);
   await figure(page).locator("figcaption").evaluate((caption) => caption.remove());
   await figure(page).getByRole("link").click();
-  await expect(viewer(page)).toHaveAccessibleName(/^Screen of the sign-ins/);
+  await expect(viewer(page)).toHaveAccessibleName(/^A raised fingertip hides the sun/);
 });
 
 test("leaves the links of a caption alone", async ({ page }) => {
@@ -163,6 +163,6 @@ test.describe("without JavaScript", () => {
   test("leads to the file", async ({ page }) => {
     await page.goto(CARD);
     await figure(page).getByRole("link").click();
-    await expect(page).toHaveURL(/examples\/media\/journal\.webp$/);
+    await expect(page).toHaveURL(/templates\/blog\/halo-colorado\.webp$/);
   });
 });
