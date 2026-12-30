@@ -15,12 +15,12 @@ test.beforeEach(({ page }) => page.goto("/_site/docs/composants/check.html"));
 
 test("a checkbox shows the three states", async ({ page }) => {
   const photos = box(page, "Photos");
-  const documents = box(page, "Documents partagés");
+  const documents = box(page, "Shared documents");
   await expect(photos).toBeChecked();
   const [on, off, tick] = [await fill(photos), await fill(documents), await mark(photos)];
   expect(on).not.toBe(off);
 
-  await demo(page).getByText("Documents partagés").click();
+  await demo(page).getByText("Shared documents").click();
   await expect(documents).toBeChecked();
   expect(await fill(documents)).toBe(on);
   expect(await mark(documents)).toBe(tick);
@@ -41,7 +41,7 @@ test("a checkbox shows the three states", async ({ page }) => {
 });
 
 test("a radio button moves with the arrow keys", async ({ page }) => {
-  const [week, month] = [radio(page, /^7 jours/), radio(page, /^30 jours/)];
+  const [week, month] = [radio(page, /^7 days/), radio(page, /^30 days/)];
   const [on, dot] = [await fill(week), await mark(week)];
   expect(dot).not.toBeNull();
   await week.focus();
@@ -56,7 +56,7 @@ test("a radio button moves with the arrow keys", async ({ page }) => {
 });
 
 test("the focus stays visible while the arrow keys move", async ({ page }) => {
-  const [week, month] = [radio(page, /^7 jours/), radio(page, /^30 jours/)];
+  const [week, month] = [radio(page, /^7 days/), radio(page, /^30 days/)];
   await week.focus();
   await expect(week).toHaveCSS("outline-style", "solid");
 
@@ -67,21 +67,21 @@ test("the focus stays visible while the arrow keys move", async ({ page }) => {
 });
 
 test("an error on a group leaves with the first choice", async ({ page }) => {
-  const group = demo(page).getByRole("group", { name: "Groupes" });
-  await expect(group).toHaveAccessibleDescription("Choisissez au moins un groupe");
+  const group = demo(page).getByRole("group", { name: "Groups" });
+  await expect(group).toHaveAccessibleDescription("Choose at least one group");
 
-  await group.getByRole("checkbox", { name: "Trésorerie" }).check();
+  await group.getByRole("checkbox", { name: "Treasury" }).check();
 
   await expect(group.locator("[aria-invalid]")).toHaveCount(0);
   await expect(group.locator(".error")).toHaveCount(0);
 });
 
 test("a refused consent shows its error, on one line of text, until it is given", async ({ page }) => {
-  const consent = box(page, /^J’accepte la charte/);
-  const error = demo(page).getByText("Acceptez la charte pour continuer");
-  await expect(consent).toHaveAccessibleDescription("Acceptez la charte pour continuer");
+  const consent = box(page, /^I accept the charter/);
+  const error = demo(page).getByText("Accept the charter to continue");
+  await expect(consent).toHaveAccessibleDescription("Accept the charter to continue");
   await expect(error).not.toHaveCSS("color", await consent.evaluate((input) => getComputedStyle(input.parentElement).color));
-  const link = demo(page).getByRole("link", { name: "charte" });
+  const link = demo(page).getByRole("link", { name: "charter" });
   const [text, whole] = await Promise.all([link, link.locator("..")].map((part) => part.boundingBox()));
   expect(text.y).toBeGreaterThanOrEqual(whole.y - 1);
   expect(whole.height).toBeLessThan(30);
@@ -100,5 +100,5 @@ test("the browser draws the controls in forced colours", async ({ page, browserN
   test.skip(browserName === "webkit", "WebKit has no forced colours");
   await page.emulateMedia({ forcedColors: "active" });
   await expect(box(page, "Photos")).toHaveCSS("appearance", "auto");
-  await expect(radio(page, /^7 jours/)).toHaveCSS("appearance", "auto");
+  await expect(radio(page, /^7 days/)).toHaveCSS("appearance", "auto");
 });

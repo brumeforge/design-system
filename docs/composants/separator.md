@@ -1,45 +1,47 @@
-# Séparateur « ou »
+# "Or" separator
 
-Proposer une autre façon de faire la même chose.
+Offer another way to do the same thing.
 
-- **À employer** entre deux moyens d'arriver au même résultat : mot de passe ou clé d'accès, code ou code de secours.
-- **Prendre plutôt** le filet `<hr>` ([texte](text.md)) entre deux sujets, un titre entre deux sections d'un [formulaire](form.md).
+<!-- Also called: divider line -->
 
-## Exemple
+- **Use it** between two ways to the same result: password or passkey, code or backup code.
+- **Use something else** between two subjects (the `<hr>` line, see [text](text.md)), or between two sections of a [form](form.md) (a title).
+
+## Example
 
 ```html demo
 <div class="form">
-  <button class="btn btn-primary" type="button">Se connecter</button>
-  <p class="separator">ou</p>
-  <button class="btn" type="button">Utiliser une clé d’accès</button>
+  <button class="btn btn-primary" type="button">Sign in</button>
+  <p class="separator">or</p>
+  <button class="btn" type="button">Use a passkey</button>
 </div>
 ```
 
-## Avec quelques mots
+## With a few words
 
-Le texte passe à la ligne si la place manque, et les filets raccourcissent.
+The text wraps if room is short, and the lines get shorter.
 
 ```html demo
-<p class="separator">ou continuer avec</p>
+<p class="separator">or continue with</p>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou élément | Rôle |
+| Class or element | Role |
 |---|---|
-| `<p class="separator">` | Obligatoire. Dessine les deux filets autour du texte. |
-| Texte | Obligatoire, sans autre élément. |
+| `<p class="separator">` | Required. Draws the two lines around the text. |
+| Text | Required, without any other element. |
 
-L'espace au-dessus et au-dessous vient de la mise en page, par exemple d'un [formulaire](form.md).
+The space above and below comes from the layout, for example the one of a [form](form.md).
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **SEP-01** | Le mot est un vrai texte, écrit dans la langue de la page, sans capitales. | relecture |
-| **SEP-02** | La façon la plus courante vient avant le séparateur, avec le seul bouton principal. | relecture |
-| **SEP-03** | Un seul séparateur par écran. Les autres façons se suivent après lui. | relecture |
+| **SEP-01** | The word is real text, written in the language of the page, without capitals. | review |
+| **SEP-02** | The most common way comes before the separator, with the only primary button. | review |
+| **SEP-03** | One separator per screen. The other ways follow one another after it. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Le mot est lu à sa place, entre les deux façons. Les filets ne sont pas annoncés.
+The word is read in its place, between the two ways. The lines are not announced.

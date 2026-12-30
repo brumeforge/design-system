@@ -20,7 +20,7 @@ test("a long text wraps between two lines that stay visible", async ({ page }) =
     box.style.width = "160px";
     element.replaceWith(box);
     box.append(element);
-    element.textContent = "ou, si vous n’avez pas encore de compte";
+    element.textContent = "or, if you do not have an account yet";
   });
 
   const narrow = await measure();

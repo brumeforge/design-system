@@ -1,51 +1,52 @@
-# Interrupteur
+# Switch
 
-Activer ou couper un réglage, avec un effet immédiat.
+Turn a setting on or off, with an immediate effect.
 
-<!-- Autres noms : toggle bascule -->
+<!-- Also called: toggle on off -->
 
-- **À employer** pour un réglage indépendant, appliqué et enregistré dès qu'on le bascule.
-- **Prendre plutôt** une [case](check.md) dès qu'il y a un bouton d'enregistrement, un [choix segmenté](segmented.md) pour choisir entre deux options qui ont chacune un nom.
+- **Use it** for an independent setting, applied and saved as soon as it is switched.
+- **Use something else** as soon as there is a save button ([checkbox](check.md)), or to choose between two options that each have a name ([segmented control](segmented.md)).
 
-## Exemple
-
-```html demo
-<label class="switch"><input type="checkbox" role="switch" name="new-device" checked><span>Connexion depuis un nouvel appareil<span class="hint">Par e-mail, à camille@maison.example</span></span></label>
-<label class="switch"><input type="checkbox" role="switch" name="summary"><span>Résumé de la semaine<span class="hint">Le lundi matin</span></span></label>
-```
-
-## Désactivé
-
-L'explication dit pourquoi.
+## Example
 
 ```html demo
-<label class="switch"><input type="checkbox" role="switch" checked disabled><span>Changement de mot de passe<span class="hint">Toujours envoyé, pour votre sécurité</span></span></label>
+<label class="switch"><input type="checkbox" role="switch" name="new-device" checked><span>Sign-in from a new device<span class="hint">By email, to camille@example.org</span></span></label>
+<label class="switch"><input type="checkbox" role="switch" name="summary"><span>Weekly summary<span class="hint">On Monday morning</span></span></label>
 ```
 
-## Contrat
+## Disabled
 
-| Classe ou attribut | Rôle |
+The explanation says why, whether the setting is on or off.
+
+```html demo
+<label class="switch"><input type="checkbox" role="switch" checked disabled><span>Password change<span class="hint">Always sent, for your security</span></span></label>
+<label class="switch"><input type="checkbox" role="switch" disabled><span>Text messages<span class="hint">Add a phone number first</span></span></label>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `<label class="switch">` | Obligatoire. Contient le contrôle, puis le libellé. |
-| `role="switch"` | Obligatoire. Dessine l'interrupteur, annoncé « activé » ou « désactivé ». |
-| `checked` | Le réglage est actif : aucune classe à ajouter. |
-| `<span>` | Obligatoire autour du libellé dès qu'il contient autre chose que du texte. |
-| `hint` | L'explication, dans ce `<span>`. |
+| `<label class="switch">` | Required. Holds the control, then the label. |
+| `role="switch"` | Required. Draws the switch, announced as "on" or "off". |
+| `checked` | The setting is on: no class to add. |
+| `<span>` | Required around the label as soon as it holds more than text. |
+| `hint` | The explanation, in this `<span>`. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **CHP-06** | L'interrupteur agit tout de suite. Avec un bouton d'enregistrement, prendre une case. | relecture |
-| **CHP-19** | Le libellé nomme le réglage et ne change pas avec l'état. Pas de « Activé » ni de « Coupé » à côté. | relecture |
-| **CHP-20** | Si l'enregistrement échoue, l'interrupteur revient à sa position et un message dit pourquoi. | relecture |
+| **CHP-06** | The switch acts at once. With a save button, use a checkbox. | review |
+| **CHP-19** | The label names the setting and does not change with the state. No "On" or "Off" next to it. | review |
+| **CHP-20** | If the save fails, the switch goes back to its position and a message says why. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Espace bascule. Le résultat s'annonce dans une zone `role="status"` déjà présente dans la page : « Réglage enregistré. »
+Space switches. The result is announced in a `role="status"` area already in the page: "Setting saved."
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, rien ne part au changement. Placer l'interrupteur dans un `<form>` avec un bouton d'envoi dans un `<noscript>`.
+Without a script, nothing is sent on a change. Put the switch in a `<form>` with a submit button in a `<noscript>`.
 
-Avec htmx, la requête part au changement (`hx-trigger="change"`). Si la réponse remplace l'interrupteur, lui donner un `id` stable, sinon le focus est perdu.
+With htmx, the request is sent on the change (`hx-trigger="change"`). If the answer replaces the switch, give it a stable `id`, otherwise the focus is lost.

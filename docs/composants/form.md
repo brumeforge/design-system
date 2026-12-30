@@ -1,111 +1,111 @@
-# Formulaire
+# Form
 
-Ranger des champs, du plus court formulaire à une page de réglages.
+Lay out fields, from the shortest form to a page of settings.
 
-- **À employer** pour tout ce qui s'enregistre avec un bouton.
-- **Prendre plutôt** des [interrupteurs](switch.md) seuls quand chaque réglage s'applique tout de suite.
+- **Use it** for everything that is saved with a button.
+- **Use something else** when each setting applies at once: [switches](switch.md) alone.
 
-## Exemple
+## Example
 
-Un formulaire court tient en une colonne.
+A short form fits in one column.
 
 ```html demo
 <form class="form" method="post" novalidate>
   <div class="fields">
     <div class="field">
-      <label for="group">Nom du groupe</label>
+      <label for="group">Name of the group</label>
       <input class="input" id="group" name="group" required>
     </div>
     <div class="field">
-      <label for="purpose">À quoi sert-il ? <span class="optional">(facultatif)</span></label>
+      <label for="purpose">What is it for? <span class="optional">(optional)</span></label>
       <textarea class="input" id="purpose" name="purpose"></textarea>
     </div>
   </div>
   <div class="actions">
-    <button class="btn btn-primary" type="submit">Créer le groupe</button>
-    <a class="btn btn-quiet" href="#exemple">Annuler</a>
+    <button class="btn btn-primary" type="submit">Create the group</button>
+    <a class="btn btn-quiet" href="#example">Cancel</a>
   </div>
 </form>
 ```
 
-## Formulaire long
+## Long form
 
-Des **sections** titrées. Quand la place suffit, les titres se mettent à côté des champs, et les boutons s'alignent sous les champs.
+**Sections** with titles. When there is enough room, the titles move beside the fields, and the buttons line up under the fields.
 
 ```html demo
 <form class="form" method="post" novalidate>
   <section class="form-section">
     <header>
-      <h2>Présentation</h2>
-      <p>Ce que voit une personne avant d’accepter son invitation.</p>
+      <h2>Introduction</h2>
+      <p>What a person sees before accepting an invitation.</p>
     </header>
     <div class="fields">
       <div class="field">
-        <label for="space">Nom de l’espace</label>
-        <input class="input" id="space" name="space" value="Maison des associations de Saint-Barthélemy" required>
+        <label for="space">Name of the space</label>
+        <input class="input" id="space" name="space" value="Community Center of Saint-Barthélemy" required>
       </div>
     </div>
   </section>
   <section class="form-section">
     <header>
-      <h2>Connexion</h2>
-      <p>S’applique à la prochaine connexion.</p>
+      <h2>Sign-in</h2>
+      <p>Applies from the next sign-in.</p>
     </header>
     <div class="fields">
       <fieldset class="field">
-        <legend>Demander un second facteur</legend>
-        <label class="check"><input type="radio" name="factor" value="all">À tout le monde</label>
-        <label class="check"><input type="radio" name="factor" value="admins" checked>À l’administration seulement</label>
+        <legend>Ask for a second factor</legend>
+        <label class="check"><input type="radio" name="factor" value="all">From everyone</label>
+        <label class="check"><input type="radio" name="factor" value="admins" checked>From administrators only</label>
       </fieldset>
       <div class="fields-row">
         <div class="field">
-          <label for="session">Rester connecté</label>
+          <label for="session">Stay signed in</label>
           <select class="input" id="session" name="session">
-            <option>30 jours</option>
-            <option>7 jours</option>
+            <option>30 days</option>
+            <option>7 days</option>
           </select>
         </div>
         <div class="field">
-          <label for="timezone">Fuseau horaire</label>
+          <label for="timezone">Time zone</label>
           <select class="input" id="timezone" name="timezone">
             <option>Paris (UTC+1)</option>
-            <option>La Réunion (UTC+4)</option>
+            <option>Réunion (UTC+4)</option>
           </select>
         </div>
       </div>
     </div>
   </section>
   <div class="actions">
-    <button class="btn btn-primary" type="submit">Enregistrer les réglages</button>
-    <a class="btn btn-quiet" href="#exemple">Annuler</a>
+    <button class="btn btn-primary" type="submit">Save settings</button>
+    <a class="btn btn-quiet" href="#example">Cancel</a>
   </div>
 </form>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou élément | Rôle |
+| Class or element | Role |
 |---|---|
-| `<form class="form" novalidate>` | Obligatoire. Contient, dans l'ordre : [récapitulatif d'erreurs](errors.md), champs ou sections, [groupe d'actions](actions.md). |
-| `fields` | Obligatoire autour des [champs](field.md). Une colonne de 480 px au plus. |
-| `fields-row` | Deux champs courts sur une ligne. Ils s'empilent quand la place manque. |
-| `<section class="form-section">` | Une section : un `<header>` avec un titre et une phrase facultative, puis un `fields`. |
+| `<form class="form" novalidate>` | Required. Holds, in this order: [error summary](errors.md), fields or sections, [button group](actions.md). |
+| `fields` | Required around the [fields](field.md). One column, 480 px wide at most. |
+| `fields-row` | Two short fields on one line. They stack when room is short. |
+| `<section class="form-section">` | One section: a `<header>` with a title and an optional sentence, then a `fields`. |
 
-La disposition dépend de la largeur du formulaire, pas de celle de l'écran : dans une fenêtre, les titres restent au-dessus.
+The layout depends on the width of the form, not on the width of the screen: in a dialog, the titles stay above.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **CHP-25** | Une seule colonne de champs. `fields-row` est réservé à deux champs courts qui se lisent ensemble. | relecture |
-| **CHP-26** | Des sections à partir de trois sujets ou d'une dizaine de champs. Avant, une simple colonne. | relecture |
-| **CHP-27** | Un seul enregistrement par formulaire, à la fin. Ne pas y mêler de réglage qui s'applique tout de suite. | relecture |
-| **CHP-28** | Un champ demandé doit servir. Supprimer un champ facultatif vaut mieux que le signaler. | relecture |
+| **CHP-25** | A single column of fields. `fields-row` is only for two short fields that are read together. | review |
+| **CHP-26** | Sections from three subjects or about ten fields. Below that, a plain column. | review |
+| **CHP-27** | One save per form, at the end. Do not mix in a setting that applies at once. | review |
+| **CHP-28** | A field that is asked for must be of use. Removing an optional field is better than marking it. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab suit l'ordre du HTML, le même que l'ordre affiché. Les titres de section permettent de passer de l'une à l'autre avec un lecteur d'écran.
+Tab follows the order of the HTML, which is the order on screen. The titles of the sections let a screen reader move from one to the next.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Le formulaire part normalement. Avec htmx, une réponse 422 remplace le `<form>` entier, avec les mêmes `id`.
+The form is sent normally. With htmx, a 422 answer replaces the whole `<form>`, with the same `id`s.

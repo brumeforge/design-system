@@ -1,104 +1,104 @@
-# Choix segmenté
+# Segmented control
 
-Choisir une option parmi deux à quatre, toutes visibles, avec un effet immédiat.
+Pick one of two to four options, all visible, with an immediate effect.
 
-<!-- Autres noms : onglets tabs -->
+<!-- Also called: tabs button group toggle group -->
 
-- **À employer** pour changer une vue ou un filtre : une période, un résultat, le thème.
-- **Prendre plutôt** des boutons radio dans un formulaire à enregistrer, une liste déroulante à partir de cinq options ou si les libellés sont longs, un interrupteur pour activer ou couper un réglage, des liens pour changer de page.
+- **Use it** to change a view or a filter: a period, a result, the theme.
+- **Use something else** in a form to save (radio buttons), from five options on or if the labels are long (a select), to turn a setting on or off (a switch), or to change page (links).
 
-## Exemple
+## Example
 
 ```html demo
 <fieldset class="segmented">
-  <legend class="visually-hidden">Période</legend>
-  <label><input type="radio" name="period" value="1" checked>24 heures</label>
-  <label><input type="radio" name="period" value="7">7 jours</label>
-  <label><input type="radio" name="period" value="30">30 jours</label>
+  <legend class="visually-hidden">Period</legend>
+  <label><input type="radio" name="period" value="1" checked>24 hours</label>
+  <label><input type="radio" name="period" value="7">7 days</label>
+  <label><input type="radio" name="period" value="30">30 days</label>
 </fieldset>
 ```
 
-## Variantes et états
+## Variants and states
 
-**Titre visible.** Le groupe est alors un [champ](field.md), et la piste un `<div>`.
+**Visible title.** The group is then a [field](field.md), and the track a `<div>`.
 
 ```html demo
 <fieldset class="field">
-  <legend>Résultat</legend>
+  <legend>Result</legend>
   <div class="segmented">
-    <label><input type="radio" name="result" value="" checked>Tous</label>
-    <label><input type="radio" name="result" value="ok">Réussis</label>
-    <label><input type="radio" name="result" value="failed">Échoués</label>
+    <label><input type="radio" name="result" value="" checked>All</label>
+    <label><input type="radio" name="result" value="ok">Successful</label>
+    <label><input type="radio" name="result" value="failed">Failed</label>
   </div>
 </fieldset>
 ```
 
-**Désactivé.** Une phrase dit pourquoi, et `aria-describedby` la relie au groupe.
+**Disabled.** A sentence says why, and `aria-describedby` ties it to the group.
 
 ```html demo
 <fieldset class="field" disabled aria-describedby="frequency-why">
-  <legend>Fréquence du résumé</legend>
-  <p class="hint" id="frequency-why">Activez d’abord les e-mails.</p>
+  <legend>Frequency of the summary</legend>
+  <p class="hint" id="frequency-why">Turn on emails first.</p>
   <div class="segmented">
-    <label><input type="radio" name="frequency" value="day" checked>Chaque jour</label>
-    <label><input type="radio" name="frequency" value="week">Chaque semaine</label>
+    <label><input type="radio" name="frequency" value="day" checked>Every day</label>
+    <label><input type="radio" name="frequency" value="week">Every week</label>
   </div>
 </fieldset>
 ```
 
-**Une seule option désactivée.**
+**A single option disabled.**
 
 ```html demo
 <fieldset class="field" aria-describedby="history-why">
-  <legend>Historique</legend>
-  <p class="hint" id="history-why">Il commence il y a quatre mois.</p>
+  <legend>History</legend>
+  <p class="hint" id="history-why">It starts four months ago.</p>
   <div class="segmented">
-    <label><input type="radio" name="history" value="1" checked>1 mois</label>
-    <label><input type="radio" name="history" value="3">3 mois</label>
-    <label><input type="radio" name="history" value="12" disabled>1 an</label>
+    <label><input type="radio" name="history" value="1" checked>1 month</label>
+    <label><input type="radio" name="history" value="3">3 months</label>
+    <label><input type="radio" name="history" value="12" disabled>1 year</label>
   </div>
 </fieldset>
 ```
 
-**Libellés longs.** Les options passent à la ligne quand la place manque.
+**Long labels.** The options wrap when room is short.
 
 ```html demo
 <fieldset class="segmented">
-  <legend class="visually-hidden">Demandes</legend>
-  <label><input type="radio" name="requests" value="" checked>Toutes les demandes</label>
-  <label><input type="radio" name="requests" value="waiting">En attente de réponse</label>
-  <label><input type="radio" name="requests" value="accepted">Acceptées récemment</label>
-  <label><input type="radio" name="requests" value="refused">Refusées</label>
+  <legend class="visually-hidden">Requests</legend>
+  <label><input type="radio" name="requests" value="" checked>All the requests</label>
+  <label><input type="radio" name="requests" value="waiting">Waiting for an answer</label>
+  <label><input type="radio" name="requests" value="accepted">Recently accepted</label>
+  <label><input type="radio" name="requests" value="refused">Refused</label>
 </fieldset>
 ```
 
-## Contrat
+## Contract
 
-| Élément, classe ou attribut | Rôle |
+| Element, class or attribute | Role |
 |---|---|
-| `segmented` | Obligatoire. Dessine la piste, sur tous les fonds. Sur un `<fieldset>`, ou sur un `<div>` dans un `<fieldset class="field">` si le titre est visible. |
-| `<legend class="visually-hidden">` | Obligatoire, premier enfant. Nomme le choix pour un lecteur d'écran. Toujours masquée dans la piste : un titre visible va dans un `field`. |
-| `<label>` | Un par option. Il contient le bouton radio, puis le libellé. |
-| `<input type="radio">` | Même `name` pour toutes les options du groupe, unique dans la page. |
-| `checked` | Sur l'option en cours. C'est lui qui dessine la pastille : aucune classe à ajouter. |
-| `disabled` | Sur le `<fieldset>` pour tout le groupe, ou sur un `<input>` pour une option. |
-| `data-theme-switch` et `hidden` | Seulement pour le [réglage du thème](theme.md), que `brume.js` affiche et remplit. |
+| `segmented` | Required. Draws the track, on every ground. On a `<fieldset>`, or on a `<div>` in a `<fieldset class="field">` if the title is visible. |
+| `<legend class="visually-hidden">` | Required, first child. Names the choice for a screen reader. Always hidden in the track: a visible title goes in a `field`. |
+| `<label>` | One per option. It holds the radio button, then the label. |
+| `<input type="radio">` | The same `name` for all the options of the group, unique in the page. |
+| `checked` | On the current option. It is what draws the pill: no class to add. |
+| `disabled` | On the `<fieldset>` for the whole group, or on an `<input>` for one option. |
+| `data-theme-switch` and `hidden` | Only for the [theme switch](theme.md), which `brume.js` shows and fills in. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **SEG-01** | Deux à quatre options, d'un ou deux mots si possible. Le passage à la ligne est un secours, pas une mise en page. | relecture |
-| **SEG-02** | Une option est cochée dès l'affichage, et c'est celle qui s'applique. | relecture |
-| **SEG-03** | La légende nomme ce que l'on choisit : « Période », pas « Choisir ». | relecture |
-| **SEG-04** | Un choix désactivé garde son option cochée, et une phrase dit pourquoi il l'est. | relecture |
+| **SEG-01** | Two to four options, of one or two words if possible. Wrapping is a fallback, not a layout. | review |
+| **SEG-02** | One option is checked from the start, and it is the one that applies. | review |
+| **SEG-03** | The legend names what is chosen: "Period", not "Choose". | review |
+| **SEG-04** | A disabled choice keeps its checked option, and a sentence says why it is disabled. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Tab mène à l'option cochée. Les flèches changent d'option **et la choisissent aussitôt** : l'effet doit donc être rapide et sans conséquence. Le contour de focus entoure l'option entière, y compris après un clic : dans Safari, le CSS ne distingue plus le clavier de la souris après une flèche.
+Tab leads to the checked option. The arrow keys change the option **and choose it at once**: the effect must therefore be quick and harmless. The focus outline surrounds the whole option, even after a click: in Safari, the CSS no longer tells the keyboard from the mouse after an arrow key.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, le choix ne part qu'à l'envoi : placer le groupe dans un `<form method="get">` avec un bouton d'envoi. Le filtre se retrouve ainsi dans l'URL (TAB-02).
+Without a script, the choice only leaves when the form is sent: put the group in a `<form method="get">` with a submit button. The filter is then in the URL (TAB-02).
 
-Avec htmx, la requête part au changement. Garder le groupe hors du fragment remplacé. S'il doit y être, la réponse coche l'option choisie et chaque `<input>` porte un `id` stable, sinon le focus est perdu.
+With htmx, the request is sent on the change. Keep the group out of the fragment that is replaced. If it has to be in it, the answer checks the chosen option and each `<input>` has a stable `id`, otherwise the focus is lost.
