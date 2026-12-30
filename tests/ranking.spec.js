@@ -39,16 +39,17 @@ for (const width of [1200, 320]) {
   });
 }
 
-test("an amount below zero has no bar", async ({ page }) => {
+test("a tiny amount still shows, an amount below zero has no bar", async ({ page }) => {
   await page.goto(CARD);
   const row = (name, value) => `<tr><th scope="row">${name}</th><td data-value="${value}">€${value}</td></tr>`;
   const block = await insert(
     page,
-    `<table class="ranking"><caption>Test</caption><tbody>${row("Groceries", 100)}${row("Refund", -40)}</tbody></table>`,
+    `<table class="ranking"><caption>Test</caption><tbody>${row("Groceries", 100)}${row("Stamps", 0.1)}${row("Refund", -40)}</tbody></table>`,
   );
-  const [first, last] = await block.locator("i").evaluateAll((all) => all.map((bar) => bar.getBoundingClientRect().width));
+  const [first, tiny, last] = await block.locator("i").evaluateAll((all) => all.map((bar) => bar.getBoundingClientRect().width));
   expect(first).toBeGreaterThan(100);
-  expect(last).toBeLessThanOrEqual(2);
+  expect(tiny).toBe(2);
+  expect(last).toBe(0);
 });
 
 test("in a narrow column, the note keeps its title", async ({ page }) => {
