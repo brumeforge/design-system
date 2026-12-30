@@ -448,3 +448,157 @@ test.describe("without JavaScript", () => {
     await expect(page).toHaveURL(/category=groceries&category=health&payer=louis/);
   });
 });
+
+test.describe("a list already in the page", () => {
+  const clouds = (page) => page.getByRole("search", { name: "Clouds" });
+  const tiles = (page) => page.locator("#clouds .tiles > li:visible strong");
+  const count = (page) => page.locator("#clouds [data-filters-shown]");
+  const type = (page, text) => clouds(page).getByRole("searchbox").fill(text);
+  const level = async (page, name) => {
+    await button(clouds(page), "Level").click();
+    await clouds(page).getByRole("checkbox", { name }).check();
+    await page.keyboard.press("Escape");
+  };
+
+  test("the search covers the text and the other words, without accents nor order", async ({ page }) => {
+    await type(page, "VÉIL cirro");
+    await expect(tiles(page)).toHaveText(["Cirrostratus"]);
+    await type(page, "drizzle");
+    await expect(tiles(page)).toHaveText(["Stratus"]);
+    await type(page, "");
+    await expect(tiles(page)).toHaveCount(4);
+  });
+
+  test("filters and search narrow each other, and the count says what is kept", async ({ page }) => {
+    await expect(count(page)).toHaveText("4 clouds");
+    await level(page, "High");
+    await expect(tiles(page)).toHaveText(["Cirrus", "Cirrostratus"]);
+    await expect(count(page)).toHaveText("2 of 4 clouds");
+    await expect(value(clouds(page), "Level")).toHaveText("High");
+    await type(page, "halo");
+    await expect(tiles(page)).toHaveText(["Cirrostratus"]);
+    await expect(count(page)).toHaveText("1 of 4 clouds");
+    await type(page, "");
+    await remove(clouds(page), "Level").click();
+    await expect(count(page)).toHaveText("4 clouds");
+  });
+
+  test("several values of a filter add up", async ({ page }) => {
+    await level(page, "High");
+    await expect(tiles(page)).toHaveCount(2);
+    await level(page, "Low");
+    await expect(tiles(page)).toHaveCount(4);
+  });
+
+  test("nothing matches: a sentence, and a button that brings everything back", async ({ page }) => {
+    const none = page.locator("#clouds [data-filters-none]");
+    await expect(none).toBeHidden();
+    await level(page, "High");
+    await type(page, "zzz");
+    await expect(none).toBeVisible();
+    await expect(count(page)).toHaveText("0 of 4 clouds");
+    // The keys of a person: Firefox tells them from a focus given by a script. The filter and its cross come first.
+    for (let key = 0; key < 3; key += 1) await page.keyboard.press("Tab");
+    await expect(none.getByRole("button")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(tiles(page)).toHaveCount(4);
+    await expect(none).toBeHidden();
+    await expect(value(clouds(page), "Level")).toHaveText("");
+    await expect(clouds(page).getByRole("searchbox")).toBeFocused();
+  });
+
+  test("a part of the list goes with its last item", async ({ page }) => {
+    await page.locator("#clouds .tiles").evaluate((list) => {
+      const parts = ["high", "low"].map((level) => {
+        const part = Object.assign(document.createElement("section"), { id: level });
+        part.dataset.filtersGroup = "";
+        part.append(...list.querySelectorAll(`[data-level="${level}"]`));
+        return part;
+      });
+      list.replaceWith(...parts);
+    });
+    await type(page, "fair weather");
+    await expect(page.locator("#high")).toBeHidden();
+    await expect(page.locator("#low")).toBeVisible();
+  });
+
+  test("the number beside a value follows the other filters", async ({ page }) => {
+    const number = (name) => clouds(page).locator(".check", { hasText: name }).locator(".check-count");
+    await type(page, "halo");
+    await expect(number("High")).toHaveText("1");
+    await expect(number("Low")).toHaveText("0");
+    // Its own filter does not count: values of a filter add up.
+    await type(page, "");
+    await level(page, "High");
+    await expect(number("Low")).toHaveText("2");
+  });
+
+  test("the search leaves out what a preview holds", async ({ page }) => {
+    await page.locator("#clouds .tiles-view").first().evaluate((view) => view.append("sample"));
+    await type(page, "sample");
+    await expect(tiles(page)).toHaveCount(0);
+  });
+
+  test("a new total from the server is kept", async ({ page }) => {
+    await page.locator("#clouds .tiles").evaluate((list) => {
+      list.append(list.lastElementChild.cloneNode(true));
+      document.querySelector("#clouds [data-filters-shown]").textContent = "5 clouds";
+      document.dispatchEvent(new CustomEvent("htmx:after:swap"));
+    });
+    await expect(count(page)).toHaveText("5 clouds");
+    await type(page, "stratus");
+    await expect(count(page)).toHaveText("2 of 5 clouds");
+    await type(page, "");
+    await expect(count(page)).toHaveText("5 clouds");
+  });
+
+  test("removing the filters also empties the search among the values", async ({ page }) => {
+    const panel = clouds(page).locator(".panel");
+    await panel.evaluate((element) => {
+      const none = Object.assign(document.createElement("p"), { className: "filter-none", hidden: true });
+      element.prepend(Object.assign(document.createElement("input"), { type: "search" }), none);
+      element.querySelector("input").dataset.filterFind = "";
+    });
+    await button(clouds(page), "Level").click();
+    await panel.locator("[data-filter-find]").fill("low");
+    await expect(panel.locator(".check:visible")).toHaveCount(1);
+    await clouds(page).evaluate((form) => form.reset());
+    await expect(panel.locator(".check:visible")).toHaveCount(2);
+  });
+
+  test("a form that the server filters keeps the focus on its own reset button", async ({ page }) => {
+    await few(page).evaluate((form) => {
+      form.append(Object.assign(document.createElement("button"), { type: "reset", textContent: "Reset" }));
+    });
+    const reset = few(page).getByRole("button", { name: "Reset" });
+    await reset.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(50);
+    await expect(reset).toBeFocused();
+  });
+
+  test("Enter does not leave the page", async ({ page }) => {
+    const url = page.url();
+    await type(page, "cirrus");
+    await page.keyboard.press("Enter");
+    await expect(tiles(page)).toHaveText(["Cirrus"]);
+    expect(page.url()).toBe(url);
+  });
+
+  test("filters again what the browser restores", async ({ page }) => {
+    await page.evaluate(() => {
+      document.querySelector("#cloud-filters [name=q]").value = "stratus";
+      dispatchEvent(new PageTransitionEvent("pageshow"));
+    });
+    await expect(tiles(page)).toHaveText(["Cirrostratus", "Stratus"]);
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("the whole list shows, without filters that would do nothing", async ({ page }) => {
+      await expect(tiles(page)).toHaveCount(4);
+      await expect(page.locator("#cloud-filters")).toBeHidden();
+    });
+  });
+});

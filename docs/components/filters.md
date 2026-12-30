@@ -191,6 +191,57 @@ With `data-submit`, the form goes by itself when a panel closes, if a choice has
 </form>
 ```
 
+## A list already in the page
+
+When the page already holds the whole list, `data-filters` keeps what matches, without asking the server: a catalog, a set of icons, a help page. Up to a few hundred items. Beyond that, or when the list has pages, the server filters.
+
+```html demo
+<form class="filters" id="cloud-filters" role="search" aria-label="Clouds" data-filters="clouds">
+  <div class="filters-search">
+    <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
+    <input class="input" type="search" name="q" aria-label="Search for a cloud" placeholder="Name or weather">
+  </div>
+  <div class="filter">
+    <button type="button" popovertarget="cloud-level"><span class="filter-name">Level</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+    <button type="button" data-filter-clear aria-label="Remove the Level filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+    <div class="panel" popover id="cloud-level" role="dialog" aria-label="Level">
+      <fieldset>
+        <legend class="visually-hidden">Level</legend>
+        <label class="check"><input type="checkbox" name="level" value="high">High<span class="check-count">2</span></label>
+        <label class="check"><input type="checkbox" name="level" value="low">Low<span class="check-count">2</span></label>
+      </fieldset>
+      <button class="btn btn-primary panel-done" type="button" popovertarget="cloud-level" popovertargetaction="hide">See clouds</button>
+    </div>
+  </div>
+</form>
+<div id="clouds">
+  <div class="results"><p role="status" data-filters-shown="{shown} of {total} clouds">4 clouds</p></div>
+  <ul class="tiles">
+    <li data-words="ice wind" data-level="high">
+      <div class="tiles-view" aria-hidden="true"><img src="../../logos/cirrus.svg" width="88" height="88" alt=""></div>
+      <div><strong>Cirrus</strong><small>Fine hooked strands</small></div>
+    </li>
+    <li data-words="ice veil" data-level="high">
+      <div class="tiles-view" aria-hidden="true"><img src="../../logos/cirrostratus.svg" width="88" height="88" alt=""></div>
+      <div><strong>Cirrostratus</strong><small>A veil with a halo</small></div>
+    </li>
+    <li data-words="fog drizzle" data-level="low">
+      <div class="tiles-view" aria-hidden="true"><img src="../../logos/stratus.svg" width="88" height="88" alt=""></div>
+      <div><strong>Stratus</strong><small>A low, even layer</small></div>
+    </li>
+    <li data-words="fair weather" data-level="low">
+      <div class="tiles-view" aria-hidden="true"><img src="../../logos/cumulus.svg" width="88" height="88" alt=""></div>
+      <div><strong>Cumulus</strong><small>Heaped, with a flat base</small></div>
+    </li>
+  </ul>
+  <div class="empty" data-filters-none hidden>
+    <h3>No cloud matches</h3>
+    <p>Try another word, or remove the filters.</p>
+    <button class="btn" type="reset" form="cloud-filters">Remove the filters</button>
+  </div>
+</div>
+```
+
 ## Bar for experts
 
 The same filters, in `query`, followed by a field and its list. One types a value, a filter or an amount, and the filter takes its place in the bar.
@@ -275,6 +326,11 @@ The same filters, in `query`, followed by a field and its list. One types a valu
 | `data-filters-all` | The button of the drawer. `filters-wide` and `filters-narrow` are its two labels, `filters-count` the number of filters in use, visible on a phone. |
 | `<dialog class="drawer">` | The drawer: a title, an empty `drawer-body` that the script fills, a footer. |
 | `data-filters-close`, `data-filters-clear` | The buttons that close the drawer and remove all the filters. |
+| `data-filters` | On the `<form>`, for a list already in the page: the `id` of what holds it. Its filters are checkboxes or radio buttons: a range or a text needs the server. The script keeps the `check-count` up to date. |
+| `data-words` | Required on each item of that list, even empty: words to find it by, on top of its text. What is `aria-hidden`, such as a preview, is left out. Its values for the filters are in `data-<name>`, one each, with the `name` and `value` of the checkboxes. |
+| `data-filters-shown` | The count of that list, in a `<p role="status">`. Its value is the sentence once something is filtered, where `{shown}` and `{total}` are replaced. |
+| `data-filters-none` | What shows when nothing matches: an [empty state](empty.md), `hidden`. Its `type="reset"` button removes the filters. |
+| `data-filters-group` | Optional, on a part of the list that has its own title: hidden with its last item. |
 | `query` | The bar: an icon, the `filter` blocks, the `role="combobox"` field without `name`, and the `role="listbox"` list. `data-title` is the title of the list at rest. |
 | `filter-icon` | In the bar, the icon of the filter. It only shows in the list. |
 | `data-hint` | In the bar, on a filter with numbers: how to type them, in the place of "Add a filter". |
@@ -303,6 +359,8 @@ In the bar, a filter whose panel holds a single text field receives whatever mat
 - In the bar, a number alone suggests "from" and "up to". `>50`, `<50` and `50-200` go straight to the point.
 
 ## Without JavaScript, with htmx
+
+A list already in the page shows whole without a script, and its filters stay hidden.
 
 Without a script, each filter is still a button that opens its checkboxes, those of the bar included, and "Filter" sends the form. The drawer, the crosses and the search among the values do not show.
 
