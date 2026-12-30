@@ -7061,6 +7061,12 @@
       margin-left: auto;
     }
 
+    /* The search takes the room that is left: at its full width, it would take some from every entry. */
+    .page-top .page-menu > .search-open {
+      flex: 1 1 0;
+      width: auto;
+    }
+
     .page-top .page-menu .nav {
       align-self: stretch;
     }
@@ -7170,7 +7176,7 @@
 
   /* Room for five entries and a name. */
   @media (min-width: 760.02px) and (max-width: 960px) {
-    .page-top .page-menu .nav .icon {
+    .page-top .page-menu :is(.nav .icon, .search-open > kbd) {
       display: none;
     }
   }
