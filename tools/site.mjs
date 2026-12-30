@@ -695,13 +695,25 @@ function layout(source) {
   const { title, lead } = described(source);
   const root = relative(dirname(page), ".") || ".";
   const section = sectionOf(source);
+  const front = page === "index.html";
+  // A template may have the name of a component: Calendar, Dashboard.
+  const name = front ? "Brume, a design system in plain HTML and CSS" : escape(section === "Templates" && source !== TEMPLATES ? `${title} | Templates` : title);
+  const description = escape(lead).replaceAll('"', "&quot;");
+  const address = `${SITE}/${front ? "" : page}`;
   const html = `<!DOCTYPE html>
 <html lang="en" data-accent="cumulus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${page === "index.html" ? "Brume, a design system in plain HTML and CSS" : `${escape(title)} | Brume`}</title>
-<meta name="description" content="${escape(lead).replaceAll('"', "&quot;")}">
+<meta name="color-scheme" content="light dark">
+<title>${front ? name : `${name} | Brume`}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${address}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brume">
+<meta property="og:title" content="${name.replaceAll('"', "&quot;")}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${address}">
 <link rel="icon" href="${root}/logos/cumulus.svg">
 <link rel="alternate" type="text/markdown" href="${posix.basename(markdownPage(source))}">
 <link rel="stylesheet" href="${root}/brume/brume.css">

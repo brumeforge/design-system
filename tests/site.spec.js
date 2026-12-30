@@ -106,6 +106,23 @@ test("the site has no style of its own", async ({ page }) => {
   }
 });
 
+test("every page gives its own title, description and address to search engines and shared links", async ({ page }) => {
+  const seen = { title: [], description: [], canonical: [] };
+  for (const path of PAGES) {
+    const html = await (await page.request.get(`/_site/${path}`)).text();
+    const [, head] = html.match(/<head>([^]*?)<\/head>/);
+    const value = (pattern) => head.match(pattern)?.[1];
+    const canonical = value(/<link rel="canonical" href="([^"]*)">/);
+    expect(canonical, path).toBe(`https://brumeforge.github.io/design-system/${path === "index.html" ? "" : path}`);
+    expect(value(/<meta property="og:url" content="([^"]*)">/), path).toBe(canonical);
+    seen.title.push(value(/<title>([^<]+)<\/title>/));
+    seen.description.push(value(/<meta name="description" content="([^"]+)">/));
+    seen.canonical.push(canonical);
+    expect(value(/<meta property="og:description" content="([^"]+)">/), path).toBe(seen.description.at(-1));
+  }
+  for (const [name, all] of Object.entries(seen)) expect(all.filter((one, i) => !one || all.indexOf(one) !== i), name).toEqual([]);
+});
+
 // A title gives its id to its place in the page: "Password" would take the one of the field.
 test("no page uses an id twice", async ({ page }) => {
   const twice = {};
