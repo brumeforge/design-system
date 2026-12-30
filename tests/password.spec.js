@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/password.html";
+const CARD = "/_site/docs/components/password.html";
 const demo = (page) => page.locator(".demo").first();
 const input = (page) => demo(page).getByLabel("Password", { exact: true });
 const show = (page) => demo(page).getByRole("button", { name: "Show the password" });

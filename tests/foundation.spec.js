@@ -111,7 +111,7 @@ test.describe("theme", () => {
 
   test("shows the theme in use after a return with the Back button", async ({ page }) => {
     await page.goto(PAGE);
-    await page.goto("/_site/docs/composants/segmented.html");
+    await page.goto("/_site/docs/components/segmented.html");
     await page.getByRole("button", { name: "Theme" }).click();
     await choose(page, "Dark");
     await page.goBack();
@@ -309,7 +309,7 @@ for (const [name, [card, viewport, selector]] of Object.entries(OPENERS)) {
     test.use({ viewport, javaScriptEnabled: selector.startsWith(".theme") });
 
     test("lets Tab enter what it opened", async ({ page }) => {
-      await page.goto(`/_site/docs/composants/${card}`);
+      await page.goto(`/_site/docs/components/${card}`);
       const button = page.locator(selector);
       const positions = await button.evaluate((element) => {
         const outer = element.getBoundingClientRect();

@@ -185,7 +185,7 @@ A pour l'admin et C pour la connexion et le portail peuvent partager les mêmes 
 | `daisy-home` | https://daisyui.com/components/ |
 | `daisy-table` | https://daisyui.com/components/table/ |
 | `daisy-themes` | https://daisyui.com/theme-generator/ |
-| `dsfr-table` | https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/tableau |
+| `dsfr-table` | https://www.systeme-de-design.gouv.fr/version-courante/fr/components/tableau |
 | `firefox-accounts` | https://accounts.firefox.com/ |
 | `geist` | https://vercel.com/geist/introduction |
 | `github-issue-detail` | https://github.com/primer/react/issues/9405 |

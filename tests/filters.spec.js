@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/filters.html";
+const CARD = "/_site/docs/components/filters.html";
 const few = (page) => page.getByRole("search", { name: "People" });
 const many = (page) => page.getByRole("search", { name: "Expenses", exact: true });
 const expert = (page) => page.getByRole("search", { name: "Expense log" });

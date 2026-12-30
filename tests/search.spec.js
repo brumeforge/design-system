@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/search.html";
+const CARD = "/_site/docs/components/search.html";
 const opener = (page) => page.locator("main .search-open");
 const search = (page) => page.getByRole("dialog", { name: "Quick search" });
 const field = (page) => search(page).getByRole("combobox");

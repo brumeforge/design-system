@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { chart, insert } from "./insert.mjs";
 
-const CARD = "/_site/docs/composants/chart.html";
+const CARD = "/_site/docs/components/chart.html";
 const figure = (page, title) => page.locator("figure.chart", { has: page.getByRole("heading", { name: title, exact: true }) });
 const plot = (page, title) => page.getByRole("slider", { name: title, exact: true });
 const tip = (page, title) => plot(page, title).locator(".plot-tip");
@@ -54,7 +54,7 @@ test.describe("on the card", () => {
 
   test("the name of the limit and the one of an event never meet", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto("/_site/docs/composants/dashboard.html");
+    await page.goto("/_site/docs/components/dashboard.html");
     const texts = figure(page, "Response time").locator("svg text:is(.limit, .note)");
     await expect(texts).toHaveCount(2);
     const [limit, note] = await texts.evaluateAll((all) => all.map((text) => text.getBoundingClientRect().toJSON()));

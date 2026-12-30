@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const SCREEN = "/_site/docs/composants/dashboard.html";
+const SCREEN = "/_site/docs/components/dashboard.html";
 const plot = (page, title) => page.getByRole("slider", { name: title, exact: true });
 const tip = (page, title) => plot(page, title).locator(".plot-tip");
 

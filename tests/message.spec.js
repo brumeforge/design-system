@@ -30,7 +30,7 @@ const middle = ({ y, height }) => y + height / 2;
 const expectLevel = (a, b) => expect(Math.abs(middle(a) - middle(b))).toBeLessThanOrEqual(1);
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/_site/docs/composants/message.html");
+  await page.goto("/_site/docs/components/message.html");
 });
 
 for (const [name, action] of Object.entries(ACTIONS)) {
@@ -62,7 +62,7 @@ test("a single sentence is level with its icon and its button", async ({ page })
 });
 
 test("a link keeps the colour of its message under the pointer", async ({ page }) => {
-  await page.goto("/_site/docs/composants/message.html");
+  await page.goto("/_site/docs/components/message.html");
   const link = page.locator(".demo").getByRole("link", { name: "See the log" });
   const color = await link.evaluate((a) => getComputedStyle(a.closest(".message")).color);
   await link.hover();

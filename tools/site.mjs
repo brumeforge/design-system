@@ -13,8 +13,8 @@ const read = (path) => readFileSync(join(ROOT, path), "utf8");
 const names = (folder, extension) =>
   readdirSync(join(ROOT, folder)).filter((file) => file.endsWith(extension)).map((file) => file.slice(0, -extension.length));
 
-const INVENTORY = "docs/composants/README.md";
-const CARDS = names("docs/composants", ".md").filter((name) => name !== "README").map((name) => `docs/composants/${name}.md`);
+const INVENTORY = "docs/components/README.md";
+const CARDS = names("docs/components", ".md").filter((name) => name !== "README").map((name) => `docs/components/${name}.md`);
 const COPIES = ["brume", "examples", "logos"];
 // The icon of each component in the menu of the site, any of Tabler: apps do not receive them.
 const CARD_ICONS = {
@@ -82,7 +82,7 @@ const FAMILIES = Object.fromEntries(
   [...read(INVENTORY).matchAll(/^## (.*)\n([^#]*)/gm)].map(([, family, rows]) => {
     const cards = [...rows.matchAll(/^\| \[.*?\]\((.*?)\.md\)/gm)].map(([, name]) => {
       if (!CARD_ICONS[name]) throw new Error(`${name} has no icon in CARD_ICONS`);
-      return [`docs/composants/${name}.md`, CARD_ICONS[name]];
+      return [`docs/components/${name}.md`, CARD_ICONS[name]];
     });
     return [family, Object.fromEntries(cards)];
   }),
@@ -130,7 +130,7 @@ const sources = (section) => Object.values(SECTIONS[section].groups).flatMap(Obj
 const PAGES = Object.fromEntries(Object.keys(SECTIONS).flatMap(sources).map((source) => [source, source.replace(/\.md$/, ".html")]));
 PAGES["docs/introduction.md"] = "index.html";
 PAGES["CHANGELOG.md"] = "docs/changelog.html";
-PAGES[INVENTORY] = "docs/composants/index.html";
+PAGES[INVENTORY] = "docs/components/index.html";
 for (const card of CARDS) if (!PAGES[card]) throw new Error(`${card} is in no family of ${INVENTORY}`);
 
 // Links and code marks out: these words go into attributes and lists.

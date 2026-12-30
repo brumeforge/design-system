@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/footer.html";
-const SCREEN = "/_site/docs/composants/page-footer.html";
+const CARD = "/_site/docs/components/footer.html";
+const SCREEN = "/_site/docs/components/page-footer.html";
 const PHONE = { width: 320, height: 900 };
 const WIDE = { width: 1200, height: 700 };
 

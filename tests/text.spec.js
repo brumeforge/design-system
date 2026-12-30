@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/_site/docs/composants/text.html");
+  await page.goto("/_site/docs/components/text.html");
 });
 
 test("small text is never under 13 px", async ({ page }) => {

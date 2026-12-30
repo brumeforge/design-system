@@ -21,7 +21,7 @@ One typeface for the interface, Geist, and JetBrains Mono for what is copied or 
 </div>
 ```
 
-An article is larger: 16 px, 640 px wide at most. See [Long text](composants/prose.md).
+An article is larger: 16 px, 640 px wide at most. See [Long text](components/prose.md).
 
 ## Weights
 

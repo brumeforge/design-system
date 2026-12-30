@@ -8,7 +8,7 @@ const place = async (page) => {
 
 test("titles stand beside the fields when there is room, above otherwise", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/_site/docs/composants/form.html");
+  await page.goto("/_site/docs/components/form.html");
   expect(await place(page)).toEqual({ beside: true, below: false });
 
   await page.setViewportSize({ width: 320, height: 640 });
@@ -17,7 +17,7 @@ test("titles stand beside the fields when there is room, above otherwise", async
 
 test("the actions of a long form line up with its fields", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/_site/docs/composants/form.html");
+  await page.goto("/_site/docs/components/form.html");
   const form = page.locator(".demo .form:has(.form-section)");
   const left = async (locator) => (await locator.boundingBox()).x;
   const aligned = async () =>
@@ -29,7 +29,7 @@ test("the actions of a long form line up with its fields", async ({ page }) => {
 });
 
 test("a window that fits its content gives the form a width", async ({ page }) => {
-  await page.goto("/_site/docs/composants/form.html");
+  await page.goto("/_site/docs/components/form.html");
   await page.evaluate(() => {
     const dialog = document.createElement("dialog");
     dialog.append(document.querySelector(".demo .form:has(.form-section)"));
@@ -49,7 +49,7 @@ test("a window that fits its content gives the form a width", async ({ page }) =
 
 test("two short fields share a line, then stack", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/_site/docs/composants/form.html");
+  await page.goto("/_site/docs/components/form.html");
   const fields = page.locator(".demo .fields-row").first().locator(".field");
   const tops = () => fields.evaluateAll((all) => new Set(all.map((field) => field.getBoundingClientRect().top)).size);
   expect(await tops()).toBe(1);

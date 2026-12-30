@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/snippet.html";
+const CARD = "/_site/docs/components/snippet.html";
 const CODE = '<button class="btn btn-primary" type="button">Save profile</button>';
 const example = (page, index = 0) => page.locator(".demo").nth(index).locator(":scope > *").last();
 const copy = (snippet) => snippet.getByRole("button", { name: "Copy", exact: true });
@@ -176,7 +176,7 @@ test.describe("without JavaScript", () => {
 
 test("the site folds the code of each example, exactly as the card writes it", async ({ page }) => {
   await setClipboard(page, WORKING);
-  await page.goto("/_site/docs/composants/switch.html");
+  await page.goto("/_site/docs/components/switch.html");
   const block = page.locator("main .snippets").first();
   await expect(block.getByRole("switch").first()).toBeVisible();
   await expect(block.locator("pre")).toBeHidden();

@@ -28,26 +28,26 @@ const GAUGES = {
 
 for (const [name, [full, colour]] of Object.entries(GAUGES)) {
   test(`the drawing follows the value and its state: ${name}`, async ({ page }) => {
-    await page.goto("/_site/docs/composants/quota.html");
+    await page.goto("/_site/docs/components/quota.html");
     expect(await colours(page, name, [0.1, full - 0.02, full + 0.02])).toEqual([colour, colour, EMPTY]);
   });
 }
 
 test("a budget that is exceeded is full, and red", async ({ page }) => {
-  await page.goto("/_site/docs/composants/quota.html");
+  await page.goto("/_site/docs/components/quota.html");
   expect(await colours(page, "Leisure", [0.1, 0.95])).toEqual(["212,26,53,255", "212,26,53,255"]);
 });
 
 test("stays readable in forced colours", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "WebKit has no forced colours");
   await page.emulateMedia({ forcedColors: "active" });
-  await page.goto("/_site/docs/composants/quota.html");
+  await page.goto("/_site/docs/components/quota.html");
   const [start, end] = await colours(page, "Memory", [0.1, 0.9]);
   expect(start).not.toBe(end);
 });
 
 test("a long name never runs into its figures", async ({ page }) => {
-  await page.goto("/_site/docs/composants/quota.html");
+  await page.goto("/_site/docs/components/quota.html");
   for (const width of [180, 210, 240, 280]) {
     const gaps = await page.locator(".demo").first().evaluate((demo, width) => {
       demo.style.width = `${width}px`;

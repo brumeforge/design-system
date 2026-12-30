@@ -4,7 +4,7 @@ Pages follow the theme of the device. There is nothing to do, and no script is n
 
 ## Let people choose
 
-Copy the [theme switch](composants/theme.md). It offers Auto, Light and Dark, and `brume.js` remembers the choice in the browser.
+Copy the [theme switch](components/theme.md). It offers Auto, Light and Dark, and `brume.js` remembers the choice in the browser.
 
 ## Force a theme
 

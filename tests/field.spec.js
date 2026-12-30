@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const demo = (page) => page.locator(".demo");
 
-test.beforeEach(({ page }) => page.goto("/_site/docs/composants/field.html"));
+test.beforeEach(({ page }) => page.goto("/_site/docs/components/field.html"));
 
 test("an error leaves once the entry is right, not before", async ({ page }) => {
   const email = demo(page).getByRole("textbox", { name: "Email address" });

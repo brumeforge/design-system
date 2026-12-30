@@ -2,8 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const PHONE = { width: 320, height: 640 };
-const TOP = "/_site/docs/composants/page-top.html";
-const SIDE = "/_site/docs/composants/page-side.html";
+const TOP = "/_site/docs/components/page-top.html";
+const SIDE = "/_site/docs/components/page-side.html";
 
 const button = (page) => page.getByRole("button", { name: "Theme" });
 const option = (page, name) => page.getByRole("radio", { name });

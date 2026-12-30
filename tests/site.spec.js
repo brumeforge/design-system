@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const docs = (folder) => readdirSync(join(import.meta.dirname, "..", folder)).filter((file) => file.endsWith(".md"));
-const CARDS = docs("docs/composants").map((file) => `docs/composants/${file.replace("README", "index").replace(/md$/, "html")}`);
+const CARDS = docs("docs/components").map((file) => `docs/components/${file.replace("README", "index").replace(/md$/, "html")}`);
 // For those who work on Brume: they stay in the repository.
 const INTERNAL = ["README.md", "direction-artistique.md", "technique.md"];
 const GUIDES = docs("docs")
@@ -78,11 +78,11 @@ test("the menus reach every page, and mark the section and the page", async ({ p
 });
 
 test("the menu puts every component under its family", async ({ page }) => {
-  await page.goto("/_site/docs/composants/index.html");
+  await page.goto("/_site/docs/components/index.html");
   const menu = page.getByRole("navigation", { name: "Components", exact: true });
-  const inventory = readFileSync(join(import.meta.dirname, "../docs/composants/README.md"), "utf8");
+  const inventory = readFileSync(join(import.meta.dirname, "../docs/components/README.md"), "utf8");
   for (const [, family, rows] of inventory.matchAll(/^## (.*)\n([^#]*)/gm)) {
-    const files = [...rows.matchAll(/^\| \[.*?\]\((.*?)\.md\)/gm)].map(([, name]) => `docs/composants/${name}.html`);
+    const files = [...rows.matchAll(/^\| \[.*?\]\((.*?)\.md\)/gm)].map(([, name]) => `docs/components/${name}.html`);
     expect(await hrefs(menu.getByRole("list", { name: family, exact: true }).getByRole("link"))).toEqual(files);
   }
 });
@@ -111,7 +111,7 @@ test("every class of the components is in an example", () => {
   const read = (path) => readFileSync(join(import.meta.dirname, "..", path), "utf8");
   const [, components] = read("brume/brume.css").replace(/\/\*[^]*?\*\//g, "").split("@layer brume.components {");
   const drawn = new Set([...components.replace(/\{[^{}]*\}/g, "{}").matchAll(/\.([a-z][\w-]*)/g)].map(([, name]) => name));
-  const examples = docs("docs/composants").flatMap((file) => read(`docs/composants/${file}`).match(/^```html (demo|view|page)[^]*?^```/gm) ?? []);
+  const examples = docs("docs/components").flatMap((file) => read(`docs/components/${file}`).match(/^```html (demo|view|page)[^]*?^```/gm) ?? []);
   const shown = new Set(examples.join("").matchAll(/class="([^"]*)"/g).flatMap(([, names]) => names.split(" ")));
   // What a script adds by itself is not HTML to write.
   const scripts = read("brume/brume.js") + read("brume/charts.js");
@@ -122,7 +122,7 @@ test("every class of the components is in an example", () => {
 // In a file apart, they would show after the text, and blink each time the page is reloaded.
 test("the icons around the page are there with its text", async ({ page }) => {
   await page.route("**/icons.svg", (route) => route.abort());
-  await page.goto("/_site/docs/composants/index.html");
+  await page.goto("/_site/docs/components/index.html");
   const icons = page.locator(":is(.page-header, .page-section) .icon:visible");
   expect(await icons.count()).toBeGreaterThan(CARDS.length);
   expect(await icons.evaluateAll((all) => all.filter((icon) => !icon.getBBox().width).length)).toBe(0);

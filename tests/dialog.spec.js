@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/dialog.html";
+const CARD = "/_site/docs/components/dialog.html";
 const opener = (page, id) => page.locator(`[command="show-modal"][commandfor="${id}"]`);
 const dialog = (page, name) => page.getByRole("dialog", { name });
 const nameField = (page) => page.locator("#delete").getByLabel("Type “Media” to confirm");

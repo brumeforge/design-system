@@ -4,7 +4,7 @@ const box = (locator) => locator.boundingBox();
 
 test.describe("a page to read", () => {
   test.use({ viewport: { width: 1400, height: 700 } });
-  test.beforeEach(({ page }) => page.goto("/_site/docs/composants/page-reading.html"));
+  test.beforeEach(({ page }) => page.goto("/_site/docs/components/page-reading.html"));
 
   test("the titles stay in sight beside the text, whose lines keep a readable width", async ({ page }) => {
     const contents = page.getByRole("navigation", { name: "On this page" });

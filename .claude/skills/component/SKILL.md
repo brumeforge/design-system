@@ -9,7 +9,7 @@ argument-hint: [concevoir|ajouter|réviser] <composant…>
 Request: `$ARGUMENTS`
 
 Apps copy `brume/` as is and write the HTML themselves. So a component is three things that must
-agree: **the look** (`brume/brume.css`), **the HTML contract** (its card in `docs/composants/`),
+agree: **the look** (`brume/brume.css`), **the HTML contract** (its card in `docs/components/`),
 **the proof** (tests). A person or an AI agent who reads only the card must be able to use it.
 
 Two moments belong to the user: choosing **the look** (step 3) and **merging** (step 7). In
@@ -21,7 +21,7 @@ between, work without stopping.
 | `ajouter` | the component does not exist | all steps |
 | `réviser` | it exists and changes, or lacks its card | all steps, with "Revising" below right after step 1 |
 
-No mode: deduce it from the inventory, `docs/composants/README.md`. No name: propose the next one
+No mode: deduce it from the inventory, `docs/components/README.md`. No name: propose the next one
 of the inventory, with a one-line reason, and wait.
 
 Related components (field, checkbox, error summary) are better designed together: one proposal,
@@ -31,7 +31,7 @@ one pull request, one commit per component.
 
 - `docs/direction-artistique.md`: the decisions, the colour roles and **what the user already
   rejected**. Proposing a rejected direction again wastes their time.
-- `docs/composants/README.md`, then the cards of neighbouring components.
+- `docs/components/README.md`, then the cards of neighbouring components.
 - `docs/maquettes/composants.html`: approved look and numbered rules of the components that have
   no card yet. Once a card exists, the card wins. Its class names (`.sg`, `.ms`…) are throwaway
   shorthand: take the look and the rules, never the names.
@@ -122,7 +122,7 @@ nothing stays `hidden` until the script shows it.
 **Icons**: add the Tabler name to `ICONS` in `tools/build.mjs`. A new card also needs an icon for the menu
 of the site, in `CARD_ICONS` of `tools/site.mjs`; its family comes from the inventory.
 
-**Card**: `docs/composants/<name>.md`, from [card.md](card.md). `segmented.md` shows the expected
+**Card**: `docs/components/<name>.md`, from [card.md](card.md). `segmented.md` shows the expected
 length and tone. In the inventory, link the name to the card and set the state to `Delivered`, or to
 `Delivered, to fix` when a defect remains listed.
 Numbered rules keep the identifiers of the mockup (`BTN-02`); a new family takes three letters,
@@ -135,7 +135,7 @@ an icon, run `npm run build`.
 
 ```bash
 npm test -- --project=chromium --project=firefox
-node .claude/skills/component/scripts/shots.mjs _site/docs/composants/<name>.html
+node .claude/skills/component/scripts/shots.mjs _site/docs/components/<name>.html
 ```
 
 One after the other: both use the same port. When other worktrees work at the same time, set a

@@ -10,7 +10,7 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
 
 for (const layout of ["page-top", "page-side"]) {
   test.describe(layout, () => {
-    test.beforeEach(({ page }) => page.goto(`/_site/docs/composants/${layout}.html`));
+    test.beforeEach(({ page }) => page.goto(`/_site/docs/components/${layout}.html`));
 
     test.describe("on a phone, without JavaScript", () => {
       test.use({ viewport: PHONE, javaScriptEnabled: false });
@@ -203,7 +203,7 @@ for (const layout of ["page-top", "page-side"]) {
 
 test("the top bar marks the current page with a line, the other menus with a pill", async ({ page }) => {
   const mark = async (layout, viewport) => {
-    await page.goto(`/_site/docs/composants/${layout}.html`);
+    await page.goto(`/_site/docs/components/${layout}.html`);
     await page.setViewportSize(viewport);
     if (viewport === PHONE) await button(page).click();
     return nav(page)
@@ -222,7 +222,7 @@ test("the top bar marks the current page with a line, the other menus with a pil
 for (const width of [761, 900, 1024]) {
   test(`five entries fit in the top bar, with the line on its edge, ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 600 });
-    await page.goto("/_site/docs/composants/page-top.html");
+    await page.goto("/_site/docs/components/page-top.html");
     await page.evaluate(() => {
       const last = document.querySelector(".nav li:last-child");
       for (const label of ["People", "Settings"]) {
@@ -248,7 +248,7 @@ const MESSAGE = '<div class="message message-warning"><div><p>The backup failed<
 
 // The room between one element and the next, in a page that holds this HTML.
 async function gap(page, html, upper, lower) {
-  await page.goto("/_site/docs/composants/page-top.html");
+  await page.goto("/_site/docs/components/page-top.html");
   const main = page.locator("main");
   await main.evaluate((element, html) => (element.innerHTML = html), html);
   const [above, below] = [await main.locator(upper).boundingBox(), await main.locator(lower).boundingBox()];
@@ -305,7 +305,7 @@ test("a title keeps its place in a cell and in a window", async ({ page }) => {
 test.describe("page-section", () => {
   const section = (page) => page.getByRole("navigation", { name: "Guide" });
 
-  test.beforeEach(({ page }) => page.goto("/_site/docs/composants/page-section.html"));
+  test.beforeEach(({ page }) => page.goto("/_site/docs/components/page-section.html"));
 
   test("on a wide screen, the pages of the section stay in sight on the left of the text", async ({ page }) => {
     await page.setViewportSize(WIDE);
@@ -425,7 +425,7 @@ test.describe("the top bar in the main colour", () => {
       return color;
     }, name);
 
-  test.beforeEach(({ page }) => page.goto("/_site/docs/composants/page-top.html"));
+  test.beforeEach(({ page }) => page.goto("/_site/docs/components/page-top.html"));
 
   for (const colorScheme of ["light", "dark"]) {
     test(`the bar follows the logo, and its words hold on every colour, ${colorScheme}`, async ({ page }) => {
@@ -470,7 +470,7 @@ test.describe("the top bar in the main colour", () => {
 
   for (const layout of ["page-top", "page-side"]) {
     test(`on a phone, the bar is coloured and the menu under it stays grey, ${layout}`, async ({ page }) => {
-      await page.goto(`/_site/docs/composants/${layout}.html`);
+      await page.goto(`/_site/docs/components/${layout}.html`);
       await page.setViewportSize(PHONE);
       await button(page).click();
       await expect(header(page)).toHaveCSS("background-color", await token(page, "accent"));
@@ -482,7 +482,7 @@ test.describe("the top bar in the main colour", () => {
   }
 
   test("a menu on the left stays grey", async ({ page }) => {
-    await page.goto("/_site/docs/composants/page-side.html");
+    await page.goto("/_site/docs/components/page-side.html");
     await page.setViewportSize(WIDE);
     await expect(header(page)).toHaveCSS("background-color", await token(page, "ground-muted"));
     await expect(header(page).locator(".brand")).toHaveCSS("color", await token(page, "ink"));

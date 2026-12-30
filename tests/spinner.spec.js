@@ -7,9 +7,9 @@ const sentence = (page) => page.locator(".demo .spinner").first();
 
 // A stopped clock for the scripts. The animations of the style sheets keep their own time.
 test.beforeEach(async ({ page, javaScriptEnabled }) => {
-  if (!javaScriptEnabled) return void (await page.goto("/_site/docs/composants/spinner.html"));
+  if (!javaScriptEnabled) return void (await page.goto("/_site/docs/components/spinner.html"));
   await page.clock.install({ time: 0 });
-  await page.goto("/_site/docs/composants/spinner.html");
+  await page.goto("/_site/docs/components/spinner.html");
   await page.clock.pauseAt(60_000);
 });
 

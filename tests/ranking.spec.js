@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { insert } from "./insert.mjs";
 
-const CARD = "/_site/docs/composants/ranking.html";
+const CARD = "/_site/docs/components/ranking.html";
 const ranking = (page) => page.getByRole("table", { name: "The slowest pages" });
 
 test("each bar is as long as its figure says, in one colour", async ({ page }) => {

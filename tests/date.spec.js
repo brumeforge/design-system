@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/date.html";
+const CARD = "/_site/docs/components/date.html";
 const field = (page) => page.getByRole("textbox", { name: "Registration deadline", exact: true });
 const source = (page) => page.locator("#closing");
 const root = (page) => page.locator(".date").first();

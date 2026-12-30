@@ -11,7 +11,7 @@ const mark = (locator) =>
     return content === "none" ? null : `${width} ${height}`;
   });
 
-test.beforeEach(({ page }) => page.goto("/_site/docs/composants/check.html"));
+test.beforeEach(({ page }) => page.goto("/_site/docs/components/check.html"));
 
 test("a checkbox shows the three states", async ({ page }) => {
   const photos = box(page, "Photos");

@@ -18,7 +18,7 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | Fichier | Rôle |
 |---|---|
 | `brume.css` | Couleurs, base et composants |
-| `brume.js` | Thème et comportements des [composants](composants/README.md) |
+| `brume.js` | Thème et comportements des [composants](components/README.md) |
 | `charts.js` | Les graphiques, dessinés à partir des tableaux de la page. À charger seulement là où il y en a. |
 | `icons.svg` | Les icônes Tabler retenues, dans un seul fichier |
 | `drawings.svg` | Les dessins des pages d'erreur, aux couleurs du thème |

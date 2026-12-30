@@ -15,7 +15,7 @@ form-action 'self';
 base-uri 'none'
 ```
 
-Add `media-src 'self'` for [audio](composants/audio.md) and [video](composants/video.md).
+Add `media-src 'self'` for [audio](components/audio.md) and [video](components/video.md).
 
 ## Common problems
 

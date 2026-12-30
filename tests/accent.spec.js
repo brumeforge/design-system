@@ -15,7 +15,7 @@ const PAIRS = [
   ...["canvas", "ground", "ground-muted", "pill", "selection"].map((ground) => ["link", ground, 4.5]),
   ...["ink", "ink-muted"].map((text) => [text, "selection", 4.5]),
 ];
-const CARD = "/_site/docs/composants/table.html";
+const CARD = "/_site/docs/components/table.html";
 
 const dress = (page, accent) => page.evaluate((name) => (document.documentElement.dataset.accent = name), accent);
 
@@ -28,7 +28,7 @@ for (const colorScheme of ["light", "dark"]) {
     test.use({ colorScheme });
 
     test("every accent keeps readable pairs", async ({ page }) => {
-      await page.goto("/_site/docs/composants/btn.html");
+      await page.goto("/_site/docs/components/btn.html");
       const tooWeak = await page.evaluate(
         ([accents, pairs]) => {
           const probe = document.body.appendChild(document.createElement("i"));
@@ -81,7 +81,7 @@ test("a chart of one series takes the accent, the others keep their palette", as
   const resolve = (token) =>
     page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`), token);
 
-  await page.goto("/_site/docs/composants/chart.html");
+  await page.goto("/_site/docs/components/chart.html");
   await dress(page, "pileus");
   const [accent, palette] = [await resolve("accent"), await resolve("chart")];
   expect(accent).not.toBe(palette);
@@ -96,7 +96,7 @@ for (const [card, selector, token] of [
   ["share", ".share-bar > i:first-child", "chart"],
 ]) {
   test(`${card}: the bars take the ${token} colour`, async ({ page }) => {
-    await page.goto(`/_site/docs/composants/${card}.html`);
+    await page.goto(`/_site/docs/components/${card}.html`);
     await dress(page, "pileus");
     const colors = await page.evaluate(() => {
       const probe = document.body.appendChild(document.createElement("i"));
@@ -113,7 +113,7 @@ for (const [card, selector, token] of [
 }
 
 test("information stays blue, whatever the accent", async ({ page }) => {
-  await page.goto("/_site/docs/composants/message.html");
+  await page.goto("/_site/docs/components/message.html");
   const message = page.locator(".message-info").first();
   const colors = () => message.evaluate((element) => [getComputedStyle(element).color, getComputedStyle(element).backgroundColor]);
   for (const accent of CLOUDS) {

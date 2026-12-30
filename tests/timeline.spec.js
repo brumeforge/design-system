@@ -16,7 +16,7 @@ const token = (page, name) =>
   }, name);
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/_site/docs/composants/timeline.html");
+  await page.goto("/_site/docs/components/timeline.html");
 });
 
 test("the dot takes the colour of the badge, never another size", async ({ page }) => {

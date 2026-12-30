@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const bar = (page) => page.getByRole("progressbar", { name: "Account import" });
 
-test.beforeEach(({ page }) => page.goto("/_site/docs/composants/progress.html"));
+test.beforeEach(({ page }) => page.goto("/_site/docs/components/progress.html"));
 
 // The colours of the bar, read in its picture at a few places of its width.
 async function colours(page, places) {

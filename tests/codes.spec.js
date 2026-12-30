@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/codes.html";
+const CARD = "/_site/docs/components/codes.html";
 const LINES = "7KQF-4MRN\nX2PD-9HTW\nB6VC-3JLG\nN8RY-5SKE";
 const demo = (page) => page.locator(".demo").first();
 const copy = (page) => demo(page).getByRole("button", { name: "Copy the codes" });

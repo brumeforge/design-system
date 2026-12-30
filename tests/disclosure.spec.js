@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/disclosure.html";
+const CARD = "/_site/docs/components/disclosure.html";
 const blocks = (page, example) => page.locator(".demo").nth(example).locator(".disclosure");
 
 test.describe("without JavaScript", () => {

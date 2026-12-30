@@ -18,7 +18,7 @@ npm test         # builds the site, serves it, runs Playwright in Chromium, Fire
 PORT=8931 npx playwright test tests/btn.spec.js --project=chromium -g "part of the test name"
 
 # Contact sheets of a card: light, dark and forced colours, at 1200 and 320 px
-PORT=8931 node .claude/skills/component/scripts/shots.mjs _site/docs/composants/btn.html
+PORT=8931 node .claude/skills/component/scripts/shots.mjs _site/docs/components/btn.html
 ```
 
 - There is no linter. CI (`.github/workflows/test.yml`) runs `npm run build && git diff --exit-code`, then the tests of
@@ -31,7 +31,7 @@ PORT=8931 node .claude/skills/component/scripts/shots.mjs _site/docs/composants/
 A component is three things that must agree:
 
 1. **the look**, one block in `@layer brume.components` of `brume/brume.css`;
-2. **the HTML contract**, its card `docs/composants/<name>.md`: example, contract, numbered rules (`BTN-02`);
+2. **the HTML contract**, its card `docs/components/<name>.md`: example, contract, numbered rules (`BTN-02`);
 3. **the proof**, `tests/<name>.spec.js`, which runs on the examples of the card.
 
 `tools/site.mjs` links them. It turns the Markdown into `_site/`, with the same paths as the repository, and each
@@ -40,7 +40,7 @@ fixture and the code people copy. A ` ```html page <name> ` block, a whole scree
 `tests/site.spec.js` checks every page: links, strict security policy, 320 px, axe in both themes.
 
 The sections of the site and their pages, `docs/*.md`, are listed in `SECTIONS` of `tools/site.mjs`. The components come
-from the tables of `docs/composants/README.md` (families, order) and from `CARD_ICONS`: a new card needs both, or the
+from the tables of `docs/components/README.md` (families, order) and from `CARD_ICONS`: a new card needs both, or the
 build fails. A page asks for a generated list with a comment, `<!-- colors -->`: see `LISTS`.
 
 The CSS has three layers: `brume.tokens`, `brume.base` (bare elements and `.prose`), `brume.components`. An app's own CSS

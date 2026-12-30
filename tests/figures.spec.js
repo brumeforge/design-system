@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { insert } from "./insert.mjs";
 
-const CARD = "/_site/docs/composants/figures.html";
+const CARD = "/_site/docs/components/figures.html";
 
 test("a trend goes from the first number to the last", async ({ page }) => {
   await page.goto(CARD);

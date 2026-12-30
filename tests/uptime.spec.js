@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/uptime.html";
+const CARD = "/_site/docs/components/uptime.html";
 const plot = (page, service) => page.getByRole("slider", { name: `${service}, Last 90 days` });
 
 test("a quiet line for each good day, a taller one for a slow day, the tallest for a failure", async ({ page }) => {

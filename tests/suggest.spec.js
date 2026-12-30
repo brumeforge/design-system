@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const CARD = "/_site/docs/composants/suggest.html";
+const CARD = "/_site/docs/components/suggest.html";
 const demo = (page) => page.locator(".demo");
 const field = (page, name = /^Country$/) => page.getByRole("combobox", { name });
 const sent = (page, name = "country") => page.locator(`select[name="${name}"]`);
