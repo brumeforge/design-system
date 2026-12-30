@@ -53,6 +53,15 @@ test("the thread links the events of a list and stops at the last", async ({ pag
   expect(threads).toEqual([true, false, true, false]);
 });
 
+test("the link to the earlier events is as far as a new day", async ({ page }) => {
+  const link = page.getByRole("link", { name: "Show earlier events" });
+  const day = timeline(page, 0).getByRole("heading", { name: "Yesterday" });
+  for (const next of [link, day]) {
+    const gap = await next.evaluate((a) => a.getBoundingClientRect().top - a.previousElementSibling.getBoundingClientRect().bottom);
+    expect(gap).toBeCloseTo(22, 0);
+  }
+});
+
 test("a long name stays inside a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const list = timeline(page, 1);
