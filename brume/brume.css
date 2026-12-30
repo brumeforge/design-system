@@ -4913,7 +4913,8 @@
   /* What acts on the page itself, and would do nothing. */
   @media (scripting: none) {
     .filters[data-filters],
-    .segmented[data-views] {
+    .segmented[data-views],
+    .preview-tools[data-preview] {
       display: none;
     }
   }
@@ -7417,9 +7418,9 @@
   }
 
   /* Of the three icons, the one of the choice. */
-  .theme:not(:has([value="auto"]:checked)) > .btn > .icon:nth-child(1),
-  .theme:not(:has([value="light"]:checked)) > .btn > .icon:nth-child(2),
-  .theme:not(:has([value="dark"]:checked)) > .btn > .icon:nth-child(3) {
+  .theme:not(.theme-accent, :has([value="auto"]:checked)) > .btn > .icon:nth-child(1),
+  .theme:not(.theme-accent, :has([value="light"]:checked)) > .btn > .icon:nth-child(2),
+  .theme:not(.theme-accent, :has([value="dark"]:checked)) > .btn > .icon:nth-child(3) {
     display: none;
   }
 
@@ -7859,6 +7860,61 @@
       border-color: currentColor;
       background: none;
     }
+  }
+
+  /* A whole screen inside a page, and what changes its size, its theme and its color. */
+  .preview-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .preview-tools > select.input {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .preview > iframe {
+    display: block;
+    box-sizing: content-box;
+    max-width: calc(100% - 2px);
+    height: max(560px, 100dvh - 260px);
+    margin-inline: auto;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--canvas);
+  }
+
+  .preview > iframe:not([width]) {
+    width: calc(100% - 2px);
+  }
+
+  /* Around a screen, the page takes all the room there is. */
+  .page-top > main:has(.preview > iframe),
+  .reading:has(> article > .preview) {
+    max-width: none;
+  }
+
+  .reading:has(> article > .preview):not(:has(> .contents)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The choice of a main color, by its logo. */
+  .theme-accent > .btn {
+    width: auto;
+    border-color: var(--edge);
+    color: var(--ink);
+  }
+
+  .theme-accent > [popover] {
+    max-height: min(420px, 70dvh);
+    overflow-y: auto;
+  }
+
+  .theme-accent img {
+    border-radius: 4px;
   }
 
   /* The parts of a list filtered in the page, each with its title. */

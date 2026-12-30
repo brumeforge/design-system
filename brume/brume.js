@@ -2324,6 +2324,71 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("htmx:after:swap", showAll);
 })();
 
+// The preview of a whole screen: its page, its width, its theme and its main color.
+(() => {
+  const TOOLS = "[data-preview]";
+  const root = document.documentElement;
+  const frameOf = (tools) => document.getElementById(tools.dataset.preview);
+  const chosen = (tools, name) => tools.querySelector(`[data-preview-${name}] :checked`);
+
+  function dress(tools) {
+    const frame = frameOf(tools);
+    if (!frame) return;
+    const width = chosen(tools, "width")?.value;
+    if (width) frame.width = width;
+    else frame.removeAttribute("width");
+
+    const accent = chosen(tools, "accent");
+    const logo = accent?.closest("label").querySelector("img");
+    if (accent) {
+      const button = tools.querySelector("[data-preview-accent] > button");
+      button.querySelector("img").src = logo.src;
+      button.querySelector("span:not(.visually-hidden)").textContent = accent.closest("label").textContent.trim();
+    }
+
+    const screen = frame.contentDocument?.documentElement;
+    if (!screen) return;
+    const theme = chosen(tools, "theme")?.value ?? "auto";
+    const next = theme === "auto" ? root.dataset.theme : theme;
+    if (next) screen.dataset.theme = next;
+    else delete screen.dataset.theme;
+    if (!accent) return;
+    screen.dataset.accent = accent.value;
+    for (const image of screen.querySelectorAll(".brand img")) image.src = logo.src;
+    const tab = screen.querySelector('link[rel="icon"]');
+    if (tab) tab.href = logo.src;
+  }
+
+  const dressAll = () => document.querySelectorAll(TOOLS).forEach(dress);
+
+  document.addEventListener("change", ({ target }) => {
+    const tools = target.closest(TOOLS);
+    if (!tools) return;
+    // In the place of the last one: the Back button leaves the page, not the choice.
+    if (target.matches("[data-preview-page]")) frameOf(tools).contentWindow.location.replace(new URL(target.value, document.baseURI));
+    else dress(tools);
+  });
+
+  // Capture: this event does not bubble. A link inside the screen loads a page too.
+  document.addEventListener(
+    "load",
+    ({ target }) => {
+      const tools = target.id && document.querySelector(`[data-preview="${CSS.escape(target.id)}"]`);
+      if (!tools) return;
+      const pages = tools.querySelector("[data-preview-page]");
+      const page = [...(pages?.options ?? [])].find(({ value }) => new URL(value, document.baseURI).pathname === target.contentWindow.location.pathname);
+      if (page) pages.value = page.value;
+      dress(tools);
+    },
+    true,
+  );
+  document.addEventListener("DOMContentLoaded", dressAll);
+  addEventListener("pageshow", dressAll);
+  document.addEventListener("htmx:after:swap", dressAll);
+  // The theme of the page around has changed.
+  new MutationObserver(dressAll).observe(root, { attributeFilter: ["data-theme"] });
+})();
+
 // Filters: the button of each one says what is chosen. A drawer gathers them all; a bar lets experts type them.
 (() => {
   const CHOICES = '[type="checkbox"], [type="radio"]';
