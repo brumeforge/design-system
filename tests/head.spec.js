@@ -16,7 +16,7 @@ async function open(page, html) {
     window.violations = [];
     document.addEventListener("securitypolicyviolation", (e) => window.violations.push(`${e.violatedDirective} ${e.blockedURI}`));
   });
-  await page.route("**/static/brume/**", (route) => route.fulfill({ path: join(import.meta.dirname, "..", new URL(route.request().url()).pathname.replace("/static/", "")) }));
+  await page.route("**/static/brume/**", (route) => route.fulfill({ path: join(import.meta.dirname, "../_site", new URL(route.request().url()).pathname.replace("/static/", "")) }));
   await page.route("**/example", (route) =>
     route.fulfill({ body: html, headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": POLICY } }),
   );

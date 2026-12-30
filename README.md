@@ -12,11 +12,11 @@ La dépendance va dans un seul sens : une application copie Brume, et ce dépôt
 2. Le charger dans chaque page :
 
    ```html
-   <link rel="stylesheet" href="/static/brume/brume.css">
-   <script src="/static/brume/brume.js"></script>
+   <link rel="stylesheet" href="/static/brume/brume.min.css">
+   <script src="/static/brume/brume.min.js"></script>
    ```
 
-   Le script se place dans `<head>`, sans `defer` : un thème forcé s'applique ainsi avant l'affichage. Une page qui a des [graphiques](docs/components/chart.md) charge aussi `charts.js`.
+   Le script se place dans `<head>`, sans `defer` : un thème forcé s'applique ainsi avant l'affichage. Une page qui a des [graphiques](docs/components/chart.md) charge aussi `charts.min.js`. Les mêmes fichiers sans `.min` sont là pour être lus.
 
 3. Si l'application a une politique de sécurité (CSP), autoriser `style-src`, `script-src`, `font-src` et `img-src` sur `'self'`. Ajouter `media-src` pour l'[audio](docs/components/audio.md) et la [vidéo](docs/components/video.md).
 
@@ -79,7 +79,7 @@ Pour concevoir, ajouter ou réviser un composant avec Claude Code : `/component 
 
 Après avoir changé une fiche, ajouté une icône, changé une couleur ou mis à jour une dépendance, lancer `npm run build` : il remet à jour les fiches livrées avec le kit, les icônes, les polices, les licences et les mails.
 
-`brume/VERSION` et `brume/SHA256SUMS` ne changent que lors d'une version, jamais dans une branche. Depuis un `main` à jour, `npm run release -- <patch|minor|major>` les met à jour, crée le commit et son tag, puis affiche la commande qui les publie.
+`brume/VERSION`, `brume/SHA256SUMS` et les fichiers `.min` ne changent que lors d'une version, jamais dans une branche. Depuis un `main` à jour, `npm run release -- <patch|minor|major>` les met à jour, crée le commit et son tag, puis affiche la commande qui les publie.
 
 ## Licence
 

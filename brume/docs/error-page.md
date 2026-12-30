@@ -103,7 +103,7 @@ The outage and maintenance pages are **static files, sent by the web server** (n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The application is not responding | Harbor</title>
-  <link rel="stylesheet" href="/static/brume/brume.css">
+  <link rel="stylesheet" href="/static/brume/brume.min.css">
 </head>
 <body class="error-page">
   …

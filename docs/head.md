@@ -14,8 +14,8 @@ Copy it whole, then change the texts and the addresses.
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Shared calendars | Harbor</title>
-  <link rel="stylesheet" href="/static/brume/brume.css">
-  <script src="/static/brume/brume.js"></script>
+  <link rel="stylesheet" href="/static/brume/brume.min.css">
+  <script src="/static/brume/brume.min.js"></script>
 
   <meta name="description" content="See who is free, and find a time that suits everyone. For families and small teams.">
   <link rel="canonical" href="https://harbor.example/calendars">
@@ -49,8 +49,8 @@ Nobody finds it in a search engine, so it needs less.
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Devices | Harbor</title>
-  <link rel="stylesheet" href="/static/brume/brume.css">
-  <script src="/static/brume/brume.js"></script>
+  <link rel="stylesheet" href="/static/brume/brume.min.css">
+  <script src="/static/brume/brume.min.js"></script>
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/static/logo.svg" type="image/svg+xml" sizes="any">
@@ -84,7 +84,7 @@ Every page has the first six lines and the icons. The rest depends on the page:
 | `<meta charset="utf-8">` | First, because browsers only look for it in the first 1,024 bytes |
 | `<meta name="viewport">` | Without it, a phone shows the page tiny. Never add `user-scalable=no` or `maximum-scale`: they stop people from zooming |
 | `<meta name="color-scheme">` | Gives the right ground before the stylesheet arrives. On a page with a [forced theme](dark-mode.md), write `dark` or `only light` |
-| `brume.css`, then `brume.js` | See [Installation](installation.md). Your own stylesheet comes next, then your scripts, with `defer` |
+| `brume.min.css`, then `brume.min.js` | See [Installation](installation.md). Your own stylesheet comes next, then your scripts, with `defer` |
 
 Only these elements may go in `<head>`: `title`, `meta`, `link`, `script`, `style`, `base`, `noscript` and `template`. Any other one, such as the `<img>` of an analytics tag, closes the head. The tags after it fall into the body, where search engines ignore the canonical address.
 

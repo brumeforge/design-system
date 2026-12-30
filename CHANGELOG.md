@@ -2,6 +2,26 @@
 
 What an application has to change when it moves to a new version. A version that is not listed asks for nothing.
 
+## Unreleased
+
+**Minified files.** Brume now comes with `brume.min.css`, `brume.min.js` and `charts.min.js`, about a third lighter once compressed. The files that you load today stay, so nothing breaks if you change nothing.
+
+Before:
+
+```html
+<link rel="stylesheet" href="/static/brume/brume.css">
+<script src="/static/brume/brume.js"></script>
+<script src="/static/brume/charts.js"></script>
+```
+
+After:
+
+```html
+<link rel="stylesheet" href="/static/brume/brume.min.css">
+<script src="/static/brume/brume.min.js"></script>
+<script src="/static/brume/charts.min.js"></script>
+```
+
 ## 0.11.0
 
 **Filters.** The row of dropdown lists is replaced by one button for each filter. The old HTML still sends the same data, but has lost its styles. Follow the page of the [filters](docs/components/filters.md).
