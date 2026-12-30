@@ -9,6 +9,8 @@ Le cadre de chaque écran une fois connecté : le menu, le compte et le contenu.
 - **Menu en haut et rubrique à gauche**, `page-top` avec `page-section` : un site de plusieurs dizaines de pages. Une application n'en a pas besoin.
 - **Ne pas l'employer** pour une page sans menu, comme la connexion, ni pour une [page d'erreur](error-page.md).
 
+La barre du haut prend la [couleur principale](../theming.md) de l'application : on la reconnaît au premier coup d'œil. Rien à écrire pour cela.
+
 Sous 760 px, les deux premières se ressemblent : le [menu](nav.md) attend derrière un bouton « Menu ».
 
 ## Menu en haut
@@ -143,7 +145,7 @@ Le même HTML, avec une autre classe et des titres dans le menu.
 
 ## Menu en haut et rubrique à gauche
 
-Pour un site qui a beaucoup de pages, comme une documentation : les rubriques en haut, les pages de la rubrique à gauche. La barre, le menu et la page ont chacun leur gris, du plus soutenu au plus clair, ou au plus sombre dans le thème sombre. C'est le menu en haut, suivi d'un `page-section`.
+Pour un site qui a beaucoup de pages, comme une documentation : les rubriques en haut, les pages de la rubrique à gauche. C'est le menu en haut, suivi d'un `page-section`.
 
 ```html page page-section
 <body class="page-top">

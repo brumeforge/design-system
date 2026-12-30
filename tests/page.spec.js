@@ -348,7 +348,7 @@ test.describe("page-section", () => {
   });
 
   for (const colorScheme of ["light", "dark"]) {
-    test(`the bar, the menu and the page are three greys, one step at a time, ${colorScheme}`, async ({ page }) => {
+    test(`the menu of the section stands apart from the page, ${colorScheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await page.setViewportSize(WIDE);
       const light = (selector) =>
@@ -356,24 +356,10 @@ test.describe("page-section", () => {
           const [red, green, blue] = getComputedStyle(element).backgroundColor.match(/\d+/g).map(Number);
           return red + green + blue;
         });
-      const [bar, menu, ground] = await Promise.all([".page-header", ".page-section", "body"].map(light));
-      const step = colorScheme === "light" ? 1 : -1;
-      expect((menu - bar) * step).toBeGreaterThan(10);
-      expect((ground - menu) * step).toBeGreaterThan(10);
+      const [menu, ground] = await Promise.all([".page-section", "body"].map(light));
+      expect(Math.abs(ground - menu)).toBeGreaterThan(10);
     });
   }
-
-  test("an entry of the bar changes ground under the pointer", async ({ page }) => {
-    await page.setViewportSize(WIDE);
-    const entry = nav(page, "Rubriques").getByRole("link", { name: "Outils" });
-    await entry.hover();
-    // The tint without its transparency: on a bar of the same grey, it would not show.
-    const tint = await entry.evaluate((link) => {
-      const [, red, green, blue] = getComputedStyle(link).backgroundColor.match(/srgb ([\d.]+) ([\d.]+) ([\d.]+)/);
-      return `rgb(${[red, green, blue].map((part) => Math.round(part * 255)).join(", ")})`;
-    });
-    await expect(page.locator(".page-header")).not.toHaveCSS("background-color", tint);
-  });
 
   test("the foot of a short page rests at the bottom, under the text", async ({ page }) => {
     await page.setViewportSize(WIDE);
@@ -425,4 +411,80 @@ test.describe("page-section", () => {
       });
     }
   }
+});
+
+test.describe("the top bar in the main colour", () => {
+  const CLOUDS = ["", "altocumulus", "altostratus", "cirrocumulus", "cirrostratus", "cirrus", "cumulonimbus", "cumulus", "lenticularis", "nimbostratus", "pileus", "stratocumulus", "stratus"];
+  const header = (page) => page.locator(".page-header");
+  const token = (page, name) =>
+    page.evaluate((name) => {
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style.color = `var(--${name})`;
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    }, name);
+
+  test.beforeEach(({ page }) => page.goto("/_site/docs/composants/page-top.html"));
+
+  for (const colorScheme of ["light", "dark"]) {
+    test(`the bar follows the logo, and its words hold on every colour, ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize(WIDE);
+      for (const cloud of CLOUDS) {
+        await page.evaluate((cloud) => (document.documentElement.dataset.accent = cloud), cloud);
+        await expect(header(page)).toHaveCSS("background-color", await token(page, "accent"));
+        await nav(page).getByRole("link", { name: "Groupes" }).hover();
+        const { violations } = await new AxeBuilder({ page }).include(".page-header").withRules("color-contrast").analyze();
+        expect(violations.flatMap((v) => v.nodes.map((n) => n.target)), cloud).toEqual([]);
+      }
+    });
+  }
+
+  test("the ring of the focus shows on the colour", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    const ring = await token(page, "on-accent");
+    await page.keyboard.press("Tab");
+    for (const name of ["Exemple", "Applications", "Groupes", "Journal", "Thème", "Camille Roussel"]) {
+      await page.keyboard.press("Tab");
+      const control = header(page).locator(":focus");
+      await expect(control).toContainText(name);
+      await expect(control).toHaveCSS("outline-color", ring);
+    }
+  });
+
+  test("in forced colours, the line of the current entry shows on the bar", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await page.setViewportSize(WIDE);
+    const line = await nav(page).locator("[aria-current]").evaluate((link) => getComputedStyle(link, "::after").borderBottomColor);
+    await expect(header(page)).not.toHaveCSS("background-color", line);
+  });
+
+  test("the panel of the theme keeps the colours of the page", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    await page.getByRole("button", { name: "Thème" }).click();
+    const panel = page.locator("#theme");
+    await expect(panel).toHaveCSS("background-color", await token(page, "ground"));
+    await expect(panel.locator("label").first()).toHaveCSS("color", await token(page, "ink"));
+  });
+
+  for (const layout of ["page-top", "page-side"]) {
+    test(`on a phone, the bar is coloured and the menu under it stays grey, ${layout}`, async ({ page }) => {
+      await page.goto(`/_site/docs/composants/${layout}.html`);
+      await page.setViewportSize(PHONE);
+      await button(page).click();
+      await expect(header(page)).toHaveCSS("background-color", await token(page, "accent"));
+      await expect(page.locator(".page-menu")).toHaveCSS("background-color", await token(page, "ground-muted"));
+      await expect(nav(page).getByRole("link", { name: "Groupes" })).toHaveCSS("color", await token(page, "ink-muted"));
+      const { violations } = await new AxeBuilder({ page }).withRules("color-contrast").analyze();
+      expect(violations).toEqual([]);
+    });
+  }
+
+  test("a menu on the left stays grey", async ({ page }) => {
+    await page.goto("/_site/docs/composants/page-side.html");
+    await page.setViewportSize(WIDE);
+    await expect(header(page)).toHaveCSS("background-color", await token(page, "ground-muted"));
+    await expect(header(page).locator(".brand")).toHaveCSS("color", await token(page, "ink"));
+  });
 });
