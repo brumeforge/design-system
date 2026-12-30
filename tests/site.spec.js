@@ -98,6 +98,15 @@ test("the menu puts every component under its family", async ({ page }) => {
   }
 });
 
+test("the image of a shared link has the size and the weight that every service takes", async ({ page }) => {
+  await page.goto("/_site/index.html");
+  const said = await page.locator('[property="og:image:width"], [property="og:image:height"]').evaluateAll((all) => all.map(({ content }) => Number(content)));
+  const image = await (await page.request.get("/_site/logos/share.png")).body();
+  // The header of a PNG holds its width, then its height.
+  expect([image.readUInt32BE(16), image.readUInt32BE(20)]).toEqual(said);
+  expect(image.length).toBeLessThan(600_000);
+});
+
 test("every page and every logo has its icons", async ({ page }) => {
   for (const path of PAGES) {
     const html = await (await page.request.get(`/_site/${path}`)).text();
@@ -129,6 +138,8 @@ test("every page gives its own title, description and address to search engines 
     seen.description.push(value(/<meta name="description" content="([^"]+)">/));
     seen.canonical.push(canonical);
     expect(value(/<meta property="og:description" content="([^"]+)">/), path).toBe(seen.description.at(-1));
+    expect(value(/<meta property="og:image" content="([^"]+)">/), path).toBe("https://brumeforge.github.io/design-system/logos/share.png");
+    expect(value(/<meta name="twitter:card" content="([^"]+)">/), path).toBe("summary_large_image");
   }
   for (const [name, all] of Object.entries(seen)) expect(all.filter((one, i) => !one || all.indexOf(one) !== i), name).toEqual([]);
 });
