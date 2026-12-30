@@ -2242,6 +2242,25 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("htmx:after:swap", followAll);
 })();
 
+// A choice between views already in the page: the parts of the others hide.
+(() => {
+  function show(choice) {
+    const chosen = choice.querySelector(":checked")?.value;
+    const views = document.getElementById(choice.dataset.views)?.querySelectorAll("[data-view]") ?? [];
+    for (const part of views) part.hidden = part.dataset.view !== chosen;
+  }
+
+  document.addEventListener("change", ({ target }) => {
+    const choice = target.closest("[data-views]");
+    if (choice) show(choice);
+  });
+
+  const showAll = () => document.querySelectorAll("[data-views]").forEach(show);
+  document.addEventListener("reset", () => setTimeout(showAll));
+  addEventListener("pageshow", showAll);
+  document.addEventListener("htmx:after:swap", showAll);
+})();
+
 // Filters: the button of each one says what is chosen. A drawer gathers them all; a bar lets experts type them.
 (() => {
   const CHOICES = '[type="checkbox"], [type="radio"]';

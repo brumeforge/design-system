@@ -4907,7 +4907,8 @@
 
   /* What acts on the page itself, and would do nothing. */
   @media (scripting: none) {
-    .filters[data-filters] {
+    .filters[data-filters],
+    .segmented[data-views] {
       display: none;
     }
   }
@@ -7970,7 +7971,7 @@
     background: var(--canvas);
   }
 
-  .tiles-view + div {
+  .tiles-view + div:not(.tiles-view) {
     padding: 10px 14px 12px;
     overflow-wrap: anywhere;
   }

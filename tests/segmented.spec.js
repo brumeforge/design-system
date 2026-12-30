@@ -96,3 +96,56 @@ test("the choice and the disabled options stand out in forced colours", async ({
   await expect(kept).not.toHaveCSS("background-color", await style(off, "backgroundColor"));
   await expect(kept).not.toHaveCSS("background-color", await style(chosen, "backgroundColor"));
 });
+
+test.describe("views already in the page", () => {
+  const view = (page, name) => page.locator(`#logo-tiles [data-view="${name}"]`);
+
+  test("the choice shows its view and hides the others", async ({ page }) => {
+    await expect(view(page, "logo").first()).toBeVisible();
+    await expect(view(page, "sizes").first()).toBeHidden();
+    await page.getByRole("radio", { name: "Sizes" }).check();
+    for (const part of await view(page, "sizes").all()) await expect(part).toBeVisible();
+    for (const part of await view(page, "logo").all()) await expect(part).toBeHidden();
+  });
+
+  test("follows a choice that the browser restores", async ({ page }) => {
+    await page.evaluate(() => {
+      document.querySelector('[name="logo-view"][value="sizes"]').checked = true;
+      dispatchEvent(new PageTransitionEvent("pageshow"));
+    });
+    await expect(view(page, "sizes").first()).toBeVisible();
+    await expect(view(page, "logo").first()).toBeHidden();
+  });
+
+  test("follows the reset of its form", async ({ page }) => {
+    await page.locator("[data-views]").evaluate((choice) => {
+      const form = document.createElement("form");
+      choice.replaceWith(form);
+      form.append(choice);
+    });
+    await page.getByRole("radio", { name: "Sizes" }).check();
+    await page.locator("form:has([data-views])").evaluate((form) => form.reset());
+    await expect(view(page, "logo").first()).toBeVisible();
+    await expect(view(page, "sizes").first()).toBeHidden();
+  });
+
+  test("each view keeps the height of the tile and the place of the name", async ({ page }) => {
+    const place = () =>
+      page.locator("#logo-tiles > li").first().evaluate((tile) => {
+        const [outer, inner] = [tile, tile.querySelector("strong")].map((element) => element.getBoundingClientRect());
+        return [outer.height, inner.x - outer.x, inner.y - outer.y].map(Math.round);
+      });
+    const before = await place();
+    await page.getByRole("radio", { name: "Sizes" }).check();
+    expect(await place()).toEqual(before);
+  });
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the first view shows, without a choice that would do nothing", async ({ page }) => {
+    await expect(page.locator("#logo-tiles [data-view='logo']").first()).toBeVisible();
+    await expect(page.locator("[data-views]")).toBeHidden();
+  });
+});
