@@ -100,17 +100,17 @@ test("never hides behind the days the event that has the focus", async ({ page }
   await page.setViewportSize({ width: 1280, height: 500 });
   await page.goto(WEEK);
   await page.locator(".week-day .event[data-start] a").last().focus();
-  const hidden = [];
-  for (let i = 0; i < 24; i++) {
-    await page.keyboard.press("Shift+Tab");
-    const seen = await page.evaluate(() => {
+  const hidden = () =>
+    page.evaluate(() => {
       const item = document.activeElement.closest(".week-day .event");
       // Firefox leaves in place what already shows in part.
       return !item || item.getBoundingClientRect().bottom > document.querySelector(".week-allday").getBoundingClientRect().bottom + 4 ? "" : item.textContent.trim();
     });
-    if (seen) hidden.push(seen);
+  for (let i = 0; i < 24; i++) {
+    await page.keyboard.press("Shift+Tab");
+    // WebKit scrolls just after the focus has moved.
+    await expect.poll(hidden).toBe("");
   }
-  expect(hidden).toEqual([]);
 });
 
 test("always shows a day on a phone, in a week without today too", async ({ page }) => {
