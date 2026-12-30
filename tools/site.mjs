@@ -133,8 +133,16 @@ const SECTIONS = {
     icon: "device-desktop",
     groups: {
       Templates: { [TEMPLATES]: "layout-2" },
-      Applications: { "docs/templates/dashboard.md": "layout-dashboard", "docs/templates/settings.md": "settings" },
-      Access: { "docs/templates/errors.md": "error-404" },
+      Applications: {
+        "docs/templates/dashboard.md": "layout-dashboard",
+        "docs/templates/records.md": "list-details",
+        "docs/templates/settings.md": "settings",
+      },
+      Access: {
+        "docs/templates/sign-in.md": "login-2",
+        "docs/templates/first-steps.md": "list-check",
+        "docs/templates/errors.md": "error-404",
+      },
       Emails: {
         "docs/templates/emails.md": "mail",
         "docs/templates/email-code.md": "number-123",

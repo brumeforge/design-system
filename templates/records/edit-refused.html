@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en-US" data-accent="cirrostratus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error: Edit order | Juniper Frames</title>
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="page-top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="page-header">
+      <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Juniper Frames</a>
+      <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+      <div class="page-menu" id="menu" popover>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>Orders</a></li>
+            <li><a href="#customers"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Customers</a></li>
+            <li><a href="#materials"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#category"/></svg>Materials</a></li>
+            <li><a href="#reports"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#activity"/></svg>Reports</a></li>
+          </ul>
+        </nav>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg><span>Theme</span></button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+        <a class="account" href="#account"><span class="avatar" aria-hidden="true">ID</span>Inés Duarte</a>
+      </div>
+    </header>
+    <main id="content">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html?maker=ines&amp;page=1">Orders</a></li>
+          <li><a href="record.html">Rose plate in walnut, museum glass</a></li>
+        </ol>
+      </nav>
+      <div class="page-head">
+        <h1>Edit order</h1>
+      </div>
+      <form class="form" method="post" enctype="multipart/form-data" novalidate>
+        <div class="errors" role="group" tabindex="-1" aria-labelledby="errors-title" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
+          <div>
+            <h2 id="errors-title">Your changes were not saved</h2>
+            <ul>
+              <li><a href="#due">Choose January 4 or later: the museum glass arrives that day</a></li>
+            </ul>
+          </div>
+        </div>
+        <section class="form-section">
+          <header>
+            <h2>Customer</h2>
+            <p>Who brought the piece in, and how to reach them.</p>
+          </header>
+          <div class="fields">
+            <div class="field">
+              <label for="customer">Name</label>
+              <select class="input" id="customer" name="customer" data-suggest="No customer matches “{text}”" required>
+                <option value="">Type a name</option>
+                <option value="1">Aiko Tanabe</option>
+                <option value="2">Alder Street School Alumni</option>
+                <option value="3">Ambrose Kettering</option>
+                <option value="4">Anneliese Vanterpool-Grünewald</option>
+                <option value="5">Bartholomew Sato</option>
+                <option value="6">Cyrus Mbeki</option>
+                <option value="7">Dana Whitfield</option>
+                <option value="8">Gloria Nwosu</option>
+                <option value="9">Hollis Brandt</option>
+                <option value="10">Ingrid Solberg</option>
+                <option value="11">Larkin County Library</option>
+                <option value="12">Marcus Lindahl</option>
+                <option value="13">Naomi Feld</option>
+                <option value="14">Odile Marchetti</option>
+                <option value="15">Owen Halvorsen</option>
+                <option value="16">Priya Raman</option>
+                <option value="17">Rufus Oyelaran</option>
+                <option value="18">Sefa Korkmaz</option>
+                <option value="19">St. Brendan’s Parish Historical Society</option>
+                <option value="20">Teo Alvarado</option>
+                <option value="21" selected>Theodora Vasquez-Lindqvist</option>
+                <option value="22">Wren Castellanos</option>
+              </select>
+            </div>
+            <fieldset class="field">
+              <legend>Tell them it is ready by</legend>
+              <label class="check"><input type="radio" name="tell" value="text" checked>Text message</label>
+              <label class="check"><input type="radio" name="tell" value="email">Email</label>
+              <label class="check"><input type="radio" name="tell" value="call">Phone call</label>
+            </fieldset>
+          </div>
+        </section>
+        <section class="form-section">
+          <header>
+            <h2>The piece</h2>
+            <p>What the ticket on the bench says.</p>
+          </header>
+          <div class="fields">
+            <div class="field">
+              <label for="title">Title</label>
+              <input class="input" id="title" name="title" value="Rose plate in walnut, museum glass" required>
+            </div>
+            <div class="field">
+              <label for="work">Work</label>
+              <select class="input" id="work" name="work">
+                <option>Framing</option>
+                <option>Mounting</option>
+                <option>Restoration</option>
+                <option>Box making</option>
+              </select>
+            </div>
+            <div class="fields-row">
+              <div class="field">
+                <label for="width">Outside width (in)</label>
+                <input class="input" id="width" name="width" type="number" inputmode="decimal" step="any" min="1" value="21" required>
+              </div>
+              <div class="field">
+                <label for="height">Outside height (in)</label>
+                <input class="input" id="height" name="height" type="number" inputmode="decimal" step="any" min="1" value="27" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="instructions">Instructions <span class="optional">(optional)</span></label>
+              <textarea class="input" id="instructions" name="instructions" rows="5">Walnut W-30, no gold line. Hinge the plate with Japanese paper and wheat paste only, never tape. Leave the foxing near the top right corner as it is: the customer does not want the sheet cleaned.</textarea>
+            </div>
+          </div>
+        </section>
+        <section class="form-section">
+          <header>
+            <h2>Schedule</h2>
+            <p>Who does the work, and by when.</p>
+          </header>
+          <div class="fields">
+            <div class="field">
+              <label for="maker">Maker</label>
+              <select class="input" id="maker" name="maker">
+                <option>Inés Duarte</option>
+                <option>Tom Adeyemi</option>
+                <option>June Kowalski</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="due">Due date</label>
+              <p class="hint" id="due-hint">The museum glass arrives Monday, January 4.</p>
+              <div class="date">
+                <input class="input" type="date" id="due" name="due" value="2026-12-31" min="2026-12-29" required aria-invalid="true" aria-describedby="due-hint due-words due-error">
+                <span class="date-words" id="due-words"></span>
+                <button type="button" popovertarget="due-calendar" aria-label="Open the calendar"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg></button>
+                <div class="panel date-panel" popover id="due-calendar" role="dialog" aria-label="Due date">
+                  <div class="calendar">
+                    <button type="button" data-month-step="-1" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+                    <button type="button" data-month-step="1" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></button>
+                  </div>
+                </div>
+              </div>
+              <p class="error" id="due-error"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>Choose January 4 or later: the museum glass arrives that day</p>
+            </div>
+            <div class="field">
+              <label for="deposit">Deposit received (USD) <span class="optional">(optional)</span></label>
+              <input class="input" id="deposit" name="deposit" type="number" inputmode="decimal" step="0.01" min="0" value="120.00">
+            </div>
+          </div>
+        </section>
+        <section class="form-section" id="files">
+          <header>
+            <h2>Photos and documents</h2>
+            <p>A photo at drop-off settles most questions later.</p>
+          </header>
+          <div class="fields">
+            <div class="field">
+              <label for="uploads">Files <span class="optional">(optional)</span></label>
+              <div class="file file-small" data-max-size="10000000">
+                <ul>
+                  <li data-size="48010">
+                    <span class="file-sheet" aria-hidden="true"><img src="provence-rose.webp" alt="" width="720" height="974"></span>
+                    <div>
+                      <strong><a href="provence-rose.webp">plate-at-drop-off.webp</a></strong>
+                      <p>WEBP, 48 KB, added December 8</p>
+                    </div>
+                    <button class="btn btn-quiet btn-icon" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg><span>Remove<span class="visually-hidden"> plate-at-drop-off.webp</span></span></button>
+                    <label class="check no-script"><input type="checkbox" name="kept" value="1" checked>Keep<span class="visually-hidden"> plate-at-drop-off.webp</span></label>
+                  </li>
+                  <li data-size="84000">
+                    <span class="file-sheet" aria-hidden="true">PDF</span>
+                    <div>
+                      <strong><a href="#files">JF-2417 quote, signed by Theodora Vasquez-Lindqvist.pdf</a></strong>
+                      <p>PDF, 84 KB, added December 10</p>
+                    </div>
+                    <button class="btn btn-quiet btn-icon" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg><span>Remove<span class="visually-hidden"> the signed quote</span></span></button>
+                    <label class="check no-script"><input type="checkbox" name="kept" value="2" checked>Keep<span class="visually-hidden"> the signed quote</span></label>
+                  </li>
+                </ul>
+                <div class="file-add">
+                  <input type="file" id="uploads" name="uploads" accept=".pdf,.jpg,.jpeg,.png,.webp" aria-describedby="uploads-hint" multiple>
+                  <div aria-hidden="true">
+                    <p class="file-more"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg><b>Add files</b></p>
+                    <p class="file-drop">Release to add</p>
+                  </div>
+                  <p class="hint" id="uploads-hint">PDF, JPEG, PNG or WebP, 10&nbsp;MB per file at most</p>
+                </div>
+                <p class="file-count" role="status" data-one="{n} file, {size}" data-other="{n} files, {size}" data-refused="To send: {n} of {total}, {size}">2 files, 132 KB</p>
+                <div class="file-sending">
+                  <p data-sending="Sending: {sent} of {size}, about {time}" data-received="All sent, saving"></p>
+                  <button class="btn btn-link" type="button">Stop<span class="visually-hidden"> sending</span></button>
+                </div>
+                <template>
+                  <li>
+                    <span class="file-sheet" aria-hidden="true"></span>
+                    <div>
+                      <strong></strong>
+                      <p data-sending="{sent} of {size}" data-waiting="Waiting, {size}"></p>
+                      <p class="error" data-wrong-format="Will not be sent: not a PDF, JPEG, PNG or WebP" data-too-heavy="Will not be sent: over 10 MB"></p>
+                    </div>
+                    <button class="btn btn-quiet btn-icon" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg><span>Remove<span class="visually-hidden"></span></span></button>
+                    <p class="file-sent"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg><span class="visually-hidden">Sent</span></p>
+                  </li>
+                </template>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" data-busy="Saving">Save changes</button>
+          <a class="btn btn-quiet" href="record.html">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

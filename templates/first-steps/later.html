@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="lenticularis">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Setup not finished | Lendbook</title>
+    <link rel="icon" href="/static/logo.svg">
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="page-top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="page-header">
+      <a class="brand" href="later.html"><img src="/static/logo.svg" width="26" height="26" alt="">Lendbook</a>
+      <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+      <div class="page-menu" id="menu" popover>
+        <nav class="nav" aria-label="Main"><ul><li><a href="#loans" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#calendar"/></svg>Loans</a></li><li><a href="#items"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#tag"/></svg>Items</a></li><li><a href="#members"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Members</a></li><li><a href="#settings"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>Settings</a></li></ul></nav>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+            <span>Theme</span>
+          </button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+        <a class="account" href="#account"><span class="avatar" aria-hidden="true">WV</span>Wilhelmina Vanderberg-Okonkwo</a>
+      </div>
+    </header>
+    <main id="content">
+      <div class="page-head">
+        <div>
+          <h1>Loans</h1>
+          <p class="muted">Harrow Road Tool Library</p>
+        </div>
+      </div>
+      <div class="figures"><div><span>On loan</span><strong>0</strong><small>Nothing lent yet</small></div><div><span>Due this week</span><strong>0</strong><small>Nothing to chase</small></div><div><span>On the shelves</span><strong>0</strong><small>No file imported</small></div><div><span>Members</span><strong>1</strong><small>You</small></div></div>
+      <div class="split">
+        <section aria-labelledby="now">
+          <h2 id="now">On loan now</h2>
+          <div class="empty">
+            <h3>Nothing to lend yet</h3>
+            <p>You left the setup at step 2 of 3. Your space and the two addresses you added are kept, and no invitation has been sent.</p>
+            <a class="btn btn-primary" href="team.html">Resume the setup</a>
+          </div>
+        </section>
+        <section aria-labelledby="left">
+          <h2 id="left">Left to set up</h2>
+          <ul class="rows"><li>
+              <div><strong>Invite your team</strong><p>2 addresses not sent, 1 to correct</p></div>
+              <a class="link" href="team.html">Open<span class="visually-hidden"> the invitations</span></a>
+            </li><li>
+              <div><strong>Bring in your items</strong><p>From a CSV file, or one by one</p></div>
+              <a class="link" href="import.html">Open<span class="visually-hidden"> the import</span></a>
+            </li><li>
+              <div><strong>Loans last 2 weeks</strong><p>For every item, until you say otherwise</p></div>
+              <a class="link" href="#settings">Change<span class="visually-hidden"> the length of a loan</span></a>
+          </li></ul>
+          <p class="muted">Done: your space.</p>
+        </section>
+        <section aria-labelledby="how">
+          <h2 id="how">How a loan goes</h2>
+          <dl class="facts">
+            <div><dt>You lend it</dt><dd>Choose the item and who takes it. It is due in 2 weeks unless you pick another day.</dd></div>
+            <div><dt>The day before</dt><dd>The borrower gets a reminder by email.</dd></div>
+            <div><dt>If it is late</dt><dd>The loan moves to the top of this page, marked “Overdue”.</dd></div>
+            <div><dt>It comes back</dt><dd>Press “Take back”. The item returns to its shelf.</dd></div>
+          </dl>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

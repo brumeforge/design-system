@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="lenticularis">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Step 2 of 3: Team | Lendbook</title>
+    <link rel="icon" href="/static/logo.svg">
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="setup">
+    <main>
+      <p class="brand"><img src="/static/logo.svg" width="32" height="32" alt="">Lendbook</p>
+      <div>
+        <h1>Set up your space</h1>
+        <div class="steps-layout">
+          <nav class="steps" aria-labelledby="steps">
+            <p id="steps">Step 2 of 3</p>
+            <ol>
+              <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg><span><span class="visually-hidden">Done: </span>Space</span></a></li>
+              <li aria-current="step"><span>Team</span></li>
+              <li><span>Items</span></li>
+            </ol>
+          </nav>
+          <form class="form" id="step" method="post" action="import.html" novalidate>
+            <header>
+              <h2>Invite your team</h2>
+              <p class="muted">The people who hand things out and take them back with you.</p>
+            </header>
+            <div class="fields">
+              <div class="field">
+                <label for="email">Email address</label>
+                <p class="hint" id="email-hint">Paste several at once, separated by commas.</p>
+                <div class="field-add">
+                  <input class="input" id="email" name="email" type="email" multiple value="benedikta.szczepanski@harrowroad" autocapitalize="none" spellcheck="false" aria-invalid="true" aria-describedby="email-hint email-error">
+                  <button class="btn" type="submit" formaction="team.html">Add address</button>
+                </div>
+                <p class="error" id="email-error">
+                  <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
+                  <span>Not added: add the ending, such as .org</span>
+                </p>
+              </div>
+              <ul class="rows" aria-label="People to invite">
+                <li>
+                  <div><strong>sam.adeyemi@<wbr>harrowroad.example</strong><p>Not sent yet</p></div>
+                  <div class="actions">
+                    <div class="field">
+                      <label class="visually-hidden" for="role-sam-adeyemi">Role of sam.adeyemi@harrowroad.example</label>
+                      <select class="input" id="role-sam-adeyemi" name="role-sam-adeyemi"><option selected>Lends</option><option>Manages</option></select>
+                    </div>
+                    <button class="btn btn-quiet btn-icon" type="submit" name="remove" value="sam.adeyemi@harrowroad.example" formaction="team.html" aria-label="Remove sam.adeyemi@harrowroad.example"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+                  </div>
+                </li>
+                <li>
+                  <div><strong>maximiliano.de-la-fuente-ocampo@<wbr>community.harrowroad.example</strong><p>Not sent yet</p></div>
+                  <div class="actions">
+                    <div class="field">
+                      <label class="visually-hidden" for="role-maximiliano-de-la-fuente-ocampo">Role of maximiliano.de-la-fuente-ocampo@community.harrowroad.example</label>
+                      <select class="input" id="role-maximiliano-de-la-fuente-ocampo" name="role-maximiliano-de-la-fuente-ocampo"><option>Lends</option><option selected>Manages</option></select>
+                    </div>
+                    <button class="btn btn-quiet btn-icon" type="submit" name="remove" value="maximiliano.de-la-fuente-ocampo@community.harrowroad.example" formaction="team.html" aria-label="Remove maximiliano.de-la-fuente-ocampo@community.harrowroad.example"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+                  </div>
+                </li>
+              </ul>
+              <p class="muted">Managers also edit items and members. Each link works for 7 days.</p>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Send 2 invitations</button>
+              <button class="btn" type="submit" formaction="index.html">Previous step</button>
+              <button class="btn btn-quiet" type="submit" formaction="import.html">Skip for now</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <aside class="page-art" aria-labelledby="so-far">
+      <div class="so-far">
+        <header>
+          <img src="/static/logo.svg" width="44" height="44" alt="">
+          <div>
+            <h2 id="so-far">Harrow Road Tool Library</h2>
+            <p class="muted">harrow-road-tools.lendbook.example</p>
+          </div>
+        </header>
+        <dl class="facts">
+          <div><dt>Time zone</dt><dd>London (UTC+0)</dd></div>
+          <div><dt>People</dt><dd><ul><li class="byline"><span class="avatar" aria-hidden="true">WV</span><span><strong>Wilhelmina Vanderberg-Okonkwo</strong><small>You, the owner</small></span></li><li class="byline"><span class="avatar" aria-hidden="true">SA</span><span><strong>sam.adeyemi@<wbr>harrowroad.example</strong><small>Not sent yet</small></span></li><li class="byline"><span class="avatar" aria-hidden="true">MF</span><span><strong>maximiliano.de-la-fuente-ocampo@<wbr>community.harrowroad.example</strong><small>Not sent yet</small></span></li></ul></dd></div>
+          <div><dt>Items</dt><dd class="muted">None yet. Step 3 brings them in from a spreadsheet.</dd></div>
+        </dl>
+      </div>
+    </aside>
+    <footer>
+      <p>What you enter is kept when you go back or leave.</p>
+      <div>
+        <button class="btn btn-link" type="submit" form="step" formaction="later.html">Finish later</button>
+        <a class="link" href="#help">Help</a>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+            <span>Theme</span>
+          </button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

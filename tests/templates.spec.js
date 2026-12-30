@@ -26,11 +26,15 @@ for (const file of FILES) {
     test("sends what has no button, and writes the hours of its language", async ({ page }) => {
       const wrong = await page.evaluate((source) => {
         const { body } = new DOMParser().parseFromString(source, "text/html");
+        // An action that opens nothing and sends nothing. A passkey needs a script of the application.
+        const dead = [...body.querySelectorAll(":is(.actions, .menu) button[type=button]")].filter(
+          (button) => !["popovertarget", "command", "data-copy", "data-viewer-step"].some((name) => button.hasAttribute(name)) && !button.matches("[aria-disabled]") && !button.closest(".file, template") && !button.textContent.includes("passkey"),
+        );
         const silent = [...body.querySelectorAll("form")].filter((form) => {
           const buttons = [...form.elements].filter((control) => control.type === "submit");
           return buttons.length && buttons.every((button) => button.closest(".no-script, noscript")) && !form.matches(":has([data-submit]), [data-submit]");
         });
-        return [...silent.map((form) => form.outerHTML.slice(0, 80)), ...(body.textContent.match(/\b(1[3-9]|2[0-4]):\d\d\b(?! UTC)/g) ?? [])];
+        return [...dead.map((button) => button.textContent.trim()), ...silent.map((form) => form.outerHTML.slice(0, 80)), ...(body.textContent.match(/\b(1[3-9]|2[0-4]):\d\d\b(?! UTC)/g) ?? [])];
       }, read(`templates/${file}`));
       expect(wrong).toEqual([]);
       // The site has no server: a form that posts would leave for an error page.
