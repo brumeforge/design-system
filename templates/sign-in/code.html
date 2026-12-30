@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cumulus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enter your code | Larkfield</title>
+    <link rel="icon" href="/static/logo.svg">
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="sign-in">
+    <main>
+      <p class="brand"><img src="/static/logo.svg" width="32" height="32" alt="">Larkfield</p>
+      <div>
+        <h1>Enter your code</h1>
+        <p class="muted">One more step for wilhelmina.vanderberg-okonkwo@members.larkfield.example. <a href="index.html">Use another account</a></p>
+        <form class="form" method="post" action="index.html" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="code">6-digit code</label>
+              <p class="hint" id="code-hint">In your authenticator app.</p>
+              <input class="input input-code" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="code-hint" required>
+            </div>
+            <label class="check"><input type="checkbox" name="trust" value="30">Don’t ask on this device for 30 days</label>
+          </div>
+          <button class="btn btn-primary" type="submit">Verify code</button>
+        </form>
+        <details class="disclosure">
+          <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>Use a backup code</summary>
+          <form class="form" method="post" action="index.html" novalidate>
+            <div class="field">
+              <label for="backup">Backup code</label>
+              <p class="hint" id="backup-hint">One of the codes you saved when you set up this second step. Each works once.</p>
+              <input class="input" id="backup" name="backup" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="backup-hint" required>
+            </div>
+            <button class="btn" type="submit">Sign in with this code</button>
+          </form>
+        </details>
+      </div>
+      <footer>
+        <p>Lost your phone and your backup codes? The office can reset the second step. <a href="mailto:office@larkfield.example?subject=Second%20step">Write to the office</a></p>
+        <div>
+          <a class="link" href="#help">Help</a>
+          <a class="link" href="#privacy">Privacy</a>
+          <div class="theme" data-theme-switch hidden>
+            <button class="btn btn-quiet" type="button" popovertarget="theme">
+              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+              <span>Theme</span>
+            </button>
+            <div id="theme" popover>
+              <fieldset>
+                <legend class="visually-hidden">Theme</legend>
+                <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+                <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+                <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <div class="page-art" aria-hidden="true">
+      <svg viewBox="0 0 340 320" width="340" height="320">
+        <use href="/static/brume/drawings.svg#code"/>
+        <image href="/static/logo.svg" x="142" y="70" width="56" height="56"/>
+      </svg>
+    </div>
+  </body>
+</html>

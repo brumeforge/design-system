@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en-US" data-accent="cirrostratus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orders | Juniper Frames</title>
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="page-top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="page-header">
+      <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Juniper Frames</a>
+      <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+      <div class="page-menu" id="menu" popover>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>Orders</a></li>
+            <li><a href="#customers"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Customers</a></li>
+            <li><a href="#materials"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#category"/></svg>Materials</a></li>
+            <li><a href="#reports"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#activity"/></svg>Reports</a></li>
+          </ul>
+        </nav>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg><span>Theme</span></button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+        <a class="account" href="#account"><span class="avatar" aria-hidden="true">ID</span>Inés Duarte</a>
+      </div>
+    </header>
+    <main id="content">
+      <div class="page-head">
+        <h1>Orders</h1>
+        <div class="actions">
+          <a class="btn btn-primary" href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg>New order</a>
+          <a class="btn" href="orders.csv" download><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>Export CSV</a>
+        </div>
+      </div>
+      <form class="filters" id="orders-filters" action="index.html" method="get" role="search" aria-label="Orders" data-submit>
+        <div class="filters-search">
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
+          <input class="input" type="search" name="q" value="" aria-label="Search orders by number, title or customer" placeholder="Order or customer">
+        </div>
+        <div class="filter">
+          <button type="button" popovertarget="orders-status"><span class="filter-name">Status</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+          <button type="button" data-filter-clear aria-label="Remove the Status filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          <div class="panel" popover id="orders-status" role="dialog" aria-label="Status">
+            <fieldset>
+              <legend class="visually-hidden">Status</legend>
+              <label class="check"><input type="checkbox" name="status" value="quote">Quote sent<span class="check-count">2</span></label>
+              <label class="check"><input type="checkbox" name="status" value="todo">To start<span class="check-count">3</span></label>
+              <label class="check"><input type="checkbox" name="status" value="wait">Waiting for material<span class="check-count">3</span></label>
+              <label class="check"><input type="checkbox" name="status" value="bench">On the bench<span class="check-count">4</span></label>
+              <label class="check"><input type="checkbox" name="status" value="ready">Ready for pickup<span class="check-count">4</span></label>
+              <label class="check"><input type="checkbox" name="status" value="done">Collected<span class="check-count">44</span></label>
+              <label class="check"><input type="checkbox" name="status" value="off">Canceled<span class="check-count">4</span></label>
+            </fieldset>
+            <button class="btn btn-primary panel-done" type="button" popovertarget="orders-status" popovertargetaction="hide">Show orders</button>
+          </div>
+        </div>
+        <div class="filter">
+          <button type="button" popovertarget="orders-maker"><span class="filter-name">Maker</span><span class="filter-value">Inés Duarte</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+          <button type="button" data-filter-clear aria-label="Remove the Maker filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          <div class="panel" popover id="orders-maker" role="dialog" aria-label="Maker">
+            <fieldset>
+              <legend class="visually-hidden">Maker</legend>
+              <label class="check"><input type="radio" name="maker" value="ines" checked>Inés Duarte<span class="check-count">64</span></label>
+              <label class="check"><input type="radio" name="maker" value="tom">Tom Adeyemi<span class="check-count">81</span></label>
+              <label class="check"><input type="radio" name="maker" value="june">June Kowalski<span class="check-count">69</span></label>
+            </fieldset>
+            <button class="btn btn-primary panel-done" type="button" popovertarget="orders-maker" popovertargetaction="hide">Show orders</button>
+          </div>
+        </div>
+        <div class="filter">
+          <button type="button" popovertarget="orders-work"><span class="filter-name">Work</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+          <button type="button" data-filter-clear aria-label="Remove the Work filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          <div class="panel" popover id="orders-work" role="dialog" aria-label="Work">
+            <fieldset>
+              <legend class="visually-hidden">Work</legend>
+              <label class="check"><input type="checkbox" name="work" value="framing">Framing<span class="check-count">41</span></label>
+              <label class="check"><input type="checkbox" name="work" value="mounting">Mounting<span class="check-count">11</span></label>
+              <label class="check"><input type="checkbox" name="work" value="restoration">Restoration<span class="check-count">7</span></label>
+              <label class="check"><input type="checkbox" name="work" value="boxes">Box making<span class="check-count">5</span></label>
+            </fieldset>
+            <button class="btn btn-primary panel-done" type="button" popovertarget="orders-work" popovertargetaction="hide">Show orders</button>
+          </div>
+        </div>
+        <div class="filter">
+          <button type="button" popovertarget="orders-payment"><span class="filter-name">Payment</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+          <button type="button" data-filter-clear aria-label="Remove the Payment filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          <div class="panel" popover id="orders-payment" role="dialog" aria-label="Payment">
+            <fieldset>
+              <legend class="visually-hidden">Payment</legend>
+              <label class="check"><input type="radio" name="payment" value="due">Balance to pay<span class="check-count">12</span></label>
+              <label class="check"><input type="radio" name="payment" value="paid">Paid<span class="check-count">49</span></label>
+              <label class="check"><input type="radio" name="payment" value="free">No charge<span class="check-count">3</span></label>
+            </fieldset>
+            <button class="btn btn-primary panel-done" type="button" popovertarget="orders-payment" popovertargetaction="hide">Show orders</button>
+          </div>
+        </div>
+        <button class="btn btn-quiet" type="button" data-filters-all>
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#adjustments-horizontal"/></svg>
+          <span class="filters-wide">All filters</span><span class="filters-narrow">Filters</span>
+          <span class="filters-count">1</span>
+        </button>
+        <button class="btn no-script" type="submit">Apply filters</button>
+        <dialog class="drawer" aria-labelledby="orders-filters-title">
+          <header>
+            <h2 id="orders-filters-title">Filter orders</h2>
+            <button class="btn btn-quiet btn-icon" type="button" data-filters-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          </header>
+          <div class="drawer-body"></div>
+          <footer>
+            <button class="btn" type="button" data-filters-clear>Remove all</button>
+            <button class="btn btn-primary" type="button" data-filters-close>Show 64 orders</button>
+          </footer>
+        </dialog>
+      </form>
+      <div class="results">
+        <p>16 still open, 2 past due <span>To collect: <strong>$2,475.45</strong></span></p>
+        <a class="link" href="index.html">Clear filters</a>
+      </div>
+      <form class="table" method="post">
+        <div class="table-bar">
+          <p role="status" data-one="1 order selected" data-other="{n} orders selected">64 of 214 orders</p>
+          <div class="actions">
+            <button class="btn" type="submit" name="action" value="ready"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg>Mark as ready</button>
+            <button class="btn" type="submit" name="action" value="print"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print tickets</button>
+          </div>
+        </div>
+        <table>
+          <caption class="visually-hidden">Orders</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="table-select"><label class="check"><input type="checkbox" data-select-all><span class="visually-hidden">Select all orders on this page</span></label></th>
+              <th scope="col" aria-sort="descending"><a id="sort-number" href="?maker=ines&amp;sort=number">Order<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-down"/></svg></a></th>
+              <th scope="col">Status</th>
+              <th scope="col"><a id="sort-due" href="?maker=ines&amp;sort=due">Due<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrows-sort"/></svg></a></th>
+              <th scope="col" class="number"><a id="sort-total" href="?maker=ines&amp;sort=total">Total<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrows-sort"/></svg></a></th>
+              <th scope="col" class="table-menu"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2431"><span class="visually-hidden">Select JF-2431</span></label></td>
+              <th scope="row"><a href="record.html">Watercolor of the Halvorsen farmhouse, ash frame</a><small>JF-2431 · Owen Halvorsen</small></th>
+              <td>Quote sent</td>
+              <td data-label="Due"><time datetime="2027-01-19">Tue, Jan 19</time></td>
+              <td class="number" data-label="Total">$168.90<small>$168.90&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2431" aria-label="Actions for JF-2431"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2431" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2431"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Owen Halvorsen</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2429"><span class="visually-hidden">Select JF-2429</span></label></td>
+              <th scope="row"><a href="record.html">Shadow box for a christening gown</a><small>JF-2429 · Priya Raman</small></th>
+              <td>To start</td>
+              <td data-label="Due"><time datetime="2027-01-15">Fri, Jan 15</time></td>
+              <td class="number" data-label="Total">$312.00<small>$162.00&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2429" aria-label="Actions for JF-2429"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2429" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2429"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Priya Raman</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2426"><span class="visually-hidden">Select JF-2426</span></label></td>
+              <th scope="row"><a href="record.html">Set of 14 class photographs, 1952 to 1965, for the Alder Street School reunion</a><small>JF-2426 · Alder Street School Alumni</small></th>
+              <td>On the bench</td>
+              <td data-label="Due"><time datetime="2026-12-31">Thu, Dec 31</time></td>
+              <td class="number" data-label="Total">$1,164.50<small>$764.50&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2426" aria-label="Actions for JF-2426"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2426" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2426"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Alder Street School Alumni</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2424"><span class="visually-hidden">Select JF-2424</span></label></td>
+              <th scope="row"><a href="record.html">Reglaze under warranty, glass cracked in the mail</a><small>JF-2424 · Hollis Brandt</small></th>
+              <td><span class="badge badge-success">Ready for pickup</span></td>
+              <td data-label="Due"><time datetime="2026-12-28">Mon, Dec 28</time></td>
+              <td class="number" data-label="Total">$0.00<small>No charge</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2424" aria-label="Actions for JF-2424"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2424" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2424"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Hollis Brandt</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2421"><span class="visually-hidden">Select JF-2421</span></label></td>
+              <th scope="row"><a href="record.html">Concert poster, black box frame</a><small>JF-2421 · Rufus Oyelaran</small></th>
+              <td>On the bench</td>
+              <td data-label="Due"><time datetime="2026-12-24">Thu, Dec 24</time> <span class="badge badge-danger">5 days late</span></td>
+              <td class="number" data-label="Total">$121.40<small>Paid</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2421" aria-label="Actions for JF-2421"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2421" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2421"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Rufus Oyelaran</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2417"><span class="visually-hidden">Select JF-2417</span></label></td>
+              <th scope="row"><a href="record.html">Rose plate in walnut, museum glass</a><small>JF-2417 · Theodora Vasquez-Lindqvist</small></th>
+              <td><span class="badge badge-warning">Waiting for material</span></td>
+              <td data-label="Due"><time datetime="2027-01-05">Tue, Jan 5</time></td>
+              <td class="number" data-label="Total">$294.55<small>$174.55&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2417" aria-label="Actions for JF-2417"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2417" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2417"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Theodora Vasquez-Lindqvist</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2415"><span class="visually-hidden">Select JF-2415</span></label></td>
+              <th scope="row"><a href="record.html">Parish register, rebound in green cloth</a><small>JF-2415 · St. Brendan’s Parish Historical Society</small></th>
+              <td><span class="badge badge-warning">Waiting for material</span></td>
+              <td data-label="Due"><time datetime="2026-12-22">Tue, Dec 22</time> <span class="badge badge-danger">7 days late</span></td>
+              <td class="number" data-label="Total">$438.00<small>$219.00&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2415" aria-label="Actions for JF-2415"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2415" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2415"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, St. Brendan’s Parish Historical Society</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2412"><span class="visually-hidden">Select JF-2412</span></label></td>
+              <th scope="row"><a href="record.html">Three drawings by a six-year-old in one mount</a><small>JF-2412 · Wren Castellanos</small></th>
+              <td><span class="badge badge-success">Ready for pickup</span></td>
+              <td data-label="Due"><time datetime="2026-12-23">Wed, Dec 23</time></td>
+              <td class="number" data-label="Total">$96.20<small>$96.20&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2412" aria-label="Actions for JF-2412"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2412" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2412"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Wren Castellanos</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2409"><span class="visually-hidden">Select JF-2409</span></label></td>
+              <th scope="row"><a href="record.html">Nautical chart, flattened and mounted</a><small>JF-2409 · Aiko Tanabe</small></th>
+              <td>On the bench</td>
+              <td data-label="Due"><time datetime="2027-01-08">Fri, Jan 8</time></td>
+              <td class="number" data-label="Total">$247.00<small>$127.00&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2409" aria-label="Actions for JF-2409"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2409" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2409"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Aiko Tanabe</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2406"><span class="visually-hidden">Select JF-2406</span></label></td>
+              <th scope="row"><a href="record.html">Diploma, cherry frame</a><small>JF-2406 · Marcus Lindahl</small></th>
+              <td><span class="badge badge-success">Ready for pickup</span></td>
+              <td data-label="Due"><time datetime="2026-12-19">Sat, Dec 19</time></td>
+              <td class="number" data-label="Total">$88.60<small>Paid</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2406" aria-label="Actions for JF-2406"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2406" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2406"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Marcus Lindahl</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2402"><span class="visually-hidden">Select JF-2402</span></label></td>
+              <th scope="row"><a href="record.html">Medals and ribbons, deep frame</a><small>JF-2402 · Gloria Nwosu</small></th>
+              <td>To start</td>
+              <td data-label="Due"><time datetime="2027-01-12">Tue, Jan 12</time></td>
+              <td class="number" data-label="Total">$204.00<small>$104.00&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2402" aria-label="Actions for JF-2402"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2402" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2402"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Gloria Nwosu</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2399"><span class="visually-hidden">Select JF-2399</span></label></td>
+              <th scope="row"><a href="record.html">Hall mirror reframed in gilt</a><small>JF-2399 · Bartholomew Sato</small></th>
+              <td><span class="badge">Canceled</span></td>
+              <td data-label="Due"><time datetime="2026-12-18">Fri, Dec 18</time></td>
+              <td class="number" data-label="Total">$265.00<small>Not billed</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2399" aria-label="Actions for JF-2399"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2399" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2399"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Bartholomew Sato</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                  <ul>
+                    <li><button type="button" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#ban"/></svg>Cancel order<small>Already canceled</small></button></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2397"><span class="visually-hidden">Select JF-2397</span></label></td>
+              <th scope="row"><a href="record.html">Two botanical prints, matching oak frames</a><small>JF-2397 · Odile Marchetti</small></th>
+              <td>Collected</td>
+              <td data-label="Due"><time datetime="2026-12-17">Thu, Dec 17</time></td>
+              <td class="number" data-label="Total">$198.40<small>Paid</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2397" aria-label="Actions for JF-2397"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2397" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2397"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Odile Marchetti</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                  <ul>
+                    <li><button type="button" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#ban"/></svg>Cancel order<small>Already collected</small></button></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2394"><span class="visually-hidden">Select JF-2394</span></label></td>
+              <th scope="row"><a href="record.html">Tapestry fragment, stitched to linen</a><small>JF-2394 · Sefa Korkmaz</small></th>
+              <td>Quote sent</td>
+              <td data-label="Due"><time datetime="2027-01-22">Fri, Jan 22</time></td>
+              <td class="number" data-label="Total">$385.00<small>$385.00&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2394" aria-label="Actions for JF-2394"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2394" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2394"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Sefa Korkmaz</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2390"><span class="visually-hidden">Select JF-2390</span></label></td>
+              <th scope="row"><a href="record.html">Photo album, new spine</a><small>JF-2390 · Dana Whitfield</small></th>
+              <td>On the bench</td>
+              <td data-label="Due"><time datetime="2027-01-06">Wed, Jan 6</time></td>
+              <td class="number" data-label="Total">$74.00<small>Paid</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2390" aria-label="Actions for JF-2390"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2390" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2390"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Dana Whitfield</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2386"><span class="visually-hidden">Select JF-2386</span></label></td>
+              <th scope="row"><a href="record.html">Signed jersey, shadow box</a><small>JF-2386 · Teo Alvarado</small></th>
+              <td><span class="badge badge-success">Ready for pickup</span></td>
+              <td data-label="Due"><time datetime="2026-12-15">Tue, Dec 15</time></td>
+              <td class="number" data-label="Total">$236.00<small>$86.00&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2386" aria-label="Actions for JF-2386"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2386" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2386"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Teo Alvarado</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2381"><span class="visually-hidden">Select JF-2381</span></label></td>
+              <th scope="row"><a href="record.html">Wedding certificate, double mount</a><small>JF-2381 · Naomi Feld</small></th>
+              <td>To start</td>
+              <td data-label="Due"><time datetime="2027-01-09">Sat, Jan 9</time></td>
+              <td class="number" data-label="Total">$112.30<small>$112.30&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2381" aria-label="Actions for JF-2381"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2381" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2381"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Naomi Feld</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2377"><span class="visually-hidden">Select JF-2377</span></label></td>
+              <th scope="row"><a href="record.html">Oil sketch, floating frame</a><small>JF-2377 · Ambrose Kettering</small></th>
+              <td><span class="badge badge-warning">Waiting for material</span></td>
+              <td data-label="Due"><time datetime="2027-01-11">Mon, Jan 11</time></td>
+              <td class="number" data-label="Total">$176.00<small>$76.00&nbsp;to&nbsp;pay</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2377" aria-label="Actions for JF-2377"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2377" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2377"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Ambrose Kettering</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2371"><span class="visually-hidden">Select JF-2371</span></label></td>
+              <th scope="row"><a href="record.html">County map of 1887, reframed</a><small>JF-2371 · Larkin County Library</small></th>
+              <td>Collected</td>
+              <td data-label="Due"><time datetime="2026-12-04">Fri, Dec 4</time></td>
+              <td class="number" data-label="Total">$329.00<small>Paid</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2371" aria-label="Actions for JF-2371"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2371" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2371"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Larkin County Library</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                  <ul>
+                    <li><button type="button" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#ban"/></svg>Cancel order<small>Already collected</small></button></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-select"><label class="check"><input type="checkbox" name="order" value="2366"><span class="visually-hidden">Select JF-2366</span></label></td>
+              <th scope="row"><a href="record.html">Embroidery sampler, sealed frame</a><small>JF-2366 · Ingrid Solberg</small></th>
+              <td>Collected</td>
+              <td data-label="Due"><time datetime="2026-11-27">Fri, Nov 27</time></td>
+              <td class="number" data-label="Total">$131.00<small>Paid</small></td>
+              <td class="table-menu">
+                <button class="btn btn-quiet btn-icon" type="button" popovertarget="m2366" aria-label="Actions for JF-2366"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button>
+                <div class="menu" id="m2366" popover>
+                  <ul>
+                    <li><a href="#ticket" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#printer"/></svg>Print ticket</a></li>
+                    <li><a href="mailto:hello@example.com?subject=Order%20JF-2366"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#mail"/></svg>Email customer<span class="visually-hidden">, Ingrid Solberg</span></a></li>
+                    <li><a href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#copy"/></svg>Duplicate order</a></li>
+                  </ul>
+                  <ul>
+                    <li><button type="button" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#ban"/></svg>Cancel order<small>Already collected</small></button></li>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <nav class="table-pages" aria-label="Pages">
+          <p>1 to 20 of 64</p>
+          <select class="input" id="orders-size" name="size" form="orders-filters" data-submit aria-label="Rows per page">
+            <option value="20">20 per page</option>
+            <option value="50">50 per page</option>
+            <option value="100">100 per page</option>
+          </select>
+          <div class="pages">
+            <button type="button" id="page-previous" aria-disabled="true" aria-label="Previous page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-left"/></svg></button>
+            <a id="page-1" href="?maker=ines&amp;page=1" aria-current="page" aria-label="Page 1">1</a>
+            <a id="page-2" href="?maker=ines&amp;page=2" aria-label="Page 2">2</a>
+            <a id="page-3" href="?maker=ines&amp;page=3" aria-label="Page 3">3</a>
+            <a id="page-4" href="?maker=ines&amp;page=4" aria-label="Page 4">4</a>
+            <a id="page-next" href="?maker=ines&amp;page=2" rel="next" aria-label="Next page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></a>
+          </div>
+        </nav>
+      </form>
+    </main>
+  </body>
+</html>

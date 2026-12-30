@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cumulus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error: Sign in | Larkfield</title>
+    <link rel="icon" href="/static/logo.svg">
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="sign-in">
+    <main>
+      <p class="brand"><img src="/static/logo.svg" width="32" height="32" alt="">Larkfield</p>
+      <div>
+        <h1>Sign in</h1>
+        <p class="muted">Repairs, room bookings and minutes for the members of Larkfield Housing Cooperative.</p>
+        <form class="form" method="post" action="code.html" novalidate>
+          <div class="errors" role="group" tabindex="-1" aria-labelledby="errors-title" autofocus>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
+            <div>
+              <h2 id="errors-title">You are not signed in</h2>
+              <ul>
+                <li><a href="#email">Complete the email address, for example name@example.org</a></li>
+                <li><a href="#password">Enter your password</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" autocomplete="username webauthn" autocapitalize="none" spellcheck="false" required value="wilhelmina.vanderberg-okonkwo@larkfield,example" aria-invalid="true" aria-describedby="email-error">
+              <p class="error" id="email-error">
+                <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
+                Complete the email address, for example name@example.org
+              </p>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="password">
+                <input class="input" id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required aria-invalid="true" aria-describedby="password-error">
+                <button type="button" data-password-toggle="Hide">Show<span class="visually-hidden"> password</span></button>
+              </div>
+              <p class="error" id="password-error">
+                <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-circle"/></svg>
+                Enter your password
+              </p>
+              <p class="field-link"><a class="link" href="#forgotten">Forgot your password?</a></p>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <p class="separator">or</p>
+          <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#key"/></svg>Sign in with a passkey</button>
+        </form>
+      </div>
+      <footer>
+        <p>No account yet? The office opens one for each member. <a href="mailto:office@larkfield.example?subject=Account">Ask for an account</a></p>
+        <div>
+          <a class="link" href="#help">Help</a>
+          <a class="link" href="#privacy">Privacy</a>
+          <div class="theme" data-theme-switch hidden>
+            <button class="btn btn-quiet" type="button" popovertarget="theme">
+              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+              <span>Theme</span>
+            </button>
+            <div id="theme" popover>
+              <fieldset>
+                <legend class="visually-hidden">Theme</legend>
+                <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+                <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+                <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <div class="page-art" aria-hidden="true">
+      <svg viewBox="0 0 340 320" width="340" height="320">
+        <use href="/static/brume/drawings.svg#enter"/>
+        <image href="/static/logo.svg" x="134" y="72" width="72" height="72"/>
+      </svg>
+    </div>
+  </body>
+</html>

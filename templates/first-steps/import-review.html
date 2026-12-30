@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="lenticularis">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Step 3 of 3: 3 lines not read | Lendbook</title>
+    <link rel="icon" href="/static/logo.svg">
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="setup">
+    <main>
+      <p class="brand"><img src="/static/logo.svg" width="32" height="32" alt="">Lendbook</p>
+      <div>
+        <h1>Set up your space</h1>
+        <div class="steps-layout">
+          <nav class="steps" aria-labelledby="steps">
+            <p id="steps">Step 3 of 3</p>
+            <ol>
+              <li><a href="index.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg><span><span class="visually-hidden">Done: </span>Space</span></a></li>
+              <li><a href="team.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg><span><span class="visually-hidden">Done: </span>Team</span></a></li>
+              <li aria-current="step"><span>Items</span></li>
+            </ol>
+          </nav>
+          <form class="form" id="step" method="post" action="ready.html" enctype="multipart/form-data" novalidate>
+            <header>
+              <h2>Check what was read</h2>
+            </header>
+            <div class="fields">
+              <div class="message message-warning">
+                <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#alert-triangle"/></svg>
+                <div>
+                  <p><strong>211 lines are ready, 3 will be left out</strong></p>
+                  <p>Nothing is imported yet. Correct the file, choose it again and check it, or add these 3 by hand later.</p>
+                </div>
+              </div>
+              <ul class="rows" aria-label="Lines left out">
+                <li>
+                  <div><strong>Line 48: “two” is not a number of copies</strong><p><code>Cordless drill/driver with two 5.0 Ah batteries and charger (yellow case),HR-0047,two,B2</code></p></div>
+                </li>
+                <li>
+                  <div><strong>Line 113: the name is empty</strong><p><code>,HR-0112,1,Garden cage</code></p></div>
+                </li>
+                <li>
+                  <div><strong>Line 188: code HR-0023 is already on line 24</strong><p><code>Pressure washer,HR-0023,1,Yard</code></p></div>
+                </li>
+              </ul>
+              <div class="field">
+                <label for="items">Your spreadsheet</label>
+                <div class="file file-small" data-max-size="2000000">
+                  <ul><li data-size="38412">
+                      <span class="file-sheet" aria-hidden="true">CSV</span>
+                      <div><strong>harrow-road-inventory-2026-final-v3.csv</strong><p>CSV, 38 KB, 214 lines</p></div>
+                      <button class="btn btn-quiet btn-icon" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg><span>Remove<span class="visually-hidden"> harrow-road-inventory-2026-final-v3.csv</span></span></button>
+                      <label class="check no-script"><input type="checkbox" name="kept" value="1" checked>Keep<span class="visually-hidden"> harrow-road-inventory-2026-final-v3.csv</span></label>
+                  </li></ul>
+                  <div class="file-add">
+                    <input type="file" id="items" name="items" accept=".csv" aria-describedby="items-hint">
+                    <div aria-hidden="true">
+                      <p class="file-fan"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#arrow-up"/></svg></p>
+                      <p class="file-invite"><span>Drop the file here or <b>choose it</b></span><b>Choose a file</b></p>
+                      <p class="file-more"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg><b>Choose another file</b></p>
+                      <p class="file-drop">Release to use this file</p>
+                    </div>
+                    <p class="hint" id="items-hint">CSV, 2&nbsp;MB at most</p>
+                  </div>
+                  <p class="file-count" role="status" data-one="{n} file, {size}" data-other="{n} files, {size}" data-refused="No file to send">1 file, 38 KB</p>
+                  <div class="file-sending">
+                    <p data-sending="Sending: {sent} of {size}, about {time}" data-received="Everything is sent, saving"></p>
+                    <button class="btn btn-link" type="button">Stop<span class="visually-hidden"> sending</span></button>
+                  </div>
+                  <template>
+                    <li>
+                      <span class="file-sheet" aria-hidden="true"></span>
+                      <div>
+                        <strong></strong>
+                        <p data-sending="{sent} of {size}" data-waiting="Waiting, {size}"></p>
+                        <p class="error" data-wrong-format="Will not be sent: it is not a CSV file" data-too-heavy="Will not be sent: 2 MB at most"></p>
+                      </div>
+                      <button class="btn btn-quiet btn-icon" type="button"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg><span>Remove<span class="visually-hidden"></span></span></button>
+                      <p class="file-sent"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg><span class="visually-hidden">Sent</span></p>
+                    </li>
+                  </template>
+                </div>
+              </div>
+              <details class="disclosure">
+                <summary><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>See the first lines as they were read</summary>
+                <div class="table table-plain">
+                  <table>
+                    <caption class="visually-hidden">First lines of the file</caption>
+                    <thead><tr><th scope="col">Name</th><th scope="col">Code</th><th scope="col" class="number">Copies</th><th scope="col">Shelf</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Claw hammer</th><td data-label="Code">HR-0001</td><td class="number" data-label="Copies">4</td><td data-label="Shelf">A1</td></tr>
+                      <tr><th scope="row">Extension ladder, 3.8 m, aluminum</th><td data-label="Code">HR-0002</td><td class="number" data-label="Copies">1</td><td data-label="Shelf">Yard</td></tr>
+                      <tr><th scope="row">Hedge trimmer, corded</th><td data-label="Code">HR-0003</td><td class="number" data-label="Copies">2</td><td data-label="Shelf">C4</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Import 211 items</button>
+              <button class="btn" type="submit" formaction="import-check.html">Check another file</button>
+              <button class="btn btn-quiet" type="submit" formaction="team.html">Previous step</button>
+              <button class="btn btn-quiet" type="submit" formaction="skipped.html">Skip for now</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <aside class="page-art" aria-labelledby="so-far">
+      <div class="so-far">
+        <header>
+          <img src="/static/logo.svg" width="44" height="44" alt="">
+          <div>
+            <h2 id="so-far">Harrow Road Tool Library</h2>
+            <p class="muted">harrow-road-tools.lendbook.example</p>
+          </div>
+        </header>
+        <dl class="facts">
+          <div><dt>Time zone</dt><dd>London (UTC+0)</dd></div>
+          <div><dt>People</dt><dd><ul><li class="byline"><span class="avatar" aria-hidden="true">WV</span><span><strong>Wilhelmina Vanderberg-Okonkwo</strong><small>You, the owner</small></span></li><li class="byline"><span class="avatar" aria-hidden="true">SA</span><span><strong>sam.adeyemi@<wbr>harrowroad.example</strong><small>Invitation sent</small></span></li><li class="byline"><span class="avatar" aria-hidden="true">MF</span><span><strong>maximiliano.de-la-fuente-ocampo@<wbr>community.harrowroad.example</strong><small>Invitation sent</small></span></li></ul></dd></div>
+          <div><dt>Items</dt><dd>211 ready to import<br><span class="muted">3 lines left out</span></dd></div>
+        </dl>
+      </div>
+    </aside>
+    <footer>
+      <p>What you enter is kept when you go back or leave.</p>
+      <div>
+        <button class="btn btn-link" type="submit" form="step" formaction="skipped.html">Finish later</button>
+        <a class="link" href="#help">Help</a>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+            <span>Theme</span>
+          </button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

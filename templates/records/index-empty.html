@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-US" data-accent="cirrostratus">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orders | Juniper Frames</title>
+    <link rel="stylesheet" href="/static/brume/brume.css">
+    <script src="/static/brume/brume.js"></script>
+  </head>
+  <body class="page-top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="page-header">
+      <a class="brand" href="index.html"><img src="/static/logo.svg" width="26" height="26" alt="">Juniper Frames</a>
+      <button class="btn" type="button" popovertarget="menu"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>Menu</button>
+      <div class="page-menu" id="menu" popover>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#file-text"/></svg>Orders</a></li>
+            <li><a href="#customers"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users"/></svg>Customers</a></li>
+            <li><a href="#materials"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#category"/></svg>Materials</a></li>
+            <li><a href="#reports"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#activity"/></svg>Reports</a></li>
+          </ul>
+        </nav>
+        <div class="theme" data-theme-switch hidden>
+          <button class="btn btn-quiet" type="button" popovertarget="theme"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg><span>Theme</span></button>
+          <div id="theme" popover>
+            <fieldset>
+              <legend class="visually-hidden">Theme</legend>
+              <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+              <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+              <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+            </fieldset>
+          </div>
+        </div>
+        <a class="account" href="#account"><span class="avatar" aria-hidden="true">ID</span>Inés Duarte</a>
+      </div>
+    </header>
+    <main id="content">
+      <div class="page-head">
+        <h1>Orders</h1>
+        <div class="actions">
+          <a class="btn btn-primary" href="new.html"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#plus"/></svg>New order</a>
+        </div>
+      </div>
+      <form class="filters" id="orders-filters" action="index.html" method="get" role="search" aria-label="Orders" data-submit>
+        <div class="filters-search">
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
+          <input class="input" type="search" name="q" value="oval gilt" aria-label="Search orders by number, title or customer" placeholder="Order or customer">
+        </div>
+        <div class="filter">
+          <button type="button" popovertarget="orders-status"><span class="filter-name">Status</span><span class="filter-value">Ready for pickup</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+          <button type="button" data-filter-clear aria-label="Remove the Status filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          <div class="panel" popover id="orders-status" role="dialog" aria-label="Status">
+            <fieldset>
+              <legend class="visually-hidden">Status</legend>
+              <label class="check"><input type="checkbox" name="status" value="quote">Quote sent<span class="check-count">1</span></label>
+              <label class="check"><input type="checkbox" name="status" value="todo">To start<span class="check-count">4</span></label>
+              <label class="check"><input type="checkbox" name="status" value="wait">Waiting for material<span class="check-count">2</span></label>
+              <label class="check"><input type="checkbox" name="status" value="bench">On the bench<span class="check-count">5</span></label>
+              <label class="check"><input type="checkbox" name="status" value="ready" checked>Ready for pickup<span class="check-count">3</span></label>
+              <label class="check"><input type="checkbox" name="status" value="done">Collected<span class="check-count">51</span></label>
+              <label class="check"><input type="checkbox" name="status" value="off">Canceled<span class="check-count">3</span></label>
+            </fieldset>
+            <button class="btn btn-primary panel-done" type="button" popovertarget="orders-status" popovertargetaction="hide">Show orders</button>
+          </div>
+        </div>
+        <div class="filter">
+          <button type="button" popovertarget="orders-maker"><span class="filter-name">Maker</span><span class="filter-value">June Kowalski</span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+          <button type="button" data-filter-clear aria-label="Remove the Maker filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          <div class="panel" popover id="orders-maker" role="dialog" aria-label="Maker">
+            <fieldset>
+              <legend class="visually-hidden">Maker</legend>
+              <label class="check"><input type="radio" name="maker" value="ines">Inés Duarte<span class="check-count">64</span></label>
+              <label class="check"><input type="radio" name="maker" value="tom">Tom Adeyemi<span class="check-count">81</span></label>
+              <label class="check"><input type="radio" name="maker" value="june" checked>June Kowalski<span class="check-count">69</span></label>
+            </fieldset>
+            <button class="btn btn-primary panel-done" type="button" popovertarget="orders-maker" popovertargetaction="hide">Show orders</button>
+          </div>
+        </div>
+        <div class="filter">
+          <button type="button" popovertarget="orders-work"><span class="filter-name">Work</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+          <button type="button" data-filter-clear aria-label="Remove the Work filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          <div class="panel" popover id="orders-work" role="dialog" aria-label="Work">
+            <fieldset>
+              <legend class="visually-hidden">Work</legend>
+              <label class="check"><input type="checkbox" name="work" value="framing">Framing<span class="check-count">38</span></label>
+              <label class="check"><input type="checkbox" name="work" value="mounting">Mounting<span class="check-count">17</span></label>
+              <label class="check"><input type="checkbox" name="work" value="restoration">Restoration<span class="check-count">9</span></label>
+              <label class="check"><input type="checkbox" name="work" value="boxes">Box making<span class="check-count">5</span></label>
+            </fieldset>
+            <button class="btn btn-primary panel-done" type="button" popovertarget="orders-work" popovertargetaction="hide">Show orders</button>
+          </div>
+        </div>
+        <div class="filter">
+          <button type="button" popovertarget="orders-payment"><span class="filter-name">Payment</span><span class="filter-value"></span><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg></button>
+          <button type="button" data-filter-clear aria-label="Remove the Payment filter"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          <div class="panel" popover id="orders-payment" role="dialog" aria-label="Payment">
+            <fieldset>
+              <legend class="visually-hidden">Payment</legend>
+              <label class="check"><input type="radio" name="payment" value="due">Balance to pay<span class="check-count">9</span></label>
+              <label class="check"><input type="radio" name="payment" value="paid">Paid<span class="check-count">57</span></label>
+              <label class="check"><input type="radio" name="payment" value="free">No charge<span class="check-count">3</span></label>
+            </fieldset>
+            <button class="btn btn-primary panel-done" type="button" popovertarget="orders-payment" popovertargetaction="hide">Show orders</button>
+          </div>
+        </div>
+        <button class="btn btn-quiet" type="button" data-filters-all>
+          <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#adjustments-horizontal"/></svg>
+          <span class="filters-wide">All filters</span><span class="filters-narrow">Filters</span>
+          <span class="filters-count">2</span>
+        </button>
+        <button class="btn no-script" type="submit">Apply filters</button>
+        <dialog class="drawer" aria-labelledby="orders-filters-title">
+          <header>
+            <h2 id="orders-filters-title">Filter orders</h2>
+            <button class="btn btn-quiet btn-icon" type="button" data-filters-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#x"/></svg></button>
+          </header>
+          <div class="drawer-body"></div>
+          <footer>
+            <button class="btn" type="button" data-filters-clear>Remove all</button>
+            <button class="btn btn-primary" type="button" data-filters-close>Show 0 orders</button>
+          </footer>
+        </dialog>
+      </form>
+      <div class="results">
+        <p role="status">0 of 214 orders</p>
+      </div>
+      <div class="empty">
+        <h2>No orders match “oval gilt”</h2>
+        <p>The search reads order numbers, titles and customer names. Check the spelling, or remove the Status and Maker filters.</p>
+        <a class="btn" href="index.html">Clear search and filters</a>
+      </div>
+    </main>
+  </body>
+</html>
