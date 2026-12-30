@@ -64,6 +64,7 @@ const CARD_ICONS = {
   search: "search",
   segmented: "columns-3",
   separator: "separator-horizontal",
+  "sign-in": "login-2",
   share: "chart-donut",
   skeleton: "background",
   snippet: "code",
@@ -257,6 +258,8 @@ const DRAWINGS = {
   locked: "The page is reserved",
   broken: "The application has failed",
   waiting: "The application is under maintenance",
+  enter: "Sign in",
+  code: "Enter the code of a second step",
 };
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
 const tiles = (items, more = "") => `<ul class="tiles${more}">\n${items.join("\n")}\n</ul>\n`;

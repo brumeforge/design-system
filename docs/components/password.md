@@ -19,6 +19,8 @@ Enter a password, and be able to read it again.
 </div>
 ```
 
+A `field-link` after the field leads to what helps, as on the [sign-in page](sign-in.md).
+
 ## New password, in error
 
 ```html demo
