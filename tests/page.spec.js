@@ -450,6 +450,18 @@ test.describe("the menu in the main colour", () => {
     });
   }
 
+  for (const colorScheme of ["light", "dark"]) {
+    test(`the line of the current page has the colour of the words of the bar, ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize(WIDE);
+      for (const cloud of CLOUDS) {
+        await page.evaluate((cloud) => (document.documentElement.dataset.accent = cloud), cloud);
+        const line = await nav(page).locator("[aria-current]").evaluate((link) => getComputedStyle(link, "::after").borderBottomColor);
+        expect(line, cloud).toBe(await token(page, "on-accent"));
+      }
+    });
+  }
+
   for (const [layout, names] of [
     ["page-top", ["Harbor", "Applications", "Groups", "Log", "Theme", "Camille Roussel"]],
     ["page-side", ["Harbor", "People", "Groups", "Service status", "Settings", "Theme", "Camille Roussel"]],
