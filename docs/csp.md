@@ -15,7 +15,9 @@ form-action 'self';
 base-uri 'none'
 ```
 
-Add `media-src 'self'` for [audio](components/audio.md) and [video](components/video.md).
+Add `media-src 'self'` for [audio](components/audio.md) and [video](components/video.md), and `manifest-src 'self'` for an [application that people install](head.md#installed-application).
+
+Add `frame-ancestors 'none'` to keep other sites from showing your pages in a frame. This one does not follow `default-src`, and only works in the header.
 
 ## Common problems
 

@@ -61,7 +61,7 @@ A page starts like this:
 </head>
 \`\`\`
 
-The script has no \`defer\`. \`data-accent\` is the main color, the one of the logo: ${accents}. Without a match, see [theming](${SITE}/docs/theming.md).
+The script has no \`defer\`. \`data-accent\` is the main color, the one of the logo: ${accents}. Without a match, see [theming](${SITE}/docs/theming.md). Before going live, complete the head: description, icons, sharing. See [head tags](${SITE}/docs/head.md).
 
 The body follows the [page layout](docs/page.md). What goes in \`<main>\`, in this order:
 

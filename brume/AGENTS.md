@@ -25,7 +25,7 @@ A page starts like this:
 </head>
 ```
 
-The script has no `defer`. `data-accent` is the main color, the one of the logo: `altocumulus`, `altostratus`, `cirrocumulus`, `cirrostratus`, `cirrus`, `cumulonimbus`, `cumulus`, `lenticularis`, `nimbostratus`, `pileus`, `stratocumulus`, `stratus`. Without a match, see [theming](https://brumeforge.github.io/design-system/docs/theming.md).
+The script has no `defer`. `data-accent` is the main color, the one of the logo: `altocumulus`, `altostratus`, `cirrocumulus`, `cirrostratus`, `cirrus`, `cumulonimbus`, `cumulus`, `lenticularis`, `nimbostratus`, `pileus`, `stratocumulus`, `stratus`. Without a match, see [theming](https://brumeforge.github.io/design-system/docs/theming.md). Before going live, complete the head: description, icons, sharing. See [head tags](https://brumeforge.github.io/design-system/docs/head.md).
 
 The body follows the [page layout](docs/page.md). What goes in `<main>`, in this order:
 
