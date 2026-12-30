@@ -1,68 +1,68 @@
 # Quota
 
-Dire si une place est bientôt pleine.
+Say whether a place is nearly full.
 
-<!-- Autres noms : jauge meter gauge remplissage capacité budget -->
+<!-- Also called: gauge meter usage capacity limit budget -->
 
-- **À employer** pour ce qui a une limite : un disque, un budget, un nombre de comptes.
-- **Prendre plutôt** une [progression](progress.md) pour une tâche qui avance vers sa fin, une [répartition](share.md) pour voir ce qui occupe la place.
+- **Use it** for what has a limit: a disk, a budget, a number of accounts.
+- **Use something else** for a task that moves toward its end ([progress](progress.md)), or to see what takes up the room ([share of a total](share.md)).
 
-## Exemple
-
-```html demo
-<div class="quota">
-  <label for="quota-memory">Mémoire</label>
-  <p><strong>11,2</strong> sur 32 Go</p>
-  <meter id="quota-memory" min="0" max="32" low="24" high="28.8" optimum="0" value="11.2">11,2 sur 32 Go</meter>
-</div>
-<div class="quota">
-  <label for="quota-storage">Stockage</label>
-  <p><strong>964</strong> sur 1 200 Go</p>
-  <meter id="quota-storage" min="0" max="1200" low="900" high="1080" optimum="0" value="964">964 sur 1 200 Go</meter>
-</div>
-<div class="quota">
-  <label for="quota-backups">Sauvegardes distantes</label>
-  <p><strong>471,6</strong> sur 500 Go</p>
-  <meter id="quota-backups" min="0" max="500" low="375" high="450" optimum="0" value="471.6">471,6 sur 500 Go</meter>
-  <small>Plein dans 9 jours environ</small>
-</div>
-```
-
-Le navigateur choisit la couleur : bleu quelle que soit la couleur de l'application, orange à partir de `low`, rouge à partir de `high`.
-
-## Variante
-
-**Une limite dépassée.** Un budget peut l'être. `max` vaut alors ce qui est pris, et `high` reste la limite.
+## Example
 
 ```html demo
 <div class="quota">
-  <label for="quota-leisure">Loisirs</label>
-  <p><strong>284</strong> sur 250 €</p>
-  <meter id="quota-leisure" min="0" max="284" low="225" high="250" optimum="0" value="284">284 sur 250 €</meter>
-  <small>34 € de trop en décembre</small>
+  <label for="quota-memory">Memory</label>
+  <p><strong>11.2</strong> of 32 GB</p>
+  <meter id="quota-memory" min="0" max="32" low="24" high="28.8" optimum="0" value="11.2">11.2 of 32 GB</meter>
+</div>
+<div class="quota">
+  <label for="quota-storage">Storage</label>
+  <p><strong>964</strong> of 1,200 GB</p>
+  <meter id="quota-storage" min="0" max="1200" low="900" high="1080" optimum="0" value="964">964 of 1,200 GB</meter>
+</div>
+<div class="quota">
+  <label for="quota-backups">Remote backups</label>
+  <p><strong>471.6</strong> of 500 GB</p>
+  <meter id="quota-backups" min="0" max="500" low="375" high="450" optimum="0" value="471.6">471.6 of 500 GB</meter>
+  <small>Full in about 9 days</small>
 </div>
 ```
 
-## Contrat
+The browser chooses the color: blue whatever the color of the application, orange from `low`, red from `high`.
 
-| Classe ou attribut | Rôle |
+## Variants
+
+**A limit that is exceeded.** This can happen to a budget. `max` is then what is used, and `high` stays the limit.
+
+```html demo
+<div class="quota">
+  <label for="quota-leisure">Leisure</label>
+  <p><strong>€284</strong> of €250</p>
+  <meter id="quota-leisure" min="0" max="284" low="225" high="250" optimum="0" value="284">€284 of €250</meter>
+  <small>€34 over in December</small>
+</div>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `<div class="quota">` | Obligatoire. Un par limite, les uns sous les autres. |
-| `<label for="…">` | Obligatoire. Nomme la jauge. |
-| `<p>` | Obligatoire. Ce qui est pris, dans un `<strong>`, puis la limite et l'unité. |
-| `<meter>` | Obligatoire, avec `min`, `max`, `value`, `optimum="0"`, et le même texte que le `<p>`. |
-| `low`, `high` | Obligatoires. À partir d'où s'inquiéter, puis agir. |
-| `<small>` | Obligatoire au-delà de `high` : ce qui va arriver, ou quoi faire. |
+| `<div class="quota">` | Required. One per limit, one below the other. |
+| `<label for="…">` | Required. Names the gauge. |
+| `<p>` | Required. What is used, in a `<strong>`, then the limit and the unit. |
+| `<meter>` | Required, with `min`, `max`, `value`, `optimum="0"`, and the same text as the `<p>`. |
+| `low`, `high` | Required. From where to worry, then to act. |
+| `<small>` | Required beyond `high`: what is going to happen, or what to do. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **QUO-01** | Les nombres sont écrits : la jauge ne se lit pas seule. | relecture |
-| **QUO-02** | Au rouge, une phrase dit la suite : « Plein dans 9 jours environ ». La couleur ne suffit pas. | relecture |
-| **QUO-03** | L'orange commence assez tôt pour agir. `low` et `high` à 75 et 90 % conviennent à un disque, à 90 et 100 % à un budget. | relecture |
-| **QUO-04** | La jauge montre la valeur et son état dans tous les navigateurs. | test |
+| **QUO-01** | The numbers are written: the gauge is not read alone. | review |
+| **QUO-02** | In the red, a sentence says what comes next: "Full in about 9 days". The color is not enough. | review |
+| **QUO-03** | Orange starts early enough to act. `low` and `high` at 75 and 90% suit a disk, at 90 and 100% a budget. | review |
+| **QUO-04** | The gauge shows the value and its state in every browser. | test |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-La jauge ne prend pas le focus. Elle est lue avec son nom et sa valeur.
+The gauge does not take the focus. It is read with its name and its value.

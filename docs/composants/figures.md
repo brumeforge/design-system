@@ -1,107 +1,118 @@
-# Chiffres clés
+# Key figures
 
-Dire où l'on en est, en quelques nombres, avant tout graphique.
+Say where things stand in a few numbers, before any chart.
 
-<!-- Autres noms : kpi statistique indicateur stat tendance sparkline -->
+<!-- Also called: kpi statistic metric indicator stat trend sparkline -->
 
-- **À employer** en tête d’un [tableau de bord](board.md) ou d'une fiche : deux à cinq nombres, chacun avec ce qui permet de le juger.
-- **Prendre plutôt** une [liste de faits](facts.md) pour décrire une chose, un [graphique](chart.md) pour montrer une évolution.
+- **Use it** at the top of a [dashboard](board.md) or of the page of an item: two to five numbers, each with what is needed to judge it.
+- **Use something else** to describe a thing ([fact list](facts.md)), or to show a change over time ([chart](chart.md)).
 
-## Exemple
+## Example
 
 ```html demo
 <div class="figures">
   <div>
-    <span>Requêtes</span>
-    <strong>1 245 853</strong>
-    <small><b>+12 %</b> par rapport au trimestre dernier</small>
+    <span>Requests</span>
+    <strong>1,245,853</strong>
+    <small><b>+12%</b> compared with last quarter</small>
   </div>
   <div>
-    <span>En échec</span>
-    <strong>3 935</strong>
-    <small><b>0,32 %</b> des requêtes</small>
+    <span>Failed</span>
+    <strong>3,935</strong>
+    <small><b>0.32%</b> of requests</small>
   </div>
   <div>
-    <span>Temps de réponse</span>
-    <strong>216 ms</strong>
-    <small><b class="figures-bad">1 jour</b> au-dessus de l’objectif</small>
+    <span>Response time</span>
+    <strong>216 ms</strong>
+    <small><b class="figures-bad">1 day</b> above the target</small>
   </div>
   <div>
-    <span>Personnes par jour</span>
+    <span>People per day</span>
     <strong>53</strong>
-    <small>sur 93 comptes</small>
+    <small>out of 93 accounts</small>
   </div>
 </div>
 ```
 
-## Variantes
+## Variants and states
 
-**Avec une tendance.** Une ligne dans la place d'un mot, dessinée par `charts.js`, à charger comme pour un [graphique](chart.md). Quand la place manque, elle disparaît et le nombre reste.
+**With a trend.** A line in the room of a word, drawn by `charts.js`, to load as for a [chart](chart.md). When room is short, it goes away and the number stays.
 
 ```html demo
 <div class="figures">
   <div>
-    <span>Dépensé en décembre</span>
-    <strong>1 190 €</strong>
+    <span>Spent in December</span>
+    <strong>€1,190</strong>
     <span data-trend="1610 1545 1390 1322 1348 1405 2060 1985 1475 1366 1420 1190"></span>
-    <small>le mois n’est pas fini</small>
+    <small>the month is not over</small>
   </div>
   <div>
-    <span>Reste en décembre</span>
-    <strong>715 €</strong>
+    <span>Left in December</span>
+    <strong>€715</strong>
     <span data-trend="295 360 515 583 557 500 -155 -80 430 539 485 715"></span>
-    <small><b>+230 €</b> par rapport à novembre</small>
+    <small><b>+€230</b> compared with November</small>
   </div>
 </div>
 ```
 
-**Une tendance dans un tableau.** Dans quel sens va chaque ligne.
+**A trend in a table.** Which way each row is going.
 
 ```html demo
 <div class="table">
   <table>
-    <caption class="visually-hidden">Dépenses par catégorie</caption>
+    <caption class="visually-hidden">Expenses by category</caption>
     <thead>
-      <tr><th scope="col">Catégorie</th><th scope="col">Sur l’année</th><th scope="col" class="number">Décembre</th></tr>
+      <tr><th scope="col">Category</th><th scope="col">Over the year</th><th scope="col" class="number">December</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">Courses</th><td data-label="Sur l’année :"><span data-trend="540 565 552 571 590 560 548 530 575 588 601 512"></span></td><td class="number" data-label="Décembre :">512 €</td></tr>
-      <tr><th scope="row">Énergie</th><td data-label="Sur l’année :"><span data-trend="310 295 240 180 120 90 85 88 110 160 230 290"></span></td><td class="number" data-label="Décembre :">290 €</td></tr>
+      <tr><th scope="row">Groceries</th><td data-label="Over the year:"><span data-trend="540 565 552 571 590 560 548 530 575 588 601 512"></span></td><td class="number" data-label="December:">€512</td></tr>
+      <tr><th scope="row">Energy</th><td data-label="Over the year:"><span data-trend="310 295 240 180 120 90 85 88 110 160 230 290"></span></td><td class="number" data-label="December:">€290</td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-**Un nombre qui mène à son détail.** Un `<a>` à la place du `<div>`.
+**A number that leads to its detail.** An `<a>` in place of the `<div>`.
 
 ```html demo
 <div class="figures">
-  <a href="?state=failed"><span>Sauvegardes échouées</span><strong>2</strong><small>depuis hier</small></a>
-  <a href="?state=late"><span>Sauvegardes en retard</span><strong>0</strong><small>sur 14 prévues</small></a>
+  <a href="?state=failed"><span>Failed backups</span><strong>2</strong><small>since yesterday</small></a>
+  <a href="?state=late"><span>Late backups</span><strong>0</strong><small>out of 14 scheduled</small></a>
 </div>
 ```
 
-## Contrat
+**Updating.** The numbers fade, and the first `<small>` says what is under way. With htmx, nothing of this is written by hand: see [below](#without-javascript-with-htmx).
 
-| Classe ou attribut | Rôle |
+```html demo
+<div class="htmx-request">
+  <div class="figures">
+    <div><span>Requests</span><strong>1,245,853</strong><small role="status" data-busy="Updating"><span class="spinner">Updating</span></small></div>
+    <div><span>Failed</span><strong>3,935</strong><small><b>0.32%</b> of requests</small></div>
+  </div>
+</div>
+```
+
+## Contract
+
+| Class or attribute | Role |
 |---|---|
-| `<div class="figures">` | Obligatoire. Un `<div>`, ou un `<a>`, par nombre. |
-| `<span>`, premier enfant | Obligatoire. Le nom du nombre. |
-| `<strong>` | Obligatoire. Le nombre, avec son unité. |
-| `<small>` | Obligatoire. Ce qui permet de juger : une comparaison, une part, un objectif. `<b>` pour ce qui compte. |
-| `figures-bad` | Sur le `<b>` d'un nombre qui demande d'agir. |
-| `data-trend` | Facultatif, sur un `<span>` vide, après le `<strong>` ou dans une case de tableau : des nombres séparés par des espaces, avec un point, du plus ancien au plus récent. |
+| `<div class="figures">` | Required. One `<div>`, or one `<a>`, per number. |
+| `<span>`, first child | Required. The name of the number. |
+| `<strong>` | Required. The number, with its unit. |
+| `<small>` | Required. What is needed to judge: a comparison, a share, a target. `<b>` for what matters. |
+| `figures-bad` | On the `<b>` of a number that calls for action. |
+| `data-trend` | Optional, on an empty `<span>`, after the `<strong>` or in the cell of a table: numbers separated by spaces, with a point for decimals, from the oldest to the most recent. |
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **CHI-01** | Un nombre ne vient jamais seul : dessous, de quoi le juger. | relecture |
-| **CHI-02** | La comparaison dit avec quoi : « par rapport au trimestre dernier ». | relecture |
-| **CHI-03** | Une hausse n'est ni verte ni rouge : seule une anomalie prend une couleur. | relecture |
-| **CHI-04** | Ces nombres ne sont pas des onglets : ils ne changent pas ce que montre la page. | relecture |
-| **CHI-05** | Une tendance accompagne un nombre écrit. Son échelle ne part pas de zéro : elle dit le sens, pas l'ampleur. | relecture |
+| **CHI-01** | A number never comes alone: under it, what is needed to judge it. | review |
+| **CHI-02** | The comparison says with what: "compared with last quarter". | review |
+| **CHI-03** | A rise is neither green nor red: only an anomaly takes a color. | review |
+| **CHI-04** | These numbers are not tabs: they do not change what the page shows. | review |
+| **CHI-05** | A trend goes with a written number. Its scale does not start at zero: it gives the direction, not the size. | review |
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Tout se lit sans script, sauf la tendance. Pendant une mise à jour, les nombres pâlissent au bout d'une seconde si `hx-indicator` vise ce qui les contient. `data-busy`, sur le premier `<small>`, donne la phrase d'[attente](spinner.md).
+Everything can be read without a script, except the trend. During an update, the numbers fade after one second if `hx-indicator` points to what contains them. `data-busy`, on the first `<small>`, gives the sentence of the [wait](spinner.md).

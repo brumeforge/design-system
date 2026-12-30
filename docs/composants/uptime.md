@@ -1,72 +1,72 @@
-# Disponibilité
+# Uptime
 
-Montrer, jour après jour, ce qui est tombé en panne.
+Show, day after day, what went down.
 
-<!-- Autres noms : uptime statut panne incident status -->
+<!-- Also called: availability status page outage incident downtime -->
 
-- **À employer** pour comparer des services sur un à trois mois : lequel tombe, quand, combien de fois.
-- **Prendre plutôt** une [timeline](timeline.md) pour l'histoire d'un seul service, un [badge](badge.md) pour son état du moment.
+- **Use it** to compare services over one to three months: which one goes down, when, how many times.
+- **Use something else** for the history of a single service ([timeline](timeline.md)), or for its current state ([badge](badge.md)).
 
-Les traits sont dessinés par `charts.js`, à charger comme pour un [graphique](chart.md).
+The lines are drawn by `charts.js`, to load as for a [chart](chart.md).
 
-## Exemple
+## Example
 
-La page ne donne que les incidents : tous les autres jours se sont bien passés.
+The page only gives the incidents: every other day went well.
 
 ```html demo
-<ul class="uptime" aria-label="90 derniers jours" data-from="2026-09-30" data-to="2026-12-28" data-fine="Aucun incident">
+<ul class="uptime" aria-label="Last 90 days" data-from="2026-09-30" data-to="2026-12-28" data-fine="No incident">
   <li>
     <strong>Photos</strong>
     <ol>
-      <li data-state="warning"><time datetime="2026-12-17">jeudi 17 décembre</time> : <span>Ralenti pendant 35 minutes</span></li>
-      <li data-state="fail"><time datetime="2026-12-18">vendredi 18 décembre</time> : <span>Panne de 42 minutes</span></li>
+      <li data-state="warning"><time datetime="2026-12-17">Thursday, December 17</time>: <span>Slow for 35 minutes</span></li>
+      <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Down for 42 minutes</span></li>
     </ol>
-    <p>99,94 %</p>
+    <p>99.94%</p>
   </li>
   <li>
     <strong>Documents</strong>
     <ol>
-      <li data-state="fail"><time datetime="2026-10-21">mercredi 21 octobre</time> : <span>Panne de 1 h 50</span></li>
-      <li data-state="warning"><time datetime="2026-11-08">dimanche 8 novembre</time> : <span>Ralenti pendant 1 h 10</span></li>
-      <li data-state="fail"><time datetime="2026-12-18">vendredi 18 décembre</time> : <span>Panne de 42 minutes</span></li>
+      <li data-state="fail"><time datetime="2026-10-21">Wednesday, October 21</time>: <span>Down for 1 hour 50 minutes</span></li>
+      <li data-state="warning"><time datetime="2026-11-08">Sunday, November 8</time>: <span>Slow for 1 hour 10 minutes</span></li>
+      <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Down for 42 minutes</span></li>
     </ol>
-    <p>99,81 %</p>
+    <p>99.81%</p>
   </li>
   <li>
-    <strong>Messagerie</strong>
-    <p>100 %</p>
+    <strong>Mail</strong>
+    <p>100%</p>
   </li>
 </ul>
 ```
 
-## Contrat
+## Contract
 
-| Élément ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<ul class="uptime">`, `aria-label` | Obligatoires. Le texte nomme la durée. Un `<li>` par service. |
-| `data-from`, `data-to` | Obligatoires. Le premier et le dernier jour, compris, sous la forme `AAAA-MM-JJ`. |
-| `data-fine` | Obligatoire. Ce qui se lit un jour sans incident. |
-| `<strong>` | Obligatoire. Le nom du service. |
-| `<ol>` | Les incidents, du plus ancien au plus récent. Absent s'il n'y en a pas. |
-| `data-state` | Obligatoire, sur chaque incident : `warning` pour un ralenti, `fail` pour une panne. |
-| `<time datetime="…">`, puis `<span>` | Obligatoires, dans chaque incident. Le jour, puis ce qui s'est passé et pendant combien de temps. |
-| `<p>` | Obligatoire. Le temps de bon fonctionnement, en pour cent. |
+| `<ul class="uptime">`, `aria-label` | Required. The text names the length of time. One `<li>` per service. |
+| `data-from`, `data-to` | Required. The first and the last day, included, in the form `YYYY-MM-DD`. |
+| `data-fine` | Required. What is read for a day without an incident. |
+| `<strong>` | Required. The name of the service. |
+| `<ol>` | The incidents, from the oldest to the most recent. Absent if there are none. |
+| `data-state` | Required, on each incident: `warning` for a slowdown, `fail` for an outage. |
+| `<time datetime="…">`, then `<span>` | Required, in each incident. The day, then what happened and for how long. |
+| `<p>` | Required. The time up, in percent. |
 
-Quand la place manque, un trait vaut plusieurs jours, et montre le pire d'entre eux.
+When room is short, a line stands for several days, and shows the worst of them.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **DIS-01** | Un jour sans incident reste discret : seule l'exception a une couleur. | test |
-| **DIS-02** | Une panne est plus haute qu'un ralenti : la couleur ne suffit pas. | test |
-| **DIS-03** | Un incident dit sa durée. | relecture |
-| **DIS-04** | Si les jours sans mesure existent, une phrase les signale au-dessus : ils passeraient pour de bons jours. | relecture |
+| **DIS-01** | A day without an incident stays quiet: only the exception has a color. | test |
+| **DIS-02** | An outage is taller than a slowdown: the color is not enough. | test |
+| **DIS-03** | An incident says how long it lasted. | review |
+| **DIS-04** | If some days were not measured, a sentence above says so: they would pass for good days. | review |
 
-## Clavier et lecteurs d'écran
+## Keyboard and screen readers
 
-Chaque service est un seul arrêt de la touche <kbd>Tab</kbd>. Les flèches vont d'un trait à l'autre, <kbd>Début</kbd> et <kbd>Fin</kbd> aux deux bouts. Le jour et l'incident sont annoncés.
+Each service is a single stop of the <kbd>Tab</kbd> key. The arrows go from one line to the next, <kbd>Home</kbd> and <kbd>End</kbd> to the two ends. The day and the incident are announced.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, les incidents se lisent en liste. Une réponse remplace la liste entière.
+Without a script, the incidents are read as a list. A response replaces the whole list.

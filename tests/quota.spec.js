@@ -21,9 +21,9 @@ async function colours(page, name, places) {
 
 const EMPTY = "229,233,238,255";
 const GAUGES = {
-  Mémoire: [0.35, "0,92,233,255"],
-  Stockage: [0.8, "194,120,0,255"],
-  "Sauvegardes distantes": [0.943, "212,26,53,255"],
+  Memory: [0.35, "0,92,233,255"],
+  Storage: [0.8, "194,120,0,255"],
+  "Remote backups": [0.943, "212,26,53,255"],
 };
 
 for (const [name, [full, colour]] of Object.entries(GAUGES)) {
@@ -35,14 +35,14 @@ for (const [name, [full, colour]] of Object.entries(GAUGES)) {
 
 test("a budget that is exceeded is full, and red", async ({ page }) => {
   await page.goto("/_site/docs/composants/quota.html");
-  expect(await colours(page, "Loisirs", [0.1, 0.95])).toEqual(["212,26,53,255", "212,26,53,255"]);
+  expect(await colours(page, "Leisure", [0.1, 0.95])).toEqual(["212,26,53,255", "212,26,53,255"]);
 });
 
 test("stays readable in forced colours", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "WebKit has no forced colours");
   await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/_site/docs/composants/quota.html");
-  const [start, end] = await colours(page, "Mémoire", [0.1, 0.9]);
+  const [start, end] = await colours(page, "Memory", [0.1, 0.9]);
   expect(start).not.toBe(end);
 });
 

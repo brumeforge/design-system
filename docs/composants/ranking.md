@@ -1,74 +1,84 @@
-# Classement
+# Ranking
 
-Dire ce qui pèse le plus, dans l'ordre.
+Say what weighs the most, in order.
 
-<!-- Autres noms : ranking top palmarès barres horizontales podium -->
+<!-- Also called: top leaderboard horizontal bars podium -->
 
-- **À employer** pour les cinq à huit premiers d'une liste : les pages les plus lentes, les plus gros dossiers.
-- **Prendre plutôt** une [répartition](share.md) quand les parts font un tout, un [tableau](table.md) pour trier, chercher ou agir.
+- **Use it** for the first five to eight of a list: the slowest pages, the largest folders.
+- **Use something else** when the parts make a whole ([share of a total](share.md)), or to sort, search or act ([table](table.md)).
 
-Les barres sont dessinées par `charts.js`, à charger comme pour un [graphique](chart.md).
+The bars are drawn by `charts.js`, to load as for a [chart](chart.md).
 
-## Exemple
+## Example
 
 ```html demo
 <table class="ranking">
-  <caption class="visually-hidden">Les pages les plus lentes</caption>
+  <caption class="visually-hidden">The slowest pages</caption>
   <tbody>
-    <tr><th scope="row"><a href="?page=search">Recherche dans les albums</a></th><td data-value="1840">1 840 ms</td></tr>
-    <tr><th scope="row"><a href="?page=import">Import d’un dossier partagé</a></th><td data-value="1310">1 310 ms</td></tr>
-    <tr><th scope="row"><a href="?page=preview">Aperçu d’un document</a></th><td data-value="640">640 ms</td></tr>
-    <tr><th scope="row"><a href="?page=messages">Liste des messages</a></th><td data-value="285">285 ms</td></tr>
-    <tr><th scope="row"><a href="?page=home">Accueil</a></th><td data-value="120">120 ms</td></tr>
+    <tr><th scope="row"><a href="?page=search">Search in the albums</a></th><td data-value="1840">1,840 ms</td></tr>
+    <tr><th scope="row"><a href="?page=import">Import of a shared folder</a></th><td data-value="1310">1,310 ms</td></tr>
+    <tr><th scope="row"><a href="?page=preview">Preview of a document</a></th><td data-value="640">640 ms</td></tr>
+    <tr><th scope="row"><a href="?page=messages">List of messages</a></th><td data-value="285">285 ms</td></tr>
+    <tr><th scope="row"><a href="?page=home">Home</a></th><td data-value="120">120 ms</td></tr>
   </tbody>
 </table>
 ```
 
-## Variantes
+## Variants
 
-**Avec une précision par ligne.** Une colonne de plus, en gris, avec son titre. Ceux des deux autres colonnes sont lus sans être vus.
+**With a note on each row.** One more column, in gray, with its title. The titles of the two other columns are read without being seen.
 
 ```html demo
 <table class="ranking">
-  <caption class="visually-hidden">Dépenses par catégorie</caption>
+  <caption class="visually-hidden">Expenses by category</caption>
   <thead>
     <tr>
-      <th scope="col"><span class="visually-hidden">Catégorie</span></th>
-      <th scope="col"><span class="visually-hidden">Montant</span></th>
-      <th scope="col" class="ranking-note">Contre 2025</th>
+      <th scope="col"><span class="visually-hidden">Category</span></th>
+      <th scope="col"><span class="visually-hidden">Amount</span></th>
+      <th scope="col" class="ranking-note">Versus 2025</th>
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Courses</th><td data-value="6890">6 890 €</td><td class="ranking-note">+6 %</td></tr>
-    <tr><th scope="row">Logement et énergie</th><td data-value="5460">5 460 €</td><td class="ranking-note">−4 %</td></tr>
-    <tr><th scope="row">Loisirs et vacances</th><td data-value="3120">3 120 €</td><td class="ranking-note">+27 %</td></tr>
-    <tr><th scope="row">Transports</th><td data-value="2480">2 480 €</td><td class="ranking-note">+9 %</td></tr>
+    <tr><th scope="row">Groceries</th><td data-value="6890">€6,890</td><td class="ranking-note">+6%</td></tr>
+    <tr><th scope="row">Housing and energy</th><td data-value="5460">€5,460</td><td class="ranking-note">−4%</td></tr>
+    <tr><th scope="row">Leisure and vacations</th><td data-value="3120">€3,120</td><td class="ranking-note">+27%</td></tr>
+    <tr><th scope="row">Transportation</th><td data-value="2480">€2,480</td><td class="ranking-note">+9%</td></tr>
   </tbody>
 </table>
 ```
 
-## Contrat
+## Contract
 
-| Classe ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<table class="ranking">` | Obligatoire. Seul, ou après son titre, dans un élément qui prend toute la largeur. |
-| `<caption class="visually-hidden">` | Obligatoire. Nomme le tableau. Le titre visible est au-dessus. |
-| `<th scope="row">` | Obligatoire. Le nom, avec un lien vers le détail s'il existe. |
-| `data-value` | Obligatoire, sur la case du montant : le nombre, avec un point. Le texte est écrit par l'application, avec son unité, en dix caractères au plus. |
-| `ranking-note` | Facultatif, sur une troisième colonne et son titre. |
+| `<table class="ranking">` | Required. Alone, or after its title, in an element that takes the full width. |
+| `<caption class="visually-hidden">` | Required. Names the table. The visible title is above. |
+| `<th scope="row">` | Required. The name, with a link to the detail if there is one. |
+| `data-value` | Required, on the cell of the amount: the number, with a point for decimals. The text is written by the application, with its unit, in ten characters at most. |
+| `ranking-note` | Optional, on a third column and its title. |
 
-La colonne des noms prend un tiers de la largeur, et jusqu'à la moitié pour qu'un long nom de code ne soit pas coupé. Quand la place manque, le nom passe au-dessus de sa barre.
+The column of names takes a third of the width, and up to half so that a long name of code is not cut. When room is short, the name goes above its bar.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **CLA-01** | Du plus grand au plus petit. | relecture |
-| **CLA-02** | Huit lignes au plus, puis un [lien](link.md) vers la liste entière. | relecture |
-| **CLA-03** | La plus longue barre est celle du premier ; les autres sont à la même échelle, qui part de zéro. | test |
-| **CLA-04** | Une seule couleur : la longueur suffit. | test |
-| **CLA-05** | Un montant négatif n'a pas de barre. S'il y en a plusieurs, prendre un [graphique](chart.md) en barres. | test |
+| **CLA-01** | From the largest to the smallest. | review |
+| **CLA-02** | Eight rows at most, then a [link](link.md) to the whole list. | review |
+| **CLA-03** | The longest bar is the one of the first row; the others are on the same scale, which starts at zero. | test |
+| **CLA-04** | A single color: the length is enough. | test |
+| **CLA-05** | A negative amount has no bar. If there are several, use a bar [chart](chart.md). | test |
 
-## Sans JavaScript, avec htmx
+## Common mistakes
 
-Sans script, les noms et les montants se lisent sans barre. Une réponse remplace le tableau entier.
+```html
+<!-- Wrong: with a comma, the value is not a number, and no bar is right -->
+<td data-value="1,840">1,840 ms</td>
+
+<!-- Right -->
+<td data-value="1840">1,840 ms</td>
+```
+
+## Without JavaScript, with htmx
+
+Without a script, the names and the amounts are read without a bar. A response replaces the whole table.

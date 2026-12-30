@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/composants/uptime.html";
-const plot = (page, service) => page.getByRole("slider", { name: `${service}, 90 derniers jours` });
+const plot = (page, service) => page.getByRole("slider", { name: `${service}, Last 90 days` });
 
 test("a quiet line for each good day, a taller one for a slow day, the tallest for a failure", async ({ page }) => {
   await page.goto(CARD);
   await expect(plot(page, "Documents").locator(".day")).toHaveCount(90);
   await expect(plot(page, "Documents").locator('[data-state="fail"]')).toHaveCount(2);
-  await expect(plot(page, "Messagerie").locator("[data-state]")).toHaveCount(0);
+  await expect(plot(page, "Mail").locator("[data-state]")).toHaveCount(0);
   const heights = await plot(page, "Documents").evaluate((element) =>
     [':not([data-state])', '[data-state="warning"]', '[data-state="fail"]'].map((state) =>
       Number(element.querySelector(`.day${state}`).getAttribute("height")),
@@ -21,10 +21,10 @@ test("the arrows read one day after the other", async ({ page }) => {
   await page.goto(CARD);
   await plot(page, "Photos").focus();
   await page.keyboard.press("End");
-  await expect(plot(page, "Photos")).toHaveAttribute("aria-valuetext", "28 décembre : Aucun incident");
+  await expect(plot(page, "Photos")).toHaveAttribute("aria-valuetext", "December 28 : No incident");
   for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowLeft");
-  await expect(plot(page, "Photos")).toHaveAttribute("aria-valuetext", "vendredi 18 décembre : Panne de 42 minutes");
-  await expect(plot(page, "Photos").locator(".plot-tip")).toContainText("Panne de 42 minutes");
+  await expect(plot(page, "Photos")).toHaveAttribute("aria-valuetext", "Friday, December 18 : Down for 42 minutes");
+  await expect(plot(page, "Photos").locator(".plot-tip")).toContainText("Down for 42 minutes");
 });
 
 test("short of room, a line stands for several days and shows the worst", async ({ page }) => {
@@ -37,7 +37,7 @@ test("short of room, a line stands for several days and shows the worst", async 
   await expect(plot(page, "Photos").locator('[data-state="fail"]')).toHaveCount(1);
   await plot(page, "Photos").focus();
   await page.keyboard.press("Home");
-  await expect(plot(page, "Photos")).toHaveAttribute("aria-valuetext", /^30 septembre\s–\s1 octobre : Aucun incident$/);
+  await expect(plot(page, "Photos")).toHaveAttribute("aria-valuetext", /^September 30\s–\sOctober 1 : No incident$/);
 });
 
 test.describe("without JavaScript", () => {
@@ -45,7 +45,7 @@ test.describe("without JavaScript", () => {
 
   test("the incidents are read as a list", async ({ page }) => {
     await page.goto(CARD);
-    await expect(page.locator(".uptime").getByText("Panne de 1 h 50")).toBeVisible();
+    await expect(page.locator(".uptime").getByText("Down for 1 hour 50 minutes")).toBeVisible();
   });
 });
 
@@ -57,6 +57,6 @@ test("each incident of a line that stands for several days keeps its day", async
   for (let i = 0; i < 39; i++) await page.keyboard.press("ArrowRight");
   await expect(plot(page, "Photos")).toHaveAttribute(
     "aria-valuetext",
-    "17–18 décembre : jeudi 17 décembre, Ralenti pendant 35 minutes ; vendredi 18 décembre, Panne de 42 minutes",
+    /^December 17\s–\s18 : Thursday, December 17, Slow for 35 minutes ; Friday, December 18, Down for 42 minutes$/,
   );
 });

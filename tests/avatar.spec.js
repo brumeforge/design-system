@@ -76,7 +76,7 @@ for (const [where, width] of [["the menu on the left", 1100], ["the menu of a ph
     });
     const account = page.getByRole("link", { name: "Camille Roussel", exact: true });
     await expect(account.locator(".avatar")).toBeVisible();
-    expect(await text(account)).toBeCloseTo(await text(page.getByRole("link", { name: "Réglages" })), 0);
+    expect(await text(account)).toBeCloseTo(await text(page.locator('.nav a[href="#settings"]')), 0);
   });
 }
 
