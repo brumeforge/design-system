@@ -27,7 +27,9 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | `vendor/` (à venir) | htmx et Alpine.js, dans la version testée avec Brume |
 | `VERSION`, `SHA256SUMS` | Version, et empreinte de chaque fichier. Mises à jour par une version, jamais dans une branche. |
 
-Ce dossier **ne se modifie jamais dans une application**. Pour mettre à jour, on le remplace en entier par celui du tag d'une version. L'intégration continue de l'application lance `sha256sum -c SHA256SUMS` et signale toute retouche.
+Les [mails](components/mail.md) sont à part, dans `mails/` : une application ne copie que le dossier de son nuage, et met ses textes dans les modèles.
+
+Le dossier `brume/` **ne se modifie jamais dans une application**. Pour mettre à jour, on le remplace en entier par celui du tag d'une version. L'intégration continue de l'application lance `sha256sum -c SHA256SUMS` et signale toute retouche.
 
 ### Le HTML est le contrat
 

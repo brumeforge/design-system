@@ -15,7 +15,7 @@ const names = (folder, extension) =>
 
 const INVENTORY = "docs/components/README.md";
 const CARDS = names("docs/components", ".md").filter((name) => name !== "README").map((name) => `docs/components/${name}.md`);
-const COPIES = ["brume", "examples", "logos"];
+const COPIES = ["brume", "examples", "logos", "mails"];
 // The icon of each component in the menu of the site, any of Tabler: apps do not receive them.
 const CARD_ICONS = {
   actions: "layout-distribute-vertical",
@@ -46,6 +46,7 @@ const CARD_ICONS = {
   gallery: "layout-grid",
   image: "photo",
   link: "link",
+  mail: "mail",
   menu: "dots",
   message: "message",
   nav: "menu-2",
@@ -291,12 +292,14 @@ function render(source) {
   let snippets = 0;
 
   // The code of an example is folded under its result; a code alone is the content, so it shows.
-  function snippet(text, language, folded) {
+  function snippet(text, language, folded, file) {
     const id = `code-${++snippets}`;
+    // Several files share a bar: each has its name, and opening one closes the other.
+    const [group, name, described] = file ? [` name="${file.group}"`, ` id="${id}-name"`, ` aria-describedby="${id}-name"`] : ["", "", ""];
     const code = `<pre tabindex="0" id="${id}"><code>${highlight(text, language)}</code></pre>`;
     return `<div class="snippet">
-${folded ? `<details><summary>${icon("chevron-right")}HTML</summary>${code}</details>` : code}
-<button type="button" data-copy="${id}" data-copied="Copied">${icon("copy")}Copy</button>
+${folded ? `<details${group}><summary${name}>${icon("chevron-right")}${file ? `<code>${file.name}</code>` : "HTML"}</summary>${code}</details>` : code}
+<button type="button"${described} data-copy="${id}" data-copied="Copied">${icon("copy")}Copy</button>
 <p class="visually-hidden" role="status"></p>
 </div>\n`;
   }
@@ -307,6 +310,17 @@ ${folded ? `<details><summary>${icon("chevron-right")}HTML</summary>${code}</det
     if (screen) {
       writeFileSync(join(OUT, dirname(PAGES[source]), `${screen}.html`), standalone(text, kit));
       return `<p><a class="link" href="${screen}.html">Open this screen</a></p>\n${snippet(text, language, true)}`;
+    }
+    // A mail has inline styles and a page of its own: it shows in a frame. The text of the block names it.
+    if (lang === "mail") {
+      const [path, title, height] = text.split(" | ");
+      const file = (extension, language) =>
+        snippet(read(`mails/${path}.${extension}`).trimEnd(), language, true, {
+          group: path.replace("/", "-"),
+          name: `${posix.basename(path)}.${extension}`,
+        });
+      return `<div class="snippets">\n<div class="snippets-result"><iframe src="${kit}../mails/${path}.html" title="${title}" width="100%" height="${height}" frameborder="0"></iframe></div>
+${file("html", "html")}${file("txt", "text")}</div>\n`;
     }
     // All the variants side by side: a view to compare them, not a code to copy.
     if (lang === "html view") return `<div class="demo">${assets(text, kit)}</div>\n`;
@@ -529,6 +543,11 @@ ${search(source)}
 
 rmSync(OUT, { recursive: true, force: true });
 for (const copy of COPIES) cpSync(join(ROOT, copy), join(OUT, copy), { recursive: true });
+// The images of a mail live at the address of the app that sends it. Here, they are beside it.
+for (const file of readdirSync(join(OUT, "mails"), { recursive: true }).filter((file) => file.endsWith(".html"))) {
+  const path = join(OUT, "mails", file);
+  writeFileSync(path, readFileSync(path, "utf8").replaceAll("https://example.org/static/mail/", ""));
+}
 for (const [source, page] of Object.entries(PAGES)) {
   mkdirSync(dirname(join(OUT, page)), { recursive: true });
   writeFileSync(join(OUT, page), layout(source));

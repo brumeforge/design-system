@@ -61,6 +61,10 @@ Le texte doit garder un contraste d'au moins 4,5:1. Les rôles de chaque couleur
 
 Un nuage par application, à prendre dans [`logos/`](logos/README.md).
 
+## Mails
+
+Des mails prêts à reprendre, aux couleurs de chaque nuage, dans `mails/`. Copier le dossier du nuage de l'application, et lui seul : voir [la fiche](docs/components/mail.md).
+
 ## Travailler sur Brume
 
 ```sh
@@ -73,7 +77,7 @@ npm test
 
 Pour concevoir, ajouter ou réviser un composant avec Claude Code : `/component <nom>`.
 
-Après avoir ajouté une icône ou mis à jour une dépendance, lancer `npm run build` : il remet à jour les icônes, les polices et les licences.
+Après avoir ajouté une icône, changé une couleur ou mis à jour une dépendance, lancer `npm run build` : il remet à jour les icônes, les polices, les licences et les mails.
 
 `brume/VERSION` et `brume/SHA256SUMS` ne changent que lors d'une version, jamais dans une branche. Depuis un `main` à jour, `npm run release -- <patch|minor|major>` les met à jour, crée le commit et son tag, puis affiche la commande qui les publie.
 

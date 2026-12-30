@@ -36,6 +36,7 @@
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. Dans un tableau : flèche bleue, nom en encre, détail sous la ligne, aligné sur le nom. |
 | Envoi de fichiers | Une zone dessinée, avec des feuilles qui citent les formats. Une image montre son aperçu, un document son format. L'avancement se lit sur la ligne de chaque fichier. |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
+| Mails | Le ciel du logo porte le nom et le titre, deux bandes de brume le ferment. Le nuage y est posé seul, sans sa vignette. Dessous, le texte sur fond uni, sans cadre. Police de l'appareil. |
 | Infobulle | Fond clair et contour, comme un menu, en 13 px. Elle nomme une icône seule, jamais plus. |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |
 
@@ -78,6 +79,7 @@
 | Avatars carrés pour tous | Rond et carré distinguent une personne d'un groupe sans lire |
 | Envoi de fichiers avec un bouton et un texte gris, en champ ou en cadre | Très simple, un peu vieillot |
 | Date et heure dans un seul cadre, avec les heures à côté du calendrier | Les étiquettes « Jour » et « Heure » disparaissent, et une erreur ne désigne plus l'un des deux |
+| Mails en « Lettre » : petit logo, titre noir, texte sur fond uni | « Ciel » lui a été préféré : on y reconnaît l'application avant de lire |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |

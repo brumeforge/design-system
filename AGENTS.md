@@ -11,7 +11,7 @@ folder as is and write the HTML themselves. No package, no build step on their s
 ```sh
 npm ci && npx playwright install
 npm run site     # builds the documentation in _site/
-npm run build    # after a change of icon or of dependency: refreshes icons.svg, fonts and licences
+npm run build    # after a change of icon, colour or dependency: refreshes icons.svg, fonts, licences and mails
 npm test         # builds the site, serves it, runs Playwright in Chromium, Firefox and WebKit
 
 # One file, one browser, one test
@@ -51,12 +51,17 @@ always wins without `!important`.
 visible text: words come from the HTML, so the kit has no language. `charts.js` draws the charts from the tables of the
 page, and only pages with charts load it.
 
+Mails are apart, in `mails/<cloud>/`: complete files, HTML and plain text, that an app takes from the folder of its cloud.
+`tools/mails.mjs` writes them during `npm run build`, with the colours of `brume.css`; never edit them by hand.
+`mails/images.py` draws their images, to run again when a logo or an accent changes. A ` ```mail ` block shows one in a card.
+
 ## Rules
 
 - **Apps depend on Brume, never the reverse.** No app name, data or business rule in the code, the cards, the tests, the
   commits or the pull requests. Restate a need that comes from an app in general terms.
 - **Strict security policy.** No inline script, inline style, `style` attribute or `data:` font, anywhere. The test
   server enforces it.
+  One exception: the mails, which no app serves as a page and whose readers only trust inline styles.
 - **Works without JavaScript** wherever the platform allows it. State lives in HTML attributes (`aria-current`,
   `aria-busy`…), not in classes.
 - **Colours only through tokens**, chosen by role. A missing token is a design decision: ask first.

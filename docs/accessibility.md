@@ -21,4 +21,4 @@ Brume aims at level AA of WCAG 2.2. The HTML does most of the work, so copy it w
 
 Every example of this documentation goes through axe in the light and dark themes, and through a test at 320 px, in Chromium, Firefox and WebKit. An automatic tool only finds part of the problems.
 
-**Not checked yet:** screen readers.
+**Not checked yet:** screen readers, and the emails in real email clients.

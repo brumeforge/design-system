@@ -1,0 +1,18 @@
+The backup “Family photos and documents” failed
+
+The living room disk has 1.2 GB left. This backup needs 18 GB.
+
+Started: Saturday, December 26, at 2:00 AM
+Stopped: at 2:14 AM
+Last success: Friday, December 25, at 2:31 AM
+
+Next attempt on Sunday at 2:00 AM. If there is still not enough space, it will fail too.
+
+View the backup:
+https://example.org/backups/12
+
+-- 
+You receive the failures of your backups.
+Choose my alerts:
+https://example.org/settings
+Harbor, example.org

@@ -1,0 +1,33 @@
+95 backups out of 98 succeeded
+
+Week from December 21 to 27. The week before, all 98 succeeded.
+
+TO LOOK AT
+
+- Family photos and documents (2 failures)
+  Not enough space on the living room disk, on Saturday and Sunday.
+  https://example.org/backups/12
+- Router configuration (Recovered)
+  No answer on Tuesday at 3:05 AM. Succeeded since.
+  https://example.org/backups/7
+
+VOLUME BACKED UP
+
+Monday: 41 GB
+Tuesday: 38 GB, 1 failure
+Wednesday: 44 GB
+Thursday: 40 GB
+Friday: 39 GB
+Saturday: 23 GB, 1 failure
+Sunday: 22 GB, 1 failure
+
+247 GB in all, against 284 GB the week before.
+
+Open the backups:
+https://example.org/backups
+
+-- 
+You receive this summary every Monday.
+Change how often, or stop it:
+https://example.org/settings
+Harbor, example.org

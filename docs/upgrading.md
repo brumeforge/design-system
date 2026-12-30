@@ -9,6 +9,8 @@ cp -r design-system/brume static/
 
 `static/brume/VERSION` tells the version that you have. Between two versions, the checksums do not match the files: never copy the folder from `main`.
 
+The [emails](components/mail.md) that you copied hold your own words: they are not replaced. To get a correction, compare your copy with the new model.
+
 ## What a version number means
 
 | Change | Example | What you do |

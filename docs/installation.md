@@ -36,6 +36,10 @@ A page with [charts](components/chart.md) also loads `charts.js`:
 | `fonts/`, `licenses/` | Geist and JetBrains Mono, with their licenses |
 | `VERSION`, `SHA256SUMS` | The version, and the checksum of each file |
 
+## Emails
+
+The [emails](components/mail.md) are not in `brume/`. Take the folder of your logo in `mails/`, and only if your application writes to people.
+
 ## Never edit the copy
 
 Override Brume from your own stylesheet instead: it always wins, without `!important`. The next update replaces the whole folder. To find an edit made by mistake:

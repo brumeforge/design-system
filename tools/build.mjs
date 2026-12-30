@@ -1,7 +1,8 @@
-// Refreshes the third-party files of brume/: icons, fonts and licences. The checksums belong to tools/release.mjs.
+// Refreshes the third-party files of brume/, icons, fonts and licences, and the mails. The checksums belong to tools/release.mjs.
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { sprite } from "./icons.mjs";
+import "./mails.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const KIT = join(ROOT, "brume");

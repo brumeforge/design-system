@@ -1,0 +1,11 @@
+Your sign-in code
+
+481902
+
+It works once, until 2:32 PM.
+
+The request comes from Firefox on Linux, in Nantes, on Tuesday, December 29, at 2:22 PM. If it was not you, ignore this message: without the code, nobody can sign in.
+
+-- 
+This message is sent each time a code is requested. It cannot be turned off.
+Harbor, example.org
