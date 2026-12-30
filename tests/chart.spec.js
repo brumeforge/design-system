@@ -14,7 +14,7 @@ test.describe("on the card", () => {
     await expect(page.locator(".plot > svg").first()).toBeVisible();
   });
 
-  for (const title of ["Dépenses par mois", "Ce qu’il reste par mois"]) {
+  for (const title of ["Spending per month", "Left over per month"]) {
     test(`draws what the table says, on a scale that starts from zero: ${title}`, async ({ page }) => {
       const { bars, rows, zero } = await figure(page, title).evaluate((element) => ({
         rows: [...element.querySelectorAll("td:nth-child(2)")].map((cell) => Number(cell.dataset.value)),
@@ -32,30 +32,30 @@ test.describe("on the card", () => {
   }
 
   test("the legend takes the names and the colours of the table", async ({ page }) => {
-    const legend = figure(page, "Requêtes par jour").locator(".legend");
-    await expect(legend.locator("li")).toHaveText(["Réussies", "En échec"]);
+    const legend = figure(page, "Requests per day").locator(".legend");
+    await expect(legend.locator("li")).toHaveText(["Successful", "Failed"]);
     await expect(legend.locator("li").last()).toHaveAttribute("data-series", "fail");
-    await expect(figure(page, "Ce qu’il reste par mois").locator(".legend")).toHaveCount(0);
+    await expect(figure(page, "Left over per month").locator(".legend")).toHaveCount(0);
   });
 
   test("a missing measure breaks the line, and is said", async ({ page }) => {
-    const lines = figure(page, "Temps de réponse").locator('.line:not(.partial)[data-series="1"]');
+    const lines = figure(page, "Response time").locator('.line:not(.partial)[data-series="1"]');
     // Eight days, then four: none of the points between them is drawn at zero.
     const points = await lines.evaluateAll((all) => all.map((line) => line.getAttribute("d").split("L").length));
     expect(points.sort()).toEqual([4, 8]);
-    await plot(page, "Temps de réponse").focus();
+    await plot(page, "Response time").focus();
     await page.keyboard.press("Home");
     for (let i = 0; i < 8; i++) await page.keyboard.press("ArrowRight");
-    await expect(plot(page, "Temps de réponse")).toHaveAttribute(
+    await expect(plot(page, "Response time")).toHaveAttribute(
       "aria-valuetext",
-      /^mardi 22 décembre, 95\s% des requêtes sans mesure, Médiane sans mesure$/,
+      /^Tuesday, December 22, 95% of requests not measured, Median not measured$/,
     );
   });
 
   test("the name of the limit and the one of an event never meet", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto("/_site/docs/composants/dashboard.html");
-    const texts = figure(page, "Temps de réponse").locator("svg text:is(.limit, .note)");
+    const texts = figure(page, "Response time").locator("svg text:is(.limit, .note)");
     await expect(texts).toHaveCount(2);
     const [limit, note] = await texts.evaluateAll((all) => all.map((text) => text.getBoundingClientRect().toJSON()));
     const [high, low] = limit.top < note.top ? [limit, note] : [note, limit];
@@ -63,32 +63,32 @@ test.describe("on the card", () => {
   });
 
   test("a period that is not over looks different", async ({ page }) => {
-    await expect(figure(page, "Requêtes par jour").locator(".bar.partial")).toHaveCount(1);
-    await expect(figure(page, "Temps de réponse").locator(".line.partial")).toHaveCount(2);
+    await expect(figure(page, "Requests per day").locator(".bar.partial")).toHaveCount(1);
+    await expect(figure(page, "Response time").locator(".line.partial")).toHaveCount(2);
   });
 
   test("the arrows read one period after the other, Escape closes the values", async ({ page }) => {
-    const chart = plot(page, "Requêtes par jour");
-    await page.getByRole("button", { name: "Voir en tableau" }).first().focus();
+    const chart = plot(page, "Requests per day");
+    await page.getByRole("button", { name: "View as table" }).first().focus();
     await page.keyboard.press("Tab");
     await expect(chart).toBeFocused();
-    await expect(tip(page, "Requêtes par jour")).toContainText("lundi 28 décembre (en cours)");
+    await expect(tip(page, "Requests per day")).toContainText("Monday, December 28 (in progress)");
     await page.keyboard.press("ArrowRight");
     await expect(chart).toHaveAttribute("aria-valuenow", "14");
     await page.keyboard.press("Home");
-    await expect(tip(page, "Requêtes par jour")).toHaveText(/lundi 14 décembre15\s859Réussies31En échec/);
-    await expect(chart).toHaveAttribute("aria-valuetext", /^lundi 14 décembre, Réussies 15\s859, En échec 31$/);
+    await expect(tip(page, "Requests per day")).toHaveText(/Monday, December 1415,859Successful31Failed/);
+    await expect(chart).toHaveAttribute("aria-valuetext", /^Monday, December 14, Successful 15,859, Failed 31$/);
     await page.keyboard.press("Escape");
-    await expect(tip(page, "Requêtes par jour")).toBeHidden();
+    await expect(tip(page, "Requests per day")).toBeHidden();
   });
 
   test("the values stay inside the drawing, whatever the place", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    const chart = plot(page, "Requêtes par jour");
+    const chart = plot(page, "Requests per day");
     await chart.focus();
     await page.keyboard.press("Home");
     for (let i = 0; i < 15; i++) {
-      const [outer, inner] = [await chart.boundingBox(), await tip(page, "Requêtes par jour").boundingBox()];
+      const [outer, inner] = [await chart.boundingBox(), await tip(page, "Requests per day").boundingBox()];
       expect(inner.x).toBeGreaterThanOrEqual(outer.x - 1);
       expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width + 1);
       await page.keyboard.press("ArrowRight");
@@ -96,7 +96,7 @@ test.describe("on the card", () => {
   });
 
   test("a click or Enter follows the link of the period", async ({ page }) => {
-    const chart = plot(page, "Requêtes par jour");
+    const chart = plot(page, "Requests per day");
     const { width, height } = await chart.boundingBox();
     await chart.click({ position: { x: width - 10, y: height / 2 } });
     await expect(page).toHaveURL(/\?day=2026-12-28$/);
@@ -107,34 +107,34 @@ test.describe("on the card", () => {
   });
 
   test("the pointer shows the values and takes them away", async ({ page }) => {
-    await plot(page, "Temps de réponse").hover();
-    await expect(tip(page, "Temps de réponse")).toContainText("lundi 21 décembre");
+    await plot(page, "Response time").hover();
+    await expect(tip(page, "Response time")).toContainText("Monday, December 21");
     await page.mouse.move(0, 0);
-    await expect(tip(page, "Temps de réponse")).toBeHidden();
+    await expect(tip(page, "Response time")).toBeHidden();
   });
 
   test("the table takes the place of the drawing, and nothing moves", async ({ page }) => {
-    const chart = figure(page, "Quand le service est utilisé");
-    const button = switchOf(page, "Quand le service est utilisé");
+    const chart = figure(page, "When the service is used");
+    const button = switchOf(page, "When the service is used");
     const { height } = await chart.boundingBox();
     await button.click();
     await expect(chart.getByRole("table")).toBeVisible();
     await expect(chart.getByRole("slider")).toBeHidden();
     expect((await chart.boundingBox()).height).toBe(height);
-    await expect(button).toHaveText("Voir le graphique");
+    await expect(button).toHaveText("View as chart");
     await button.click();
     await expect(chart.getByRole("table")).toBeHidden();
-    await expect(button).toHaveText("Voir en tableau");
+    await expect(button).toHaveText("View as table");
   });
 
   test("in a grid, the arrows change the hour and the day", async ({ page }) => {
-    const chart = plot(page, "Quand le service est utilisé");
+    const chart = plot(page, "When the service is used");
     await chart.focus();
     await page.keyboard.press("Home");
-    await expect(chart).toHaveAttribute("aria-valuetext", "lundi, 0 h à 3 h : 38 requêtes par heure");
+    await expect(chart).toHaveAttribute("aria-valuetext", "Monday, 12 AM to 3 AM : 38 requests per hour");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowRight");
-    await expect(chart).toHaveAttribute("aria-valuetext", "mardi, 3 h à 6 h : 31 requêtes par heure");
+    await expect(chart).toHaveAttribute("aria-valuetext", "Tuesday, 3 AM to 6 AM : 31 requests per hour");
     await expect(chart.locator(".lit")).toHaveCount(1);
   });
 
@@ -151,7 +151,7 @@ test.describe("on the card", () => {
     const answer = await page.evaluate(async (card) => {
       const text = await (await fetch(card)).text();
       const found = new DOMParser().parseFromString(text, "text/html").querySelector("figure[data-chart]");
-      found.querySelector("h3").textContent = "Requêtes par semaine";
+      found.querySelector("h3").textContent = "Requests per week";
       return found.outerHTML;
     }, CARD);
     await page.route("**/week", (route) => route.fulfill({ contentType: "text/html", body: answer }));
@@ -160,7 +160,7 @@ test.describe("on the card", () => {
       document.querySelector("figure[data-chart]").id = "old";
       return window.htmx.ajax("GET", "/week", { target: "#old", swap: "outerHTML" });
     });
-    await expect(plot(page, "Requêtes par semaine").locator(".bar").first()).toBeVisible();
+    await expect(plot(page, "Requests per week").locator(".bar").first()).toBeVisible();
     await expect(page.locator(".plot")).toHaveCount(before);
   });
 
@@ -172,8 +172,8 @@ test.describe("on the card", () => {
       chart.id = "traffic";
       return window.htmx.ajax("GET", "/traffic", { target: chart, swap: "outerHTML" });
     });
-    await expect(page.locator("#traffic").getByRole("heading")).toHaveText("Trafic par service");
-    await expect(page.locator("#traffic").getByText("Les mesures n’ont pas pu être lues.")).toBeVisible();
+    await expect(page.locator("#traffic").getByRole("heading")).toHaveText("Traffic by service");
+    await expect(page.locator("#traffic").getByText("The data could not be read.")).toBeVisible();
     await expect(page.locator("#traffic .spinner")).toHaveCount(0);
   });
 
@@ -186,7 +186,7 @@ test.describe("on the card", () => {
     });
     await page.reload();
     await expect(page.locator(".plot")).toHaveCount(drawn - 1);
-    await expect(figure(page, "Requêtes par jour").getByRole("table")).toBeVisible();
+    await expect(figure(page, "Requests per day").getByRole("table")).toBeVisible();
   });
 });
 
@@ -195,12 +195,12 @@ test.describe("with a finger", () => {
 
   test("a touch reads the values without leaving, another one closes them", async ({ page }) => {
     await page.goto(CARD);
-    const chart = plot(page, "Requêtes par jour");
+    const chart = plot(page, "Requests per day");
     await chart.tap();
-    await expect(tip(page, "Requêtes par jour")).toContainText("lundi 21 décembre");
+    await expect(tip(page, "Requests per day")).toContainText("Monday, December 21");
     expect(new URL(page.url()).search).toBe("");
     await page.getByRole("heading", { level: 1 }).tap();
-    await expect(tip(page, "Requêtes par jour")).toBeHidden();
+    await expect(tip(page, "Requests per day")).toBeHidden();
   });
 });
 
@@ -209,8 +209,8 @@ test.describe("without JavaScript", () => {
 
   test("the tables are read, and no button does nothing", async ({ page }) => {
     await page.goto(CARD);
-    await expect(figure(page, "Requêtes par jour").getByRole("table")).toBeVisible();
-    await expect(switchOf(page, "Requêtes par jour")).toBeHidden();
+    await expect(figure(page, "Requests per day").getByRole("table")).toBeVisible();
+    await expect(switchOf(page, "Requests per day")).toBeHidden();
   });
 });
 
@@ -219,7 +219,7 @@ test.describe("with unusual data", () => {
   const boxes = (locator) => locator.evaluateAll((all) => all.map((shape) => shape.getBBox()).map(({ y, height }) => ({ y, height })));
 
   test("negative parts are stacked below zero", async ({ page }) => {
-    const block = await insert(page, chart("bars", ["A", "B"], { lundi: [-10, -20], mardi: [30, -30] }));
+    const block = await insert(page, chart("bars", ["A", "B"], { Monday: [-10, -20], Tuesday: [30, -30] }));
     const [first, second] = await boxes(block.locator(".bar"));
     expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
     // Two pixels of the first one are left to the ground.
@@ -227,11 +227,16 @@ test.describe("with unusual data", () => {
   });
 
   test("a total too small for the scale still shows", async ({ page }) => {
-    const block = await insert(page, chart("bars", ["A", "B"], { lundi: [200000, 10], mardi: [120, 60] }));
+    const block = await insert(page, chart("bars", ["A", "B"], { Monday: [200000, 10], Tuesday: [120, 60] }));
     await expect(block.locator(".bar")).toHaveCount(2);
   });
 
   test("the labels of the axis are exact", async ({ page }) => {
+    await page.route("**/chart.html", async (route) => {
+      const response = await route.fetch();
+      return route.fulfill({ response, body: (await response.text()).replace('<html lang="en"', '<html lang="fr"') });
+    });
+    await page.reload();
     const labels = (block) => block.locator('svg text[text-anchor="end"]').allTextContents();
     let block = await insert(page, chart("bars", ["A"], { lundi: [0.002], mardi: [0.004] }, 'data-unit="%"'));
     expect((await labels(block)).map((text) => text.replace(/\s/g, " "))).toEqual(["0", "0,001 %", "0,002 %", "0,003 %", "0,004 %"]);
@@ -241,46 +246,46 @@ test.describe("with unusual data", () => {
   });
 
   test("a line is dotted at both of its incomplete ends", async ({ page }) => {
-    const block = await insert(page, chart("lines", ["A"], { "lundi*": [1], mardi: [2], mercredi: [3], "jeudi*": [2] }));
+    const block = await insert(page, chart("lines", ["A"], { "Monday*": [1], Tuesday: [2], Wednesday: [3], "Thursday*": [2] }));
     await expect(block.locator(".line.partial")).toHaveCount(2);
     expect((await block.locator(".line:not(.partial)").getAttribute("d")).split("L")).toHaveLength(2);
   });
 
   test("a limit stays in the drawing, and is written in the table", async ({ page }) => {
-    const caption = "<caption>Plancher : −50</caption>";
-    const block = await insert(page, chart("lines", ["A"], { lundi: [-10], mardi: [-30] }, 'data-limit="-50"', caption));
+    const caption = "<caption>Floor: −50</caption>";
+    const block = await insert(page, chart("lines", ["A"], { Monday: [-10], Tuesday: [-30] }, 'data-limit="-50"', caption));
     const { y, height } = await block.locator("line.limit").evaluate((line) => {
       const { height } = line.closest("svg").getBoundingClientRect();
       return { y: Number(line.getAttribute("y1")), height };
     });
     expect(y).toBeLessThan(height - 20);
-    await expect(block.locator("text.limit")).toHaveText("Plancher : −50");
-    await expect(block.getByRole("slider")).toHaveAccessibleDescription("Plancher : −50");
+    await expect(block.locator("text.limit")).toHaveText("Floor: −50");
+    await expect(block.getByRole("slider")).toHaveAccessibleDescription("Floor: −50");
   });
 
   test("in a grid, a missing value is not a zero", async ({ page }) => {
-    const data = { lundi: [0, null], mardi: [5, 10] };
-    const block = await insert(page, chart("heat", ["0 h", "1 h"], data, 'data-unit="requêtes" data-missing="sans mesure" data-less="Moins" data-more="Plus"'));
+    const data = { Monday: [0, null], Tuesday: [5, 10] };
+    const block = await insert(page, chart("heat", ["12 AM", "1 AM"], data, 'data-unit="requests" data-missing="not measured" data-less="Less" data-more="More"'));
     const colours = await block.locator(".plot .cell").evaluateAll((all) => all.map((cell) => getComputedStyle(cell).fill));
     expect(colours[0]).not.toBe(colours[1]);
     await block.getByRole("slider").focus();
     await page.keyboard.press("Home");
     await page.keyboard.press("ArrowRight");
-    await expect(block.getByRole("slider")).toHaveAttribute("aria-valuetext", "lundi, 1 h : sans mesure");
+    await expect(block.getByRole("slider")).toHaveAttribute("aria-valuetext", "Monday, 1 AM : not measured");
   });
 
   test("the values that are read follow a change of width", async ({ page }) => {
-    const requests = plot(page, "Requêtes par jour");
-    await page.getByRole("button", { name: "Voir en tableau" }).first().focus();
+    const requests = plot(page, "Requests per day");
+    await page.getByRole("button", { name: "View as table" }).first().focus();
     await page.keyboard.press("Tab");
     await page.setViewportSize({ width: 320, height: 640 });
     await expect.poll(async () => (await requests.boundingBox()).width).toBeLessThan(300);
-    await expect(tip(page, "Requêtes par jour")).toBeVisible();
+    await expect(tip(page, "Requests per day")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 
   test("leaves its shortcuts to the browser", async ({ page }) => {
-    const requests = plot(page, "Requêtes par jour");
+    const requests = plot(page, "Requests per day");
     await requests.focus();
     const before = await requests.getAttribute("aria-valuenow");
     await page.evaluate(() => addEventListener("keydown", (event) => (window.taken = event.defaultPrevented)));
