@@ -25,31 +25,31 @@ One part: its title, its main chart and, beside it, what explains it.
             <tr><th scope="col">Month</th><th scope="col">Successful</th><th scope="col" data-series="fail">Failed</th></tr>
           </thead>
           <tbody>
-          <tr><th scope="row" data-short="October">October 2026</th><td data-value="434545">434,545</td><td data-value="952">952</td></tr>
-          <tr><th scope="row" data-short="November">November 2026</th><td data-value="426110">426,110</td><td data-value="930">930</td></tr>
-          <tr data-partial><th scope="row" data-short="December">December 2026 (in progress)<small>Version 2.4</small></th><td data-value="381263">381,263</td><td data-value="2053">2,053</td></tr>
+          <tr><th scope="row" data-short="October">October 2026</th><td><data class="number" value="434545">434,545</data></td><td><data class="number" value="952">952</data></td></tr>
+          <tr><th scope="row" data-short="November">November 2026</th><td><data class="number" value="426110">426,110</data></td><td><data class="number" value="930">930</data></td></tr>
+          <tr data-partial><th scope="row" data-short="December">December 2026 (in progress)<small>Version 2.4</small></th><td><data class="number" value="381263">381,263</data></td><td><data class="number" value="2053">2,053</data></td></tr>
           </tbody>
         </table>
       </div>
     </figure>
     <section class="board-side">
       <h3>Share of each service</h3>
-      <p>3,039 GB, this quarter</p>
+      <p><data class="number" value="3039" data-unit="gigabyte">3,039 GB</data>, this quarter</p>
       <table class="share">
         <caption class="visually-hidden">Share of each service</caption>
         <tbody>
-          <tr data-series="1"><th scope="row">Photos</th><td data-value="1293">1,293 GB</td><td>43%</td></tr>
-          <tr data-series="2"><th scope="row">Documents</th><td data-value="768">768 GB</td><td>25%</td></tr>
-          <tr data-series="3"><th scope="row">Mail</th><td data-value="503">503 GB</td><td>17%</td></tr>
-          <tr data-series="4"><th scope="row">Music</th><td data-value="266">266 GB</td><td>9%</td></tr>
-          <tr data-series="other"><th scope="row">Other</th><td data-value="209">209 GB</td><td>7%</td></tr>
+          <tr data-series="1"><th scope="row">Photos</th><td><data class="number" value="1293" data-unit="gigabyte">1,293 GB</data></td><td><data class="number" value="43" data-unit="percent">43%</data></td></tr>
+          <tr data-series="2"><th scope="row">Documents</th><td><data class="number" value="768" data-unit="gigabyte">768 GB</data></td><td><data class="number" value="25" data-unit="percent">25%</data></td></tr>
+          <tr data-series="3"><th scope="row">Mail</th><td><data class="number" value="503" data-unit="gigabyte">503 GB</data></td><td><data class="number" value="17" data-unit="percent">17%</data></td></tr>
+          <tr data-series="4"><th scope="row">Music</th><td><data class="number" value="266" data-unit="gigabyte">266 GB</data></td><td><data class="number" value="9" data-unit="percent">9%</data></td></tr>
+          <tr data-series="other"><th scope="row">Other</th><td><data class="number" value="209" data-unit="gigabyte">209 GB</data></td><td><data class="number" value="7" data-unit="percent">7%</data></td></tr>
         </tbody>
       </table>
     </section>
-    <figure class="chart" data-chart="lines" data-unit="ms">
+    <figure class="chart" data-chart="lines">
       <figcaption>
         <h3>Response time per month</h3>
-        <p>95% of requests, on average</p>
+        <p><data class="number" value="95" data-unit="percent">95%</data> of requests, on average</p>
         <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
       </figcaption>
       <div class="chart-table" role="region" tabindex="0" aria-label="Response time per month, as a table">
@@ -58,9 +58,9 @@ One part: its title, its main chart and, beside it, what explains it.
             <tr><th scope="col">Month</th><th scope="col">Time</th></tr>
           </thead>
           <tbody>
-          <tr><th scope="row" data-short="October">October 2026</th><td data-value="205.77">206 ms</td></tr>
-          <tr><th scope="row" data-short="November">November 2026</th><td data-value="204.94">205 ms</td></tr>
-          <tr data-partial><th scope="row" data-short="December">December 2026 (in progress)<small>Version 2.4</small></th><td data-value="239.61">240 ms</td></tr>
+          <tr><th scope="row" data-short="October">October 2026</th><td><data class="number" value="206" data-unit="millisecond">206 ms</data></td></tr>
+          <tr><th scope="row" data-short="November">November 2026</th><td><data class="number" value="205" data-unit="millisecond">205 ms</data></td></tr>
+          <tr data-partial><th scope="row" data-short="December">December 2026 (in progress)<small>Version 2.4</small></th><td><data class="number" value="240" data-unit="millisecond">240 ms</data></td></tr>
           </tbody>
         </table>
       </div>
@@ -77,9 +77,9 @@ One part: its title, its main chart and, beside it, what explains it.
             <tr><th scope="col">Month</th><th scope="col">People</th></tr>
           </thead>
           <tbody>
-          <tr><th scope="row" data-short="October">October 2026</th><td data-value="52.58">53</td></tr>
-          <tr><th scope="row" data-short="November">November 2026</th><td data-value="52.8">53</td></tr>
-          <tr data-partial><th scope="row" data-short="December">December 2026 (in progress)<small>Version 2.4</small></th><td data-value="53">53</td></tr>
+          <tr><th scope="row" data-short="October">October 2026</th><td><data class="number" value="53">53</data></td></tr>
+          <tr><th scope="row" data-short="November">November 2026</th><td><data class="number" value="53">53</data></td></tr>
+          <tr data-partial><th scope="row" data-short="December">December 2026 (in progress)<small>Version 2.4</small></th><td><data class="number" value="53">53</data></td></tr>
           </tbody>
         </table>
       </div>
@@ -94,7 +94,7 @@ One part: its title, its main chart and, beside it, what explains it.
 ```html demo
 <h2>Storage</h2>
 <div class="board">
-  <figure class="chart board-wide" data-chart="lines" data-unit="GB">
+  <figure class="chart board-wide" data-chart="lines">
     <figcaption>
       <h3>Storage used per month</h3>
       <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
@@ -105,18 +105,18 @@ One part: its title, its main chart and, beside it, what explains it.
           <tr><th scope="col">Month</th><th scope="col">Storage</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row" data-short="Jan">January 2026</th><td data-value="702">702 GB</td></tr>
-          <tr><th scope="row" data-short="Feb">February 2026</th><td data-value="718">718 GB</td></tr>
-          <tr><th scope="row" data-short="Mar">March 2026</th><td data-value="731">731 GB</td></tr>
-          <tr><th scope="row" data-short="Apr">April 2026</th><td data-value="749">749 GB</td></tr>
-          <tr><th scope="row" data-short="May">May 2026</th><td data-value="768">768 GB</td></tr>
-          <tr><th scope="row" data-short="Jun">June 2026</th><td data-value="781">781 GB</td></tr>
-          <tr><th scope="row" data-short="Jul">July 2026</th><td data-value="826">826 GB</td></tr>
-          <tr><th scope="row" data-short="Aug">August 2026</th><td data-value="861">861 GB</td></tr>
-          <tr><th scope="row" data-short="Sep">September 2026</th><td data-value="884">884 GB</td></tr>
-          <tr><th scope="row" data-short="Oct">October 2026</th><td data-value="903">903 GB</td></tr>
-          <tr><th scope="row" data-short="Nov">November 2026</th><td data-value="927">927 GB</td></tr>
-          <tr data-partial><th scope="row" data-short="Dec">December 2026 (in progress)</th><td data-value="964">964 GB</td></tr>
+          <tr><th scope="row" data-short="Jan">January 2026</th><td><data class="number" value="702" data-unit="gigabyte">702 GB</data></td></tr>
+          <tr><th scope="row" data-short="Feb">February 2026</th><td><data class="number" value="718" data-unit="gigabyte">718 GB</data></td></tr>
+          <tr><th scope="row" data-short="Mar">March 2026</th><td><data class="number" value="731" data-unit="gigabyte">731 GB</data></td></tr>
+          <tr><th scope="row" data-short="Apr">April 2026</th><td><data class="number" value="749" data-unit="gigabyte">749 GB</data></td></tr>
+          <tr><th scope="row" data-short="May">May 2026</th><td><data class="number" value="768" data-unit="gigabyte">768 GB</data></td></tr>
+          <tr><th scope="row" data-short="Jun">June 2026</th><td><data class="number" value="781" data-unit="gigabyte">781 GB</data></td></tr>
+          <tr><th scope="row" data-short="Jul">July 2026</th><td><data class="number" value="826" data-unit="gigabyte">826 GB</data></td></tr>
+          <tr><th scope="row" data-short="Aug">August 2026</th><td><data class="number" value="861" data-unit="gigabyte">861 GB</data></td></tr>
+          <tr><th scope="row" data-short="Sep">September 2026</th><td><data class="number" value="884" data-unit="gigabyte">884 GB</data></td></tr>
+          <tr><th scope="row" data-short="Oct">October 2026</th><td><data class="number" value="903" data-unit="gigabyte">903 GB</data></td></tr>
+          <tr><th scope="row" data-short="Nov">November 2026</th><td><data class="number" value="927" data-unit="gigabyte">927 GB</data></td></tr>
+          <tr data-partial><th scope="row" data-short="Dec">December 2026 (in progress)</th><td><data class="number" value="964" data-unit="gigabyte">964 GB</data></td></tr>
         </tbody>
       </table>
     </div>
@@ -127,22 +127,22 @@ One part: its title, its main chart and, beside it, what explains it.
     <table class="ranking">
       <caption class="visually-hidden">Largest groups</caption>
       <tbody>
-        <tr><th scope="row">Family</th><td data-value="402">402 GB</td></tr>
-        <tr><th scope="row">Harbor Association</th><td data-value="231">231 GB</td></tr>
-        <tr><th scope="row">Morin Garage</th><td data-value="118">118 GB</td></tr>
+        <tr><th scope="row">Family</th><td><data class="number" value="402" data-unit="gigabyte">402 GB</data></td></tr>
+        <tr><th scope="row">Harbor Association</th><td><data class="number" value="231" data-unit="gigabyte">231 GB</data></td></tr>
+        <tr><th scope="row">Morin Garage</th><td><data class="number" value="118" data-unit="gigabyte">118 GB</data></td></tr>
       </tbody>
     </table>
   </section>
   <section>
     <h3>What takes up space</h3>
-    <p>964 GB, in December</p>
+    <p><data class="number" value="964" data-unit="gigabyte">964 GB</data>, in December</p>
     <table class="share">
       <caption class="visually-hidden">What takes up space</caption>
       <tbody>
-        <tr data-series="1"><th scope="row">Photos</th><td data-value="511">511 GB</td><td>53%</td></tr>
-        <tr data-series="2"><th scope="row">Documents</th><td data-value="280">280 GB</td><td>29%</td></tr>
-        <tr data-series="3"><th scope="row">Mail</th><td data-value="125">125 GB</td><td>13%</td></tr>
-        <tr data-series="other"><th scope="row">Other</th><td data-value="48">48 GB</td><td>5%</td></tr>
+        <tr data-series="1"><th scope="row">Photos</th><td><data class="number" value="511" data-unit="gigabyte">511 GB</data></td><td><data class="number" value="53" data-unit="percent">53%</data></td></tr>
+        <tr data-series="2"><th scope="row">Documents</th><td><data class="number" value="280" data-unit="gigabyte">280 GB</data></td><td><data class="number" value="29" data-unit="percent">29%</data></td></tr>
+        <tr data-series="3"><th scope="row">Mail</th><td><data class="number" value="125" data-unit="gigabyte">125 GB</data></td><td><data class="number" value="13" data-unit="percent">13%</data></td></tr>
+        <tr data-series="other"><th scope="row">Other</th><td><data class="number" value="48" data-unit="gigabyte">48 GB</data></td><td><data class="number" value="5" data-unit="percent">5%</data></td></tr>
       </tbody>
     </table>
   </section>
@@ -217,10 +217,10 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
 </form>
 <div id="overview">
   <div class="figures">
-    <div><span>Requests</span><strong>1,245,853</strong><small data-busy="Calculating"><b>+12%</b> compared with last quarter</small></div>
-    <div><span>Failed</span><strong>3,935</strong><small><b>0.32%</b> of requests</small></div>
-    <div><span>Response time</span><strong>216 ms</strong><small><b class="figures-bad">1 day</b> above the target</small></div>
-    <div><span>People per day</span><strong>53</strong><small>of 93 accounts</small></div>
+    <div><span>Requests</span><strong><data class="number" value="1245853">1,245,853</data></strong><small data-busy="Calculating"><b><data class="number" value="12" data-unit="percent" data-sign>+12%</data></b> compared with last quarter</small></div>
+    <div><span>Failed</span><strong><data class="number" value="3935">3,935</data></strong><small><b><data class="number" value="0.32" data-unit="percent">0.32%</data></b> of requests</small></div>
+    <div><span>Response time</span><strong><data class="number" value="216" data-unit="millisecond">216 ms</data></strong><small><b class="figures-bad">1 day</b> above the target</small></div>
+    <div><span>People per day</span><strong><data class="number" value="53">53</data></strong><small>of 93 accounts</small></div>
   </div>
   <h2>Activity</h2>
   <div class="board" data-chart-together>
@@ -235,20 +235,20 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
             <tr><th scope="col">Week</th><th scope="col">Successful</th><th scope="col" data-series="fail">Failed</th></tr>
           </thead>
           <tbody>
-          <tr data-partial><th scope="row" data-short="Sep 28"><a href="?week=2026-09-28">Week of September 28 (4 days)</a></th><td data-value="50052">50,052</td><td data-value="108">108</td></tr>
-          <tr><th scope="row" data-short="Oct 5"><a href="?week=2026-10-05">Week of October 5</a></th><td data-value="99089">99,089</td><td data-value="222">222</td></tr>
-          <tr><th scope="row" data-short="Oct 12"><a href="?week=2026-10-12">Week of October 12</a></th><td data-value="97298">97,298</td><td data-value="210">210</td></tr>
-          <tr><th scope="row" data-short="Oct 19"><a href="?week=2026-10-19">Week of October 19</a></th><td data-value="100398">100,398</td><td data-value="225">225</td></tr>
-          <tr><th scope="row" data-short="Oct 26"><a href="?week=2026-10-26">Week of October 26</a></th><td data-value="98005">98,005</td><td data-value="207">207</td></tr>
-          <tr><th scope="row" data-short="Nov 2"><a href="?week=2026-11-02">Week of November 2</a></th><td data-value="100270">100,270</td><td data-value="221">221</td></tr>
-          <tr><th scope="row" data-short="Nov 9"><a href="?week=2026-11-09">Week of November 9</a></th><td data-value="98979">98,979</td><td data-value="199">199</td></tr>
-          <tr><th scope="row" data-short="Nov 16"><a href="?week=2026-11-16">Week of November 16</a></th><td data-value="99703">99,703</td><td data-value="230">230</td></tr>
-          <tr><th scope="row" data-short="Nov 23"><a href="?week=2026-11-23">Week of November 23</a></th><td data-value="100010">100,010</td><td data-value="221">221</td></tr>
-          <tr><th scope="row" data-short="Nov 30"><a href="?week=2026-11-30">Week of November 30</a></th><td data-value="100338">100,338</td><td data-value="216">216</td></tr>
-          <tr><th scope="row" data-short="Dec 7"><a href="?week=2026-12-07">Week of December 7</a></th><td data-value="104703">104,703</td><td data-value="219">219</td></tr>
-          <tr><th scope="row" data-short="Dec 14"><a href="?week=2026-12-14">Week of December 14</a><small>Version 2.4</small></th><td data-value="96916">96,916</td><td data-value="1457">1,457</td></tr>
-          <tr><th scope="row" data-short="Dec 21"><a href="?week=2026-12-21">Week of December 21</a></th><td data-value="89602">89,602</td><td data-value="190">190</td></tr>
-          <tr data-partial><th scope="row" data-short="Dec 28"><a href="?week=2026-12-28">Week of December 28 (1 day)</a></th><td data-value="6555">6,555</td><td data-value="10">10</td></tr>
+          <tr data-partial><th scope="row" data-short="Sep 28"><a href="?week=2026-09-28">Week of September 28 (4 days)</a></th><td><data class="number" value="50052">50,052</data></td><td><data class="number" value="108">108</data></td></tr>
+          <tr><th scope="row" data-short="Oct 5"><a href="?week=2026-10-05">Week of October 5</a></th><td><data class="number" value="99089">99,089</data></td><td><data class="number" value="222">222</data></td></tr>
+          <tr><th scope="row" data-short="Oct 12"><a href="?week=2026-10-12">Week of October 12</a></th><td><data class="number" value="97298">97,298</data></td><td><data class="number" value="210">210</data></td></tr>
+          <tr><th scope="row" data-short="Oct 19"><a href="?week=2026-10-19">Week of October 19</a></th><td><data class="number" value="100398">100,398</data></td><td><data class="number" value="225">225</data></td></tr>
+          <tr><th scope="row" data-short="Oct 26"><a href="?week=2026-10-26">Week of October 26</a></th><td><data class="number" value="98005">98,005</data></td><td><data class="number" value="207">207</data></td></tr>
+          <tr><th scope="row" data-short="Nov 2"><a href="?week=2026-11-02">Week of November 2</a></th><td><data class="number" value="100270">100,270</data></td><td><data class="number" value="221">221</data></td></tr>
+          <tr><th scope="row" data-short="Nov 9"><a href="?week=2026-11-09">Week of November 9</a></th><td><data class="number" value="98979">98,979</data></td><td><data class="number" value="199">199</data></td></tr>
+          <tr><th scope="row" data-short="Nov 16"><a href="?week=2026-11-16">Week of November 16</a></th><td><data class="number" value="99703">99,703</data></td><td><data class="number" value="230">230</data></td></tr>
+          <tr><th scope="row" data-short="Nov 23"><a href="?week=2026-11-23">Week of November 23</a></th><td><data class="number" value="100010">100,010</data></td><td><data class="number" value="221">221</data></td></tr>
+          <tr><th scope="row" data-short="Nov 30"><a href="?week=2026-11-30">Week of November 30</a></th><td><data class="number" value="100338">100,338</data></td><td><data class="number" value="216">216</data></td></tr>
+          <tr><th scope="row" data-short="Dec 7"><a href="?week=2026-12-07">Week of December 7</a></th><td><data class="number" value="104703">104,703</data></td><td><data class="number" value="219">219</data></td></tr>
+          <tr><th scope="row" data-short="Dec 14"><a href="?week=2026-12-14">Week of December 14</a><small>Version 2.4</small></th><td><data class="number" value="96916">96,916</data></td><td><data class="number" value="1457">1,457</data></td></tr>
+          <tr><th scope="row" data-short="Dec 21"><a href="?week=2026-12-21">Week of December 21</a></th><td><data class="number" value="89602">89,602</data></td><td><data class="number" value="190">190</data></td></tr>
+          <tr data-partial><th scope="row" data-short="Dec 28"><a href="?week=2026-12-28">Week of December 28 (1 day)</a></th><td><data class="number" value="6555">6,555</data></td><td><data class="number" value="10">10</data></td></tr>
           </tbody>
         </table>
       </div>
@@ -265,25 +265,25 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
             <tr><th scope="col">Week</th><th scope="col">People</th></tr>
           </thead>
           <tbody>
-          <tr data-partial><th scope="row" data-short="Sep 28">Week of September 28 (4 days)</th><td data-value="48.75">49</td></tr>
-          <tr><th scope="row" data-short="Oct 5">Week of October 5</th><td data-value="51.57">52</td></tr>
-          <tr><th scope="row" data-short="Oct 12">Week of October 12</th><td data-value="52.57">53</td></tr>
-          <tr><th scope="row" data-short="Oct 19">Week of October 19</th><td data-value="52.86">53</td></tr>
-          <tr><th scope="row" data-short="Oct 26">Week of October 26</th><td data-value="53.29">53</td></tr>
-          <tr><th scope="row" data-short="Nov 2">Week of November 2</th><td data-value="53.43">53</td></tr>
-          <tr><th scope="row" data-short="Nov 9">Week of November 9</th><td data-value="53.43">53</td></tr>
-          <tr><th scope="row" data-short="Nov 16">Week of November 16</th><td data-value="53.86">54</td></tr>
-          <tr><th scope="row" data-short="Nov 23">Week of November 23</th><td data-value="51.71">52</td></tr>
-          <tr><th scope="row" data-short="Nov 30">Week of November 30</th><td data-value="55.43">55</td></tr>
-          <tr><th scope="row" data-short="Dec 7">Week of December 7</th><td data-value="54.43">54</td></tr>
-          <tr><th scope="row" data-short="Dec 14">Week of December 14<small>Version 2.4</small></th><td data-value="53.43">53</td></tr>
-          <tr><th scope="row" data-short="Dec 21">Week of December 21</th><td data-value="49.71">50</td></tr>
+          <tr data-partial><th scope="row" data-short="Sep 28">Week of September 28 (4 days)</th><td><data class="number" value="49">49</data></td></tr>
+          <tr><th scope="row" data-short="Oct 5">Week of October 5</th><td><data class="number" value="52">52</data></td></tr>
+          <tr><th scope="row" data-short="Oct 12">Week of October 12</th><td><data class="number" value="53">53</data></td></tr>
+          <tr><th scope="row" data-short="Oct 19">Week of October 19</th><td><data class="number" value="53">53</data></td></tr>
+          <tr><th scope="row" data-short="Oct 26">Week of October 26</th><td><data class="number" value="53">53</data></td></tr>
+          <tr><th scope="row" data-short="Nov 2">Week of November 2</th><td><data class="number" value="53">53</data></td></tr>
+          <tr><th scope="row" data-short="Nov 9">Week of November 9</th><td><data class="number" value="53">53</data></td></tr>
+          <tr><th scope="row" data-short="Nov 16">Week of November 16</th><td><data class="number" value="54">54</data></td></tr>
+          <tr><th scope="row" data-short="Nov 23">Week of November 23</th><td><data class="number" value="52">52</data></td></tr>
+          <tr><th scope="row" data-short="Nov 30">Week of November 30</th><td><data class="number" value="55">55</data></td></tr>
+          <tr><th scope="row" data-short="Dec 7">Week of December 7</th><td><data class="number" value="54">54</data></td></tr>
+          <tr><th scope="row" data-short="Dec 14">Week of December 14<small>Version 2.4</small></th><td><data class="number" value="53">53</data></td></tr>
+          <tr><th scope="row" data-short="Dec 21">Week of December 21</th><td><data class="number" value="50">50</data></td></tr>
           <tr data-partial><th scope="row" data-short="Dec 28">Week of December 28 (1 day)</th><td></td></tr>
           </tbody>
         </table>
       </div>
     </figure>
-    <figure class="chart chart-tall board-main" data-chart="lines" data-unit="GB" data-missing="no full day yet">
+    <figure class="chart chart-tall board-main" data-chart="lines" data-missing="no full day yet">
       <figcaption>
         <h3>Daily traffic by service</h3>
         <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
@@ -294,19 +294,19 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
             <tr><th scope="col">Week</th><th scope="col">Photos</th><th scope="col">Documents</th><th scope="col">Mail</th><th scope="col">Music</th><th scope="col" data-series="other">Other</th></tr>
           </thead>
           <tbody>
-          <tr data-partial><th scope="row" data-short="Sep 28">Week of September 28 (4 days)</th><td data-value="12.25">12.3 GB</td><td data-value="7.63">7.6 GB</td><td data-value="5.12">5.1 GB</td><td data-value="2.67">2.7 GB</td><td data-value="2.09">2.1 GB</td></tr>
-          <tr><th scope="row" data-short="Oct 5">Week of October 5</th><td data-value="13.63">13.6 GB</td><td data-value="8.7">8.7 GB</td><td data-value="5.8">5.8 GB</td><td data-value="3.01">3 GB</td><td data-value="2.38">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Oct 12">Week of October 12</th><td data-value="13.59">13.6 GB</td><td data-value="8.57">8.6 GB</td><td data-value="5.52">5.5 GB</td><td data-value="3">3 GB</td><td data-value="2.34">2.3 GB</td></tr>
-          <tr><th scope="row" data-short="Oct 19">Week of October 19</th><td data-value="14.04">14 GB</td><td data-value="8.88">8.9 GB</td><td data-value="5.8">5.8 GB</td><td data-value="3.04">3 GB</td><td data-value="2.39">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Oct 26">Week of October 26</th><td data-value="13.88">13.9 GB</td><td data-value="8.79">8.8 GB</td><td data-value="5.7">5.7 GB</td><td data-value="3.01">3 GB</td><td data-value="2.36">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Nov 2">Week of November 2</th><td data-value="13.97">14 GB</td><td data-value="8.81">8.8 GB</td><td data-value="5.81">5.8 GB</td><td data-value="3.02">3 GB</td><td data-value="2.36">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Nov 9">Week of November 9</th><td data-value="13.99">14 GB</td><td data-value="8.77">8.8 GB</td><td data-value="5.76">5.8 GB</td><td data-value="3.03">3 GB</td><td data-value="2.36">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Nov 16">Week of November 16</th><td data-value="14.1">14.1 GB</td><td data-value="8.84">8.8 GB</td><td data-value="5.75">5.8 GB</td><td data-value="3.03">3 GB</td><td data-value="2.42">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Nov 23">Week of November 23</th><td data-value="13.84">13.8 GB</td><td data-value="8.84">8.8 GB</td><td data-value="5.77">5.8 GB</td><td data-value="3.04">3 GB</td><td data-value="2.37">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Nov 30">Week of November 30</th><td data-value="14.05">14.1 GB</td><td data-value="8.86">8.9 GB</td><td data-value="5.75">5.8 GB</td><td data-value="3.03">3 GB</td><td data-value="2.43">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Dec 7">Week of December 7</th><td data-value="14.62">14.6 GB</td><td data-value="9.3">9.3 GB</td><td data-value="6.03">6 GB</td><td data-value="3.23">3.2 GB</td><td data-value="2.54">2.5 GB</td></tr>
-          <tr><th scope="row" data-short="Dec 14">Week of December 14<small>Version 2.4</small></th><td data-value="15.12">15.1 GB</td><td data-value="8.68">8.7 GB</td><td data-value="5.61">5.6 GB</td><td data-value="3.01">3 GB</td><td data-value="2.35">2.4 GB</td></tr>
-          <tr><th scope="row" data-short="Dec 21">Week of December 21</th><td data-value="22">22 GB</td><td data-value="7.8">7.8 GB</td><td data-value="5.27">5.3 GB</td><td data-value="2.77">2.8 GB</td><td data-value="2.13">2.1 GB</td></tr>
+          <tr data-partial><th scope="row" data-short="Sep 28">Week of September 28 (4 days)</th><td><data class="number" value="12.3" data-unit="gigabyte">12.3 GB</data></td><td><data class="number" value="7.6" data-unit="gigabyte">7.6 GB</data></td><td><data class="number" value="5.1" data-unit="gigabyte">5.1 GB</data></td><td><data class="number" value="2.7" data-unit="gigabyte">2.7 GB</data></td><td><data class="number" value="2.1" data-unit="gigabyte">2.1 GB</data></td></tr>
+          <tr><th scope="row" data-short="Oct 5">Week of October 5</th><td><data class="number" value="13.6" data-unit="gigabyte">13.6 GB</data></td><td><data class="number" value="8.7" data-unit="gigabyte">8.7 GB</data></td><td><data class="number" value="5.8" data-unit="gigabyte">5.8 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Oct 12">Week of October 12</th><td><data class="number" value="13.6" data-unit="gigabyte">13.6 GB</data></td><td><data class="number" value="8.6" data-unit="gigabyte">8.6 GB</data></td><td><data class="number" value="5.5" data-unit="gigabyte">5.5 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.3" data-unit="gigabyte">2.3 GB</data></td></tr>
+          <tr><th scope="row" data-short="Oct 19">Week of October 19</th><td><data class="number" value="14" data-unit="gigabyte">14 GB</data></td><td><data class="number" value="8.9" data-unit="gigabyte">8.9 GB</data></td><td><data class="number" value="5.8" data-unit="gigabyte">5.8 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Oct 26">Week of October 26</th><td><data class="number" value="13.9" data-unit="gigabyte">13.9 GB</data></td><td><data class="number" value="8.8" data-unit="gigabyte">8.8 GB</data></td><td><data class="number" value="5.7" data-unit="gigabyte">5.7 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Nov 2">Week of November 2</th><td><data class="number" value="14" data-unit="gigabyte">14 GB</data></td><td><data class="number" value="8.8" data-unit="gigabyte">8.8 GB</data></td><td><data class="number" value="5.8" data-unit="gigabyte">5.8 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Nov 9">Week of November 9</th><td><data class="number" value="14" data-unit="gigabyte">14 GB</data></td><td><data class="number" value="8.8" data-unit="gigabyte">8.8 GB</data></td><td><data class="number" value="5.8" data-unit="gigabyte">5.8 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Nov 16">Week of November 16</th><td><data class="number" value="14.1" data-unit="gigabyte">14.1 GB</data></td><td><data class="number" value="8.8" data-unit="gigabyte">8.8 GB</data></td><td><data class="number" value="5.8" data-unit="gigabyte">5.8 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Nov 23">Week of November 23</th><td><data class="number" value="13.8" data-unit="gigabyte">13.8 GB</data></td><td><data class="number" value="8.8" data-unit="gigabyte">8.8 GB</data></td><td><data class="number" value="5.8" data-unit="gigabyte">5.8 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Nov 30">Week of November 30</th><td><data class="number" value="14.1" data-unit="gigabyte">14.1 GB</data></td><td><data class="number" value="8.9" data-unit="gigabyte">8.9 GB</data></td><td><data class="number" value="5.8" data-unit="gigabyte">5.8 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Dec 7">Week of December 7</th><td><data class="number" value="14.6" data-unit="gigabyte">14.6 GB</data></td><td><data class="number" value="9.3" data-unit="gigabyte">9.3 GB</data></td><td><data class="number" value="6" data-unit="gigabyte">6 GB</data></td><td><data class="number" value="3.2" data-unit="gigabyte">3.2 GB</data></td><td><data class="number" value="2.5" data-unit="gigabyte">2.5 GB</data></td></tr>
+          <tr><th scope="row" data-short="Dec 14">Week of December 14<small>Version 2.4</small></th><td><data class="number" value="15.1" data-unit="gigabyte">15.1 GB</data></td><td><data class="number" value="8.7" data-unit="gigabyte">8.7 GB</data></td><td><data class="number" value="5.6" data-unit="gigabyte">5.6 GB</data></td><td><data class="number" value="3" data-unit="gigabyte">3 GB</data></td><td><data class="number" value="2.4" data-unit="gigabyte">2.4 GB</data></td></tr>
+          <tr><th scope="row" data-short="Dec 21">Week of December 21</th><td><data class="number" value="22" data-unit="gigabyte">22 GB</data></td><td><data class="number" value="7.8" data-unit="gigabyte">7.8 GB</data></td><td><data class="number" value="5.3" data-unit="gigabyte">5.3 GB</data></td><td><data class="number" value="2.8" data-unit="gigabyte">2.8 GB</data></td><td><data class="number" value="2.1" data-unit="gigabyte">2.1 GB</data></td></tr>
           <tr data-partial><th scope="row" data-short="Dec 28">Week of December 28 (1 day)</th><td></td><td></td><td></td><td></td><td></td></tr>
           </tbody>
         </table>
@@ -314,15 +314,15 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
     </figure>
     <section class="board-side">
       <h3>Share of each service</h3>
-      <p>3,039 GB, this quarter</p>
+      <p><data class="number" value="3039" data-unit="gigabyte">3,039 GB</data>, this quarter</p>
       <table class="share">
         <caption class="visually-hidden">Share of each service</caption>
         <tbody>
-          <tr data-series="1"><th scope="row">Photos</th><td data-value="1293">1,293 GB</td><td>43%</td></tr>
-          <tr data-series="2"><th scope="row">Documents</th><td data-value="768">768 GB</td><td>25%</td></tr>
-          <tr data-series="3"><th scope="row">Mail</th><td data-value="503">503 GB</td><td>17%</td></tr>
-          <tr data-series="4"><th scope="row">Music</th><td data-value="266">266 GB</td><td>9%</td></tr>
-          <tr data-series="other"><th scope="row">Other</th><td data-value="209">209 GB</td><td>7%</td></tr>
+          <tr data-series="1"><th scope="row">Photos</th><td><data class="number" value="1293" data-unit="gigabyte">1,293 GB</data></td><td><data class="number" value="43" data-unit="percent">43%</data></td></tr>
+          <tr data-series="2"><th scope="row">Documents</th><td><data class="number" value="768" data-unit="gigabyte">768 GB</data></td><td><data class="number" value="25" data-unit="percent">25%</data></td></tr>
+          <tr data-series="3"><th scope="row">Mail</th><td><data class="number" value="503" data-unit="gigabyte">503 GB</data></td><td><data class="number" value="17" data-unit="percent">17%</data></td></tr>
+          <tr data-series="4"><th scope="row">Music</th><td><data class="number" value="266" data-unit="gigabyte">266 GB</data></td><td><data class="number" value="9" data-unit="percent">9%</data></td></tr>
+          <tr data-series="other"><th scope="row">Other</th><td><data class="number" value="209" data-unit="gigabyte">209 GB</data></td><td><data class="number" value="7" data-unit="percent">7%</data></td></tr>
         </tbody>
       </table>
     </section>
@@ -332,7 +332,7 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
     <figure class="chart" data-chart="bars">
       <figcaption>
         <h3>Failed requests per week</h3>
-        <p>0.32% of all requests</p>
+        <p><data class="number" value="0.32" data-unit="percent">0.32%</data> of all requests</p>
         <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
       </figcaption>
       <div class="chart-table" role="region" tabindex="0" aria-label="Failed requests per week, as a table">
@@ -341,49 +341,49 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
             <tr><th scope="col">Week</th><th scope="col" data-series="fail">Failed</th></tr>
           </thead>
           <tbody>
-          <tr data-partial><th scope="row" data-short="Sep 28">Week of September 28 (4 days)</th><td data-value="108">108</td></tr>
-          <tr><th scope="row" data-short="Oct 5">Week of October 5</th><td data-value="222">222</td></tr>
-          <tr><th scope="row" data-short="Oct 12">Week of October 12</th><td data-value="210">210</td></tr>
-          <tr><th scope="row" data-short="Oct 19">Week of October 19</th><td data-value="225">225</td></tr>
-          <tr><th scope="row" data-short="Oct 26">Week of October 26</th><td data-value="207">207</td></tr>
-          <tr><th scope="row" data-short="Nov 2">Week of November 2</th><td data-value="221">221</td></tr>
-          <tr><th scope="row" data-short="Nov 9">Week of November 9</th><td data-value="199">199</td></tr>
-          <tr><th scope="row" data-short="Nov 16">Week of November 16</th><td data-value="230">230</td></tr>
-          <tr><th scope="row" data-short="Nov 23">Week of November 23</th><td data-value="221">221</td></tr>
-          <tr><th scope="row" data-short="Nov 30">Week of November 30</th><td data-value="216">216</td></tr>
-          <tr><th scope="row" data-short="Dec 7">Week of December 7</th><td data-value="219">219</td></tr>
-          <tr><th scope="row" data-short="Dec 14">Week of December 14<small>Version 2.4</small></th><td data-value="1457">1,457</td></tr>
-          <tr><th scope="row" data-short="Dec 21">Week of December 21</th><td data-value="190">190</td></tr>
-          <tr data-partial><th scope="row" data-short="Dec 28">Week of December 28 (1 day)</th><td data-value="10">10</td></tr>
+          <tr data-partial><th scope="row" data-short="Sep 28">Week of September 28 (4 days)</th><td><data class="number" value="108">108</data></td></tr>
+          <tr><th scope="row" data-short="Oct 5">Week of October 5</th><td><data class="number" value="222">222</data></td></tr>
+          <tr><th scope="row" data-short="Oct 12">Week of October 12</th><td><data class="number" value="210">210</data></td></tr>
+          <tr><th scope="row" data-short="Oct 19">Week of October 19</th><td><data class="number" value="225">225</data></td></tr>
+          <tr><th scope="row" data-short="Oct 26">Week of October 26</th><td><data class="number" value="207">207</data></td></tr>
+          <tr><th scope="row" data-short="Nov 2">Week of November 2</th><td><data class="number" value="221">221</data></td></tr>
+          <tr><th scope="row" data-short="Nov 9">Week of November 9</th><td><data class="number" value="199">199</data></td></tr>
+          <tr><th scope="row" data-short="Nov 16">Week of November 16</th><td><data class="number" value="230">230</data></td></tr>
+          <tr><th scope="row" data-short="Nov 23">Week of November 23</th><td><data class="number" value="221">221</data></td></tr>
+          <tr><th scope="row" data-short="Nov 30">Week of November 30</th><td><data class="number" value="216">216</data></td></tr>
+          <tr><th scope="row" data-short="Dec 7">Week of December 7</th><td><data class="number" value="219">219</data></td></tr>
+          <tr><th scope="row" data-short="Dec 14">Week of December 14<small>Version 2.4</small></th><td><data class="number" value="1457">1,457</data></td></tr>
+          <tr><th scope="row" data-short="Dec 21">Week of December 21</th><td><data class="number" value="190">190</data></td></tr>
+          <tr data-partial><th scope="row" data-short="Dec 28">Week of December 28 (1 day)</th><td><data class="number" value="10">10</data></td></tr>
           </tbody>
         </table>
       </div>
     </figure>
-    <figure class="chart" data-chart="lines" data-unit="ms" data-limit="400" data-missing="no full day yet">
+    <figure class="chart" data-chart="lines" data-limit="400" data-missing="no full day yet">
       <figcaption>
         <h3>Response time</h3>
         <button type="button" data-chart-switch="View as chart" hidden>View as table</button>
       </figcaption>
       <div class="chart-table" role="region" tabindex="0" aria-label="Response time, as a table">
         <table>
-          <caption>Target: 400 ms</caption>
+          <caption>Target: <data class="number" value="400" data-unit="millisecond">400 ms</data></caption>
           <thead>
             <tr><th scope="col">Week</th><th scope="col">95% of requests</th><th scope="col">Median</th></tr>
           </thead>
           <tbody>
-          <tr data-partial><th scope="row" data-short="Sep 28">Week of September 28 (4 days)</th><td data-value="207.45">207 ms</td><td data-value="87.81">88 ms</td></tr>
-          <tr><th scope="row" data-short="Oct 5">Week of October 5</th><td data-value="204.21">204 ms</td><td data-value="88.3">88 ms</td></tr>
-          <tr><th scope="row" data-short="Oct 12">Week of October 12</th><td data-value="206.39">206 ms</td><td data-value="88.32">88 ms</td></tr>
-          <tr><th scope="row" data-short="Oct 19">Week of October 19</th><td data-value="206.71">207 ms</td><td data-value="87.73">88 ms</td></tr>
-          <tr><th scope="row" data-short="Oct 26">Week of October 26</th><td data-value="204.85">205 ms</td><td data-value="88.1">88 ms</td></tr>
-          <tr><th scope="row" data-short="Nov 2">Week of November 2</th><td data-value="204.24">204 ms</td><td data-value="88.32">88 ms</td></tr>
-          <tr><th scope="row" data-short="Nov 9">Week of November 9</th><td data-value="204.66">205 ms</td><td data-value="88.33">88 ms</td></tr>
-          <tr><th scope="row" data-short="Nov 16">Week of November 16</th><td data-value="205.33">205 ms</td><td data-value="87.98">88 ms</td></tr>
-          <tr><th scope="row" data-short="Nov 23">Week of November 23</th><td data-value="205.05">205 ms</td><td data-value="87.9">88 ms</td></tr>
-          <tr><th scope="row" data-short="Nov 30">Week of November 30</th><td data-value="205.94">206 ms</td><td data-value="88.18">88 ms</td></tr>
-          <tr><th scope="row" data-short="Dec 7">Week of December 7</th><td data-value="203.56">204 ms</td><td data-value="88.05">88 ms</td></tr>
-          <tr><th scope="row" data-short="Dec 14">Week of December 14<small>Version 2.4</small></th><td data-value="307.73">308 ms</td><td data-value="112.59">113 ms</td></tr>
-          <tr><th scope="row" data-short="Dec 21">Week of December 21</th><td data-value="236.59">237 ms</td><td data-value="104.03">104 ms</td></tr>
+          <tr data-partial><th scope="row" data-short="Sep 28">Week of September 28 (4 days)</th><td><data class="number" value="207" data-unit="millisecond">207 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Oct 5">Week of October 5</th><td><data class="number" value="204" data-unit="millisecond">204 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Oct 12">Week of October 12</th><td><data class="number" value="206" data-unit="millisecond">206 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Oct 19">Week of October 19</th><td><data class="number" value="207" data-unit="millisecond">207 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Oct 26">Week of October 26</th><td><data class="number" value="205" data-unit="millisecond">205 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Nov 2">Week of November 2</th><td><data class="number" value="204" data-unit="millisecond">204 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Nov 9">Week of November 9</th><td><data class="number" value="205" data-unit="millisecond">205 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Nov 16">Week of November 16</th><td><data class="number" value="205" data-unit="millisecond">205 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Nov 23">Week of November 23</th><td><data class="number" value="205" data-unit="millisecond">205 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Nov 30">Week of November 30</th><td><data class="number" value="206" data-unit="millisecond">206 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Dec 7">Week of December 7</th><td><data class="number" value="204" data-unit="millisecond">204 ms</data></td><td><data class="number" value="88" data-unit="millisecond">88 ms</data></td></tr>
+          <tr><th scope="row" data-short="Dec 14">Week of December 14<small>Version 2.4</small></th><td><data class="number" value="308" data-unit="millisecond">308 ms</data></td><td><data class="number" value="113" data-unit="millisecond">113 ms</data></td></tr>
+          <tr><th scope="row" data-short="Dec 21">Week of December 21</th><td><data class="number" value="237" data-unit="millisecond">237 ms</data></td><td><data class="number" value="104" data-unit="millisecond">104 ms</data></td></tr>
           <tr data-partial><th scope="row" data-short="Dec 28">Week of December 28 (1 day)</th><td></td><td></td></tr>
           </tbody>
         </table>
@@ -399,7 +399,7 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
             <li data-state="warning"><time datetime="2026-12-17">Thursday, December 17</time>: <span>Slow for 35 minutes</span></li>
             <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Down for 42 minutes</span></li>
           </ol>
-          <p>99.94%</p>
+          <p><data class="number" value="99.94" data-unit="percent">99.94%</data></p>
         </li>
         <li>
           <strong>Documents</strong>
@@ -408,25 +408,25 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
             <li data-state="warning"><time datetime="2026-11-08">Sunday, November 8</time>: <span>Slow for 1 hour 10 minutes</span></li>
             <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Down for 42 minutes</span></li>
           </ol>
-          <p>99.81%</p>
+          <p><data class="number" value="99.81" data-unit="percent">99.81%</data></p>
         </li>
         <li>
           <strong>Mail</strong>
-          <p>100%</p>
+          <p><data class="number" value="100" data-unit="percent">100%</data></p>
         </li>
       </ul>
     </section>
     <section class="board-side">
       <h3>Slowest pages</h3>
-      <p>Response time, 95% of requests</p>
+      <p>Response time, <data class="number" value="95" data-unit="percent">95%</data> of requests</p>
       <table class="ranking">
         <caption class="visually-hidden">Slowest pages</caption>
         <tbody>
-          <tr><th scope="row"><a href="?page=search">Search in the albums</a></th><td data-value="1840">1,840 ms</td></tr>
-          <tr><th scope="row"><a href="?page=import">Import of a shared folder</a></th><td data-value="1310">1,310 ms</td></tr>
-          <tr><th scope="row"><a href="?page=preview">Preview of a document</a></th><td data-value="640">640 ms</td></tr>
-          <tr><th scope="row"><a href="?page=messages">List of messages</a></th><td data-value="285">285 ms</td></tr>
-          <tr><th scope="row"><a href="?page=home">Home</a></th><td data-value="120">120 ms</td></tr>
+          <tr><th scope="row"><a href="?page=search">Search in the albums</a></th><td><data class="number" value="1840" data-unit="millisecond">1,840 ms</data></td></tr>
+          <tr><th scope="row"><a href="?page=import">Import of a shared folder</a></th><td><data class="number" value="1310" data-unit="millisecond">1,310 ms</data></td></tr>
+          <tr><th scope="row"><a href="?page=preview">Preview of a document</a></th><td><data class="number" value="640" data-unit="millisecond">640 ms</data></td></tr>
+          <tr><th scope="row"><a href="?page=messages">List of messages</a></th><td><data class="number" value="285" data-unit="millisecond">285 ms</data></td></tr>
+          <tr><th scope="row"><a href="?page=home">Home</a></th><td><data class="number" value="120" data-unit="millisecond">120 ms</data></td></tr>
         </tbody>
       </table>
     </section>
@@ -445,13 +445,13 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
             <tr><th scope="col">Day</th><th scope="col" data-short="12 AM">12 AM to 3 AM</th><th scope="col" data-short="3 AM">3 AM to 6 AM</th><th scope="col" data-short="6 AM">6 AM to 9 AM</th><th scope="col" data-short="9 AM">9 AM to 12 PM</th><th scope="col" data-short="12 PM">12 PM to 3 PM</th><th scope="col" data-short="3 PM">3 PM to 6 PM</th><th scope="col" data-short="6 PM">6 PM to 9 PM</th><th scope="col" data-short="9 PM">9 PM to 12 AM</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row" data-short="Mon">Monday</th><td data-value="38">38</td><td data-value="30">30</td><td data-value="410">410</td><td data-value="1180">1,180</td><td data-value="1120">1,120</td><td data-value="940">940</td><td data-value="520">520</td><td data-value="480">480</td></tr>
-            <tr><th scope="row" data-short="Tue">Tuesday</th><td data-value="36">36</td><td data-value="31">31</td><td data-value="420">420</td><td data-value="1210">1,210</td><td data-value="1090">1,090</td><td data-value="960">960</td><td data-value="540">540</td><td data-value="470">470</td></tr>
-            <tr><th scope="row" data-short="Wed">Wednesday</th><td data-value="40">40</td><td data-value="29">29</td><td data-value="400">400</td><td data-value="1190">1,190</td><td data-value="1130">1,130</td><td data-value="900">900</td><td data-value="610">610</td><td data-value="500">500</td></tr>
-            <tr><th scope="row" data-short="Thu">Thursday</th><td data-value="35">35</td><td data-value="32">32</td><td data-value="430">430</td><td data-value="1160">1,160</td><td data-value="1080">1,080</td><td data-value="930">930</td><td data-value="530">530</td><td data-value="490">490</td></tr>
-            <tr><th scope="row" data-short="Fri">Friday</th><td data-value="41">41</td><td data-value="30">30</td><td data-value="390">390</td><td data-value="1090">1,090</td><td data-value="980">980</td><td data-value="720">720</td><td data-value="480">480</td><td data-value="560">560</td></tr>
-            <tr><th scope="row" data-short="Sat">Saturday</th><td data-value="52">52</td><td data-value="28">28</td><td data-value="90">90</td><td data-value="380">380</td><td data-value="420">420</td><td data-value="440">440</td><td data-value="620">620</td><td data-value="780">780</td></tr>
-            <tr><th scope="row" data-short="Sun">Sunday</th><td data-value="49">49</td><td data-value="27">27</td><td data-value="70">70</td><td data-value="340">340</td><td data-value="450">450</td><td data-value="460">460</td><td data-value="640">640</td><td data-value="700">700</td></tr>
+            <tr><th scope="row" data-short="Mon">Monday</th><td><data class="number" value="38">38</data></td><td><data class="number" value="30">30</data></td><td><data class="number" value="410">410</data></td><td><data class="number" value="1180">1,180</data></td><td><data class="number" value="1120">1,120</data></td><td><data class="number" value="940">940</data></td><td><data class="number" value="520">520</data></td><td><data class="number" value="480">480</data></td></tr>
+            <tr><th scope="row" data-short="Tue">Tuesday</th><td><data class="number" value="36">36</data></td><td><data class="number" value="31">31</data></td><td><data class="number" value="420">420</data></td><td><data class="number" value="1210">1,210</data></td><td><data class="number" value="1090">1,090</data></td><td><data class="number" value="960">960</data></td><td><data class="number" value="540">540</data></td><td><data class="number" value="470">470</data></td></tr>
+            <tr><th scope="row" data-short="Wed">Wednesday</th><td><data class="number" value="40">40</data></td><td><data class="number" value="29">29</data></td><td><data class="number" value="400">400</data></td><td><data class="number" value="1190">1,190</data></td><td><data class="number" value="1130">1,130</data></td><td><data class="number" value="900">900</data></td><td><data class="number" value="610">610</data></td><td><data class="number" value="500">500</data></td></tr>
+            <tr><th scope="row" data-short="Thu">Thursday</th><td><data class="number" value="35">35</data></td><td><data class="number" value="32">32</data></td><td><data class="number" value="430">430</data></td><td><data class="number" value="1160">1,160</data></td><td><data class="number" value="1080">1,080</data></td><td><data class="number" value="930">930</data></td><td><data class="number" value="530">530</data></td><td><data class="number" value="490">490</data></td></tr>
+            <tr><th scope="row" data-short="Fri">Friday</th><td><data class="number" value="41">41</data></td><td><data class="number" value="30">30</data></td><td><data class="number" value="390">390</data></td><td><data class="number" value="1090">1,090</data></td><td><data class="number" value="980">980</data></td><td><data class="number" value="720">720</data></td><td><data class="number" value="480">480</data></td><td><data class="number" value="560">560</data></td></tr>
+            <tr><th scope="row" data-short="Sat">Saturday</th><td><data class="number" value="52">52</data></td><td><data class="number" value="28">28</data></td><td><data class="number" value="90">90</data></td><td><data class="number" value="380">380</data></td><td><data class="number" value="420">420</data></td><td><data class="number" value="440">440</data></td><td><data class="number" value="620">620</data></td><td><data class="number" value="780">780</data></td></tr>
+            <tr><th scope="row" data-short="Sun">Sunday</th><td><data class="number" value="49">49</data></td><td><data class="number" value="27">27</data></td><td><data class="number" value="70">70</data></td><td><data class="number" value="340">340</data></td><td><data class="number" value="450">450</data></td><td><data class="number" value="460">460</data></td><td><data class="number" value="640">640</data></td><td><data class="number" value="700">700</data></td></tr>
           </tbody>
         </table>
       </div>
@@ -461,17 +461,17 @@ The settings, a summary in [key figures](figures.md), then titled parts. Everyth
       <p>As of December 28, 2:00 PM</p>
       <div class="quota">
         <label for="quota-memory">Memory</label>
-        <p><strong>11.2</strong> of 32 GB</p>
+        <p><strong><data class="number" value="11.2">11.2</data></strong> of <data class="number" value="32" data-unit="gigabyte">32 GB</data></p>
         <meter id="quota-memory" min="0" max="32" low="24" high="28.8" optimum="0" value="11.2">11.2 of 32 GB</meter>
       </div>
       <div class="quota">
         <label for="quota-storage">Storage</label>
-        <p><strong>964</strong> of 1,200 GB</p>
+        <p><strong><data class="number" value="964">964</data></strong> of <data class="number" value="1200" data-unit="gigabyte">1,200 GB</data></p>
         <meter id="quota-storage" min="0" max="1200" low="900" high="1080" optimum="0" value="964">964 of 1,200 GB</meter>
       </div>
       <div class="quota">
         <label for="quota-backups">Remote backups</label>
-        <p><strong>471.6</strong> of 500 GB</p>
+        <p><strong><data class="number" value="471.6">471.6</data></strong> of <data class="number" value="500" data-unit="gigabyte">500 GB</data></p>
         <meter id="quota-backups" min="0" max="500" low="375" high="450" optimum="0" value="471.6">471.6 of 500 GB</meter>
         <small>Full in about 9 days</small>
       </div>

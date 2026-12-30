@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { insert } from "./insert.mjs";
+import { chart, insert } from "./insert.mjs";
 
 const CARD = "/_site/docs/components/number.html";
 const plain = (text) => text.replace(/\s/g, " ");
@@ -129,7 +129,7 @@ test("what htmx brings is written the same way", async ({ page }) => {
 });
 
 // Same text with and without the script: nothing moves when the page loads.
-for (const card of ["number"]) {
+for (const card of ["number", "board", "chart", "figures", "quota", "ranking", "share", "table"]) {
   test(`the script finds the numbers already written: ${card}`, async ({ browser, baseURL }) => {
     const [served, shown] = await Promise.all(
       [false, true].map(async (javaScriptEnabled) => {
@@ -145,3 +145,70 @@ for (const card of ["number"]) {
     expect(shown).toEqual(served);
   });
 }
+
+test.describe("in a chart", () => {
+  // The cells of a chart, each with its <data>.
+  const amounts = (html, attributes = EUR) =>
+    html.replace(/<td data-value="([\d.-]+)">[\d.-]+<\/td>/g, (_, value) => `<td>${number(value, attributes)}</td>`);
+  const trial = () => amounts(chart("bars", ["A", "B"], { October: [1545, 515], November: [1390, 600] }));
+
+  for (const [lang, ticks, total, cell] of [
+    ["en-US", ["0", "€500", "€1,000", "€1,500", "€2,000", "€2,500"], "€2,060", "€1,545"],
+    ["fr-FR", ["0", "500 €", "1 000 €", "1 500 €", "2 000 €", "2 500 €"], "2 060 €", "1 545 €"],
+  ]) {
+    test(`the axis, the total, the values read and the table agree: ${lang}`, async ({ page }) => {
+      await open(page, lang);
+      const block = await insert(page, trial());
+      const labels = await block.locator('svg text[text-anchor="end"]').allTextContents();
+      expect(labels.map(plain)).toEqual(ticks);
+      expect(plain(await block.locator(".peak").textContent())).toBe(total);
+      expect(plain(await block.locator("td").first().textContent())).toBe(cell);
+      const plot = block.getByRole("slider");
+      await plot.focus();
+      await page.keyboard.press("Home");
+      expect(plain(await block.locator(".plot-tip").textContent())).toContain(cell);
+      expect(plain(await plot.getAttribute("aria-valuetext"))).toContain(`A ${cell}`);
+    });
+  }
+
+  test("a round total keeps the decimals of its parts, and so do the steps", async ({ page }) => {
+    await open(page, "en-US");
+    const block = await insert(page, amounts(chart("bars", ["A", "B"], { October: ["1.25", "0.75"] })));
+    await expect(block.locator(".peak")).toHaveText("€2.00");
+    await expect(block.locator('svg text[text-anchor="end"]')).toHaveText(["0", "€0.50", "€1.00", "€1.50", "€2.00"]);
+  });
+
+  test("the total is shortened and signed like its parts", async ({ page }) => {
+    await open(page, "en-US");
+    const parts = chart("bars", ["A", "B"], { October: [1200000, 1300000] });
+    const block = await insert(page, amounts(parts, `${EUR} data-compact data-sign`));
+    await expect(block.locator(".peak")).toHaveText("+€2.5M");
+  });
+
+  test("a number in the header of a row says nothing of the axis", async ({ page }) => {
+    await open(page, "en-US");
+    const off = `<th scope="row">October<small>${number("12", 'data-unit="percent"')} off</small></th>`;
+    const block = await insert(page, trial().replace('<th scope="row">October</th>', off));
+    await expect(block.locator('svg text[text-anchor="end"]').last()).toHaveText("€2,500");
+  });
+
+  test("the total of the older HTML has its unit too", async ({ page }) => {
+    await open(page, "en-US");
+    const block = await insert(page, chart("bars", ["A", "B"], { October: [60, 50], November: [20, 30] }, 'data-unit="GB"'));
+    await expect(block.locator(".peak")).toHaveText(/^110\sGB$/);
+  });
+});
+
+test("the bars of a ranking and the strip of a share follow the value", async ({ page }) => {
+  await open(page, "fr-FR");
+  const row = (name, value, note = "") => `<tr><th scope="row">${name}</th><td>${number(value, EUR)}</td>${note}</tr>`;
+  const note = `<td class="ranking-note">${number("900", 'data-unit="percent" data-sign')}</td>`;
+  const table = (name, rows) => `<div><table class="${name}"><caption>${name}</caption><tbody>${rows}</tbody></table></div>`;
+  const block = await insert(page, table("ranking", row("A", 200, note) + row("B", 100, note) + row("Refund", -40, note)) + table("share", row("A", 75) + row("B", 25)));
+  const widths = (selector) => block.locator(selector).evaluateAll((all) => all.map((bar) => bar.getBoundingClientRect().width));
+  const [first, second, ...below] = await widths(".ranking-bar > i");
+  expect(below).toEqual([0]);
+  expect(Math.abs(second / first - 0.5)).toBeLessThan(0.02);
+  const [large, small] = await widths(".share-bar > i");
+  expect(Math.abs(large / small - 3)).toBeLessThan(0.1);
+});

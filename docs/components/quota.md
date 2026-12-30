@@ -12,17 +12,17 @@ Say whether a place is nearly full.
 ```html demo
 <div class="quota">
   <label for="quota-memory">Memory</label>
-  <p><strong>11.2</strong> of 32 GB</p>
+  <p><strong><data class="number" value="11.2">11.2</data></strong> of <data class="number" value="32" data-unit="gigabyte">32 GB</data></p>
   <meter id="quota-memory" min="0" max="32" low="24" high="28.8" optimum="0" value="11.2">11.2 of 32 GB</meter>
 </div>
 <div class="quota">
   <label for="quota-storage">Storage</label>
-  <p><strong>964</strong> of 1,200 GB</p>
+  <p><strong><data class="number" value="964">964</data></strong> of <data class="number" value="1200" data-unit="gigabyte">1,200 GB</data></p>
   <meter id="quota-storage" min="0" max="1200" low="900" high="1080" optimum="0" value="964">964 of 1,200 GB</meter>
 </div>
 <div class="quota">
   <label for="quota-backups">Remote backups</label>
-  <p><strong>471.6</strong> of 500 GB</p>
+  <p><strong><data class="number" value="471.6">471.6</data></strong> of <data class="number" value="500" data-unit="gigabyte">500 GB</data></p>
   <meter id="quota-backups" min="0" max="500" low="375" high="450" optimum="0" value="471.6">471.6 of 500 GB</meter>
   <small>Full in about 9 days</small>
 </div>
@@ -37,9 +37,9 @@ The browser chooses the color: blue whatever the color of the application, orang
 ```html demo
 <div class="quota">
   <label for="quota-leisure">Leisure</label>
-  <p><strong>€284</strong> of €250</p>
+  <p><strong><data class="number" value="284" data-currency="EUR">€284</data></strong> of <data class="number" value="250" data-currency="EUR">€250</data></p>
   <meter id="quota-leisure" min="0" max="284" low="225" high="250" optimum="0" value="284">€284 of €250</meter>
-  <small>€34 over in December</small>
+  <small><data class="number" value="34" data-currency="EUR">€34</data> over in December</small>
 </div>
 ```
 
@@ -49,7 +49,7 @@ The browser chooses the color: blue whatever the color of the application, orang
 |---|---|
 | `<div class="quota">` | Required. One per limit, one below the other. |
 | `<label for="…">` | Required. Names the gauge. |
-| `<p>` | Required. What is used, in a `<strong>`, then the limit and the unit. |
+| `<p>` | Required. What is used, in a `<strong>`, then the limit and the unit, as [numbers](number.md). |
 | `<meter>` | Required, with `min`, `max`, `value`, `optimum="0"`, and the same text as the `<p>`. |
 | `low`, `high` | Required. From where to worry, then to act. |
 | `<small>` | Required beyond `high`: what is going to happen, or what to do. |

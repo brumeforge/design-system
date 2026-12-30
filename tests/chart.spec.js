@@ -17,7 +17,7 @@ test.describe("on the card", () => {
   for (const title of ["Spending per month", "Left over per month"]) {
     test(`draws what the table says, on a scale that starts from zero: ${title}`, async ({ page }) => {
       const { bars, rows, zero } = await figure(page, title).evaluate((element) => ({
-        rows: [...element.querySelectorAll("td:nth-child(2)")].map((cell) => Number(cell.dataset.value)),
+        rows: [...element.querySelectorAll("td:nth-child(2)")].map((cell) => Number(cell.querySelector("data").value)),
         bars: [...element.querySelectorAll(".bar")].map((bar) => bar.getBBox()).map(({ y, height }) => ({ y, height })),
         zero: Number(element.querySelector(".axis").getAttribute("y1")),
       }));

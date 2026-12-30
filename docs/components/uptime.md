@@ -21,7 +21,7 @@ The page only gives the incidents: every other day went well.
       <li data-state="warning"><time datetime="2026-12-17">Thursday, December 17</time>: <span>Slow for 35 minutes</span></li>
       <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Down for 42 minutes</span></li>
     </ol>
-    <p>99.94%</p>
+    <p><data class="number" value="99.94" data-unit="percent">99.94%</data></p>
   </li>
   <li>
     <strong>Documents</strong>
@@ -30,11 +30,11 @@ The page only gives the incidents: every other day went well.
       <li data-state="warning"><time datetime="2026-11-08">Sunday, November 8</time>: <span>Slow for 1 hour 10 minutes</span></li>
       <li data-state="fail"><time datetime="2026-12-18">Friday, December 18</time>: <span>Down for 42 minutes</span></li>
     </ol>
-    <p>99.81%</p>
+    <p><data class="number" value="99.81" data-unit="percent">99.81%</data></p>
   </li>
   <li>
     <strong>Mail</strong>
-    <p>100%</p>
+    <p><data class="number" value="100" data-unit="percent">100%</data></p>
   </li>
 </ul>
 ```

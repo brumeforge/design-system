@@ -13,22 +13,22 @@ Say where things stand in a few numbers, before any chart.
 <div class="figures">
   <div>
     <span>Requests</span>
-    <strong>1,245,853</strong>
-    <small><b>+12%</b> compared with last quarter</small>
+    <strong><data class="number" value="1245853">1,245,853</data></strong>
+    <small><b><data class="number" value="12" data-unit="percent" data-sign>+12%</data></b> compared with last quarter</small>
   </div>
   <div>
     <span>Failed</span>
-    <strong>3,935</strong>
-    <small><b>0.32%</b> of requests</small>
+    <strong><data class="number" value="3935">3,935</data></strong>
+    <small><b><data class="number" value="0.32" data-unit="percent">0.32%</data></b> of requests</small>
   </div>
   <div>
     <span>Response time</span>
-    <strong>216 ms</strong>
+    <strong><data class="number" value="216" data-unit="millisecond">216 ms</data></strong>
     <small><b class="figures-bad">1 day</b> above the target</small>
   </div>
   <div>
     <span>People per day</span>
-    <strong>53</strong>
+    <strong><data class="number" value="53">53</data></strong>
     <small>out of 93 accounts</small>
   </div>
 </div>
@@ -42,15 +42,15 @@ Say where things stand in a few numbers, before any chart.
 <div class="figures">
   <div>
     <span>Spent in December</span>
-    <strong>€1,190</strong>
+    <strong><data class="number" value="1190" data-currency="EUR">€1,190</data></strong>
     <span data-trend="1610 1545 1390 1322 1348 1405 2060 1985 1475 1366 1420 1190"></span>
     <small>the month is not over</small>
   </div>
   <div>
     <span>Left in December</span>
-    <strong>€715</strong>
+    <strong><data class="number" value="715" data-currency="EUR">€715</data></strong>
     <span data-trend="295 360 515 583 557 500 -155 -80 430 539 485 715"></span>
-    <small><b>+€230</b> compared with November</small>
+    <small><b><data class="number" value="230" data-currency="EUR" data-sign>+€230</data></b> compared with November</small>
   </div>
 </div>
 ```
@@ -65,8 +65,8 @@ Say where things stand in a few numbers, before any chart.
       <tr><th scope="col">Category</th><th scope="col">Over the year</th><th scope="col" class="number">December</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">Groceries</th><td data-label="Over the year:"><span data-trend="540 565 552 571 590 560 548 530 575 588 601 512"></span></td><td class="number" data-label="December:">€512</td></tr>
-      <tr><th scope="row">Energy</th><td data-label="Over the year:"><span data-trend="310 295 240 180 120 90 85 88 110 160 230 290"></span></td><td class="number" data-label="December:">€290</td></tr>
+      <tr><th scope="row">Groceries</th><td data-label="Over the year:"><span data-trend="540 565 552 571 590 560 548 530 575 588 601 512"></span></td><td class="number" data-label="December:"><data class="number" value="512" data-currency="EUR">€512</data></td></tr>
+      <tr><th scope="row">Energy</th><td data-label="Over the year:"><span data-trend="310 295 240 180 120 90 85 88 110 160 230 290"></span></td><td class="number" data-label="December:"><data class="number" value="290" data-currency="EUR">€290</data></td></tr>
     </tbody>
   </table>
 </div>
@@ -76,8 +76,8 @@ Say where things stand in a few numbers, before any chart.
 
 ```html demo
 <div class="figures">
-  <a href="?state=failed"><span>Failed backups</span><strong>2</strong><small>since yesterday</small></a>
-  <a href="?state=late"><span>Late backups</span><strong>0</strong><small>out of 14 scheduled</small></a>
+  <a href="?state=failed"><span>Failed backups</span><strong><data class="number" value="2">2</data></strong><small>since yesterday</small></a>
+  <a href="?state=late"><span>Late backups</span><strong><data class="number" value="0">0</data></strong><small>out of 14 scheduled</small></a>
 </div>
 ```
 
@@ -86,8 +86,8 @@ Say where things stand in a few numbers, before any chart.
 ```html demo
 <div class="htmx-request">
   <div class="figures">
-    <div><span>Requests</span><strong>1,245,853</strong><small role="status" data-busy="Updating"><span class="spinner">Updating</span></small></div>
-    <div><span>Failed</span><strong>3,935</strong><small><b>0.32%</b> of requests</small></div>
+    <div><span>Requests</span><strong><data class="number" value="1245853">1,245,853</data></strong><small role="status" data-busy="Updating"><span class="spinner">Updating</span></small></div>
+    <div><span>Failed</span><strong><data class="number" value="3935">3,935</data></strong><small><b><data class="number" value="0.32" data-unit="percent">0.32%</data></b> of requests</small></div>
   </div>
 </div>
 ```
@@ -98,7 +98,7 @@ Say where things stand in a few numbers, before any chart.
 |---|---|
 | `<div class="figures">` | Required. One `<div>`, or one `<a>`, per number. |
 | `<span>`, first child | Required. The name of the number. |
-| `<strong>` | Required. The number, with its unit. |
+| `<strong>` | Required. The [number or the amount](number.md), with its unit. On a phone, a cell holds about twelve characters: leave out the cents, or shorten with `data-compact`. |
 | `<small>` | Required. What is needed to judge: a comparison, a share, a target. `<b>` for what matters. |
 | `figures-bad` | On the `<b>` of a number that calls for action. |
 | `data-trend` | Optional, on an empty `<span>`, after the `<strong>` or in the cell of a table: numbers separated by spaces, with a point for decimals, from the oldest to the most recent. |
