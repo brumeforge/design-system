@@ -5,7 +5,7 @@ const right = (locator) => locator.evaluate((element) => element.getBoundingClie
 test("the buttons fill the line on a phone only", async ({ page }) => {
   await page.goto("/_site/docs/composants/actions.html");
   const group = page.locator(".demo .actions").nth(1);
-  const last = group.getByRole("button", { name: "Régler l’affichage" });
+  const last = group.getByRole("button", { name: "Adjust the display" });
   const { width, height } = await last.boundingBox();
   expect(width).toBe(height);
   expect(await right(last)).toBeLessThan(await right(group));

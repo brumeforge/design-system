@@ -23,7 +23,7 @@ async function pin(page, style, parent = "body") {
     ({ style, parent }) => {
       const button = document.querySelector(".demo .btn-icon").cloneNode(true);
       button.id = "pinned";
-      button.ariaLabel = "Choisir les colonnes du tableau";
+      button.ariaLabel = "Choose the columns of the table";
       button.style.cssText = `position: fixed; z-index: 2; ${style}`;
       document.querySelector(parent).append(button);
     },
@@ -34,13 +34,13 @@ async function pin(page, style, parent = "body") {
 
 test("an icon says its name to the pointer, after a moment", async ({ page }) => {
   await open(page);
-  const button = icon(page, "Régler l’affichage");
+  const button = icon(page, "Adjust the display");
   await page.clock.install();
   await button.hover();
   await page.clock.runFor(200);
   await expect(tip(page)).toHaveCount(0);
   await page.clock.runFor(200);
-  await expect(tip(page)).toHaveText("Régler l’affichage");
+  await expect(tip(page)).toHaveText("Adjust the display");
   await expect(tip(page)).toBeVisible();
   await away(page);
   await expect(tip(page)).toHaveCount(0);
@@ -48,7 +48,7 @@ test("an icon says its name to the pointer, after a moment", async ({ page }) =>
 
 test("the keyboard gets the name at once, a press of the mouse does not", async ({ page }) => {
   await open(page);
-  const button = icon(page, "Régler l’affichage");
+  const button = icon(page, "Adjust the display");
   await page.clock.install();
   await button.hover();
   await page.mouse.down();
@@ -60,31 +60,31 @@ test("the keyboard gets the name at once, a press of the mouse does not", async 
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
   await expect(button).toBeFocused();
-  await expect(tip(page)).toHaveText("Régler l’affichage");
+  await expect(tip(page)).toHaveText("Adjust the display");
   await page.keyboard.press("Shift+Tab");
   await expect(tip(page)).toHaveCount(0);
 });
 
 test("the keyboard has the last word over a pointer left on another icon", async ({ page }) => {
   await open(page, "menu");
-  await icon(page, "Actions sur Administration").hover();
-  await expect(tip(page)).toHaveText("Actions sur Administration");
+  await icon(page, "Actions on Administration").hover();
+  await expect(tip(page)).toHaveText("Actions on Administration");
   await page.keyboard.press("Shift");
-  await icon(page, "Actions sur Médias").focus();
-  await expect(tip(page)).toHaveText("Actions sur Médias");
+  await icon(page, "Actions on Media").focus();
+  await expect(tip(page)).toHaveText("Actions on Media");
   // Entered just before the keyboard moved: it does not count either.
   await away(page);
   await page.clock.install();
-  await icon(page, "Actions sur Administration").hover();
-  await page.getByRole("button", { name: "Autres actions" }).first().focus();
-  await icon(page, "Actions sur Médias").focus();
+  await icon(page, "Actions on Administration").hover();
+  await page.getByRole("button", { name: "More actions" }).first().focus();
+  await icon(page, "Actions on Media").focus();
   await page.clock.runFor(400);
-  await expect(tip(page)).toHaveText("Actions sur Médias");
+  await expect(tip(page)).toHaveText("Actions on Media");
 });
 
 test("the pointer can go over the name, and a press there does nothing", async ({ page }) => {
   await open(page);
-  const button = icon(page, "Régler l’affichage");
+  const button = icon(page, "Adjust the display");
   const [from, to] = await boxes(button);
   await page.evaluate(() => {
     window.presses = 0;
@@ -101,7 +101,7 @@ test("the pointer can go over the name, and a press there does nothing", async (
 
 test("Escape puts the name away until one comes back", async ({ page }) => {
   await open(page);
-  const button = icon(page, "Régler l’affichage");
+  const button = icon(page, "Adjust the display");
   await boxes(button);
   await page.keyboard.press("Escape");
   await expect(tip(page)).toHaveCount(0);
@@ -116,7 +116,7 @@ test("Escape puts the name away until one comes back", async ({ page }) => {
 test("in a window, Escape puts the name away first, then closes the window", async ({ page }) => {
   await open(page);
   await page.evaluate(() => {
-    document.body.insertAdjacentHTML("beforeend", '<dialog class="dialog" id="window"><p>Fenêtre</p></dialog>');
+    document.body.insertAdjacentHTML("beforeend", '<dialog class="dialog" id="window"><p>Dialog</p></dialog>');
     document.getElementById("window").showModal();
   });
   await boxes(await pin(page, "top: 100px; left: 200px", "#window"));
@@ -129,8 +129,8 @@ test("in a window, Escape puts the name away first, then closes the window", asy
 
 test("a window that opens on an icon does not show its name, and closes at the first Escape", async ({ page }) => {
   await open(page, "filters");
-  const all = page.locator(".demo").getByRole("button", { name: /^Tous les filtres/ }).first();
-  const close = page.locator(".drawer[open]").getByRole("button", { name: "Fermer", exact: true });
+  const all = page.locator(".demo [data-filters-all]").first();
+  const close = page.locator(".drawer[open] .btn-icon[data-filters-close]");
   await all.press("Enter");
   await expect(close).toBeFocused();
   await expect(tip(page)).toHaveCount(0);
@@ -141,7 +141,7 @@ test("a window that opens on an icon does not show its name, and closes at the f
   await page.keyboard.press("Tab");
   await page.keyboard.press("Shift+Tab");
   await expect(close).toBeFocused();
-  await expect(tip(page)).toHaveText("Fermer");
+  await expect(tip(page)).toHaveText(await close.getAttribute("aria-label"));
 });
 
 test("the name stays whole at every side of the window", async ({ page }) => {
@@ -166,7 +166,7 @@ test("the name stays whole at every side of the window", async ({ page }) => {
 test("a long name wraps", async ({ page }) => {
   await open(page);
   const button = await pin(page, "top: 200px; left: 400px");
-  await button.evaluate((button) => (button.ariaLabel = "Supprimer le groupe Association des voisins de la rue des Tilleuls"));
+  await button.evaluate((button) => (button.ariaLabel = "Delete the group Association of the Neighbors of Linden Street"));
   const [, name] = await boxes(button);
   expect(name.width).toBeLessThanOrEqual(280);
   expect(name.height).toBeGreaterThan(40);
@@ -174,7 +174,7 @@ test("a long name wraps", async ({ page }) => {
 
 test("in a table, the name leaves the buttons of the other rows alone, and the pointer can reach it", async ({ page }) => {
   await open(page);
-  const [button, name] = await boxes(icon(page, "Actions sur Médias"));
+  const [button, name] = await boxes(icon(page, "Actions on Media"));
   expect(name.x + name.width).toBeLessThanOrEqual(button.x);
   expect(name.y).toBeGreaterThanOrEqual(button.y);
   for (let x = button.x + 4; x > name.x + name.width - 8; x -= 0.5) await page.mouse.move(x, button.y + button.height / 2);
@@ -183,7 +183,7 @@ test("in a table, the name leaves the buttons of the other rows alone, and the p
 
 test("the whole button still answers under its name", async ({ page }) => {
   await open(page);
-  const button = icon(page, "Régler l’affichage");
+  const button = icon(page, "Adjust the display");
   const [box] = await boxes(button);
   const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y).className, [box.x + box.width / 2, box.y + 1]);
   expect(hit).toContain("btn-icon");
@@ -217,16 +217,16 @@ test("a name on show does not hold back a form that goes by itself", async ({ pa
 
 test("a press before the moment is over still gets the new name", async ({ page }) => {
   await open(page);
-  const button = icon(page, "Régler l’affichage");
-  await button.evaluate((button) => button.addEventListener("click", () => (button.ariaLabel = "Affichage réglé")));
+  const button = icon(page, "Adjust the display");
+  await button.evaluate((button) => button.addEventListener("click", () => (button.ariaLabel = "Display adjusted")));
   await button.click();
-  await expect(tip(page)).toHaveText("Affichage réglé");
+  await expect(tip(page)).toHaveText("Display adjusted");
 });
 
 test("a menu that opens takes the place of the name", async ({ page }) => {
   await open(page, "menu");
-  await boxes(icon(page, "Actions sur Médias"));
-  await icon(page, "Actions sur Médias").click();
+  await boxes(icon(page, "Actions on Media"));
+  await icon(page, "Actions on Media").click();
   await expect(page.locator(".menu:popover-open")).toBeVisible();
   await page.waitForTimeout(400);
   await expect(tip(page)).toHaveCount(0);
@@ -237,7 +237,7 @@ test("a menu that closes gives its button back with the name, without an error",
   const errors = [];
   page.on("pageerror", ({ message }) => errors.push(message));
   await open(page, "menu");
-  const button = icon(page, "Actions sur Médias");
+  const button = icon(page, "Actions on Media");
   await button.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".menu:popover-open")).toHaveCount(1);
@@ -245,29 +245,30 @@ test("a menu that closes gives its button back with the name, without an error",
   await expect(page.locator(".menu:popover-open")).toHaveCount(0);
   await expect(button).toBeFocused();
   await expect(tip(page)).toBeVisible();
-  await expect(tip(page)).toHaveText("Actions sur Médias");
+  await expect(tip(page)).toHaveText("Actions on Media");
   expect(errors).toEqual([]);
 });
 
 test("every icon alone has a name, whatever its component, and a word that shows has none", async ({ page }) => {
   await open(page, "table");
   const pages = page.locator(".demo .pages").first();
-  await pages.getByRole("link", { name: "Page suivante" }).hover();
-  await expect(tip(page)).toHaveText("Page suivante");
+  const next = pages.locator('[rel="next"]');
+  await next.hover();
+  await expect(tip(page)).toHaveText(await next.getAttribute("aria-label"));
   await pages.getByRole("link", { name: "Page 2" }).hover();
   await page.waitForTimeout(400);
   await expect(tip(page)).toHaveCount(0);
 
   // Part of its words is for screen readers only.
   await open(page, "link");
-  await page.getByRole("link", { name: "(nouvel onglet)" }).first().hover();
+  await page.getByRole("link", { name: "(new tab)" }).first().hover();
   await page.waitForTimeout(400);
   await expect(tip(page)).toHaveCount(0);
 
   // The word of the theme button is hidden in the top bar, and shows on a phone.
   await page.goto("/_site/docs/composants/page-top.html");
   await page.locator(".theme > .btn").hover();
-  await expect(tip(page)).toHaveText("Thème");
+  await expect(tip(page)).toHaveText("Theme");
   await page.setViewportSize({ width: 700, height: 700 });
   await away(page);
   await page.getByRole("button", { name: "Menu" }).click();
@@ -285,15 +286,15 @@ test("a button inserted later says its name, and one removed under the pointer b
   await page.waitForTimeout(400);
   await expect(tip(page)).toHaveCount(0);
   await (await pin(page, "top: 200px; left: 400px")).hover();
-  await expect(tip(page)).toHaveText("Choisir les colonnes du tableau");
+  await expect(tip(page)).toHaveText("Choose the columns of the table");
 
   // Some browsers do not tell that the focus went with the button.
   await away(page);
   await page.keyboard.press("Shift");
   await page.locator("#pinned").focus();
   await page.evaluate(() => document.getElementById("pinned").remove());
-  await icon(page, "Régler l’affichage").hover();
-  await expect(tip(page)).toHaveText("Régler l’affichage");
+  await icon(page, "Adjust the display").hover();
+  await expect(tip(page)).toHaveText("Adjust the display");
   await away(page);
   await expect(tip(page)).toHaveCount(0);
   expect(errors).toEqual([]);
@@ -301,9 +302,9 @@ test("a button inserted later says its name, and one removed under the pointer b
 
 test("a screen reader hears the name once", async ({ page }) => {
   await open(page);
-  const button = icon(page, "Régler l’affichage");
+  const button = icon(page, "Adjust the display");
   await boxes(button);
-  await expect(button).toHaveAccessibleName("Régler l’affichage");
+  await expect(button).toHaveAccessibleName("Adjust the display");
   await expect(tip(page)).toHaveAttribute("aria-hidden", "true");
   for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme });
@@ -316,7 +317,7 @@ test.describe("with a finger", () => {
 
   test("a touch acts and shows no name, and the keyboard still gets it afterwards", async ({ page }) => {
     await open(page);
-    const button = icon(page, "Régler l’affichage");
+    const button = icon(page, "Adjust the display");
     // Held down, before it acts.
     await button.dispatchEvent("pointerover", { pointerType: "touch" });
     await page.waitForTimeout(400);
@@ -327,6 +328,6 @@ test.describe("with a finger", () => {
     await button.focus();
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
-    await expect(tip(page)).toHaveText("Régler l’affichage");
+    await expect(tip(page)).toHaveText("Adjust the display");
   });
 });

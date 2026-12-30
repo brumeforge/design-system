@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 const PHONE = { width: 320, height: 640 };
 const WIDE = { width: 1100, height: 700 };
 
-const nav = (page, name = "Principal") => page.getByRole("navigation", { name });
+const nav = (page, name = "Main") => page.getByRole("navigation", { name });
 const button = (page) => page.getByRole("button", { name: "Menu" });
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
@@ -38,7 +38,7 @@ for (const layout of ["page-top", "page-side"]) {
     test("the page stays still behind the opened menu, whose last entry stays within reach", async ({ page }) => {
       await page.setViewportSize({ width: 640, height: 240 });
       await page.evaluate(() => {
-        for (let i = 0; i < 80; i++) document.querySelector("main").append(document.createElement("p"), "Ligne");
+        for (let i = 0; i < 80; i++) document.querySelector("main").append(document.createElement("p"), "Line");
       });
       await button(page).click();
       await page.mouse.move(320, 150);
@@ -74,19 +74,19 @@ for (const layout of ["page-top", "page-side"]) {
           const place = document.createElement("section");
           place.id = "groups";
           place.style.marginTop = "2000px";
-          place.innerHTML = '<h2>Les groupes</h2><a href="#family">Famille</a>';
+          place.innerHTML = '<h2>The groups</h2><a href="#family">Family</a>';
           document.querySelector("main").append(place);
         });
-        const entry = nav(page).getByRole("link", { name: /^Groupes/ });
+        const entry = nav(page).getByRole("link", { name: /^Groups/ });
         // Twice: the second time, the address does not change.
         for (let i = 0; i < 2; i++) {
           await page.evaluate(() => scrollTo(0, 0));
           await button(page).click();
           await (press === "click" ? entry.click() : entry.press(press));
           await expect(nav(page)).toBeHidden();
-          await expect(page.getByRole("heading", { name: "Les groupes" })).toBeInViewport({ ratio: 1 });
+          await expect(page.getByRole("heading", { name: "The groups" })).toBeInViewport({ ratio: 1 });
           await page.keyboard.press("Tab");
-          await expect(page.getByRole("link", { name: "Famille" })).toBeFocused();
+          await expect(page.getByRole("link", { name: "Family" })).toBeFocused();
         }
       });
     }
@@ -94,7 +94,7 @@ for (const layout of ["page-top", "page-side"]) {
     test("an entry that leads to another page leaves the menu open until that page comes", async ({ page }) => {
       await page.setViewportSize(PHONE);
       await button(page).click();
-      const entry = nav(page).getByRole("link", { name: /^Groupes/ });
+      const entry = nav(page).getByRole("link", { name: /^Groups/ });
       await entry.evaluate((link) => {
         link.href = "nav.html#groups";
         addEventListener("click", (event) => event.preventDefault());
@@ -105,8 +105,8 @@ for (const layout of ["page-top", "page-side"]) {
 
     test("a long name stays inside the bar of a phone", async ({ page }) => {
       await page.setViewportSize(PHONE);
-      const brand = page.getByRole("link", { name: "Exemple" });
-      await brand.evaluate((link) => link.append(" de gestion des accès"));
+      const brand = page.getByRole("link", { name: "Harbor" });
+      await brand.evaluate((link) => link.append(" access and identity management"));
       const box = await page.locator(".brand").boundingBox();
       expect(box.y).toBeGreaterThanOrEqual(0);
       expect(box.y + box.height).toBeLessThanOrEqual((await page.locator(".page-header").boundingBox()).height);
@@ -148,7 +148,7 @@ for (const layout of ["page-top", "page-side"]) {
     });
 
     test("the skip link shows up first and leads past the menu", async ({ page }) => {
-      const skip = page.getByRole("link", { name: "Aller au contenu" });
+      const skip = page.getByRole("link", { name: "Skip to content" });
       await expect(skip).not.toHaveCSS("clip-path", "none");
 
       await page.keyboard.press("Tab");
@@ -225,7 +225,7 @@ for (const width of [761, 900, 1024]) {
     await page.goto("/_site/docs/composants/page-top.html");
     await page.evaluate(() => {
       const last = document.querySelector(".nav li:last-child");
-      for (const label of ["Personnes", "Réglages"]) {
+      for (const label of ["People", "Settings"]) {
         const entry = last.cloneNode(true);
         entry.querySelector("a").lastChild.data = label;
         last.after(entry);
@@ -244,7 +244,7 @@ for (const width of [761, 900, 1024]) {
   });
 }
 
-const MESSAGE = '<div class="message message-warning"><div><p>La sauvegarde a échoué</p></div></div>';
+const MESSAGE = '<div class="message message-warning"><div><p>The backup failed</p></div></div>';
 
 // The room between one element and the next, in a page that holds this HTML.
 async function gap(page, html, upper, lower) {
@@ -256,32 +256,32 @@ async function gap(page, html, upper, lower) {
 }
 
 test("a message of a page keeps its distance from what follows it", async ({ page }) => {
-  expect(await gap(page, `${MESSAGE}<h1>Sauvegardes</h1>`, ".message", "h1")).toBe(16);
-  expect(await gap(page, `<div role="status">${MESSAGE}</div><h1>Sauvegardes</h1>`, ".message", "h1")).toBe(16);
+  expect(await gap(page, `${MESSAGE}<h1>Backups</h1>`, ".message", "h1")).toBe(16);
+  expect(await gap(page, `<div role="status">${MESSAGE}</div><h1>Backups</h1>`, ".message", "h1")).toBe(16);
 });
 
 test("the room after a message does not add up with another", async ({ page }) => {
-  const board = '<h2>Activité</h2><div class="board"><section><h3>Services</h3></section></div>';
+  const board = '<h2>Activity</h2><div class="board"><section><h3>Services</h3></section></div>';
   expect(await gap(page, MESSAGE + board, ".message", "h2")).toBe(28);
-  expect(await gap(page, `<div class="form">${MESSAGE}<div class="fields">Nom</div></div>`, ".message", ".fields")).toBe(20);
+  expect(await gap(page, `<div class="form">${MESSAGE}<div class="fields">Name</div></div>`, ".message", ".fields")).toBe(20);
 });
 
 test("a message at the end of a page adds nothing to the bottom of it", async ({ page }) => {
-  await gap(page, `<h1>Sauvegardes</h1>${MESSAGE}`, "h1", ".message");
+  await gap(page, `<h1>Backups</h1>${MESSAGE}`, "h1", ".message");
   const [main, message] = [await page.locator("main").boundingBox(), await page.locator(".message").boundingBox()];
   await expect(page.locator("main")).toHaveCSS("padding-bottom", `${Math.round(main.y + main.height - message.y - message.height)}px`);
 });
 
-const FIGURES = '<div class="figures"><div><span>Sauvegardes</span><strong>412</strong><small>ce mois-ci</small></div></div>';
+const FIGURES = '<div class="figures"><div><span>Backups</span><strong>412</strong><small>this month</small></div></div>';
 
 test("the figures of a page keep their distance from what follows them", async ({ page }) => {
-  expect(await gap(page, `${FIGURES}<p>Depuis lundi</p>`, ".figures", "p")).toBe(16);
-  expect(await gap(page, `<div id="overview">${FIGURES}</div><p>Depuis lundi</p>`, ".figures", "p")).toBe(16);
-  expect(await gap(page, `<div class="board"><section>${FIGURES}<p>Depuis lundi</p></section></div>`, ".figures", "p")).toBe(0);
+  expect(await gap(page, `${FIGURES}<p>Since Monday</p>`, ".figures", "p")).toBe(16);
+  expect(await gap(page, `<div id="overview">${FIGURES}</div><p>Since Monday</p>`, ".figures", "p")).toBe(16);
+  expect(await gap(page, `<div class="board"><section>${FIGURES}<p>Since Monday</p></section></div>`, ".figures", "p")).toBe(0);
 });
 
 const TABLE = '<div class="table"><table><tbody><tr><th scope="row">Photos</th></tr></tbody></table></div>';
-const FILTERS = '<form class="filters"><div class="filters-search"><input class="input" type="search" aria-label="Chercher"></div></form>';
+const FILTERS = '<form class="filters"><div class="filters-search"><input class="input" type="search" aria-label="Search"></div></form>';
 
 for (const [name, block, html] of [
   ["a table", ".table", TABLE],
@@ -290,8 +290,8 @@ for (const [name, block, html] of [
 ]) {
   test(`the title of a part stands apart from what comes before, and close to ${name}`, async ({ page }) => {
     for (const part of [`<h2>Services</h2>${html}`, `<section><h2>Services</h2>${html}</section>`]) {
-      expect(await gap(page, `<p>Depuis lundi</p>${part}`, "p", "h2")).toBe(28);
-      expect(await gap(page, `<p>Depuis lundi</p>${part}`, "h2", block)).toBe(10);
+      expect(await gap(page, `<p>Since Monday</p>${part}`, "p", "h2")).toBe(28);
+      expect(await gap(page, `<p>Since Monday</p>${part}`, "h2", block)).toBe(10);
     }
   });
 }
@@ -318,18 +318,18 @@ test.describe("page-section", () => {
     expect(header.width).toBe(WIDE.width);
 
     await page.evaluate(() => {
-      for (let i = 0; i < 80; i++) document.querySelector("main").append(document.createElement("p"), "Ligne");
+      for (let i = 0; i < 80; i++) document.querySelector("main").append(document.createElement("p"), "Line");
       scrollTo(0, 900);
     });
     await expect(section(page).getByRole("link").first()).toBeInViewport({ ratio: 1 });
-    await expect(page.getByRole("link", { name: "Outils" })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("link", { name: "Tools" })).toBeInViewport({ ratio: 1 });
   });
 
   test("each menu marks its own entry: a line in the bar, a pill on the left", async ({ page }) => {
     await page.setViewportSize(WIDE);
     const line = (link) => link.evaluate((element) => getComputedStyle(element, "::after").borderBottomWidth);
-    expect(await line(nav(page, "Rubriques").getByRole("link", { name: "Guide" }))).toBe("2px");
-    const entry = section(page).getByRole("link", { name: "Premier prêt" });
+    expect(await line(nav(page, "Sections").getByRole("link", { name: "Guide" }))).toBe("2px");
+    const entry = section(page).getByRole("link", { name: "First loan" });
     expect(await entry.evaluate((element) => getComputedStyle(element, "::after").content)).toBe("none");
     await expect(entry).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   });
@@ -337,11 +337,11 @@ test.describe("page-section", () => {
   test("a link to a place of the page shows it under the bar, not behind it", async ({ page }) => {
     await page.setViewportSize(WIDE);
     await page.evaluate(() => {
-      const place = '<div class="tall"></div><h2 id="group">À plusieurs</h2><div class="tall"></div>';
+      const place = '<div class="tall"></div><h2 id="group">With others</h2><div class="tall"></div>';
       document.querySelector("main").insertAdjacentHTML("beforeend", place);
       for (const tall of document.querySelectorAll(".tall")) tall.style.height = "2000px";
     });
-    await section(page).getByRole("link", { name: "Partager un prêt" }).click();
+    await section(page).getByRole("link", { name: "Share a loan" }).click();
     const [title, header] = await Promise.all([page.locator("#group"), page.locator(".page-header")].map((part) => part.boundingBox()));
     expect(title.y).toBeGreaterThan(header.y + header.height);
     expect(title.y).toBeLessThan(WIDE.height / 2);
@@ -363,7 +363,7 @@ test.describe("page-section", () => {
 
   test("the foot of a short page rests at the bottom, under the text", async ({ page }) => {
     await page.setViewportSize(WIDE);
-    await page.evaluate(() => document.querySelector("main").insertAdjacentHTML("afterend", '<footer class="page-footer"><p>Pied</p></footer>'));
+    await page.evaluate(() => document.querySelector("main").insertAdjacentHTML("afterend", '<footer class="page-footer"><p>Foot</p></footer>'));
     const [main, footer] = await Promise.all([page.getByRole("main"), page.locator(".page-footer")].map((part) => part.boundingBox()));
     expect(footer.x).toBe(main.x);
     expect(footer.y + footer.height).toBe(WIDE.height);
@@ -389,7 +389,7 @@ test.describe("page-section", () => {
   test("on a phone, an entry that leads further down the page closes the menu", async ({ page }) => {
     await page.setViewportSize(PHONE);
     await page.getByRole("button", { name: "Guide" }).click();
-    await section(page).getByRole("link", { name: "Partager un prêt" }).click();
+    await section(page).getByRole("link", { name: "Share a loan" }).click();
     await expect(section(page)).toBeHidden();
   });
 
@@ -434,7 +434,7 @@ test.describe("the top bar in the main colour", () => {
       for (const cloud of CLOUDS) {
         await page.evaluate((cloud) => (document.documentElement.dataset.accent = cloud), cloud);
         await expect(header(page)).toHaveCSS("background-color", await token(page, "accent"));
-        await nav(page).getByRole("link", { name: "Groupes" }).hover();
+        await nav(page).getByRole("link", { name: "Groups" }).hover();
         const { violations } = await new AxeBuilder({ page }).include(".page-header").withRules("color-contrast").analyze();
         expect(violations.flatMap((v) => v.nodes.map((n) => n.target)), cloud).toEqual([]);
       }
@@ -445,7 +445,7 @@ test.describe("the top bar in the main colour", () => {
     await page.setViewportSize(WIDE);
     const ring = await token(page, "on-accent");
     await page.keyboard.press("Tab");
-    for (const name of ["Exemple", "Applications", "Groupes", "Journal", "Thème", "Camille Roussel"]) {
+    for (const name of ["Harbor", "Applications", "Groups", "Log", "Theme", "Camille Roussel"]) {
       await page.keyboard.press("Tab");
       const control = header(page).locator(":focus");
       await expect(control).toContainText(name);
@@ -462,7 +462,7 @@ test.describe("the top bar in the main colour", () => {
 
   test("the panel of the theme keeps the colours of the page", async ({ page }) => {
     await page.setViewportSize(WIDE);
-    await page.getByRole("button", { name: "Thème" }).click();
+    await page.getByRole("button", { name: "Theme" }).click();
     const panel = page.locator("#theme");
     await expect(panel).toHaveCSS("background-color", await token(page, "ground"));
     await expect(panel.locator("label").first()).toHaveCSS("color", await token(page, "ink"));
@@ -475,7 +475,7 @@ test.describe("the top bar in the main colour", () => {
       await button(page).click();
       await expect(header(page)).toHaveCSS("background-color", await token(page, "accent"));
       await expect(page.locator(".page-menu")).toHaveCSS("background-color", await token(page, "ground-muted"));
-      await expect(nav(page).getByRole("link", { name: "Groupes" })).toHaveCSS("color", await token(page, "ink-muted"));
+      await expect(nav(page).getByRole("link", { name: "Groups" })).toHaveCSS("color", await token(page, "ink-muted"));
       const { violations } = await new AxeBuilder({ page }).withRules("color-contrast").analyze();
       expect(violations).toEqual([]);
     });

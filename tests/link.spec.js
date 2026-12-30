@@ -33,10 +33,10 @@ test("an icon in a sentence has the size of the text and never wraps alone", asy
 
   const alone = await sentence.evaluate((p) => {
     const word = p.querySelector("a").firstChild;
-    const end = word.data.lastIndexOf("rsync");
+    const end = word.data.lastIndexOf("manual");
     const range = document.createRange();
     range.setStart(word, end);
-    range.setEnd(word, end + 5);
+    range.setEnd(word, end + 6);
     const widths = [];
     for (let width = 80; width < 400; width += 1) {
       // Laid out afresh: WebKit keeps the former place of the icon for one more step of a live resize.

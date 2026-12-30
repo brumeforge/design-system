@@ -5,7 +5,7 @@ const PHONE = { width: 320, height: 640 };
 const TOP = "/_site/docs/composants/page-top.html";
 const SIDE = "/_site/docs/composants/page-side.html";
 
-const button = (page) => page.getByRole("button", { name: "Thème" });
+const button = (page) => page.getByRole("button", { name: "Theme" });
 const option = (page, name) => page.getByRole("radio", { name });
 const account = (page) => page.getByRole("link", { name: "Camille Roussel" });
 const theme = (page) => page.evaluate(() => document.documentElement.dataset.theme);
@@ -21,21 +21,21 @@ test("the keyboard opens the panel, changes the theme at once, and Escape gives 
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
 
-  await expect(option(page, "Sombre")).toBeFocused();
+  await expect(option(page, "Dark")).toBeFocused();
   expect(await theme(page)).toBe("dark");
   expect(await icon(page)).toContain("#moon");
 
   await page.keyboard.press("Escape");
-  await expect(option(page, "Sombre")).toBeHidden();
+  await expect(option(page, "Dark")).toBeHidden();
   await expect(button(page)).toBeFocused();
 });
 
 test("a press changes the theme and leaves the panel open", async ({ page }) => {
   await page.goto(TOP);
   await button(page).click();
-  await option(page, "Sombre").click();
+  await option(page, "Dark").click();
   expect(await theme(page)).toBe("dark");
-  await option(page, "Clair").click();
+  await option(page, "Light").click();
   expect(await theme(page)).toBe("light");
 });
 
@@ -102,7 +102,7 @@ test("a menu left open while the screen widens keeps the button clear of the acc
 test("the opened panel has no defect that axe can find", async ({ page }) => {
   await page.goto(TOP);
   await button(page).click();
-  for (const name of ["Clair", "Sombre"]) {
+  for (const name of ["Light", "Dark"]) {
     await option(page, name).click();
     const { violations } = await new AxeBuilder({ page })
       .options({

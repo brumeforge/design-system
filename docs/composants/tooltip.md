@@ -1,94 +1,102 @@
-# Infobulle
+# Tooltip
 
-Dire le nom d'un bouton qui ne montre qu'une icône, au survol et au clavier.
+Name a button that only shows an icon, on hover and by keyboard.
 
-<!-- Autres noms : tooltip bulle aide title popover hint -->
+<!-- Also called: hint title popover bubble help -->
 
-- **Rien à écrire** : tout [bouton](btn.md) ou lien qui ne montre qu'une icône en a une. Elle reprend son `aria-label`, déjà obligatoire pour les lecteurs d'écran.
-- **Prendre plutôt** un mot à côté de l'icône quand le geste n'est pas connu de tous, une aide sous le [champ](field.md) pour une explication, un [message](message.md) pour ce qu'il faut lire.
+- **Nothing to write**: every [button](btn.md) or link that only shows an icon has one. It takes its `aria-label`, already required for screen readers.
+- **Use something else** when not everyone knows the action (a word next to the icon), for an explanation (a hint under the [field](field.md)), or for what must be read (a [message](message.md)).
 
-## Exemple
+## Example
 
-Survoler la roue, ou l'atteindre avec Tab.
+Hover over the gear, or reach it with Tab.
 
 ```html demo
 <div class="actions">
-  <button class="btn" type="button">Exporter la liste</button>
-  <button class="btn btn-icon" type="button" aria-label="Régler l’affichage">
+  <button class="btn" type="button">Export the list</button>
+  <button class="btn btn-icon" type="button" aria-label="Adjust the display">
     <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>
   </button>
 </div>
 ```
 
-## Place
+A link that only shows an icon has its tooltip too.
 
-Au-dessus du bouton, ou dessous quand la place manque. Au bord de l'écran, elle se décale pour rester entière. Un nom long passe à la ligne à 280 px.
+```html demo
+<a class="btn btn-icon" href="#example" aria-label="Next page">
+  <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg>
+</a>
+```
 
-Dans la colonne `table-menu` d'un [tableau](table.md) et dans une liste de [fichiers](file.md), elle se place à gauche : au-dessus, elle couvrirait le bouton de la ligne précédente.
+## Position
+
+Above the button, or below when there is no room. At the edge of the screen, it shifts to stay whole. A long name wraps at 280 px.
+
+In the `table-menu` column of a [table](table.md) and in a list of [files](file.md), it goes on the left: above, it would cover the button of the previous row.
 
 ```html demo
 <div class="table">
   <table>
-    <caption class="visually-hidden">Groupes et leurs membres</caption>
+    <caption class="visually-hidden">Groups and their members</caption>
     <thead>
-      <tr><th scope="col">Nom</th><th scope="col">Créé</th><th scope="col" class="table-menu"><span class="visually-hidden">Actions</span></th></tr>
+      <tr><th scope="col">Name</th><th scope="col">Created</th><th scope="col" class="table-menu"><span class="visually-hidden">Actions</span></th></tr>
     </thead>
     <tbody>
       <tr>
         <th scope="row">Administration</th>
-        <td data-label="Créé le"><time datetime="2025-01-12">12 janv. 2025</time></td>
-        <td class="table-menu"><button class="btn btn-quiet btn-icon" type="button" aria-label="Actions sur Administration"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button></td>
+        <td data-label="Created"><time datetime="2025-01-12">Jan 12, 2025</time></td>
+        <td class="table-menu"><button class="btn btn-quiet btn-icon" type="button" aria-label="Actions on Administration"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button></td>
       </tr>
       <tr>
-        <th scope="row">Médias</th>
-        <td data-label="Créé le"><time datetime="2026-06-19">19 juin 2026</time></td>
-        <td class="table-menu"><button class="btn btn-quiet btn-icon" type="button" aria-label="Actions sur Médias"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button></td>
+        <th scope="row">Media</th>
+        <td data-label="Created"><time datetime="2026-06-19">Jun 19, 2026</time></td>
+        <td class="table-menu"><button class="btn btn-quiet btn-icon" type="button" aria-label="Actions on Media"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#dots"/></svg></button></td>
       </tr>
     </tbody>
   </table>
 </div>
 ```
 
-Dans un lecteur [audio](audio.md) ou [vidéo](video.md), elle passe sous les boutons, pour laisser le curseur libre. En plein écran, la place manque : elle revient au-dessus.
+In an [audio](audio.md) or [video](video.md) player, it goes under the buttons, to leave the slider free. In full screen, there is no room: it goes back above.
 
-## Contrat
+## Contract
 
-| Élément ou attribut | Rôle |
+| Class or attribute | Role |
 |---|---|
-| `<button>` ou `<a href>` | Obligatoire. L'infobulle ne se pose sur rien d'autre. |
-| `<svg class="icon">` | Obligatoire, enfant direct, seul contenu visible. |
-| `aria-label` | Obligatoire : le nom affiché, le même que celui des lecteurs d'écran. S'il change, l'infobulle suit. |
-| `title` | Jamais : le navigateur ajouterait sa propre bulle. |
+| `<button>` or `<a href>` | Required. The tooltip goes on nothing else. |
+| `<svg class="icon">` | Required, direct child, the only visible content. |
+| `aria-label` | Required: the name shown, the same as the one for screen readers. If it changes, the tooltip follows. |
+| `title` | Never: the browser would add a bubble of its own. |
 
-`brume.js` écrit et retire l'élément `tooltip` : il ne se met pas dans le HTML.
+`brume.js` writes and removes the `tooltip` element: it does not go in the HTML.
 
-## Règles
+## Rules
 
-| Règle | | Vérification |
+| Rule | | Check |
 |---|---|---|
-| **INF-01** | L'infobulle répète un nom. Une raison, une limite ou une consigne s'écrit dans la page. | relecture |
-| **INF-02** | Une icône seule est réservée à un geste connu : fermer, copier, lire, page suivante, « ⋯ ». Sinon, un mot l'accompagne. | relecture |
-| **INF-03** | Dans une liste, le nom dit sur quoi on agit : « Actions sur Médias ». | relecture |
-| **INF-04** | Elle vient au clavier comme au survol, et Échap la retire. | test |
-| **INF-05** | On peut aller dessus avec le pointeur sans la perdre. Un clic n'y fait rien. | test |
-| **INF-06** | Elle reste entière à l'écran, à 320 px aussi. | test |
+| **INF-01** | The tooltip repeats a name. A reason, a limit or an instruction is written in the page. | review |
+| **INF-02** | An icon alone is kept for a well-known action: close, copy, play, next page, "⋯". Otherwise, a word goes with it. | review |
+| **INF-03** | In a list, the name says what the action is on: "Actions on Media". | review |
+| **INF-04** | It shows by keyboard as on hover, and Escape removes it. | test |
+| **INF-05** | The pointer can go over it without losing it. A click there does nothing. | test |
+| **INF-06** | It stays whole on the screen, at 320 px too. | test |
 
-INF-04 et INF-05 viennent du critère 1.4.13 de WCAG.
+INF-04 and INF-05 come from WCAG criterion 1.4.13.
 
-## Souris, clavier et toucher
+## Mouse, keyboard and touch
 
-À la souris, elle attend 0,3 seconde, pour ne pas clignoter quand on traverse un tableau. Au clavier, elle vient aussitôt, sauf sur l'icône où une fenêtre pose le focus en s'ouvrant : Échap ferme alors la fenêtre du premier coup.
+With the mouse, it waits 0.3 seconds, so as not to blink when the pointer crosses a table. By keyboard, it shows at once, except on the icon where a dialog puts the focus as it opens: Escape then closes the dialog at the first press.
 
-Un clic la retire. Si le bouton change alors de nom, le nouveau s'affiche : « Couper le son » devient « Remettre le son ».
+A click removes it. If the button then changes its name, the new one shows: "Mute" becomes "Unmute".
 
-Échap retire l'infobulle d'abord. Une [fenêtre](dialog.md) ouverte derrière se ferme à l'appui suivant.
+Escape removes the tooltip first. A [dialog](dialog.md) open behind it closes at the next press.
 
-Au doigt, rien ne s'affiche : toucher le bouton déclenche déjà l'action. C'est la raison de la règle INF-02.
+By touch, nothing shows: touching the button already runs the action. This is the reason for rule INF-02.
 
-Un lecteur d'écran lit `aria-label`, une seule fois : l'infobulle lui est cachée.
+A screen reader reads `aria-label`, only once: the tooltip is hidden from it.
 
-## Sans JavaScript, avec htmx
+## Without JavaScript, with htmx
 
-Sans script, ou dans un navigateur d'avant 2026, le nom ne s'affiche pas. Il reste lu par les lecteurs d'écran.
+Without a script, or in a browser from before 2026, the name does not show. Screen readers still read it.
 
-Inséré plus tard par htmx, un bouton a son infobulle sans réglage.
+A button inserted later by htmx has its tooltip with nothing to set.
