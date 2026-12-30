@@ -54,4 +54,6 @@ A complete page: a header with its menu, a title, a form.
 
 ## Then
 
+Before the page goes live, complete its `<head>`: [Head tags](head.md) gives the description, the icons and the card of a shared link.
+
 Browse the [components](components/README.md): each page gives the HTML to copy.

@@ -17,7 +17,7 @@ cp -r design-system/brume my-app/static/
 <script src="/static/brume/brume.js"></script>
 ```
 
-Both go in `<head>`. The script has no `defer`: a theme chosen earlier then applies before the first paint.
+Both go in `<head>`, with the other [head tags](head.md). The script has no `defer`: a theme chosen earlier then applies before the first paint.
 
 A page with [charts](components/chart.md) also loads `charts.js`, after `brume.js`:
 

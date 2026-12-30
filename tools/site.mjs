@@ -108,6 +108,7 @@ const SECTIONS = {
       Customize: { "docs/theming.md": "palette", "docs/dark-mode.md": "moon" },
       Guides: {
         "docs/javascript.md": "brand-javascript",
+        "docs/head.md": "file-search",
         "docs/csp.md": "shield-lock",
         "docs/accessibility.md": "accessible",
         "docs/browser-support.md": "browser-check",
