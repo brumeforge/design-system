@@ -24,5 +24,6 @@ Les maquettes s'ouvrent directement dans un navigateur. Elles chargent leurs pol
 | [effet-ia.md](recherche/effet-ia.md) | Ce qui donne l'air « généré par IA », et l'audit des anciennes maquettes |
 | [effet-ia-grille.md](recherche/effet-ia-grille.md) | La grille de 24 contrôles |
 | [palettes-et-polices.md](recherche/palettes-et-polices.md) | Les quatre palettes et quatre choix de polices proposés au départ |
+| [head/](recherche/head/README.md) | Les balises de `<head>` : moteurs de recherche, partage, icônes, chargement, usages relevés |
 
-Ces rapports datent du 28 décembre 2026. Ils citent parfois des maquettes ou des captures qui n'ont pas été conservées.
+Ces rapports datent du 28 décembre 2026, celui sur `<head>` du 30 décembre. Ils citent parfois des maquettes ou des captures qui n'ont pas été conservées.
