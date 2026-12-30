@@ -2341,7 +2341,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   function wear(place, accent, logo) {
     if (place.documentElement.dataset.accent !== accent) place.documentElement.dataset.accent = accent;
-    for (const image of place.querySelectorAll(".brand img, .page-art :is(img, image)")) {
+    for (const image of place.querySelectorAll(".brand img, .page-art image, .so-far > header > img")) {
       // Not in a part that has a color of its own.
       if (image.closest("[data-accent]") !== place.documentElement) continue;
       // In a drawing, the logo is an image of the SVG.

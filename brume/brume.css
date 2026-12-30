@@ -7596,13 +7596,14 @@
     padding: 24px 32px;
   }
 
-  .sign-in .brand {
+  :is(.sign-in, .setup) > main > .brand {
     display: flex;
     gap: 10px;
     align-items: center;
     font-size: 16px;
     font-weight: 600;
     line-height: 32px;
+    overflow-wrap: anywhere;
   }
 
   .sign-in h1 {
@@ -7622,22 +7623,26 @@
     margin-top: 24px;
   }
 
-  .sign-in footer {
+  .sign-in > main > footer,
+  .setup > footer {
     display: grid;
     gap: 12px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
     color: var(--ink-muted);
   }
 
-  .sign-in footer > div {
+  .sign-in > main > footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  :is(.sign-in > main, .setup) > footer > div {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 16px;
     align-items: center;
   }
 
-  .sign-in footer .theme {
+  :is(.sign-in > main, .setup) > footer .theme {
     margin-inline: auto -10px;
   }
 
@@ -7684,7 +7689,7 @@
       padding: 20px 20px 16px;
     }
 
-    .sign-in .brand {
+    .sign-in > main > .brand {
       align-items: flex-start;
       max-width: calc(100% - var(--art));
       min-height: calc(var(--art) * 0.82);
@@ -7695,12 +7700,12 @@
       line-height: 34px;
     }
 
-    .sign-in footer {
+    .sign-in > main > footer {
       margin-top: auto;
     }
 
     /* As wide as the page, to cut the disc there, and tall enough to hold its lower edge. */
-    .page-art {
+    .sign-in > .page-art {
       --end: max(8px, 50% - 204px);
       position: absolute;
       inset: 0 0 auto;
@@ -7708,7 +7713,7 @@
       height: calc(var(--art) + 24px);
     }
 
-    .page-art::before {
+    .sign-in > .page-art::before {
       top: calc(22px - var(--art) * 0.88);
       right: calc(var(--end) - var(--art) * 0.41);
       left: auto;
@@ -7716,7 +7721,7 @@
       translate: none;
     }
 
-    .page-art > svg {
+    .sign-in > .page-art > svg {
       position: absolute;
       top: 8px;
       right: var(--end);
@@ -7726,7 +7731,7 @@
 
   /* From a small tablet, the drawing moves to the edge of the page, where the disc runs off it. */
   @media (min-width: 600px) and (max-width: 899px) {
-    .page-art {
+    .sign-in > .page-art {
       --end: 24px;
     }
   }
@@ -7751,19 +7756,220 @@
       --art: 0px;
     }
 
-    .page-art {
+    .sign-in > .page-art {
       display: none;
     }
   }
 
   @media (forced-colors: active) {
-    .page-art {
+    .page-art > svg {
       --selection: Canvas;
       --ground: Canvas;
       --edge: CanvasText;
       --line: CanvasText;
       --accent: Highlight;
       --on-accent: Canvas;
+    }
+  }
+
+  /* The first steps in an application, without menu: the steps and their form, and what is set up beside. */
+  .setup {
+    display: grid;
+    grid-template: "main side" 1fr "foot side" auto / minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .setup > main,
+  .setup > footer {
+    justify-self: center;
+    width: min(528px, 100%);
+    padding-inline: 32px;
+  }
+
+  .setup > main {
+    grid-area: main;
+    padding-block: 24px 40px;
+  }
+
+  .setup > main > .brand {
+    margin-bottom: clamp(20px, 6vh, 64px);
+  }
+
+  /* The name of the whole task stays small: what the step asks is the title one reads. */
+  .setup h1 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .setup h1 + .steps-layout {
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  .setup .form > header h2 {
+    margin-bottom: 6px;
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.02em;
+  }
+
+  .setup .form > header p {
+    overflow-wrap: anywhere;
+  }
+
+  .setup > footer {
+    grid-area: foot;
+    padding-bottom: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .setup > footer::before {
+    border-top: 1px solid var(--line);
+    content: "";
+  }
+
+  .setup > footer strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* The text of a button that reads as a link, level with the sentence above it. */
+  .setup > footer .btn-link {
+    margin-inline: -4px;
+  }
+
+  .setup > .page-art {
+    grid-area: side;
+    isolation: isolate;
+    align-content: center;
+    padding: 32px 40px;
+  }
+
+  /* Under the sheets that wait behind. */
+  .setup > .page-art::before {
+    z-index: -2;
+  }
+
+  /* The sheet stays in sight beside a long step, where the screen is tall enough to hold it. */
+  @media (min-width: 900px) and (min-height: 720px) {
+    .setup > .page-art {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      min-height: 100dvh;
+    }
+  }
+
+  /* The sheet of what is set up, which fills as the steps go, on two sheets that wait behind. */
+  .so-far {
+    position: relative;
+    width: min(440px, 100%);
+    margin-inline-start: 24px;
+    padding: 20px 24px 8px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground);
+  }
+
+  .so-far::before,
+  .so-far::after {
+    position: absolute;
+    z-index: -1;
+    inset: 12px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground);
+    rotate: -6deg;
+    translate: -18px 2px;
+    content: "";
+  }
+
+  .so-far::after {
+    rotate: 6deg;
+    translate: 18px 2px;
+  }
+
+  .so-far > header {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+
+  .so-far h2 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .so-far ul {
+    display: grid;
+    gap: 12px;
+  }
+
+  /* Stacked: the sheet comes under the form, on a low arc of the disc. */
+  @media (max-width: 899px) {
+    .setup {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setup > main,
+    .setup > footer {
+      align-self: center;
+    }
+
+    .setup > main {
+      padding: 20px 20px 24px;
+    }
+
+    .setup > main > .brand {
+      margin-bottom: 16px;
+    }
+
+    .setup .form > header h2 {
+      font-size: 24px;
+      line-height: 30px;
+    }
+
+    .setup > footer {
+      padding-inline: 20px;
+    }
+
+    .setup > .page-art {
+      order: 1;
+      flex-grow: 1;
+      align-content: start;
+      padding: 56px 20px 40px;
+    }
+
+    .setup > .page-art::before {
+      top: 16px;
+      left: 50%;
+      width: max(150%, 900px);
+      translate: -50% 0;
+    }
+
+    .so-far {
+      margin-inline-start: 0;
+    }
+
+    .so-far::before {
+      rotate: -3deg;
+      translate: -6px;
+    }
+
+    .so-far::after {
+      rotate: 3deg;
+      translate: 6px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .so-far {
+      padding-inline: 16px;
     }
   }
 

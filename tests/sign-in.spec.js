@@ -56,12 +56,23 @@ test("goes from the email to the password, then to what helps", async ({ page })
   await page.getByLabel("Email").focus();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("Password", { exact: true })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Show the password" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Forgot your password?" })).toBeFocused();
 });
 
 test("shows the first field without scrolling on a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto(url("sign-in-form"));
   await expect(page.getByLabel("Password", { exact: true })).toBeInViewport({ ratio: 1 });
+});
+
+test("keeps a long name beside the drawing", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(url("sign-in-form"));
+  await page.locator(".brand").evaluate((brand) => brand.lastChild.replaceWith("Wohnungsbaugenossenschaftsverwaltung"));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
 test("takes the logo of the main color chosen", async ({ page }) => {
