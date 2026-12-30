@@ -129,6 +129,15 @@ test("the icons around the page are there with its text", async ({ page }) => {
   expect(await icons.evaluateAll((all) => all.filter((icon) => !icon.getBBox().width).length)).toBe(0);
 });
 
+test("the search of the bar leaves each entry on one line", async ({ page }) => {
+  await page.goto("/_site/index.html");
+  for (const width of [800, 960, 970, 1280]) {
+    await page.setViewportSize({ width, height: 600 });
+    const heights = await bar(page).getByRole("link").evaluateAll((all) => all.map((link) => link.offsetHeight));
+    expect(new Set(heights).size, `${width} px`).toBe(1);
+  }
+});
+
 test("in the menu of a phone, the search is as wide as the entries and apart from them", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto("/_site/index.html");
