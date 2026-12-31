@@ -52,6 +52,7 @@ const ICONS = [
   "inbox",
   "info-circle",
   "key",
+  "language",
   "lock",
   "login-2",
   "logout",

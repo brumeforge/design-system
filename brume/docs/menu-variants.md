@@ -52,3 +52,18 @@ The contract and the rules are in [Action menu](menu.md): read it first.
   </table>
 </div>
 ```
+
+**Choice of the language.** For a page that people read before they have an account, such as the [sign-in page](sign-in.md): its button says the current language. On a public site, the languages are links in the [footer](footer.md); once signed in, a setting of the account.
+
+```html
+<button class="btn btn-quiet" type="button" popovertarget="languages"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#language"/></svg><span class="visually-hidden">Language:</span> English</button>
+<div class="menu menu-languages" id="languages" popover>
+  <ul>
+    <li><a href="#example" lang="de" hreflang="de">Deutsch</a></li>
+    <li><a href="#example" lang="en" hreflang="en" aria-current="true" autofocus>English</a></li>
+    <li><a href="#example" lang="fr" hreflang="fr">Français</a></li>
+  </ul>
+</div>
+```
+
+Each link leads to the same page in its language. When the server changes the language by a `POST`, a `<form method="post">` in the menu holds the list, and each language is a `<button type="submit" name="language" value="fr" lang="fr">`.

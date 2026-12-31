@@ -68,7 +68,7 @@ The body follows the [page layout](docs/page.md). What goes in `<main>`, in this
 |---|---|---|---|
 | Run an action, or lead to a page with the same visual weight. | [Button](docs/btn.md) | `btn` | cta submit |
 | Keep together the buttons that act on the same thing. | [Button group](docs/actions.md) | `actions` |  |
-| Put behind a button the less frequent actions on one thing. | [Action menu](docs/menu.md) | `menu` | dropdown context overflow kebab more |
+| Put behind a button the less frequent actions on one thing. | [Action menu](docs/menu.md) | `menu` | dropdown context overflow kebab more language switcher locale translation |
 | Lead to a page, a file or another site. | [Link](docs/link.md) | `link` |  |
 | Name a button that only shows an icon, on hover and by keyboard. | [Tooltip](docs/tooltip.md) | — | hint title popover bubble help |
 

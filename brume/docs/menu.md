@@ -49,7 +49,7 @@ The most common action keeps its button. The last one of the menu opens a [dialo
 
 In other files. Open one only if you need what it shows:
 
-- [Variants and states](menu-variants.md#variants-and-states): In a table row; Unavailable action
+- [Variants and states](menu-variants.md#variants-and-states): In a table row; Unavailable action; Choice of the language
 
 ## Contract
 
@@ -62,6 +62,8 @@ In other files. Open one only if you need what it shows:
 | `<li>` | Holds a single `<button>`, which acts, or a single `<a>`, which leads to a page. |
 | `<svg class="icon">` | Required, first child of each action. |
 | `autofocus` | Required on the first action, and on that one only. The focus goes there on opening. |
+| `menu-languages` | Added to `menu` for the languages of the page. The names have no icon, and there can be more than seven. The button has the icon `language`, then the current language after "Language:" in a `visually-hidden`. |
+| `aria-current="true"` | On the current language only, which also has the `autofocus` instead of the first one. The mark comes from it. |
 | `menu-danger` | Action that cannot be undone: red text and icon, or gray if it is unavailable. |
 | `aria-disabled="true"` | Unavailable action, with `type="button"` and its reason in a `<small>`, after the label. |
 | `table-menu` | Last cell of each row of the [table](table.md), header included. |
@@ -83,6 +85,7 @@ The menu goes under its button, or above when there is no room. On a screen too 
 | **MEN-06** | In a table, the same actions in the same order on every row. An impossible action stays, with its reason. | review |
 | **MEN-07** | Acting closes the menu. An unavailable action leaves it open. | test |
 | **MEN-08** | Escape closes, and the focus goes back to the button. | test |
+| **MEN-09** | A language is written in itself, "Français" and not "French", with its `lang`, and without a flag: a flag is a country. In alphabetical order, the same on every page. | `check.py`, review |
 
 ## Keyboard and screen readers
 

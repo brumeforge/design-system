@@ -2852,6 +2852,39 @@
     background: var(--line);
   }
 
+  /* The languages of the page: a mark for the current one, and a button as quiet as the one of the theme. */
+  .menu-languages :is(a, button)::before {
+    content: "";
+  }
+
+  /* The list can be longer than the screen: it takes the side with the most room, and scrolls in it. */
+  @supports (position-try-order: most-height) {
+    .menu-languages {
+      position-try-order: most-height;
+      max-height: calc(100% - 12px);
+    }
+  }
+
+  .menu-languages [aria-current]::before {
+    justify-self: center;
+    width: 7px;
+    height: 12px;
+    margin-top: -3px;
+    border: solid var(--link);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .btn:has(+ .menu-languages) {
+    gap: 10px;
+    padding-inline: 10px;
+    font-weight: 400;
+  }
+
+  .btn:has(+ .menu-languages):not(:hover, :has(+ :popover-open)) {
+    color: var(--ink-muted);
+  }
+
   @media (max-width: 760px) {
     .menu :is(a, button) {
       padding-block: 12px;
@@ -8026,8 +8059,16 @@
     align-items: center;
   }
 
-  :is(.sign-in > main, .setup) > footer .theme {
+  :is(.sign-in > main, .setup) > footer > div > div {
     margin-inline: auto -10px;
+  }
+
+  /* The language and the theme go to the next line together. */
+  :is(.sign-in > main, .setup) > footer > div > div:not(.theme) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: end;
   }
 
   /* A disc of the main colour, too large for the screen, under a drawing. */
