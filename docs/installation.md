@@ -36,6 +36,7 @@ A page with [charts](components/chart.md) also loads `charts.min.js`, after `bru
 | `charts.min.js` | Charts, drawn from the tables of the page |
 | `brume.css`, `brume.js`, `charts.js` | The same code, readable, with its comments |
 | `icons.svg`, `drawings.svg` | [Icons](icons.md) and [illustrations](illustrations.md) |
+| `mist.svg` | The mist at the foot of the [menu on the left](components/page.md#menu-on-the-left) |
 | `AGENTS.md`, `docs/` | A guide for [AI agents](ai-agents.md), and the page of every component |
 | `fonts/`, `licenses/` | Geist and JetBrains Mono, with their licenses |
 | `check.py` | A command that [checks your HTML](check-html.md) |

@@ -7264,12 +7264,12 @@
       max-width: 1400px;
     }
 
-    /* A whole column: at night, the main colour would dazzle next to the data, and what stands out is lighter. */
+    /* A whole column: a sky deeper than the main colour, so that the words hold on the mist, which lightens it.
+       At night, the main colour would dazzle next to the data, and what stands out is lighter. */
     .page-side > .page-header {
-      --night: color-mix(in oklab, var(--accent), var(--canvas));
-      --sky: light-dark(var(--accent), var(--night));
-      --shade: light-dark(color-mix(in oklab, var(--accent) 86%, black), color-mix(in oklab, var(--night) 92%, white));
-      --shade-deep: light-dark(color-mix(in oklab, var(--accent) 72%, black), color-mix(in oklab, var(--night) 82%, white));
+      --sky: light-dark(color-mix(in oklab, var(--accent) 76%, black), color-mix(in oklab, var(--accent) 45%, var(--canvas)));
+      --shade: light-dark(color-mix(in oklab, var(--sky) 86%, black), color-mix(in oklab, var(--sky) 92%, white));
+      --shade-deep: light-dark(color-mix(in oklab, var(--sky) 72%, black), color-mix(in oklab, var(--sky) 82%, white));
       position: sticky;
       top: 0;
       flex-direction: column;
@@ -10759,6 +10759,10 @@
 
   /* What the menu holds takes its colours. */
   @media (min-width: 760.02px) and (forced-colors: none) {
+    .page-side > .page-header {
+      background: url("mist.svg") bottom / 100% 250px no-repeat var(--sky);
+    }
+
     .page-side .page-menu {
       background: none;
     }
@@ -10786,7 +10790,7 @@
 
     /* At night, a step back from the titles. */
     .page-side > .page-header :is(.nav a:not([aria-current]), .account, .theme > .btn):not(:hover) {
-      color: light-dark(var(--on-accent), color-mix(in oklab, var(--night) 18%, white));
+      color: light-dark(var(--on-accent), color-mix(in oklab, var(--sky) 18%, white));
     }
 
     .page-side > .page-header .nav a[aria-current] {
@@ -10799,8 +10803,9 @@
       color: light-dark(var(--link), var(--on-accent));
     }
 
-    .page-side > .page-header .avatar {
-      background: var(--shade-deep);
+    /* Both stand on the mist: at night, what is lighter than the sky would melt into it. */
+    .page-side > .page-header :is(.avatar, .theme > .btn:has(+ :popover-open)) {
+      background: light-dark(var(--shade-deep), var(--sky));
       color: var(--on-accent);
     }
 
@@ -10809,7 +10814,7 @@
     }
 
     .page-header .cal-list .hint {
-      color: color-mix(in oklab, var(--on-accent) 84%, var(--sky));
+      color: color-mix(in oklab, var(--on-accent) 92%, var(--sky));
     }
 
     .page-header .cal-list input {
