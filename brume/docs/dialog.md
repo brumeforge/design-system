@@ -3,7 +3,7 @@
 Ask for a decision or a short entry without leaving the page.
 
 - **Use it** to confirm an action, ask one to three questions, or give information to keep.
-- **Use something else** beyond three questions or when an address must be shared (a page), to say that an action succeeded ([outcome](outcome.md) or [notification](notification.md)). Nothing at all when the action can be undone.
+- **Use something else** beyond three questions or when an address must be shared (a page), to confirm from a long list or after asking who one is again ([a page to confirm](dialog-page.md#a-page-to-confirm)), to say that an action succeeded ([outcome](outcome.md) or [notification](notification.md)). Nothing at all when the action can be undone.
 
 ## Example
 
@@ -33,6 +33,7 @@ A permanent deletion. The button of the page opens the dialog, which asks to typ
 In other files. Open one only if you need what it shows:
 
 - [Variants and states](dialog-variants.md#variants-and-states): Simple confirmation; Short entry; Information to keep; Refused entry
+- [A page to confirm](dialog-page.md#a-page-to-confirm)
 
 ## Contract
 
