@@ -60,3 +60,14 @@ test("in the section of a long form, the summary is as wide as the fields", asyn
   const width = async (locator) => (await locator.boundingBox()).width;
   expect(await width(summary(page))).toBe(await width(page.locator(".demo .fields")));
 });
+
+test("is as wide as the fields of a form without sections", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 800 });
+  await page.goto("/_site/docs/components/errors.html");
+  const widths = await page.locator(".demo .form").first().evaluate((form) => {
+    form.closest(".demo").replaceChildren(form);
+    form.style.width = "1000px";
+    return [".errors", ".fields"].map((part) => form.querySelector(part).offsetWidth);
+  });
+  expect(widths).toEqual([480, 480]);
+});

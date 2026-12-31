@@ -27,3 +27,16 @@ test("a long text wraps between two lines that stay visible", async ({ page }) =
   expect(narrow.lines).toEqual([24, 24]);
   expect(narrow.overflow).toBe(0);
 });
+
+test("keeps its distance between two forms, inside a form and outside", async ({ page }) => {
+  await page.goto("/_site/docs/components/separator.html");
+  const gaps = await page.locator(".demo").first().evaluate((demo) => {
+    const ways = '<form class="form"><button class="btn">Sign in</button></form><p class="separator">or</p><form><button class="btn">Use a passkey</button></form>';
+    demo.innerHTML = `<div>${ways}</div><div class="form">${ways}</div>`;
+    return [...demo.children].flatMap(({ children: [above, word, below] }) => {
+      const [one, two, three] = [above, word, below].map((part) => part.getBoundingClientRect());
+      return [two.top - one.bottom, three.top - two.bottom];
+    });
+  });
+  expect(gaps).toEqual([20, 20, 20, 20]);
+});
