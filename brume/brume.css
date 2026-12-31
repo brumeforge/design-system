@@ -519,6 +519,12 @@
     outline-offset: 2px;
   }
 
+  /* Not in the main colour: with a red logo, the field would look refused. */
+  :is(input, select, textarea):focus-visible,
+  [type="radio"]:focus {
+    outline-color: var(--ink);
+  }
+
   /* WebKit makes Tab skip what a press on the text or the icon of a button opened: the button itself takes the press. */
   [popovertarget] {
     position: relative;
@@ -1442,7 +1448,7 @@
   }
 
   .password:has(input:focus-visible) {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
@@ -1822,7 +1828,7 @@
   }
 
   .file:has(> .file-add > input:focus-visible) {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
@@ -5570,7 +5576,7 @@
   }
 
   .date:has(> .input:focus-visible) {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
@@ -6064,7 +6070,7 @@
   }
 
   .query:has(> [role="combobox"]:focus-visible) {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--ink);
     outline-offset: 1px;
   }
 
@@ -8789,7 +8795,7 @@
   }
 
   .composer:has(textarea:focus-visible) {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
@@ -11302,7 +11308,7 @@
   }
 
   .compare:has(> input:focus-visible) {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
   }
 

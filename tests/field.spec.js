@@ -67,3 +67,32 @@ test("keeps the error against the field that adds, and its button beside or unde
   expect(error.top - input.bottom).toBe(6);
   expect(button.top).toBeGreaterThan(error.bottom);
 });
+
+// With a red logo, a ring in its color would make the field look refused.
+test("the ring of what one fills in is in ink, whatever the logo, and the one of a button is not", async ({ page }) => {
+  const parts = [
+    ["field", ".input"],
+    ["password", ".password"],
+    ["date", ".date"],
+    ["check", ".check > input"],
+    ["switch", ".switch > input"],
+    ["file", ".file"],
+    ["thread", ".composer"],
+    ["btn", ".btn"],
+  ];
+  const rings = {};
+  for (const [card, box] of parts) {
+    await page.goto(`/_site/docs/components/${card}.html`);
+    rings[card] = await page.evaluate((box) => {
+      document.documentElement.dataset.accent = "pileus";
+      const element = [...document.querySelectorAll(`.demo ${box}`)].find((one) => one.checkVisibility() && !one.disabled);
+      const control = element.matches("input, button, select, textarea") ? element : element.querySelector("input, textarea");
+      control.focus({ focusVisible: true });
+      const probe = document.body.appendChild(document.createElement("i"));
+      const color = (value) => ((probe.style.color = value), getComputedStyle(probe).color);
+      const { outlineColor, outlineStyle } = getComputedStyle(element);
+      return outlineStyle === "none" ? "none" : outlineColor === color("var(--ink)") ? "ink" : outlineColor === color("var(--link)") ? "link" : outlineColor;
+    }, box);
+  }
+  expect(rings).toEqual({ ...Object.fromEntries(parts.map(([card]) => [card, "ink"])), btn: "link" });
+});

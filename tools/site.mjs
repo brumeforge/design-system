@@ -241,7 +241,7 @@ const ROLES = {
   "Main color": {
     accent: "Main action",
     "on-accent": "Text on the main color",
-    link: "Links, focus, mark of a selection",
+    link: "Links, focus of a button or a link, mark of a selection",
     visited: "Visited link, in a long text",
   },
   States: {
