@@ -96,6 +96,9 @@ code        .input-code                                 needs  &[autocomplete=on
 code        .input-code[type=number]                    never
 codes       .codes                                      needs  li > code
 codes       [data-copy]                                 needs  &[data-copied]
+copy-value  .copy-value                                 needs  > [data-copy][data-copied] > .icon
+copy-value  .copy-value                                 needs  > [data-copy] + [role=status]
+VAL-03      .copy-value                                 needs  > .input[readonly]
 convos      .convos li > a                              needs  .convo-who
 convos      .convos li > a                              needs  time
 convos      .convos li > a                              needs  .convo-extract
