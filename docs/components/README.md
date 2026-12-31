@@ -115,7 +115,7 @@ The families and their order make the menu of the site.
 |---|---|---|
 | [Image](image.md), and its display in large | `image`, `viewer` | Delivered |
 | [Gallery](gallery.md) | `gallery` | Delivered |
-| [Tiles](tiles.md) | `tiles`, `tiles-small` | Delivered |
+| [Tiles](tiles.md), to choose or to open an application | `tiles`, `tiles-small`, `tiles-launch` | Delivered |
 | [Reel](reel.md) of live screens | `reel` | Delivered |
 | [Comparison](compare.md) of two views | `compare` | Delivered |
 | [Audio](audio.md) | `player` | Delivered |

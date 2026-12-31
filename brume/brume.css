@@ -12251,6 +12251,26 @@
     outline-offset: 2px;
   }
 
+  /* To open an application: its icon, its name and its address. */
+  .tiles-launch {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+
+  .tiles-launch > li {
+    grid-template: none / auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .tiles-launch .avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+
   .tiles-small {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 124px), 1fr));
     gap: 8px;

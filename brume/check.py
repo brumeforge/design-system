@@ -328,6 +328,8 @@ thread      .composer                                   needs  textarea
 VIG-03      .tiles-view:not([inert])                    holds no  a[href]:not([tabindex="-1"]), button:not([disabled], [tabindex="-1"]), input:not([type=hidden], [disabled], [tabindex="-1"])
 tiles       .tiles > li                                 most 1  > div:not(.tiles-view) a
 tiles       .tiles-view                                 needs  &[aria-hidden=true]
+tiles       .tiles-launch                               needs  &.tiles
+tiles       .tiles-launch > li                          needs  > .avatar-group
 TIM-05      .timeline li                                most 1  .badge
 TIM-08      .timeline time                              never reads  (?i).*\bago|il y a .*
 TIM-09      .timeline                                   most 20  li
