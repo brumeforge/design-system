@@ -45,6 +45,8 @@ fixture and the code people copy. A ` ```html page <name> ` block, a whole scree
 The sections of the site and their pages, `docs/*.md` and `docs/templates/*.md`, are listed in `SECTIONS` of `tools/site.mjs`. The components come
 from the tables of `docs/components/README.md` (families, order) and from `CARD_ICONS`: a new card needs both, or the
 build fails. A page asks for a generated list with a comment, `<!-- colors -->`: see `LISTS`.
+The front page is the one page without Markdown: `tools/front.mjs` writes its HTML, with figures and sizes
+read from the files. It has no menu on the left, and models read `llms.txt` instead.
 
 `brume/check.py` checks the HTML of an app. Its table `CHECKS` holds one line for each requirement that the HTML is enough to
 judge, and `tests/check-html.cases.mjs` one wrong HTML for each line. A contract or a rule that changes changes its line too.

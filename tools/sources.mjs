@@ -9,6 +9,7 @@ export const SITE = "https://brumeforge.github.io/design-system";
 export const INVENTORY = "docs/components/README.md";
 
 export const read = (path) => readFileSync(join(ROOT, path), "utf8");
+export const capital = (text) => text[0].toUpperCase() + text.slice(1);
 export const names = (folder, extension) =>
   readdirSync(join(ROOT, folder)).filter((file) => file.endsWith(extension)).map((file) => file.slice(0, -extension.length));
 

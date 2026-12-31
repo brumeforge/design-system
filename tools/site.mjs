@@ -1,11 +1,13 @@
 // Builds the documentation site in _site/, with the same paths as the repository so that links work in both.
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
+import { gzipSync } from "node:zlib";
 import { Marked, Renderer } from "marked";
+import { front, FRONT } from "./front.mjs";
 import { escape, highlight } from "./highlight.mjs";
 import { inlineSprite, sprite, tabler } from "./icons.mjs";
 import { minify } from "./minify.mjs";
-import { about, alsoCalled, CARDS, classesOf, content, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE } from "./sources.mjs";
+import { about, alsoCalled, capital, CARDS, classesOf, content, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE } from "./sources.mjs";
 
 const OUT = join(ROOT, "_site");
 
@@ -108,7 +110,7 @@ const SECTIONS = {
   "Getting started": {
     icon: "player-play",
     groups: {
-      Start: { "docs/introduction.md": "home", "docs/installation.md": "download", "docs/first-page.md": "file-code" },
+      Start: { "docs/introduction.md": "book-2", "docs/installation.md": "download", "docs/first-page.md": "file-code" },
       Customize: { "docs/theming.md": "palette", "docs/dark-mode.md": "moon" },
       Guides: {
         "docs/production.md": "rocket",
@@ -177,10 +179,12 @@ const sectionOf = (source) => Object.keys(SECTIONS).find((name) => sources(name)
 const sources = (section) => Object.values(SECTIONS[section].groups).flatMap(Object.keys);
 
 const PAGES = Object.fromEntries(Object.keys(SECTIONS).flatMap(sources).map((source) => [source, source.replace(/\.md$/, ".html")]));
-PAGES["docs/introduction.md"] = "index.html";
 PAGES["CHANGELOG.md"] = "docs/changelog.html";
 PAGES[INVENTORY] = "docs/components/index.html";
 PAGES[TEMPLATES] = "docs/templates/index.html";
+// The front page is in no section: its source is a script, not a text to read.
+const HOME = "tools/front.mjs";
+PAGES[HOME] = "index.html";
 for (const card of CARDS) if (!PAGES[card]) throw new Error(`${card} is in no family of ${INVENTORY}`);
 
 const slug = (text) =>
@@ -287,7 +291,6 @@ const DRAWINGS = {
   enter: "Sign in",
   code: "Enter the code of a second step",
 };
-const capital = (text) => text[0].toUpperCase() + text.slice(1);
 const tiles = (items, more = "") => `<ul class="tiles${more}">\n${items.join("\n")}\n</ul>\n`;
 const tile = (view, text, more = "") => `<li${more}><div class="tiles-view" aria-hidden="true">${view}</div><div>${text}</div></li>`;
 
@@ -426,7 +429,7 @@ const listed = (source) => {
   const { title, lead } = described(source);
   return `- [${title}](${SITE}/${markdownPage(source)}): ${lead}`;
 };
-const described = (source) => (source === INVENTORY ? { title: "Components", lead: "The components of Brume, by use." } : about(source));
+const described = (source) => (source === HOME ? { title: FRONT.name, lead: FRONT.lead } : source === INVENTORY ? { title: "Components", lead: "The components of Brume, by use." } : about(source));
 
 // The Markdown of a page of the site. Its links work from anywhere: it is made to be copied.
 function text(source) {
@@ -699,24 +702,62 @@ ${rest}
 <pre id="page-source" hidden>${escape(text(source))}</pre>`;
 }
 
+// The menu of the section, then the text beside the list of its titles.
+function reading(source) {
+  const { body, contents } = source === INVENTORY ? overview() : render(source);
+  const section = sectionOf(source);
+  return `<div class="page-section">
+<button class="btn" type="button" popovertarget="site-section">${section}${icon("chevron-down")}</button>
+<div id="site-section" popover>
+<nav class="nav" aria-label="${section}">
+${pages(source)}
+</nav>
+</div>
+</div>
+<main id="content">
+<div class="reading">
+<article>
+${headed(body, source)}${neighbours(source)}
+</article>
+${
+  contents.length > 1
+    ? `<nav class="contents" aria-labelledby="site-contents">
+<p id="site-contents">On this page</p>
+<ul>${contents.map(([id, text]) => `<li><a href="#${id}">${escape(text)}</a></li>`).join("")}</ul>
+</nav>`
+    : ""
+}
+</div>
+</main>`;
+}
+
+// The first example of a card, live. The site has no server: a form that posts would leave for an error page.
+const demo = (card) => assets(read(`docs/components/${card}.md`).match(/^```html demo\n([^]*?)\n```$/m)[1], "brume/").replaceAll("../../examples/", "examples/").replaceAll('method="post"', 'method="get"');
+// What a visitor receives, compressed. A font already is.
+function size(name) {
+  const kit = join(OUT, "brume");
+  if (name === "fonts/") return kilobytes(readdirSync(join(kit, name)).reduce((sum, file) => sum + statSync(join(kit, name, file)).size, 0));
+  return /\.(css|js|svg)$/.test(name) ? kilobytes(gzipSync(readFileSync(join(kit, name)), { level: 9 }).length) : "Never";
+}
+const kilobytes = (bytes) => `${Math.round(bytes / 1000)} KB`;
+
 function layout(source) {
   const page = PAGES[source];
-  const { body, contents } = source === INVENTORY ? overview() : render(source);
   const { title, lead } = described(source);
   const root = relative(dirname(page), ".") || ".";
   const section = sectionOf(source);
-  const front = page === "index.html";
+  const home = source === HOME;
   // A template may have the name of a component: Calendar, Dashboard.
-  const name = front ? "Brume, a design system in plain HTML and CSS" : escape(section === "Templates" && source !== TEMPLATES ? `${title} | Templates` : title);
+  const name = escape(section === "Templates" && source !== TEMPLATES ? `${title} | Templates` : title);
   const description = escape(lead).replaceAll('"', "&quot;");
-  const address = `${SITE}/${front ? "" : page}`;
+  const address = `${SITE}/${home ? "" : page}`;
   const html = `<!DOCTYPE html>
 <html lang="en" data-accent="cumulus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>${front ? name : `${name} | Brume`}</title>
+<title>${home ? name : `${name} | Brume`}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${address}">
 <meta property="og:type" content="website">
@@ -732,7 +773,7 @@ function layout(source) {
 <link rel="icon" href="${root}/logos/icons/cumulus.ico" sizes="48x48">
 <link rel="icon" href="${root}/logos/cumulus.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="${root}/logos/icons/cumulus.png">
-<link rel="alternate" type="text/markdown" href="${posix.basename(markdownPage(source))}">
+<link rel="alternate" type="text/markdown" href="${home ? "llms.txt" : posix.basename(markdownPage(source))}">
 <link rel="stylesheet" href="${root}/brume/brume.min.css">
 <script src="${root}/brume/brume.min.js"></script>
 <script src="${root}/brume/charts.min.js"></script>
@@ -783,29 +824,7 @@ ${icon("moon")}
 </div>
 </div>
 </header>
-<div class="page-section">
-<button class="btn" type="button" popovertarget="site-section">${section}${icon("chevron-down")}</button>
-<div id="site-section" popover>
-<nav class="nav" aria-label="${section}">
-${pages(source)}
-</nav>
-</div>
-</div>
-<main id="content">
-<div class="reading">
-<article>
-${headed(body, source)}${neighbours(source)}
-</article>
-${
-  contents.length > 1
-    ? `<nav class="contents" aria-labelledby="site-contents">
-<p id="site-contents">On this page</p>
-<ul>${contents.map(([id, text]) => `<li><a href="#${id}">${escape(text)}</a></li>`).join("")}</ul>
-</nav>`
-    : ""
-}
-</div>
-</main>
+${home ? front({ icon, size, demo }) : reading(source)}
 ${search(source)}
 </body>
 </html>
@@ -835,7 +854,7 @@ for (const file of readdirSync(join(OUT, "templates"), { recursive: true }).filt
 for (const [source, page] of Object.entries(PAGES)) {
   mkdirSync(dirname(join(OUT, page)), { recursive: true });
   writeFileSync(join(OUT, page), layout(source));
-  writeFileSync(join(OUT, markdownPage(source)), text(source));
+  if (source !== HOME) writeFileSync(join(OUT, markdownPage(source)), text(source));
 }
 const everything = Object.keys(SECTIONS).flatMap(sources);
 writeFileSync(
