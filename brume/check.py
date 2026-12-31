@@ -122,7 +122,6 @@ disclosure  .disclosure > summary a, .disclosure > summary button  never
 EMP-01      .empty > svg, .empty > img                  never
 empty       .empty:not(.chart *)                        needs  h2, h3, h4
 empty       .empty                                      needs  p
-empty       .empty:not(.panes *)                        needs  .btn
 empty       .empty                                      most 1  .btn
 ERR-01      .error-page h1                              never reads  (?i).*\b([45]\d\d|error|oops|erreur|oups)\b.*
 error-page  .error-page                                 needs  .brand

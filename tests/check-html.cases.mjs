@@ -268,7 +268,7 @@ export const RIGHT = {
   chart: ['<canvas data-chart="sales"></canvas>'],
   convos: ['<div class="convos"><a href="/older">Older messages</a></div>'],
   dialog: ['<my-term command="ls"></my-term>'],
-  empty: ['<div class="empty"><h2>No order</h2><p>Add one.</p><button class="btn">Add an order</button><dialog><button class="btn">Cancel</button></dialog></div>'],
+  empty: ['<div class="empty"><h2>No invitations</h2><p>They show here.</p></div>', '<div class="empty"><h2>No order</h2><p>Add one.</p><button class="btn">Add an order</button><dialog><button class="btn">Cancel</button></dialog></div>'],
   field: [`<div class="field">${["file", "checkbox", "radio", "range", "hidden"].map((type) => `<input type="${type}">`).join("")}</div>`],
   period: ['<tr data-hours="40"></tr>'],
   table: [`<div class="table"><table><caption>Orders</caption><thead>${items(2, `<th scope="col" :aria-sort="order"></th>`)}</thead></table></div>`],
