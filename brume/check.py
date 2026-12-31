@@ -254,6 +254,9 @@ share       .share tbody tr                             needs  data.number, [dat
 SIT-03      .site                                       most 2  .band-accent
 site        .band                                       needs  &[aria-labelledby], &[aria-label]
 site        .hero, .band-accent, .band-lift             needs  &.band
+site        .page-wide                                  needs  &.site
+site        .frame > iframe  needs  &[title][inert]
+site        iframe[data-accent]                         needs  &[data-logo]
 skeleton    .skeleton                                   needs  &[aria-hidden=true]
 skeleton    .skeleton                                   holds no  a[href]:not([tabindex="-1"]), button:not([disabled], [tabindex="-1"]), input:not([type=hidden], [disabled], [tabindex="-1"])
 EXT-03      .snippet pre                                never reads  (?s)\$ .*

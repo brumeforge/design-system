@@ -3,20 +3,24 @@
   const KEY = "brume-theme";
   const SWITCH = "[data-theme-switch]";
   const root = document.documentElement;
-  // Shown in a preview: the page around it gives the theme, and nothing chosen here is kept.
-  const previewed = window.frameElement?.matches(".preview > iframe");
+  // Shown in a preview, or as a live screen: the page around it gives the theme, and nothing chosen here is kept.
+  const frame = window.frameElement;
+  const around = frame?.matches(".preview > iframe, [inert]") ? parent.document.documentElement : null;
 
   // Reading or writing localStorage throws when the browser blocks site data: the choice then lasts for the page only.
   function stored() {
+    // A frame may ask for one theme: the same screen by day and by night.
+    if (frame?.dataset.theme) return frame.dataset.theme;
+    if (around) return around.dataset.theme ?? null;
     try {
-      return previewed ? parent.document.documentElement.dataset.theme ?? null : localStorage.getItem(KEY);
+      return localStorage.getItem(KEY);
     } catch {
       return null;
     }
   }
 
   function store(theme) {
-    if (previewed) return;
+    if (around) return;
     try {
       if (theme === "auto") localStorage.removeItem(KEY);
       else localStorage.setItem(KEY, theme);
@@ -68,8 +72,10 @@
   // After a return with the Back button, a page kept in memory missed the choices made since,
   // and Chrome ticks the option of the last visit again.
   addEventListener("pageshow", follow);
-  // Another tab made a choice.
-  if (previewed) new MutationObserver(show).observe(root, { attributeFilter: ["data-theme"] });
+  // A live screen follows the theme of the page around. A preview is dressed by that page, and only its switches have to
+  // agree. Elsewhere, another tab made the choice.
+  if (frame?.inert) new MutationObserver(follow).observe(around, { attributeFilter: ["data-theme"] });
+  else if (around) new MutationObserver(show).observe(root, { attributeFilter: ["data-theme"] });
   else addEventListener("storage", follow);
 
   // Inside the menu of a phone, itself a popover, the browser forgets the focus when the panel closes.
@@ -2337,7 +2343,9 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   const KEY = "brume-accent";
   const SWITCH = "[data-accent-switch]";
   // Shown in a preview: the page around it gives the color.
-  const previewed = window.frameElement?.matches(".preview > iframe");
+  const frame = window.frameElement;
+  const previewed = frame?.matches(".preview > iframe");
+  const live = !previewed && frame?.inert;
   const TOOLS = "[data-preview]";
   const root = document.documentElement;
   const frameOf = (tools) => document.getElementById(tools.dataset.preview);
@@ -2345,6 +2353,8 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   function wear(place, accent, logo) {
     if (place.documentElement.dataset.accent !== accent) place.documentElement.dataset.accent = accent;
+    // Around a live screen, the page may show no logo.
+    if (!logo) return;
     for (const image of place.querySelectorAll(".brand img, .page-art image, .so-far > header > img")) {
       // Not in a part that has a color of its own.
       if (image.closest("[data-accent]") !== place.documentElement) continue;
@@ -2360,6 +2370,13 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   // The address of the logo goes with the name: the page needs it before it has read the options.
   function stored() {
     if (previewed) return null;
+    // A live screen has the color of the page around it, unless it keeps the one of its own logo.
+    if (frame?.dataset.accent) return { accent: frame.dataset.accent, logo: new URL(frame.dataset.logo, parent.document.baseURI).href };
+    if (live) {
+      const { accent } = parent.document.documentElement.dataset;
+      const logo = parent.document.querySelector(".brand img")?.src;
+      return accent ? { accent, logo } : null;
+    }
     try {
       const [accent, logo] = (localStorage.getItem(KEY) ?? "").split(" ");
       return /^[a-z]+$/.test(accent) && logo ? { accent, logo } : null;
@@ -2401,7 +2418,8 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("DOMContentLoaded", follow);
   document.addEventListener("htmx:after:swap", follow);
   addEventListener("pageshow", follow);
-  addEventListener("storage", follow);
+  if (live) new MutationObserver(follow).observe(parent.document.documentElement, { attributeFilter: ["data-accent"] });
+  else addEventListener("storage", follow);
 
   /* The preview of a whole screen: its page, its width, its theme and its color. */
 

@@ -107,17 +107,77 @@ The page keeps the header of `page-top`. Its `<main>` holds strips that reach bo
 </body>
 ```
 
+## A wide page
+
+`page-wide` gives the header, the strips and the footer 1240 px instead of 1000, larger titles, and grounds that alternate instead of lines: `band-muted` on one strip out of two. For a page that shows more than it says.
+
+```html page site-wide
+<body class="page-top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="page-header">
+    <a class="brand" href="#content"><img src="/static/logo.svg" width="26" height="26" alt="">Harbor</a>
+  </header>
+  <main class="site page-wide" id="content">
+    <section class="band band-accent hero" aria-labelledby="wide-title">
+      <div>
+        <h1 id="wide-title">Every berth of the marina, on one page</h1>
+        <div>
+          <p>See which berths are free, who arrives tonight and what is left to invoice.</p>
+          <div class="actions"><a class="btn" href="/start">Start a 30-day trial</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="wide-screen">
+      <div class="band-intro">
+        <h2 id="wide-screen">The day at a glance</h2>
+        <p>What the harbor office opens every morning.</p>
+        <a class="link" href="/tour">See the tour<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-right"/></svg></a>
+      </div>
+      <div class="frame"><iframe src="page-side.html" title="The list of the berths" loading="lazy" inert></iframe></div>
+    </section>
+    <section class="band band-muted" aria-labelledby="wide-more">
+      <div class="band-intro">
+        <h2 id="wide-more">Made for the pontoon</h2>
+        <p>It reads in the sun, and holds in one hand.</p>
+      </div>
+      <div class="split">
+        <div><h3>Without a network</h3><p>The list of the day stays on the phone.</p></div>
+        <div><h3>At night</h3><p>The dark theme follows the device.</p></div>
+      </div>
+      <div class="split">
+        <div><h3>For the office</h3><p>One bill for the season, sent on the first of the month.</p></div>
+        <div><h3>For the skippers</h3><p>Their berth and the code of the gate, by text message.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="page-footer">
+    <div><p>© 2026 Harbor</p></div>
+  </footer>
+</body>
+```
+
+## A live screen
+
+A `frame` can hold a page of the application, in an `<iframe>`. It has the theme, the main color and the logo of the page around it, and follows them when they change. `inert` leaves it out of reach: it shows the product, and nobody gets lost in it. `data-theme` keeps one theme; `data-accent` and `data-logo`, together, keep one color and its logo.
+
+```html demo
+<div class="frame"><iframe src="page-side.html" title="The list of the berths, at night" data-theme="dark" data-accent="cirrus" data-logo="../../logos/cirrus.svg" loading="lazy" inert></iframe></div>
+```
+
 ## Contract
 
 | Class or element | Role |
 |---|---|
 | `site` | Required on `<main>`, in a `page-top`. Lets the strips reach both edges. |
+| `page-wide` | Added to `site`: 1240 px, and larger titles. |
 | `band` | Required on each part, a `<section>` named by its title. A thin line separates two plain strips. |
-| `band-intro` | The title of a strip, and one sentence. |
+| `band-muted` | In a `page-wide`, a gray strip between two plain ones. |
+| `band-intro` | The title of a strip, and one sentence. A [`link`](link.md) after them goes to the end of the line. |
 | `band-accent` | Added for a strip in the main color. Its links and its focus follow. The buttons in it are plain. |
 | `hero` | Added to the first strip. Holds one `<div>`: the `<h1>`, then a `<div>` with the text and the [`actions`](actions.md). |
 | `band-lift` | Added to the strip after the `hero`: what it holds rises over the color. |
-| `frame` | A piece of the product: a `<header>` with its title, then a [message](message.md), a [`split`](split.md) or any component. Its buttons are `inert`: they show the product, and do nothing here. |
+| `frame` | A piece of the product: a `<header>` with its title, then a [message](message.md), a [`split`](split.md) or any component. Its buttons are `inert`: they show the product, and do nothing here. Or a single `<iframe>`, a [live screen](#a-live-screen). |
+| `<iframe title="…" inert>` | A page of the same site that loads Brume. `data-theme` keeps it in `light` or `dark`; `data-accent` and `data-logo`, together, in the color of a logo. |
 | `account` | In the menu, leads to the sign-in page. |
 
 ## Rules
@@ -135,3 +195,4 @@ The page keeps the header of `page-top`. Its `<main>` holds strips that reach bo
 
 - `btn-primary` in a `band-accent`: the button has the color of its ground.
 - Three columns of icons with a title and a sentence each: use a [fact list](facts.md), or [instructions](procedure.md).
+- An `<iframe>` without `inert`: the keyboard enters it, and the wheel stops in it.

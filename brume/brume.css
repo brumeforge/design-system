@@ -7238,7 +7238,7 @@
     }
 
     .page-top {
-      --bar-gutter: max(var(--gutter) - 8px, (100% - 1016px) / 2);
+      --bar-gutter: max(var(--gutter) - 8px, (100% - var(--wide, 1000px) - 16px) / 2);
     }
 
     .page-top > .page-header {
@@ -10188,12 +10188,18 @@
 
   /* The page of a site: strips that reach both edges, their content on the width of the page. */
   .page-top > main.site {
+    --inset: max(var(--gutter), (100% - var(--wide, 1000px)) / 2);
     max-width: none;
     padding: 0;
   }
 
+  /* The header, the strips and the footer. */
+  .page-top:has(> .page-wide) {
+    --wide: 1240px;
+  }
+
   .band {
-    padding: 56px max(var(--gutter), (100% - 1000px) / 2);
+    padding: 56px var(--inset);
     scroll-margin-top: 8px;
   }
 
@@ -10212,7 +10218,8 @@
     text-wrap: balance;
   }
 
-  .band h3 {
+  /* A title of the site: the components of a strip keep their own. */
+  :where(.band) h3 {
     font-size: 16px;
     line-height: 24px;
   }
@@ -10224,6 +10231,57 @@
     font-size: 16px;
     line-height: 24px;
     text-wrap: pretty;
+  }
+
+  /* More room, and the ground tells the strips apart instead of a line. */
+  .page-wide > .band:not(.hero, .band-lift) {
+    padding-block: 88px;
+  }
+
+  .page-wide > .band + .band:not(.band-accent, .band-lift) {
+    border-top: 0;
+  }
+
+  .page-wide > .band:not(.band-muted, .band-accent) + .band:not(.band-muted, .band-accent, .band-lift) {
+    padding-top: 24px;
+  }
+
+  .page-wide > .band-muted {
+    background: var(--ground-muted);
+  }
+
+  .page-wide .band-intro > h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .page-wide .band-intro > p {
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  /* Where to read more, at the end of the line. */
+  .band > .band-intro:has(> .link) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 32px;
+    align-items: end;
+  }
+
+  .band > .band-intro:has(> .link) > h2 {
+    grid-column: 1 / -1;
+  }
+
+  .page-wide > .band > .band-intro + * {
+    margin-top: 36px;
+  }
+
+  .band > .split + .split {
+    margin-top: 44px;
+    padding-top: 36px;
+    border-top: 1px solid var(--edge);
   }
 
   /* In the main color. */
@@ -10285,6 +10343,19 @@
     border: 1px solid var(--edge);
     border-radius: var(--radius);
     background: var(--ground);
+  }
+
+  /* A whole screen, live. */
+  .frame:has(> iframe) {
+    overflow: hidden;
+    background: var(--canvas);
+  }
+
+  .frame > iframe {
+    display: block;
+    width: 100%;
+    height: 600px;
+    border: 0;
   }
 
   .frame > header {
@@ -10356,6 +10427,19 @@
   @media (max-width: 760px) {
     .band {
       padding-block: 40px;
+    }
+
+    .page-wide > .band:not(.hero, .band-lift) {
+      padding-block: 56px;
+    }
+
+    .band > .band-intro:has(> .link) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 10px;
+    }
+
+    .frame > iframe {
+      height: 520px;
     }
 
     .band h2 {
@@ -10662,7 +10746,7 @@
   }
 
   .page-top > .page-footer {
-    padding-inline: max(var(--gutter), (100% - 1000px) / 2);
+    padding-inline: max(var(--gutter), (100% - var(--wide, 1000px)) / 2);
   }
 
   @media (min-width: 760.02px) {
