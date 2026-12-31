@@ -23,6 +23,7 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | `brume.min.css`, `brume.min.js`, `charts.min.js` | Les mêmes, minifiés : ce que les applications chargent. Écrits par une version, jamais dans une branche. |
 | `icons.svg` | Les icônes Tabler retenues, dans un seul fichier |
 | `drawings.svg` | Les dessins des pages d'erreur, aux couleurs du thème |
+| `mist.svg` | La brume au pied du menu de gauche, chargée par `brume.css` |
 | `fonts/` | Geist et JetBrains Mono |
 | `licenses/` | Licences des polices et des icônes |
 | `check.py` | [Vérifie le HTML](check-html.md) d'une application, d'après la feuille de style et les fiches livrées à côté |

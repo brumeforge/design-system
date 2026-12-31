@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -425,15 +427,26 @@ test.describe("the menu in the main colour", () => {
       return color;
     }, value);
   const token = (page, name) => resolve(page, `var(--${name})`);
-  // A whole column of the main colour would dazzle next to the data of a dark page.
-  const NIGHT = "color-mix(in oklab, var(--accent), var(--canvas))";
+  // The column on the left is a sky: deeper than the main colour by day, halfway to the page at night.
+  const DAY = "color-mix(in oklab, var(--accent) 76%, black)";
+  const NIGHT = "color-mix(in oklab, var(--accent) 45%, var(--canvas))";
+  const VEILS = [...readFileSync(join(import.meta.dirname, "../brume/mist.svg"), "utf8").matchAll(/fill-opacity="([\d.]+)"/g)].map(([, part]) => Number(part));
+  // Where the bands of mist overlap: the lightest ground, so the hardest one for white words.
+  const misted = (sky) => VEILS.reduce((ground, part) => `color-mix(in srgb, white ${part * 100}%, ${ground})`, sky);
+  // axe gives no opinion on a text above an image: the header gets one plain colour instead.
+  const unreadable = async (page, ground) => {
+    await header(page).evaluate((header, color) => (header.style.background = color), await resolve(page, ground));
+    const { violations, incomplete } = await new AxeBuilder({ page }).include(".page-header").withRules("color-contrast").analyze();
+    await header(page).evaluate((header) => header.removeAttribute("style"));
+    return [...violations, ...incomplete].flatMap((v) => v.nodes.map((n) => n.target));
+  };
 
   test.beforeEach(({ page }) => page.goto("/_site/docs/components/page-top.html"));
 
   for (const [layout, colorScheme, ground] of [
     ["page-top", "light", "var(--accent)"],
     ["page-top", "dark", "var(--accent)"],
-    ["page-side", "light", "var(--accent)"],
+    ["page-side", "light", DAY],
     ["page-side", "dark", NIGHT],
   ]) {
     test(`${layout} follows the logo, and its words hold on every colour, ${colorScheme}`, async ({ page }) => {
@@ -444,11 +457,45 @@ test.describe("the menu in the main colour", () => {
         await page.evaluate((cloud) => (document.documentElement.dataset.accent = cloud), cloud);
         await expect(header(page)).toHaveCSS("background-color", await resolve(page, ground));
         await nav(page).getByRole("link", { name: "Groups" }).hover();
-        const { violations } = await new AxeBuilder({ page }).include(".page-header").withRules("color-contrast").analyze();
-        expect(violations.flatMap((v) => v.nodes.map((n) => n.target)), cloud).toEqual([]);
+        expect(await unreadable(page, layout === "page-side" ? misted(ground) : ground), cloud).toEqual([]);
       }
     });
   }
+
+  test("the mist lies at the bottom of the column, and nowhere else", async ({ page }) => {
+    const image = () => header(page).evaluate((header) => getComputedStyle(header).backgroundImage);
+    await page.setViewportSize(WIDE);
+    expect(await image()).toBe("none");
+    await page.goto("/_site/docs/components/page-side.html");
+    const [, address] = (await image()).match(/^url\("(.+\/mist\.svg)"\)$/);
+    expect((await page.request.get(address)).ok()).toBe(true);
+    await page.setViewportSize(PHONE);
+    expect(await image()).toBe("none");
+    await page.setViewportSize(WIDE);
+    await page.emulateMedia({ forcedColors: "active" });
+    expect(await image()).toBe("none");
+  });
+
+  test("the small words beside the calendars hold on the mist, where a low screen puts them", async ({ page }) => {
+    await page.goto("/_site/templates/calendar/index.html");
+    await page.setViewportSize(WIDE);
+    for (const [colorScheme, sky] of [["light", DAY], ["dark", NIGHT]]) {
+      await page.emulateMedia({ colorScheme });
+      for (const cloud of CLOUDS) {
+        await page.evaluate((cloud) => (document.documentElement.dataset.accent = cloud), cloud);
+        expect(await unreadable(page, misted(sky)), `${cloud} ${colorScheme}`).toEqual([]);
+      }
+    }
+  });
+
+  test("at night, the initials and the opened theme stand out from the mist", async ({ page }) => {
+    await page.goto("/_site/docs/components/page-side.html");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.setViewportSize(WIDE);
+    await page.getByRole("button", { name: "Theme" }).click();
+    for (const part of [header(page).locator(".avatar"), header(page).locator(".theme > .btn")])
+      await expect(part).toHaveCSS("background-color", await resolve(page, NIGHT));
+  });
 
   for (const colorScheme of ["light", "dark"]) {
     test(`the line of the current page has the colour of the words of the bar, ${colorScheme}`, async ({ page }) => {
@@ -535,6 +582,6 @@ test.describe("the menu in the main colour", () => {
     await page.setViewportSize(PHONE);
     await button(page).click();
     await page.setViewportSize(WIDE);
-    await expect(page.locator(".page-menu")).toHaveCSS("background-color", await token(page, "accent"));
+    await expect(page.locator(".page-menu")).toHaveCSS("background-color", await resolve(page, DAY));
   });
 });

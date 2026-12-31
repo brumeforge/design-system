@@ -9,7 +9,7 @@ The frame of each screen once signed in: menu, account and content.
 - **Menu at the top and section on the left**, `page-top` with `page-section`: a site of several dozen pages. An application does not need it.
 - **Do not use it** for a page without a menu, such as the sign-in page, nor for an [error page](error-page.md).
 
-The menu takes the [main color](../theming.md) of the application, which is recognized at a glance: the bar at the top, or the whole column on the left. In the dark theme, the column goes down into the night, so that it does not dazzle next to the data. Nothing to write for that.
+The menu takes the [main color](../theming.md) of the application, which is recognized at a glance: the bar at the top, or the whole column on the left. The column is a sky: a deeper shade of that color, with two bands of mist at its foot. In the dark theme, it goes down into the night, so that it does not dazzle next to the data. Nothing to write for that.
 
 Under 760 px, the first two look alike: the [menu](nav.md) waits behind a "Menu" button.
 

@@ -23,7 +23,7 @@
 | Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. Sur téléphone, les deux s'ouvrent avec un bouton « Menu ». Un niveau sous le menu, un lien de retour ; plus bas, un fil d'Ariane, qui s'arrête au parent. |
 | Menu actif | Texte en encre, icône à la couleur de l'application. Dans la barre du haut, texte, icône et trait blancs ; dans le menu à gauche et sur téléphone, une pastille claire. En sombre, celle du menu à gauche est plus claire que la colonne, avec un texte et une icône blancs. |
 | Barre du haut | À la couleur du logo, texte blanc, dans les deux thèmes. Ce qui s'ouvre depuis la barre garde les couleurs de la page. |
-| Menu à gauche d'une application | Toute la colonne à la couleur du logo, texte blanc. En sombre, la même teinte à mi-chemin du fond de la page : vive, elle éblouirait à côté des données. |
+| Menu à gauche d'une application | Toute la colonne est un ciel à la couleur du logo, texte blanc. Il est plus profond que la couleur vive (76 %), et deux bandes de brume l'éclaircissent en bas : sur la couleur vive, le texte blanc ne s'y lirait plus. En sombre, la même teinte à mi-chemin du fond de la page (45 %) : vive, elle éblouirait à côté des données. |
 | Barre du haut et menu de section ensemble | Le menu en `ground-muted`, la page blanche en clair, `canvas` en sombre : le menu et la page ne se confondent pas. |
 | Titres du menu | Graisse 600, sans icône ; les entrées ont une icône. Sur un fond gris, les titres sont en encre et les entrées en gris. Sur la couleur du logo, tout est blanc : c'est la seule couleur lisible. |
 | Étapes d'un parcours | Avec un menu en haut : en colonne, à gauche du formulaire. Avec un menu à gauche : en ligne, au-dessus. Sur téléphone : « Étape 3 sur 4 » et un trait par étape. |
@@ -65,6 +65,7 @@
 | Pastille claire dans la barre du haut | Le trait lui a été préféré |
 | Barre du haut grise, ou trois gris qui descendent de la barre à la page | Trop neutre : la couleur du logo lui a été préférée |
 | Menu à gauche gris, ou coloré en tête seulement | Moins reconnaissable : la colonne entière lui a été préférée |
+| Menu à gauche tout uni, à la couleur vive du logo | La brume, signature des logos et des mails, y manquait |
 | Menu à gauche presque noir en sombre (34 %) | Le brun et le vert ne se reconnaissent plus |
 | Trait bleu dans le menu à gauche | La pastille lui a été préférée |
 | Titres du menu gris, comme les entrées | On ne les distinguait pas |
