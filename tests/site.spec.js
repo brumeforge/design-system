@@ -9,9 +9,9 @@ const CARDS = docs("docs/components").map((file) => `docs/components/${file.repl
 const INTERNAL = ["README.md", "direction-artistique.md", "technique.md"];
 const GUIDES = docs("docs")
   .filter((file) => !INTERNAL.includes(file))
-  .map((file) => (file === "introduction.md" ? "index.html" : `docs/${file.replace(/md$/, "html")}`));
+  .map((file) => `docs/${file.replace(/md$/, "html")}`);
 const TEMPLATES = docs("docs/templates").map((file) => `docs/templates/${file.replace("README", "index").replace(/md$/, "html")}`);
-const PAGES = [...GUIDES, "docs/changelog.html", ...CARDS, ...TEMPLATES];
+const PAGES = ["index.html", ...GUIDES, "docs/changelog.html", ...CARDS, ...TEMPLATES];
 
 for (const path of PAGES) {
   test.describe(path, () => {
@@ -85,7 +85,9 @@ test("the menus reach every page, and mark the section and the page", async ({ p
     expect(await hrefs(menu.locator("[aria-current]"))).toEqual([start]);
     reached.push(...(await hrefs(menu.getByRole("link"))));
   }
-  expect(reached.toSorted()).toEqual(PAGES.toSorted());
+  // The front page is not in them: the name of the site leads to it.
+  expect(await page.locator(".brand").evaluate((link) => link.pathname)).toBe("/_site/index.html");
+  expect([...reached, "index.html"].toSorted()).toEqual(PAGES.toSorted());
 });
 
 test("the menu puts every component under its family", async ({ page }) => {
