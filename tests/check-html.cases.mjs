@@ -162,6 +162,7 @@ export const WRONG = {
   quota: ['<div class="quota"></div>'],
   ranking: [`<table class="ranking"><tbody>${TR}</tbody></table>`],
   reading: ['<div class="reading"></div>'],
+  reel: ['<ul class="reel"><li></li></ul>'],
   rows: ['<ul class="rows"><li></li></ul>'],
   search: [
     `<body>${items(2, '<dialog class="dialog search"></dialog>')}</body>`,

@@ -225,6 +225,8 @@ progress    .progress                                   needs  progress[id][valu
 PRO-02      .prose .btn, .prose .field, .prose .badge, .prose .message  never
 PRO-04      .prose img                                  needs  &[alt][width][height]
 prose       .prose-small, .prose-reading                needs  &.prose
+reel        .reel                                       needs  &[tabindex="0"][aria-label]
+reel        .reel > li                                  needs  > a
 QUO-01      .quota                                      needs  p strong
 quota       .quota                                      needs  label
 quota       .quota                                      needs  meter[min][max][value][low][high][optimum]
@@ -258,7 +260,7 @@ SIT-03      .site                                       most 2  .band-accent
 site        .band                                       needs  &[aria-labelledby], &[aria-label]
 site        .hero, .band-accent, .band-lift             needs  &.band
 site        .page-wide                                  needs  &.site
-site        .frame > iframe, .compare > iframe  needs  &[title][inert]
+site        .frame > iframe, .compare > iframe, .reel iframe  needs  &[title][inert]
 site        iframe[data-accent]                         needs  &[data-logo]
 skeleton    .skeleton                                   needs  &[aria-hidden=true]
 skeleton    .skeleton                                   holds no  a[href]:not([tabindex="-1"]), button:not([disabled], [tabindex="-1"]), input:not([type=hidden], [disabled], [tabindex="-1"])
