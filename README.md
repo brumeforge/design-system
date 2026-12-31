@@ -1,52 +1,130 @@
+<div align="center">
+
+<img src="logos/cumulus.svg" width="88" height="88" alt="">
+
 # Brume
 
-Le design system des applications web de Brumeforge : du CSS, un peu de JavaScript, des polices et des icônes. Rien à installer ni à compiler, quel que soit le langage de l'application.
+**The design system for web apps written in plain HTML.**<br>One folder to copy. No package, no build step, no framework.
 
-La dépendance va dans un seul sens : une application copie Brume, et ce dépôt ne connaît aucune application.
+[![Tests](https://github.com/brumeforge/design-system/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/brumeforge/design-system/actions/workflows/test.yml) [![Version](https://img.shields.io/github/v/tag/brumeforge/design-system?label=version&color=005ce9)](https://github.com/brumeforge/design-system/tags) [![License: MIT](https://img.shields.io/badge/license-MIT-005ce9)](LICENSE)
 
-**État.** Le socle est prêt (couleurs, police, icônes, thème). Les composants arrivent un par un, voir [l'inventaire](docs/components/README.md).
+[Documentation](https://brumeforge.github.io/design-system/) · [Components](https://brumeforge.github.io/design-system/docs/components/) · [Templates](https://brumeforge.github.io/design-system/docs/templates/) · [Changelog](https://brumeforge.github.io/design-system/docs/changelog.html)
 
-## Intégrer Brume
+<p>
+<a href="https://brumeforge.github.io/design-system/docs/templates/dashboard.html">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+    <img src="docs/images/dashboard-light.png" alt="A monitoring dashboard made with Brume: a teal menu on the left, a warning about a slow service, four key figures, a bar chart of the requests per day and their share by service.">
+  </picture>
+</a>
+</p>
 
-1. Copier le dossier `brume/` de la dernière [version](https://github.com/brumeforge/design-system/tags) dans les fichiers statiques de l'application.
-2. Le charger dans chaque page :
+</div>
 
-   ```html
-   <link rel="stylesheet" href="/static/brume/brume.min.css">
-   <script src="/static/brume/brume.min.js"></script>
-   ```
+Brume (French for *mist*) gives an app its look and its behavior: a stylesheet, a little JavaScript, two typefaces and a set of icons. You write the HTML in the templates of your own language, Django, Rails, Go, PHP or any other.
 
-   Le script se place dans `<head>`, sans `defer` : un thème forcé s'applique ainsi avant l'affichage. Une page qui a des [graphiques](docs/components/chart.md) charge aussi `charts.min.js`. Les mêmes fichiers sans `.min` sont là pour être lus.
+- **More than 70 components**, from the button to the calendar, each with its HTML to copy, its rules and its common mistakes.
+- **Whole screens to start from**: dashboard, mail, calendar, records, settings, sign-in, error pages and more.
+- **Light and dark**, following the device or the choice of the person.
+- **One main color per app**, taken from its logo, for menus, buttons, links and charts.
+- **Works without JavaScript** wherever the browser allows it. Scripts only improve what is already there.
+- **Strict security policy**: no inline script, no inline style, no request to another server.
+- **Accessibility**: Brume aims at WCAG 2.2 AA, and every example is tested with axe in both themes.
+- **Emails** in the same colors, in HTML and plain text.
+- **Ready for AI agents**: the folder carries its own guide and the page of every component.
 
-3. Si l'application a une politique de sécurité (CSP), autoriser `style-src`, `script-src`, `font-src` et `img-src` sur `'self'`. Ajouter `media-src` pour l'[audio](docs/components/audio.md) et la [vidéo](docs/components/video.md).
+## A look of its own for each app
 
-**Attention au cache.** L'adresse d'un fichier doit changer avec son contenu, sinon les navigateurs gardent l'ancienne version : voir [la mise en production](docs/production.md).
+One kit, and one attribute for the color: `data-accent`. Select a screen to try it live, in any color and at any size.
 
-**Ne jamais modifier le dossier copié.** Pour mettre à jour, le remplacer en entier. Pour détecter une retouche : `cd brume && sha256sum -c SHA256SUMS`. Les empreintes ne sont justes que dans une version : entre deux, celles de `main` ne correspondent pas aux fichiers.
+<table>
+  <tr>
+    <td width="50%">
+      <a href="https://brumeforge.github.io/design-system/docs/templates/calendar.html">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/images/calendar-dark.png">
+          <img src="docs/images/calendar-light.png" alt="A calendar in indigo: a week with its events, and the list of calendars on the left.">
+        </picture>
+      </a>
+      <p align="center"><b>Calendar</b> · <code>cumulonimbus</code></p>
+    </td>
+    <td width="50%">
+      <a href="https://brumeforge.github.io/design-system/docs/templates/records.html">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/images/records-dark.png">
+          <img src="docs/images/records-light.png" alt="A list of orders in raspberry: a menu at the top, filters, and a table with statuses, dates and amounts.">
+        </picture>
+      </a>
+      <p align="center"><b>List and record</b> · <code>cirrostratus</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="https://brumeforge.github.io/design-system/docs/templates/first-steps.html">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/images/first-steps-dark.png">
+          <img src="docs/images/first-steps-light.png" alt="The last of three first steps, in terracotta: a file being checked, beside a sheet that sums up what is already set.">
+        </picture>
+      </a>
+      <p align="center"><b>First steps</b> · <code>lenticularis</code></p>
+    </td>
+    <td width="50%">
+      <a href="https://brumeforge.github.io/design-system/docs/templates/settings.html">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.png">
+          <img src="docs/images/settings-light.png" alt="Security settings in purple: password, passkeys and second step, with a menu on the left.">
+        </picture>
+      </a>
+      <p align="center"><b>Settings</b> · <code>stratocumulus</code></p>
+    </td>
+  </tr>
+</table>
 
-## Thème
+## Quick start
 
-La page suit le système, même sans JavaScript. Pour laisser le choix entre Auto, Clair et Sombre, copier le [réglage du thème](docs/components/theme.md). `brume.js` l'affiche, coche la bonne option et retient le choix dans le navigateur.
+**1. Copy the folder.** Download the latest [version](https://github.com/brumeforge/design-system/tags) and put its `brume/` in the static files of your app.
 
-## Icônes
-
-```html
-<svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#search"/></svg>
+```sh
+cp -r design-system/brume my-app/static/
 ```
 
-Une icône seule dans un bouton ne suffit pas : le bouton porte aussi un nom (`aria-label`).
-
-## Adapter
-
-La couleur principale d'une application est celle de son logo. Elle se choisit une fois, sur la page :
+**2. Load it** in the `<head>` of each page. The script has no `defer`, so that a theme chosen earlier applies before the first paint.
 
 ```html
-<html lang="fr" data-accent="cirrus">
+<link rel="stylesheet" href="/static/brume/brume.min.css">
+<script src="/static/brume/brume.min.js"></script>
 ```
 
-La valeur est le nom d'un des [douze nuages](logos/README.md). Boutons, liens, sélection et graphiques à une seule série suivent. Sans cet attribut, l'accent est bleu.
+A page with [charts](https://brumeforge.github.io/design-system/docs/components/chart.html) also loads `charts.min.js`.
 
-Le CSS de l'application passe toujours devant celui de Brume, sans `!important`. Pour une autre couleur, redéfinir ensemble `--accent`, `--on-accent`, `--link` et `--selection`, avec une valeur par thème :
+**3. Write HTML.**
+
+```html
+<form class="form" method="post">
+  <div class="field">
+    <label for="name">Display name</label>
+    <input class="input" id="name" name="name" autocomplete="name">
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#check"/></svg>
+      Save profile
+    </button>
+  </div>
+</form>
+```
+
+Next: [a complete first page](https://brumeforge.github.io/design-system/docs/first-page.html), then [Production](https://brumeforge.github.io/design-system/docs/production.html) for the cache and the compression.
+
+## Make it yours
+
+Choose one of the [twelve clouds](https://brumeforge.github.io/design-system/docs/logos.html): each is a logo, and the color that goes with it.
+
+```html
+<html lang="en" data-accent="cirrus">
+```
+
+For a color of your own, set four variables. Your stylesheet always wins over Brume, without `!important`:
 
 ```css
 :root {
@@ -57,40 +135,67 @@ Le CSS de l'application passe toujours devant celui de Brume, sans `!important`.
 }
 ```
 
-Le texte doit garder un contraste d'au moins 4,5:1. Les rôles de chaque couleur sont dans [la direction artistique](docs/direction-artistique.md#couleurs).
+[Theming](https://brumeforge.github.io/design-system/docs/theming.html) gives the contrasts to keep.
 
-## Vérifier le HTML
+**Never edit the copied folder**: an update replaces it whole. To find an edit made by mistake, run `sha256sum -c SHA256SUMS` in it.
+
+## Work with an AI agent
+
+Add this to the `AGENTS.md` or the `CLAUDE.md` of your project. The agent then reads the rules of the version that you have, even offline.
+
+```md
+The interface uses Brume. Read static/brume/AGENTS.md before writing HTML,
+then the page of each component you use. Never edit static/brume/.
+```
+
+The documentation also comes as [`llms.txt`](https://brumeforge.github.io/design-system/llms.txt). See [AI agents](https://brumeforge.github.io/design-system/docs/ai-agents.html).
+
+## Check your HTML
 
 ```sh
 python3 static/brume/check.py pages/
 ```
 
-La commande signale les classes et les icônes que Brume n'a pas, et les écarts avec le contrat des composants et les règles des fiches : voir [la page qui la décrit](docs/check-html.md).
+It lists the classes and the icons that Brume does not have, and what departs from the contract of the components or from their rules. It needs Python, and nothing else. See [Check your HTML](https://brumeforge.github.io/design-system/docs/check-html.html).
 
-## Logos
+## Browser support
 
-Un nuage par application, à prendre dans [`logos/`](logos/README.md).
+| Chrome, Edge | Firefox | Safari |
+|---|---|---|
+| 123 | 125 | 17.5 |
 
-## Mails
+These are the first versions with the features that Brume needs. The tests run in the latest Chromium, Firefox and WebKit. [More about browsers](https://brumeforge.github.io/design-system/docs/browser-support.html).
 
-Des mails prêts à reprendre, aux couleurs de chaque nuage, dans `mails/`. Copier le dossier du nuage de l'application, et lui seul : voir [la page des mails](docs/templates/emails.md).
+## Status
 
-## Travailler sur Brume
+Brume is in version 0: a new minor version may ask you to change some HTML. The [changelog](CHANGELOG.md) then shows it before and after. Screen readers are [not tested yet](https://brumeforge.github.io/design-system/docs/accessibility.html).
+
+It draws working screens: lists, forms, settings, dashboards. It has no components for React or Vue.
+
+## What is in this repository
+
+| Folder | Content |
+|---|---|
+| [`brume/`](brume) | The kit: the only folder that an app needs |
+| [`templates/`](templates) | Whole screens to copy |
+| [`mails/`](mails) | Emails to copy, in one folder per logo |
+| [`logos/`](logos) | The twelve clouds, and their icons for the browser tab and the home screen |
+| [`docs/`](docs) | The source of the documentation, in Markdown |
+| [`tests/`](tests) | Playwright tests, run on the examples of the documentation |
+
+## Contributing
+
+Issues and pull requests are welcome. For a new component or a change of look, open an issue first.
 
 ```sh
 npm ci
 npx playwright install
-npm test
+npm run site   # builds the documentation in _site/
+npm test       # runs the tests in Chromium, Firefox and WebKit
 ```
 
-`npm run site` construit la documentation dans `_site/`. Elle est tirée des fichiers Markdown et mise en ligne à chaque changement de `main`.
+[Contributing](https://brumeforge.github.io/design-system/docs/contributing.html) says what a component needs, and [`AGENTS.md`](AGENTS.md) holds the complete rules, for people as well as for agents.
 
-Pour concevoir, ajouter ou réviser un composant avec Claude Code : `/component <nom>`.
+## License
 
-Après avoir changé une fiche, ajouté une icône, changé une couleur ou mis à jour une dépendance, lancer `npm run build` : il remet à jour les fiches livrées avec le kit, les icônes, les polices, les licences et les mails.
-
-`brume/VERSION`, `brume/SHA256SUMS` et les fichiers `.min` ne changent que lors d'une version, jamais dans une branche. Depuis un `main` à jour, `npm run release -- <patch|minor|major>` les met à jour, crée le commit et son tag, puis affiche la commande qui les publie.
-
-## Licence
-
-[MIT](LICENSE). Les polices et les icônes gardent la leur, dans `brume/licenses/`.
+[MIT](LICENSE). The typefaces, [Geist](https://github.com/vercel/geist-font) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), and the [Tabler](https://tabler.io/icons) icons keep [their own licenses](brume/licenses).
