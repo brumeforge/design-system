@@ -84,6 +84,9 @@ chart       .chart[data-chart]:not([data-chart=bars], [data-chart=lines], [data-
 chart       .chart-tall                                 needs  &.chart
 check       .check                                      needs  input
 check       fieldset.field                              needs  legend
+CMP-01      .compare                                    needs  > input[type=range][aria-label]
+compare     .compare                                    needs  > input[hidden]
+compare     .compare                                    needs  > span[aria-hidden=true]
 switch      .switch                                     needs  input[role=switch]
 CHP-08      .input[maxlength]:not(.input-code)          never
 CHP-14      .input-code[maxlength]                      never
@@ -255,7 +258,7 @@ SIT-03      .site                                       most 2  .band-accent
 site        .band                                       needs  &[aria-labelledby], &[aria-label]
 site        .hero, .band-accent, .band-lift             needs  &.band
 site        .page-wide                                  needs  &.site
-site        .frame > iframe  needs  &[title][inert]
+site        .frame > iframe, .compare > iframe  needs  &[title][inert]
 site        iframe[data-accent]                         needs  &[data-logo]
 skeleton    .skeleton                                   needs  &[aria-hidden=true]
 skeleton    .skeleton                                   holds no  a[href]:not([tabindex="-1"]), button:not([disabled], [tabindex="-1"]), input:not([type=hidden], [disabled], [tabindex="-1"])

@@ -11067,6 +11067,95 @@
     }
   }
 
+  /* Two views of the same screen, and a line to slide from one to the other. */
+  .compare {
+    position: relative;
+    container-type: inline-size;
+    height: 660px;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+  }
+
+  .compare > :nth-child(-n + 2) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .compare > :nth-child(2) {
+    clip-path: inset(0 0 0 calc(var(--split, 50) * 1%));
+  }
+
+  /* The whole surface slides it. */
+  .compare > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  .compare > span {
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--split, 50) * 1%);
+    display: grid;
+    place-content: center;
+    width: 2px;
+    background: var(--accent);
+    translate: -1px 0;
+    pointer-events: none;
+  }
+
+  .compare > span > .icon {
+    box-sizing: content-box;
+    padding: 9px;
+    background: var(--accent);
+    color: var(--on-accent);
+    /* Whole at both ends of the line. */
+    translate: calc(clamp(18px, var(--split, 50) * 1cqw, 100cqw - 18px) - var(--split, 50) * 1cqw) 0;
+  }
+
+  .compare > span > .icon:first-child {
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .compare > span > .icon:last-child {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .compare:has(> input:focus-visible) {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  /* Without the script, nothing slides and a screen keeps no theme: one view is enough. */
+  @media (scripting: none) {
+    .compare > :is(:nth-child(2), span) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .compare {
+      height: 560px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .compare > span,
+    .compare > span > .icon {
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+
   /* Instructions to follow in order, each with what it needs. */
   .procedure {
     display: grid;

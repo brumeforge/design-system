@@ -26,6 +26,7 @@ const CARD_ICONS = {
   check: "checkbox",
   code: "number-123",
   codes: "key",
+  compare: "arrows-left-right",
   convos: "messages",
   date: "calendar-event",
   dialog: "app-window",
