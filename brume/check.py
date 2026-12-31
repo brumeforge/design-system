@@ -406,6 +406,10 @@ class Element:
     def is_in_silence(self):
         return any(e.is_silent() for e in self.around())
 
+    def is_in_picture(self):
+        """What an element hidden from screen readers holds is a picture of a component: a preview, a miniature."""
+        return self.parent is not None and self.parent.is_in_silence()
+
     def is_apart(self, inside=None, silence=True):
         """Not on the screen when the page opens, or over it: a dialog, a panel, another view. Seen from `inside`, if given.
         With `silence`, a picture of a component too: its links still stop the keyboard."""
@@ -568,8 +572,7 @@ def broken_checks(page):
         names = [next((p[key] for p in steps[0][1] for key in ("cls", "tag", "attr") if p[key]), None) for steps in read_selector(selector)]
         candidates = page.elements if None in names else dict.fromkeys(e for name in names for e in by_name[name])
         for element in candidates:
-            # What an element hidden from screen readers holds is a picture of a component: a preview, a miniature.
-            if matches(element, selector) and not (element.parent and element.parent.is_in_silence()):
+            if matches(element, selector) and not element.is_in_picture():
                 yield from ((e, code, RULES.get(code) or message) for e, message in broken(element, selector, how, "".join(what)))
 
 
@@ -674,7 +677,7 @@ def broken_links(page):
         attribute = re.search(r"\[([\w-]+)", selector)[1]
         for element in page.elements:
             for name in (element.attrs.get(attribute) or "").split() if attribute in element.attrs and matches(element, selector) else ():
-                if name not in ids:
+                if name not in ids and not element.is_in_picture():
                     yield element, "id", f'{attribute}: no element has the id "{name}"'
 
 

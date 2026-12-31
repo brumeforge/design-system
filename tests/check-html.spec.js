@@ -233,7 +233,10 @@ test("every attribute that holds an id is followed, on the elements of Brume", (
     '<figure class="image" data-viewer="gone"></figure>',
     '<fieldset class="segmented" data-views="gone"></fieldset>',
   ];
-  for (const html of holders) expect(about("id", checkHtml(`<body>${html}</body>`).lines), html).toHaveLength(1);
+  for (const html of holders) {
+    expect(about("id", checkHtml(`<body>${html}</body>`).lines), html).toHaveLength(1);
+    expect(about("id", checkHtml(`<body><div aria-hidden="true"><p>${html}</p></div></body>`).lines), html).toEqual([]);
+  }
   expect(checkHtml('<body><p data-views="1234"></p><template><i id="a"></i></template><template><i id="a"></i></template><i id="a"></i></body>').lines).toEqual([]);
 });
 
@@ -251,6 +254,26 @@ test("a comment ignores a problem in the next element, and gives the reason", ()
 test("a preview hidden from screen readers is not checked as a component", () => {
   expect(checkHtml('<div aria-hidden="true"><a class="back">Back</a></div>').lines).toEqual([]);
 });
+
+test("a preview hidden from screen readers keeps its ids unique, and can be the target of a link", () => {
+  const preview = '<div aria-hidden="true"><p id="a"></p></div>';
+  expect(checkHtml(`<body><p id="a"></p>\n${preview}</body>`).lines).toEqual(['stdin:2  id  the id "a" is already used on line 1']);
+  expect(checkHtml(`<body><p aria-describedby="a"></p>${preview}</body>`).lines).toEqual([]);
+  // The element that is hidden is not inside a preview: its own link still counts.
+  expect(checkHtml('<body><label for="gone" aria-hidden="true">Name</label></body>').lines).toEqual(['stdin:1  id  for: no element has the id "gone"']);
+});
+
+// The whole site takes long to read: in parts, the tests share it between them.
+const SITE_PAGES = readdirSync(join(ROOT, "_site"), { recursive: true }).filter((file) => file.endsWith(".html"));
+for (const part of [0, 1, 2, 3]) {
+  test(`no page of the site has a problem of id, part ${part + 1} of 4`, () => {
+    const pages = SITE_PAGES.filter((_, i) => i % 4 === part).map((file) => join(ROOT, "_site", file));
+    const { lines, stderr } = check(pages);
+    expect(pages.length).toBeGreaterThan(50);
+    expect(stderr).toContain(`Files: ${pages.length},`);
+    expect(about("id", lines)).toEqual([]);
+  });
+}
 
 test("the problems of a page are in the order of its lines", () => {
   const { lines } = checkHtml('<button></button>\n<b class="btn-blue"></b>\n<a>Delete</a>');
