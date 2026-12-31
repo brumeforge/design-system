@@ -586,3 +586,18 @@ test.describe("the menu in the main colour", () => {
     await expect(page.locator(".page-menu")).toHaveCSS("background-color", await resolve(page, DAY));
   });
 });
+
+for (const [card, name] of [["page-top", "Theme"], ["page-section", "Theme"], ["page-account", "Camille Roussel"]]) {
+  test(`in the bar of ${card}, what "${name}" opens starts under the bar and ends with its button`, async ({ page }) => {
+    await page.goto(`/_site/docs/components/${card}.html`);
+    for (const width of [800, 1100, 2560]) {
+      await page.setViewportSize({ width, height: 700 });
+      const opener = page.getByRole("button", { name });
+      await opener.click();
+      const [bar, from, panel] = await Promise.all([page.locator(".page-header"), opener, page.locator(".page-menu > .menu, .theme > [popover]").filter({ visible: true })].map((part) => part.boundingBox()));
+      expect(panel.y - (bar.y + bar.height), `${width} px`).toBeCloseTo(6, 0);
+      expect(panel.x + panel.width, `${width} px`).toBeCloseTo(from.x + from.width, 0);
+      await page.keyboard.press("Escape");
+    }
+  });
+}

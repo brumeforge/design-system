@@ -45,7 +45,9 @@ for (const layout of ["page-top", "page-side"]) {
       test("the menu opens next to the name, inside the screen", async ({ page }) => {
         await account(page).click();
         await expect(menu(page)).toBeInViewport({ ratio: 1 });
-        const [a, b] = [await account(page).boundingBox(), await menu(page).boundingBox()];
+        // In a bar, it leaves the bar whole.
+        const inBar = layout === "page-top" && viewport === WIDE;
+        const [a, b] = [await (inBar ? page.locator(".page-header") : account(page)).boundingBox(), await menu(page).boundingBox()];
         expect(Math.max(b.y - (a.y + a.height), a.y - (b.y + b.height))).toBeCloseTo(6, 0);
       });
 

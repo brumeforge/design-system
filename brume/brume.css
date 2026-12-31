@@ -8569,8 +8569,11 @@
       clip-path: inset(50%);
     }
 
+    /* The bar goes 10 px lower than its buttons: what opens stays clear of it. */
+    .page-top .page-menu > .menu,
     .page-top .page-menu > .theme > [popover] {
       position-area: bottom span-left;
+      margin-block: 16px;
     }
 
     .page-side .page-menu > .theme {
