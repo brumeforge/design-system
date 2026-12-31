@@ -1,0 +1,28 @@
+{% load i18n %}
+{% with type=field.field.widget.input_type hint_id=field.auto_id|add:'_helptext' %}
+{% if type == 'checkbox' and not field.use_fieldset %}
+<div class="field">
+  <label class="check">{{ field }}<span>{{ field.label }}{% if field.help_text %}<span class="hint" id="{{ hint_id }}">{{ field.help_text|safe }}</span>{% endif %}</span></label>
+  {% include 'brume/error.html' %}
+</div>
+{% elif field.use_fieldset %}
+<fieldset class="field"{% if field.aria_describedby %} aria-describedby="{{ field.aria_describedby }}"{% endif %}{% if field.is_alone_and_refused %} tabindex="-1" autofocus{% endif %}>
+  <legend>{{ field.label }}{% include 'brume/optional.html' %}</legend>
+  {% if field.help_text %}<div class="hint" id="{{ hint_id }}">{{ field.help_text|safe }}</div>{% endif %}
+  {% if type == 'checkbox' or type == 'radio' %}{% for option in field %}<label class="check">{{ option.tag }}<span>{{ option.choice_label }}</span></label>
+  {% endfor %}{% else %}{{ field }}{% endif %}
+  {% include 'brume/error.html' %}
+</fieldset>
+{% else %}
+<div class="field">
+  <label for="{{ field.id_for_label }}">{{ field.label }}{% include 'brume/optional.html' %}</label>
+  {# A <div>: the help of Django may hold a list, as the one of its password rules. #}
+  {% if field.help_text %}<div class="hint" id="{{ hint_id }}">{{ field.help_text|safe }}</div>{% endif %}
+  {% if type == 'password' %}<div class="password">
+    {{ field }}
+    <button type="button" data-password-toggle="{% translate 'Hide' context 'password' %}">{% translate 'Show' context 'password' %}<span class="visually-hidden"> {% translate 'the password' %}</span></button>
+  </div>{% else %}{{ field }}{% endif %}
+  {% include 'brume/error.html' %}
+</div>
+{% endif %}
+{% endwith %}

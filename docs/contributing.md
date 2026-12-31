@@ -10,6 +10,8 @@ npx playwright install
 npm test
 ```
 
+The tests of the [Django templates](django.md) need Django: `pip install -r tests/requirements.txt`, in a virtual environment whose Python you name in `PYTHON`. Without it, they are skipped.
+
 `npm run site` builds this documentation in `_site/`. After changing a component page, adding an icon, changing a color or updating a dependency, run `npm run build`: it refreshes the pages that travel with the kit, the icons, the fonts, the licenses and the emails.
 
 ## What a component needs

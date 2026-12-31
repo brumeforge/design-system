@@ -48,11 +48,12 @@ jobs:
       # The container runs as root, but the checkout belongs to the user of the machine.
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: npm run build && git diff --exit-code
-      # The tests of brume/check.py need no browser: they run once, with Chromium.
+      # The tests of brume/check.py need no browser, and the ones of django/ need Django: they run once, with Chromium.
       - if: matrix.browser == 'chromium'
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends python3
+          apt-get install -y --no-install-recommends python3 python3-pip
+          python3 -m pip install --break-system-packages --root-user-action=ignore -r tests/requirements.txt
       # Firefox stops a sound when the machine has no output: give it a silent one.
       - if: matrix.browser == 'firefox'
         run: |

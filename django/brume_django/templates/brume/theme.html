@@ -1,0 +1,19 @@
+{% load i18n %}
+{# Two switches in one page: give the second another `id`. #}
+{% firstof id 'theme' as id %}
+<div class="theme" data-theme-switch hidden>
+  <button class="btn btn-quiet" type="button" popovertarget="{{ id }}">
+    {% include 'brume/icon.html' with name='device-desktop' only %}
+    {% include 'brume/icon.html' with name='sun' only %}
+    {% include 'brume/icon.html' with name='moon' only %}
+    <span>{% translate 'Theme' %}</span>
+  </button>
+  <div id="{{ id }}" popover>
+    <fieldset>
+      <legend class="visually-hidden">{% translate 'Theme' %}</legend>
+      <label><input type="radio" name="{{ id }}" value="auto">{% include 'brume/icon.html' with name='device-desktop' only %}<span>{% translate 'Auto' context 'theme' %}<small>{% translate 'Follows your device' %}</small></span></label>
+      <label><input type="radio" name="{{ id }}" value="light">{% include 'brume/icon.html' with name='sun' only %}{% translate 'Light' context 'theme' %}</label>
+      <label><input type="radio" name="{{ id }}" value="dark">{% include 'brume/icon.html' with name='moon' only %}{% translate 'Dark' context 'theme' %}</label>
+    </fieldset>
+  </div>
+</div>

@@ -122,6 +122,7 @@ const SECTIONS = {
         "docs/accessibility.md": "accessible",
         "docs/browser-support.md": "browser-check",
         "docs/check-html.md": "clipboard-check",
+        "docs/django.md": "brand-django",
         "docs/ai-agents.md": "robot",
       },
       Project: {
