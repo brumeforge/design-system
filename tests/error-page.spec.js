@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["error-missing", "error-locked", "error-broken", "error-waiting"];
+const PAGES = ["error-missing", "error-locked", "error-account", "error-broken", "error-waiting"];
 const url = (name) => `/_site/docs/components/${name}.html`;
 const drawing = (page) => page.locator(".error-drawing");
 
