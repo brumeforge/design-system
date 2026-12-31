@@ -310,11 +310,14 @@ TAB-10      .table thead tr                             most 5  th:not(.table-se
 TAB-11      .table-bar .actions                         most 2  .btn
 TAB-12      .pages                                      most 9  > *
 TAB-22      .table details[name]                        never
+TAB-25      .table-levels tbody tr                      needs  input[type=radio][checked]
 table       .table:not(.skeleton)                       needs  caption
 table       .table th                                   needs  &[scope]
 table       .table thead                                most 1  [aria-sort]
 table       .table-plain                                needs  &.table
 table       .table-plain .table-select                  never
+table       .table-levels                               needs  &.table.table-plain
+table       .table-levels tbody td                      needs  > label.check > input[type=radio][name] + span
 table       .table th > details                         needs  th[aria-label] > &
 table       .pages                                      most 1  [aria-current]
 THM-01      [data-theme-switch]                         least 3  input

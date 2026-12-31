@@ -98,6 +98,7 @@ export const WRONG = {
   "TAB-11": [`<div class="table"><div class="table-bar"><div class="actions">${items(3, '<button class="btn">Send again</button>')}</div></div></div>`],
   "TAB-12": [`<div class="pages">${items(10, "<span></span>")}</div>`],
   "TAB-22": ['<div class="table"><details name="a"></details></div>'],
+  "TAB-25": [`<div class="table-levels"><table><tbody>${TR}</tbody></table></div>`],
   "THM-01": [`<div data-theme-switch>${items(2, "<input>")}</div>`],
   "TIM-05": [`<div class="timeline"><li>${items(2, '<span class="badge">Late</span>')}</li></div>`],
   "TIM-08": ['<div class="timeline"><time>2 hours ago</time></div>'],
@@ -195,6 +196,7 @@ export const WRONG = {
   table: [
     '<div class="table"><table><thead><th aria-sort="ascending"></th><th aria-sort="ascending"></th></thead><tbody><th><details></details></th></tbody></table></div>',
     '<div class="table-plain"><div class="table-select"></div></div>',
+    '<div class="table table-levels"><table><caption>Levels</caption><tbody><tr><td><input type="radio" name="a" checked></td></tr></tbody></table></div>',
     `<div class="pages">${items(2, '<a aria-current="page">1</a>')}</div>`,
   ],
   theme: ["<div data-theme-switch></div>"],

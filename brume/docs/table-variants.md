@@ -79,6 +79,61 @@ The contract and the rules are in [Table](table.md): read it first.
 </div>
 ```
 
+**One level per row.** `table-levels` gives each row its level, among the same two to four: one column for each, and nothing to open. On a narrow screen, the levels go under the name, written out. For two or three rows, take groups of [radio buttons](check.md); for more than four levels, a list in each row.
+
+```html
+<form class="form" method="post" novalidate>
+  <div class="table table-plain table-levels">
+    <table>
+      <caption class="visually-hidden">Level of each group</caption>
+      <thead>
+        <tr><th scope="col">Group</th><th scope="col">No access</th><th scope="col">Read</th><th scope="col">Write</th><th scope="col">Manage</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Board of directors<small>14 people</small></th>
+          <td><label class="check"><input type="radio" name="board" value="none"><span>No access<span class="visually-hidden"> for Board of directors</span></span></label></td>
+          <td><label class="check"><input type="radio" name="board" value="read"><span>Read<span class="visually-hidden"> for Board of directors</span></span></label></td>
+          <td><label class="check"><input type="radio" name="board" value="write"><span>Write<span class="visually-hidden"> for Board of directors</span></span></label></td>
+          <td><label class="check"><input type="radio" name="board" value="manage" checked><span>Manage<span class="visually-hidden"> for Board of directors</span></span></label></td>
+        </tr>
+        <tr>
+          <th scope="row">Volunteers<small>86 people</small></th>
+          <td><label class="check"><input type="radio" name="volunteers" value="none"><span>No access<span class="visually-hidden"> for Volunteers</span></span></label></td>
+          <td><label class="check"><input type="radio" name="volunteers" value="read" checked><span>Read<span class="visually-hidden"> for Volunteers</span></span></label></td>
+          <td><label class="check"><input type="radio" name="volunteers" value="write"><span>Write<span class="visually-hidden"> for Volunteers</span></span></label></td>
+          <td><label class="check"><input type="radio" name="volunteers" value="manage"><span>Manage<span class="visually-hidden"> for Volunteers</span></span></label></td>
+        </tr>
+        <tr>
+          <th scope="row">Treasury<small>3 people</small></th>
+          <td><label class="check"><input type="radio" name="treasury" value="none"><span>No access<span class="visually-hidden"> for Treasury</span></span></label></td>
+          <td><label class="check"><input type="radio" name="treasury" value="read"><span>Read<span class="visually-hidden"> for Treasury</span></span></label></td>
+          <td><label class="check"><input type="radio" name="treasury" value="write" checked><span>Write<span class="visually-hidden"> for Treasury</span></span></label></td>
+          <td><label class="check"><input type="radio" name="treasury" value="manage"><span>Manage<span class="visually-hidden"> for Treasury</span></span></label></td>
+        </tr>
+        <tr>
+          <th scope="row">Summer trainees of the workshop, second year<small>9 people</small></th>
+          <td><label class="check"><input type="radio" name="trainees" value="none" checked><span>No access<span class="visually-hidden"> for Summer trainees of the workshop, second year</span></span></label></td>
+          <td><label class="check"><input type="radio" name="trainees" value="read"><span>Read<span class="visually-hidden"> for Summer trainees of the workshop, second year</span></span></label></td>
+          <td><label class="check"><input type="radio" name="trainees" value="write"><span>Write<span class="visually-hidden"> for Summer trainees of the workshop, second year</span></span></label></td>
+          <td><label class="check"><input type="radio" name="trainees" value="manage"><span>Manage<span class="visually-hidden"> for Summer trainees of the workshop, second year</span></span></label></td>
+        </tr>
+        <tr>
+          <th scope="row">Owners<small>They always manage everything</small></th>
+          <td><label class="check"><input type="radio" name="owners" value="none" disabled><span>No access<span class="visually-hidden"> for Owners</span></span></label></td>
+          <td><label class="check"><input type="radio" name="owners" value="read" disabled><span>Read<span class="visually-hidden"> for Owners</span></span></label></td>
+          <td><label class="check"><input type="radio" name="owners" value="write" disabled><span>Write<span class="visually-hidden"> for Owners</span></span></label></td>
+          <td><label class="check"><input type="radio" name="owners" value="manage" checked disabled><span>Manage<span class="visually-hidden"> for Owners</span></span></label></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">Save the levels</button>
+  </div>
+</form>
+```
+
 **Filtered, in the middle of a long list.** Above the table, `results` carries the count and the link that removes the [filters](filters.md). Below, both arrows lead somewhere, and a `<span>` takes the place of the skipped pages.
 
 ```html

@@ -171,7 +171,7 @@ test("the current page is the only one with a frame, in forced colours too", asy
 
 test("without a frame, the text lines up with the page around it", async ({ page }) => {
   await page.goto(CARD);
-  const plain = page.locator(".demo .table-plain:not(:has(.table-detail, tfoot))");
+  const plain = page.locator(".demo .table-plain:not(.table-levels, :has(.table-detail, tfoot))");
   for (const width of [1000, 320]) {
     await page.setViewportSize({ width, height: 640 });
     const { x } = await plain.boundingBox();
@@ -579,4 +579,55 @@ test("keeps a file name whole in a column, and folds a long code on a phone", as
   await page.setViewportSize({ width: 390, height: 800 });
   await write("9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08");
   expect((await code.boundingBox()).width).toBeLessThan(390);
+});
+
+test.describe("one level per row", () => {
+  const levels = (page) => page.locator(".demo .table-levels");
+  const level = (page, name) => levels(page).getByRole("radio", { name, exact: true });
+
+  test("the level is read with its row, and the keyboard goes from row to row", async ({ page }) => {
+    await page.goto(CARD);
+    await level(page, "Read for Volunteers").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(level(page, "Write for Volunteers")).toBeChecked();
+    await expect(level(page, "Manage for Board of directors")).toBeChecked();
+    await page.keyboard.press("Tab");
+    await expect(level(page, "Write for Treasury")).toBeFocused();
+  });
+
+  test("the whole cell is the target of its radio button, under the name of its column", async ({ page }) => {
+    await page.goto(CARD);
+    await levels(page).scrollIntoViewIfNeeded();
+    const [box, cell, header] = await Promise.all(
+      [level(page, "Read for Treasury"), levels(page).locator("tbody tr:nth-child(3) td").nth(1), levels(page).getByRole("columnheader", { name: "Read" })].map((part) => part.boundingBox()),
+    );
+    const middle = ({ x, width }) => x + width / 2;
+    expect(Math.abs(middle(box) - middle(header))).toBeLessThan(1);
+    await page.mouse.click(cell.x + 4, cell.y + cell.height / 2);
+    await expect(level(page, "Read for Treasury")).toBeChecked();
+  });
+
+  test("on a phone, the levels are written under the name", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(CARD);
+    const row = levels(page).getByRole("row", { name: /^Volunteers/ });
+    const name = await row.getByRole("rowheader").boundingBox();
+    const words = await row.locator(".check > span").evaluateAll((all) => all.map((word) => word.getBoundingClientRect().toJSON()));
+    expect(words).toHaveLength(4);
+    for (const { top, width } of words) {
+      expect(top).toBeGreaterThanOrEqual(name.y + name.height);
+      expect(width).toBeGreaterThan(20);
+    }
+    expect(words[1].top).toBe(words[0].top);
+    expect(words[2].top).toBeGreaterThan(words[0].bottom);
+  });
+
+  test("a row inserted later, with one long word, never widens the page", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(CARD);
+    const html = await levels(page).evaluate((table) => table.outerHTML);
+    const block = await insert(page, html.replaceAll(/Volunteers|Manage/g, "Donaudampfschifffahrtselektrizitaetenhauptbetriebswerkbauunt"));
+    await expect(block.getByRole("radio").first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
 });
