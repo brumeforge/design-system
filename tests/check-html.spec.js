@@ -228,6 +228,7 @@ test("every attribute that holds an id is followed, on the elements of Brume", (
   const holders = [
     ...["aria-controls", "aria-describedby", "aria-labelledby", "commandfor", "for", "form", "list", "popovertarget"].map((name) => `<i ${name}="gone"></i>`),
     '<i data-copy="gone" data-copied="Copied"></i>',
+    '<i data-download="gone" data-filename="codes.txt"></i>',
     '<form class="filters" data-filters="gone"></form>',
     '<ul class="gallery" data-viewer="gone"></ul>',
     '<figure class="image" data-viewer="gone"></figure>',

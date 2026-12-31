@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const CARD = "/_site/docs/components/codes.html";
@@ -19,6 +20,23 @@ test("copies one code per line, and says so", async ({ page }) => {
   await expect(copied(page)).toBeFocused();
   await expect(demo(page).getByRole("status")).toHaveText("Codes copied");
   expect(await page.evaluate(() => window.copied)).toBe(LINES);
+});
+
+test("downloads one code per line, under the name that the page gives", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.violations = [];
+    document.addEventListener("securitypolicyviolation", (e) => window.violations.push(e.violatedDirective));
+  });
+  await page.goto(CARD);
+  // Inserted later too.
+  await demo(page).evaluate((element) => (element.innerHTML = element.innerHTML));
+  const button = demo(page).getByRole("button", { name: "Download the codes" });
+  const [file] = await Promise.all([page.waitForEvent("download"), button.press("Enter")]);
+
+  expect(file.suggestedFilename()).toBe("harbor-backup-codes.txt");
+  expect(readFileSync(await file.path(), "utf8")).toBe(`${LINES}\n`);
+  await expect(button).toBeFocused();
+  expect(await page.evaluate(() => window.violations)).toEqual([]);
 });
 
 test("works when inserted later", async ({ page }) => {
@@ -92,5 +110,6 @@ test.describe("without JavaScript", () => {
     await page.goto(CARD);
     await expect(demo(page).getByText("7KQF-4MRN")).toBeVisible();
     await expect(copy(page)).toBeHidden();
+    await expect(demo(page).getByText("Download the codes")).toBeHidden();
   });
 });
