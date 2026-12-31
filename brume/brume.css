@@ -10486,6 +10486,7 @@
 
   /* The opening or the end of a site, in a sky of the main color. Halfway to the page at night, like the menu on the left. */
   .sky,
+  .reel > li,
   .page-top:has(> .site > .sky) > .page-header {
     --brume-sky: light-dark(var(--accent), color-mix(in oklab, var(--accent) 45%, var(--canvas)));
     transition: --brume-sky 0.9s;
@@ -11153,6 +11154,115 @@
     .compare > span > .icon {
       background: CanvasText;
       color: Canvas;
+    }
+  }
+
+  /* Whole screens in a row, each in the color of its logo. */
+  .reel {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-block: 4px 20px;
+    scroll-snap-type: x proximity;
+  }
+
+  .reel > li {
+    position: relative;
+    flex: 0 0 min(560px, 88%);
+    height: 440px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--brume-sky);
+    color: var(--on-accent);
+    scroll-snap-align: start;
+  }
+
+  /* The room of two lines of text, so that the screens line up. A longer text pushes its screen down. */
+  .reel a {
+    display: block;
+    min-height: 132px;
+    padding: 24px 20px 20px 28px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The whole card is the link. */
+  .reel a::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: var(--radius);
+    content: "";
+  }
+
+  .reel a:focus-visible {
+    outline: none;
+  }
+
+  .reel a:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  .reel strong {
+    display: block;
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.02em;
+  }
+
+  .reel small {
+    display: block;
+    max-width: 400px;
+    margin-top: 4px;
+    color: inherit;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .reel iframe {
+    display: block;
+    width: 1280px;
+    height: 620px;
+    margin-inline-start: 28px;
+    border: 0;
+    border-radius: calc(var(--radius) / 0.55) 0 0;
+    scale: 0.55;
+    transform-origin: 0 0;
+    transition: translate 0.4s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+
+  .reel > li:hover iframe {
+    translate: -10px -10px;
+  }
+
+  /* In a strip, it runs from edge to edge, and starts in line with the title. */
+  .band:has(> .reel) {
+    padding-inline: 0;
+  }
+
+  .band:has(> .reel) > :not(.reel) {
+    margin-inline: var(--inset);
+  }
+
+  .band > .reel {
+    padding-inline: var(--inset);
+    scroll-padding-inline: var(--inset);
+  }
+
+  @media (max-width: 760px) {
+    .reel > li {
+      height: 340px;
+    }
+
+    .reel iframe {
+      scale: 0.42;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .reel > li {
+      border: 1px solid CanvasText;
     }
   }
 

@@ -2365,6 +2365,11 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("htmx:after:swap", showAll);
 })();
 
+// A screen of a reel that shows by its edge only is in view for the browser, which leaves it there with the focus.
+document.addEventListener("focusin", ({ target }) => {
+  if (target.matches(".reel a:focus-visible")) target.parentElement.scrollIntoView({ block: "nearest", inline: "start" });
+});
+
 // The main color comes with its logo: for the page, or for a screen that it previews.
 (() => {
   const KEY = "brume-accent";

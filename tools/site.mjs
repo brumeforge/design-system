@@ -61,6 +61,7 @@ const CARD_ICONS = {
   quota: "gauge",
   ranking: "sort-descending",
   reading: "book",
+  reel: "carousel-horizontal",
   rows: "list-details",
   search: "search",
   segmented: "columns-3",

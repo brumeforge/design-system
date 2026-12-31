@@ -170,6 +170,7 @@ The body follows the [page layout](docs/page.md). What goes in `<main>`, in this
 | Show an image in a text or a page, with its caption, and open it in large. | [Image](docs/image.md) | `image` | figure picture photo screenshot lightbox zoom viewer |
 | Look through several images, find them by name and open them in large. | [Gallery](docs/gallery.md) | `gallery` | album photos thumbnails lightbox slideshow carousel |
 | Choose in a collection by seeing each thing before reading its name. | [Tiles](docs/tiles.md) | `tiles` | cards grid thumbnails preview catalog |
+| Leaf through whole screens, each one live and in the color of its logo. | [Reel](docs/reel.md) | `reel` | carousel slider horizontal scroll showcase gallery of pages strip |
 | Slide a line between two views of the same screen: day and night, before and after. | [Comparison](docs/compare.md) | `compare` | before after slider split view image comparison diff |
 | Listen to a recording without leaving the page. | [Audio](docs/audio.md) | `player` | player sound recording podcast voice message mp3 waveform |
 | Watch a video in the page, with its captions. | [Video](docs/video.md) | `player` | player movie film screencast subtitles captions mp4 webm |
