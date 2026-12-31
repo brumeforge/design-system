@@ -40,6 +40,7 @@ A page with [charts](components/chart.md) also loads `charts.min.js`, after `bru
 | `AGENTS.md`, `docs/` | A guide for [AI agents](ai-agents.md), and the page of every component |
 | `fonts/`, `licenses/` | Geist and JetBrains Mono, with their licenses |
 | `check.py` | A command that [checks your HTML](check-html.md) |
+| `accent.py` | A command that gives the shades of [your own color](theming.md#use-a-color-of-your-own) |
 | `VERSION`, `SHA256SUMS` | The version, and the checksum of each file |
 
 ## Emails
