@@ -168,7 +168,7 @@ export const WRONG = {
   setup: ['<body class="setup"></body>'],
   share: [`<table class="share"><tbody>${TR}</tbody></table>`],
   "sign-in": ['<body class="sign-in"></body>'],
-  site: ['<section class="band"></section>', '<section class="hero"></section>'],
+  site: ['<section class="band"></section>', '<section class="hero"></section>', '<div class="frame"><iframe data-accent="cirrus"></iframe></div>', '<main class="page-wide"></main>'],
   skeleton: ['<div class="skeleton" aria-hidden="true"><button></button></div>', '<div class="skeleton"></div>'],
   snippet: ['<div class="snippet"></div>'],
   spinner: ['<p class="spinner">Loading people</p>'],
