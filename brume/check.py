@@ -259,6 +259,12 @@ site        .frame > iframe  needs  &[title][inert]
 site        iframe[data-accent]                         needs  &[data-logo]
 skeleton    .skeleton                                   needs  &[aria-hidden=true]
 skeleton    .skeleton                                   holds no  a[href]:not([tabindex="-1"]), button:not([disabled], [tabindex="-1"]), input:not([type=hidden], [disabled], [tabindex="-1"])
+SKY-01      .site                                       most 2  .sky
+SKY-01      .sky ~ .band-accent, .band-accent ~ .sky     never
+sky         .sky                                        needs  &[aria-labelledby], &[aria-label]
+sky         .sky:not(.sky-end)                          needs  .sky-lift
+sky         .sky-clouds                                 needs  &[data-accent-switch][hidden]
+sky         .sky-clouds input                           needs  &[data-logo]
 EXT-03      .snippet pre                                never reads  (?s)\$ .*
 snippet     .snippet                                    needs  pre[id][tabindex="0"] > code
 snippet     .snippet                                    needs  [data-copy][data-copied]

@@ -1,6 +1,6 @@
 # Direction artistique : Brume
 
-État au 29 décembre 2026. Ce document fait foi ; les rapports de [`recherche/`](recherche/) expliquent d'où viennent les choix.
+État au 31 décembre 2026. Ce document fait foi ; les rapports de [`recherche/`](recherche/) expliquent d'où viennent les choix.
 
 **L'idée.** La profondeur par la brume : ce qui compte est net, le reste recule. Le normal se tait, l'exception se voit.
 
@@ -38,6 +38,7 @@
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. Dans un tableau : flèche bleue, nom en encre, détail sous la ligne, aligné sur le nom. |
 | Envoi de fichiers | Une zone dessinée, avec des feuilles qui citent les formats. Une image montre son aperçu, un document son format. L'avancement se lit sur la ligne de chaque fichier. |
 | Logos | [Vignettes](../logos/README.md) : un nuage dans son ciel, une couleur par nuage |
+| Page d'un site | Elle s'ouvre et se ferme sur un ciel à la couleur du logo. Le nuage y est seul, sans sa vignette, net ; les autres, s'il y en a, restent gris et lointains. La brume passe devant, et un écran vivant en sort, jamais une image. La nuit, des étoiles, et le ton du menu à gauche (45 %), que prend aussi la barre du haut. |
 | Mails | Le ciel du logo porte le nom et le titre, deux bandes de brume le ferment. Le nuage y est posé seul, sans sa vignette. Dessous, le texte sur fond uni, sans cadre. Police de l'appareil. |
 | Infobulle | Fond clair et contour, comme un menu, en 13 px. Elle nomme une icône seule, jamais plus. |
 | Icônes | [Tabler](https://tabler.io/icons), version contour, licence MIT |

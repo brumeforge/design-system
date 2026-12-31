@@ -69,6 +69,7 @@ const CARD_ICONS = {
   "sign-in": "login-2",
   site: "browser",
   skeleton: "background",
+  sky: "cloud",
   snippet: "code",
   spinner: "loader-2",
   split: "layout-columns",

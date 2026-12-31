@@ -94,6 +94,7 @@ The body follows the [page layout](docs/page.md). What goes in `<main>`, in this
 | Let people in, on a page that shows the application before they enter it. | [Sign-in page](docs/sign-in.md) | `sign-in` | login log in authentication two-factor passkey |
 | Set up a new space in a few steps, and see it take shape. | [First steps page](docs/setup.md) | `setup` | onboarding setup wizard getting started welcome |
 | Say what a product does, show it, and lead to the first try. | [Site page](docs/site.md) | `site` | landing page hero marketing one-page website home banner |
+| Open and close the page of a site in the color of its logo, with a live screen that comes out of the mist. | [Sky](docs/sky.md) | `sky` | hero landing page banner cover clouds mist illustration background color picker call to action |
 | Go through a list and read what is open, without losing one's place. | [Two panes](docs/panes.md) | `panes` | master detail split view inbox list detail mail layout |
 | Keep what goes with a screen beside it, without a page of its own. | [Side column](docs/split.md) | `split` | aside two columns sidebar rail layout |
 | Go from one screen to another, and see where one is. | [Navigation menu](docs/nav.md) | `nav` | navbar sidebar tabs |

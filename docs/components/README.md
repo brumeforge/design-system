@@ -38,6 +38,7 @@ The families and their order make the menu of the site.
 | [Sign-in page](sign-in.md), with a second step | `sign-in`, `page-art` | Delivered |
 | [First steps page](setup.md) | `setup`, `so-far` | Delivered |
 | [Site page](site.md): opening, strips, piece of a product | `site`, `band`, `hero`, `frame` | Delivered |
+| [Sky](sky.md): opening and end of a site, in the color of its logo | `sky`, `sky-end` | Delivered |
 | [Two panes](panes.md): a list, and what is open in it | `panes`, `pane` | Delivered |
 | [Side column](split.md) | `split` | Delivered |
 | [Navigation menu](nav.md) at the top, on the left, on a phone | `nav` | Delivered |
