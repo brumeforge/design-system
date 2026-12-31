@@ -211,6 +211,8 @@ notification  .notifications                            needs  &[aria-label]
 notification  body                                      most 1  .notifications
 number      data.number                                 needs  &[value]
 PAG-03      body > :not(.skip-link, script, noscript, template, svg, dialog, [popover], [hidden]) ~ .page-header  never
+PAG-04      button.account                              needs  &[popovertarget]
+PAG-04      button.account                              needs  > .icon:last-child
 PAG-05      .page-section                               needs  [aria-current]
 OUT-01      .outcome strong                             never reads  (?i)(archived|deleted|removed|saved|sent|done|success|signed out|supprimé|enregistré|envoyé|terminé|archivé)e?s?
 OUT-03      .outcome                                    most 1  .btn, button

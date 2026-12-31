@@ -143,6 +143,59 @@ The same HTML, with another class and titles in the menu.
 </body>
 ```
 
+## Menu of the account
+
+When the name leads to several places, it opens a [menu](menu.md) instead: a `<button class="account">` with `chevron-down`, right before its menu. The pages come first, "Sign out" last, after a hairline. The same HTML goes in both layouts.
+
+```html page page-account
+<body class="page-top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="page-header">
+    <a class="brand" href="#home"><img src="/static/logo.svg" width="26" height="26" alt="">Harbor</a>
+    <button class="btn" type="button" popovertarget="menu">
+      <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#menu-2"/></svg>
+      Menu
+    </button>
+    <div class="page-menu" id="menu" popover>
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li><a href="#applications" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#apps"/></svg>
+            Applications
+          </a></li>
+          <li><a href="#groups">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#users-group"/></svg>
+            Groups
+          </a></li>
+        </ul>
+      </nav>
+      <button class="account" type="button" popovertarget="account">
+        <span class="avatar" aria-hidden="true">CR</span>
+        Camille Roussel
+        <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#chevron-down"/></svg>
+      </button>
+      <div class="menu" id="account" popover>
+        <form method="post" action="/sign-out">
+          <ul>
+            <li><a href="#your-account" autofocus><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user-circle"/></svg>Your account</a></li>
+            <li><a href="#settings"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#settings"/></svg>Settings</a></li>
+          </ul>
+          <ul>
+            <li><button type="submit"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#logout"/></svg>Sign out</button></li>
+          </ul>
+        </form>
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <h1>Applications</h1>
+    <p>Eight applications are open to <a href="#family">your group</a>.</p>
+  </main>
+</body>
+```
+
+The form sends the sign-out by `POST`: a link would let any other site sign people out. The server adds its anti-forgery field at the start of the form.
+
 ## Menu at the top and section on the left
 
 For a site with many pages, such as a documentation: the sections at the top, the pages of the section on the left. It is the menu at the top, followed by a `page-section`.
@@ -266,7 +319,7 @@ With a line under the title, the actions come below. In a page, the title is its
 | `<button class="btn" popovertarget="menu">` | Required. Visible on a phone only, it opens `page-menu`. The icon is always followed by the word "Menu". |
 | `<div class="page-menu" id="menu" popover>` | Required. `id` and `popovertarget` have the same value. |
 | `theme` | Optional, in `page-menu`, between the `<nav>` and the account. The [theme switch](theme.md): an icon in the bar at the top, a line elsewhere. |
-| `account` | Required once people sign in. A site without accounts, such as a [front page](front.md), leaves it out. Link to the account of the person, last in `page-menu`: their [avatar](avatar.md), then their name. Without an avatar, the `user-circle` icon takes its place, as on the screen of the [dashboard](board.md). On a public site, a "Sign in" link, with the `login-2` icon, as on the screen of the [footer](footer.md). |
+| `account` | Required once people sign in. A site without accounts, such as a [front page](front.md), leaves it out. Last in `page-menu`: a link to the account of the person, or a `<button>` that opens a [menu](#menu-of-the-account), with `popovertarget`. It holds their [avatar](avatar.md), then their name, then `chevron-down` in a button. Without an avatar, the `user-circle` icon takes its place, as on the screen of the [dashboard](board.md). On a public site, a "Sign in" link, with the `login-2` icon, as on the screen of the [footer](footer.md). |
 | `<div class="page-section">` | Optional, in `page-top`, right after the header. The menu of the section: a button, which has its name and only shows on a phone, then a `<div popover>` that holds a second `<nav class="nav">`, with titles and its own `aria-label`. |
 | `<main id="content">` | Required, right after the header, or after `page-section`. Only one per page. |
 | `<section class="notifications" aria-label="…">` | Optional, first in `<main>`, empty. Where the [notifications](notification.md) arrive. |
@@ -282,7 +335,7 @@ With a line under the title, the actions come below. In a page, the title is its
 | **PAG-01** | An application keeps the same page layout on all its screens. | review |
 | **PAG-02** | The skip link is the first stop of the keyboard and leads to the content. | `check.py`, test |
 | **PAG-03** | Nothing goes before the header, except the skip link: the menu of a phone opens right under the bar. A message goes at the top of `<main>`. | `check.py`, review |
-| **PAG-04** | The name of the person leads to their account. Signing out is there, not in the menu. | review |
+| **PAG-04** | The name of the person leads to their account, where they sign out. If it leads to several places, it opens a menu that ends with "Sign out", after a hairline. | `check.py`, review |
 | **PAG-05** | With `page-section`, the current entry is marked in both menus: the section at the top, the page on the left. | `check.py`, review |
 
 ## Keyboard and screen readers
