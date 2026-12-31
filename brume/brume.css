@@ -200,6 +200,13 @@
     color: var(--ink);
     font: 14px/20px var(--font);
     font-variant-numeric: tabular-nums;
+    /* A name can be one long word, which would widen the page of a phone. */
+    overflow-wrap: anywhere;
+  }
+
+  /* A column would cut its short words to make room for the others. */
+  table {
+    overflow-wrap: break-word;
   }
 
   h1,
@@ -962,9 +969,12 @@
   /* An action, or a link that deserves the same weight. */
   .btn {
     display: inline-flex;
+    /* A long text beside it gives way, not its words. */
+    flex-shrink: 0;
     gap: 7px;
     align-items: center;
     justify-content: center;
+    max-width: 100%;
     min-height: var(--control-size);
     padding: 6px 14px;
     border: 1px solid var(--edge);
@@ -2217,8 +2227,10 @@
     gap: 20px;
   }
 
+  /* What a refused form says is as wide as its fields. */
   .fields,
-  .form-section .errors {
+  .form-section .errors,
+  .form:not(:has(> .form-section)) > :is(.errors, .message) {
     max-width: 480px;
   }
 
@@ -2321,6 +2333,12 @@
     content: "";
   }
 
+  /* Between two forms: a form already spaces what it holds. */
+  :where(:not(.form)) > form + .separator,
+  :where(:not(.form)) > .separator + form {
+    margin-top: 20px;
+  }
+
   /* A window over the page, for one decision or one to three questions. */
   .dialog {
     width: min(480px, 100% - 32px);
@@ -2380,6 +2398,7 @@
   }
 
   .search-open > kbd {
+    flex: none;
     margin-inline-start: auto;
   }
 
@@ -3573,6 +3592,10 @@
       flex-basis: 100%;
     }
 
+    .table :is(.tag, .badge, tfoot th) {
+      overflow-wrap: anywhere;
+    }
+
     .table tbody .table-group {
       flex-wrap: nowrap;
       height: auto;
@@ -4238,7 +4261,7 @@
 
   .chart > figcaption {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) fit-content(60%);
     column-gap: 12px;
     align-items: center;
     margin-block-end: 10px;
@@ -4775,6 +4798,13 @@
 
   .share th {
     padding-inline-start: 18px;
+  }
+
+  /* A long word breaks past this limit, before it widens the page. */
+  @media (max-width: 760px) {
+    .share th {
+      max-width: 130px;
+    }
   }
 
   .share th::before {
@@ -7362,7 +7392,6 @@
     min-height: var(--control-size);
     padding: 0 8px;
     border-radius: var(--radius);
-    overflow-wrap: break-word;
     text-decoration: none;
   }
 
@@ -7412,6 +7441,8 @@
     }
 
     .page-top > .page-header {
+      /* In a full bar, the entries would be cut for a letter or two. */
+      overflow-wrap: break-word;
       gap: 20px;
       min-height: var(--bar);
       padding: 0 var(--bar-gutter);
@@ -8147,6 +8178,12 @@
     overflow-wrap: anywhere;
   }
 
+  /* A logo is not always square. */
+  .brand > img,
+  .so-far > header > img {
+    object-fit: contain;
+  }
+
   .so-far h2 {
     font-size: 16px;
     line-height: 22px;
@@ -8460,6 +8497,10 @@
     margin-inline-start: auto;
   }
 
+  .pane-head:has(> .search-open) > div > p {
+    flex: none;
+  }
+
   .pane-head > .search-open {
     max-width: none;
   }
@@ -8662,6 +8703,7 @@
   }
 
   .convo-draft {
+    flex: none;
     color: var(--danger);
   }
 
@@ -11480,6 +11522,7 @@
     border-collapse: separate;
     border-spacing: 0;
     table-layout: fixed;
+    overflow-wrap: normal;
   }
 
   .plans :is(th, td) {
@@ -11603,6 +11646,7 @@
 
     .plans tfoot .btn {
       padding-inline: 4px;
+      overflow-wrap: anywhere;
     }
   }
 
