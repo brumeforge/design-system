@@ -34,7 +34,7 @@ The easiest way is to let your tests write the pages that they receive in a fold
 - **Contracts.** What a component requires is there: the name of a dialog, the caption of a table, a single variant at a time.
 - **Rules.** Those that the HTML is enough to judge. On the page of a component, their "Check" column says `check.py`.
 
-What is inside an element with `aria-hidden="true"` is a picture of a component: it is not checked as one. An attribute that Alpine writes later, such as `:aria-current`, never makes a problem.
+What is inside an element with `aria-hidden="true"` is a picture of a component: it is not checked as one. Its links do not have to find their element, but its classes, icons, drawings and main colors must exist, and its `id`s be unique. An attribute that Alpine writes later, such as `:aria-current`, never makes a problem.
 
 The other rules need a person: the words of a button, the choice of a component. For contrast and names in general, use [axe](https://github.com/dequelabs/axe-core).
 
