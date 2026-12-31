@@ -72,7 +72,7 @@ for (const file of FILES) {
         const { body } = new DOMParser().parseFromString(source, "text/html");
         // An action that opens nothing and sends nothing. A passkey needs a script of the application.
         const dead = [...body.querySelectorAll(":is(.actions, .menu) button[type=button]")].filter(
-          (button) => !["popovertarget", "command", "data-copy", "data-viewer-step"].some((name) => button.hasAttribute(name)) && !button.matches("[aria-disabled]") && !button.closest(".file, template") && !button.textContent.includes("passkey"),
+          (button) => !["popovertarget", "command", "data-copy", "data-download", "data-viewer-step"].some((name) => button.hasAttribute(name)) && !button.matches("[aria-disabled]") && !button.closest(".file, template") && !button.textContent.includes("passkey"),
         );
         const silent = [...body.querySelectorAll("form")].filter((form) => {
           const buttons = [...form.elements].filter((control) => control.type === "submit");

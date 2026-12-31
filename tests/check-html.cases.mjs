@@ -127,7 +127,7 @@ export const WRONG = {
   chart: ['<figure class="chart" data-chart="pie"></figure>', '<div class="chart-table chart-tall"></div>'],
   check: ['<label class="check"></label>', '<fieldset class="field"></fieldset>'],
   code: ['<input class="input-code" type="number">'],
-  codes: ['<ul class="codes"></ul>', '<button data-copy="codes"></button>'],
+  codes: ['<ul class="codes"></ul>', '<button data-copy="codes"></button>', '<button data-download="codes"></button>'],
   "copy-value": [
     '<div class="copy-value"></div>',
     '<div class="copy-value"><input class="input" readonly><button data-copy="a" data-copied="Copied">Copy</button><p role="status"></p></div>',

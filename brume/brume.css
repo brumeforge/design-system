@@ -863,7 +863,7 @@
   }
 
   @media (scripting: none) {
-    .btn[data-copy],
+    .btn:is([data-copy], [data-download]),
     .snippet > button {
       display: none;
     }

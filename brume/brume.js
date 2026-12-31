@@ -1125,6 +1125,19 @@ document.addEventListener("click", ({ target }) => {
     button.lastChild.data = button.dataset.copied;
     button.nextElementSibling.textContent = button.dataset.copied;
   });
+
+  // Download: `data-download` is the id of what to save, `data-filename` the name of the file.
+  document.addEventListener("click", ({ target }) => {
+    const button = target.closest?.("[data-download]");
+    if (!button) return;
+    const text = read(document.getElementById(button.dataset.download));
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([`${text}\n`], { type: "text/plain" }));
+    link.download = button.dataset.filename;
+    link.click();
+    // Safari reads the file after the click.
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+  });
 })();
 
 // Windows open and close through `command` and `closedby`. The rest is for browsers from before 2026, which ignore them.

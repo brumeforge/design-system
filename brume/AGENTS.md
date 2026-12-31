@@ -162,7 +162,7 @@ The body follows the [page layout](docs/page.md). What goes in `<main>`, in this
 | Show what is new in a publication, and lead to the rest. | [Front page](docs/front.md) | `front` | blog home news magazine headlines posts archive |
 | Lay out a text from Markdown or an editor, with a single class. | [Long text](docs/prose.md) | `prose` | markdown article rich text typography |
 | Show code and copy it at once, alone or under its result. | [Code snippet](docs/snippet.md) | `snippet` | code block pre example copy clipboard |
-| Show codes to store in a safe place, and copy them at once. | [Codes to keep](docs/codes.md) | `codes` | backup recovery codes api key token secret |
+| Show codes to store in a safe place, and copy or download them at once. | [Codes to keep](docs/codes.md) | `codes` | backup recovery codes api key token secret |
 | Show a link or an identifier that can be read again at any time, and copy it at once. | [Value to copy](docs/copy-value.md) | `copy-value` | copy link share url read-only readonly input clipboard invitation identifier webhook address |
 | Do something in order, with what each step needs at hand. | [Instructions](docs/procedure.md) | `procedure` | numbered steps how-to tutorial setup guide |
 | Hide secondary content under a title, alone or in a list. | [Disclosure](docs/disclosure.md) | `disclosure` | accordion details collapse expand fold show more FAQ |
