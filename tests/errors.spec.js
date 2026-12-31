@@ -50,7 +50,7 @@ test("in the section of a long form, the summary is as wide as the fields", asyn
   // The column of the site is too narrow to tell them apart.
   await page.locator("main").evaluate((main) => (main.style.maxWidth = "none"));
   // Settings: each section has a form of its own.
-  await page.locator(".demo .form").evaluate((form) => {
+  await page.locator(".demo .form").first().evaluate((form) => {
     const settings = document.createElement("div");
     settings.className = "form";
     settings.innerHTML = '<section class="form-section"><header><h2>Invitations</h2></header></section>';
@@ -58,7 +58,7 @@ test("in the section of a long form, the summary is as wide as the fields", asyn
     settings.firstChild.append(form);
   });
   const width = async (locator) => (await locator.boundingBox()).width;
-  expect(await width(summary(page))).toBe(await width(page.locator(".demo .fields")));
+  expect(await width(summary(page))).toBe(await width(page.locator(".demo .fields").first()));
 });
 
 test("is as wide as the fields of a form without sections", async ({ page }) => {
