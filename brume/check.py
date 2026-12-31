@@ -191,9 +191,26 @@ NAV-01      .page-side .page-header .nav                most 3  p
 NAV-03      .nav                                        most 1  [aria-current]
 nav         .nav                                        needs  &[aria-label], &[aria-labelledby]
 nav         .nav a                                      needs  svg.icon
+NOT-01      .notification strong                         never reads  (?i)(archived|deleted|removed|saved|sent|done|success|signed out|supprimé|enregistré|envoyé|terminé|archivé)e?s?
+NOT-04      .notification                               most 1  .btn:not([data-notification-close]), button:not([data-notification-close])
+notification  .notification                             one of  notification-success notification-info notification-danger
+notification  .notification                             needs  &.notification-success, &.notification-info, &.notification-danger
+notification  .notification                             needs  > svg.icon:first-child
+notification  .notification                             needs  > svg + div
+notification  .notification                             needs  strong
+notification  .notification                             needs  > [data-notification-close][aria-label]:last-child
+notification  .notifications                            needs  &[aria-label]
+notification  body                                      most 1  .notifications
 number      data.number                                 needs  &[value]
 PAG-03      body > :not(.skip-link, script, noscript, template, svg, dialog, [popover], [hidden]) ~ .page-header  never
 PAG-05      .page-section                               needs  [aria-current]
+OUT-01      .outcome strong                             never reads  (?i)(archived|deleted|removed|saved|sent|done|success|signed out|supprimé|enregistré|envoyé|terminé|archivé)e?s?
+OUT-03      .outcome                                    most 1  .btn, button
+outcome     .outcome                                    needs  &[tabindex="-1"]
+outcome     .outcome                                    needs  > svg.icon:first-child
+outcome     .outcome                                    needs  > svg + div
+outcome     .outcome                                    needs  strong
+outcome     .outcome-danger                             needs  &.outcome
 page        body.page-top, body.page-side               needs  > .page-header
 page        body.page-top, body.page-side               needs  > main[id]
 page        .page-header                                needs  .brand[href]

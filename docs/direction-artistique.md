@@ -18,6 +18,8 @@
 | Arrondi | 8 px |
 | Police | [Geist](https://github.com/vercel/geist-font), licence SIL OFL 1.1 sans nom réservé. I, l et 1 y sont distincts. L'italique est celle de la police, chargée seulement par les pages qui en contiennent. JetBrains Mono pour les codes, identifiants et adresses IP. |
 | Densité | Boutons et champs de 38 px, texte de 14 px, lignes de tableau de 48 px, ou de 56 px avec deux niveaux de texte |
+| Confirmer une action | Rien si le résultat se voit. À la place de la ligne si elle disparaît : un contour en tirets, et « Annuler » dedans. Sinon, une notification. |
+| Notification | Une feuille unie, avec une icône teintée, en haut au centre du contenu, 12 px sous la barre. Trois au plus, dans la même feuille, la dernière en premier. Sans action, elle part après 8 secondes ; avec une action, un échec ou un travail en cours, elle reste. |
 | Fenêtre | Au centre, même sur un téléphone. Derrière, la page se voile : `canvas` à 78 %, sans couleur à part. Seule la recherche rapide est tenue par le haut, et se ferme d’un clic à côté. |
 | Thème | Suit le système, avec un réglage Auto (par défaut), Clair, Sombre. Il tient dans un bouton, qui ouvre les trois choix écrits en toutes lettres. |
 | Navigation | Un seul niveau de menu, deux au maximum. Peu d'entrées : menu en haut, contenu centré. Davantage : menu à gauche, rangé sous des titres. Sur téléphone, les deux s'ouvrent avec un bouton « Menu ». Un niveau sous le menu, un lien de retour ; plus bas, un fil d'Ariane, qui s'arrête au parent. |
@@ -47,6 +49,10 @@
 
 - **Graisses.** 400 pour lire, 500 pour repérer, 600 pour les titres.
 - **Taille des icônes.** 18 px, trait de 1,5.
+
+## Gardé de côté
+
+- **Notification « Le ciel ».** Elle sort de la barre ou du menu, à la couleur du logo, avec la brume. Trop de caractère pour le moment, mais l'idée plaît.
 
 ## Références
 
@@ -87,6 +93,9 @@
 | Date et heure dans un seul cadre, avec les heures à côté du calendrier | Les étiquettes « Jour » et « Heure » disparaissent, et une erreur ne désigne plus l'un des deux |
 | Mails en « Lettre » : petit logo, titre noir, texte sur fond uni | « Ciel » lui a été préféré : on y reconnaît l'application avant de lire |
 | Monnaie et unité en gris, à côté du chiffre | Le même aspect leur a été préféré : rendu identique sans script, et deux monnaies voisines se distinguent |
+| Notification sur le fond de la page, avec un contour gris et un seul mot | On dirait un bouton, et on ne sait pas de quoi elle parle |
+| Notification en bas, ou dans un coin de l'écran | Mesuré sur 23 pages modèles : en bas au centre, elle couvre un contrôle dans 69 % des vues à 1280 px, contre 36 % en haut au centre. Sur un écran très large, le coin est trois fois plus loin du clic. |
+| Notifications en pile de feuilles | Celles de derrière cachent leur action. Une liste les montre toutes. |
 | Mona Sans, Public Sans | Geist leur a été préférée |
 | Logos en masses pleines | Trop simplistes et abstraits |
 | Logos en volumes bleus, logos au trait | Les vignettes leur ont été préférées |

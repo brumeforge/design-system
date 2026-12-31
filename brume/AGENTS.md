@@ -30,7 +30,7 @@ The script has no `defer`. `data-accent` is the main color, the one of the logo:
 
 `/static/brume/` stands for the function of your framework that gives the address of a static file: use it for the stylesheet, the scripts and every icon, such as `{% static 'brume/icons.svg' %}#search` in Django. The address then changes with the content, and no browser keeps an old file: see [production](https://brumeforge.github.io/design-system/docs/production.md).
 
-The body follows the [page layout](docs/page.md). What goes in `<main>`, in this order:
+The body follows the [page layout](docs/page.md). What goes in `<main>`, in this order, after the empty area of the [notifications](docs/notification.md) if the app has some:
 
 | Screen | Order in `<main>` | Pages to read |
 |---|---|---|
@@ -139,7 +139,9 @@ The body follows the [page layout](docs/page.md). What goes in `<main>`, in this
 
 | Need | Component | Class | Other words |
 |---|---|---|---|
-| Say what happened, or what is wrong, then what to do. | [Message](docs/message.md) | `message` | alert notification toast banner callout |
+| Say what happened, or what is wrong, then what to do. | [Message](docs/message.md) | `message` | alert banner callout notice warning error |
+| Confirm an action whose result no longer has a place on the screen, then go away. | [Notification](docs/notification.md) | `notifications` | toast snackbar flash alert popup bubble undo |
+| Say in its place what a thing has become, and let one take it back. | [Outcome](docs/outcome.md) | `outcome` | undo inline confirmation feedback removed archived result |
 | Ask for a decision or a short entry without leaving the page. | [Dialog](docs/dialog.md) | `dialog` | modal popup popin confirmation window lightbox |
 | Say that something is under way, when nobody knows for how long. | [Spinner](docs/spinner.md) | `spinner` | loader loading waiting ring busy |
 | Say how far a task has gone, when it is known. | [Progress](docs/progress.md) | `progress` | progress bar percentage gauge meter |
