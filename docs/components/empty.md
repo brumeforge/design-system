@@ -55,6 +55,6 @@ Nothing yet: explain what it is for, and offer to start.
 | Rule | | Check |
 |---|---|---|
 | **TAB-04** | Three different kinds of empty: nothing yet, no results, failure. Each one offers a way out. | review |
-| **EMP-01** | No illustration, no icon. | review |
+| **EMP-01** | No illustration, no icon. | `check.py`, review |
 | **EMP-02** | No empty state while loading: nobody knows yet if there is nothing. | review |
 | **EMP-03** | Without results, "Remove the filters" is in the empty state, and the [filters](filters.md) do not repeat it. | review |

@@ -56,7 +56,7 @@ The browser chooses the color: blue whatever the color of the application, orang
 
 | Rule | | Check |
 |---|---|---|
-| **QUO-01** | The numbers are written: the gauge is not read alone. | review |
+| **QUO-01** | The numbers are written: the gauge is not read alone. | `check.py`, review |
 | **QUO-02** | In the red, a sentence says what comes next: "Full in about 9 days". The color is not enough. | review |
 | **QUO-03** | Orange starts early enough to act. `low` and `high` at 75 and 90% suit a disk, at 90 and 100% a budget. | review |
 | **QUO-04** | The gauge shows the value and its state in every browser. | test |

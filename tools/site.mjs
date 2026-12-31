@@ -114,6 +114,7 @@ const SECTIONS = {
         "docs/csp.md": "shield-lock",
         "docs/accessibility.md": "accessible",
         "docs/browser-support.md": "browser-check",
+        "docs/check-html.md": "clipboard-check",
         "docs/ai-agents.md": "robot",
       },
       Project: {

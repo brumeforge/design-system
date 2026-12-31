@@ -114,7 +114,7 @@ A name to copy goes in a `<code>`. A second `<small>` leaves room for one more f
 |---|---|---|
 | **VIG-01** | The name is enough to understand, without the preview. | review |
 | **VIG-02** | The whole tile leads to the page, but the link only holds the name. | test |
-| **VIG-03** | Nothing in the preview can be reached by keyboard. | test |
+| **VIG-03** | Nothing in the preview can be reached by keyboard. | `check.py`, test |
 
 ## Keyboard and screen readers
 

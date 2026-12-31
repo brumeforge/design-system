@@ -131,7 +131,7 @@ The bar is the one of the [audio](audio.md#contract), with the playback slider f
 
 | Rule | | Check |
 |---|---|---|
-| **VID-01** | Nothing starts by itself. | review |
+| **VID-01** | Nothing starts by itself. | `check.py`, review |
 | **VID-02** | A video with speech has its captions and its transcript. | review |
 | **VID-03** | The bar does not fade when paused, nor under the pointer, nor under the focus of the keyboard. | test |
 | **VID-04** | The captions never go under the bar and are never cut. | test |

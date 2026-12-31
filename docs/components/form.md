@@ -99,7 +99,7 @@ The layout depends on the width of the form, not on the width of the screen: in 
 |---|---|---|
 | **CHP-25** | A single column of fields. `fields-row` is only for two short fields that are read together. | review |
 | **CHP-26** | Sections from three subjects, or from about ten fields. With fewer of both, a plain column. | review |
-| **CHP-27** | One save per form, at the end. Do not mix in a setting that applies at once. | review |
+| **CHP-27** | One save per form, at the end. Do not mix in a setting that applies at once. | `check.py`, review |
 | **CHP-28** | A field that is asked for must be of use. Removing an optional field is better than marking it. | review |
 
 ## Keyboard and screen readers

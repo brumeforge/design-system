@@ -191,7 +191,7 @@ A month or a year under way runs to its last day, even one to come: the arrow th
 | **PER-01** | The button always says which period is looked at. A dated list has one from the start. | test |
 | **PER-02** | A period is not a filter: "Remove the filters" leaves it alone. | review |
 | **PER-03** | All that the calendar does can also be done by typing the dates. | test |
-| **PER-04** | The shortcuts go from the shortest to the longest, eight at most. | review |
+| **PER-04** | The shortcuts go from the shortest to the longest, eight at most. | `check.py`, review |
 | **PER-05** | An end before the start is never sent. | test |
 | **PER-06** | The address holds the dates, not the name of the shortcut: the shared link shows the same thing tomorrow. | review |
 | **PER-07** | An hour stops at the last whole minute: a measurement under way would look like a drop. | review |

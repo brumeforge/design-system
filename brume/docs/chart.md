@@ -398,7 +398,7 @@ The same failure, once it shows:
 | Rule | | Check |
 |---|---|---|
 | **GRA-01** | The title names the measure, and the period when it is a total: "Response time", "Requests per day". | review |
-| **GRA-02** | Four series at most, then "Other", in gray. | review |
+| **GRA-02** | Four series at most, then "Other", in gray. | `check.py`, review |
 | **GRA-03** | A series keeps its color everywhere. Red and orange are reserved for failures and warnings. | review |
 | **GRA-04** | The scale always starts from zero. A single scale per chart. | test |
 | **GRA-05** | A missing measure is not a zero: the cell stays empty. | test |

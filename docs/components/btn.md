@@ -155,16 +155,16 @@ The same state, already set:
 
 | Rule | | Check |
 |---|---|---|
-| **BTN-01** | One primary button per screen, not counting an open dialog. | review |
-| **BTN-02** | A label is a verb and its object. Never "OK", "Yes" or "Submit" alone. "Cancel" can stand alone. | review |
+| **BTN-01** | One primary button per screen, not counting the dialogs and the panels that open over it. | `check.py` |
+| **BTN-02** | A label is a verb and its object. Never "OK", "Yes" or "Submit" alone. "Cancel" can stand alone. | `check.py`, review |
 | **BTN-03** | An incomplete form does not disable its button. A forbidden action says why, next to it. | review |
 | **BTN-04** | Solid red only in the step that really deletes. The button that leads to it is normal. | review |
 | **BTN-05** | No shadow. Hover and click only change the ground, or underline an inline action. | review |
-| **BTN-06** | A button without visible text has an `aria-label` that names the action and its object. | axe |
-| **BTN-07** | `<button>` acts, `<a>` leads to an address. Never an `<a>` without `href`. | review |
+| **BTN-06** | A button without visible text has an `aria-label` that names the action and its object. | axe, `check.py` |
+| **BTN-07** | `<button>` acts, `<a>` leads to an address. Never an `<a>` without `href`. | `check.py`, review |
 | **BTN-08** | An inline action goes after the sentence, never inside it: nothing underlines it. | review |
-| **BTN-09** | The label of the wait names the action in one word: "Saving", without an ellipsis. | review |
-| **BTN-10** | No `data-busy` on a native submit that leaves the page in place: a download, a new tab, `method="dialog"`. Nothing tells its end, and the button would stay blocked. | review |
+| **BTN-09** | The label of the wait names the action in one word: "Saving", without an ellipsis. | `check.py`, review |
+| **BTN-10** | No `data-busy` on a native submit that leaves the page in place: a download, a new tab, `method="dialog"`. Nothing tells its end, and the button would stay blocked. | `check.py`, review |
 | **BTN-11** | An icon alone is kept for a well-known action (INF-02). | review |
 
 ## Common mistakes

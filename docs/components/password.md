@@ -73,7 +73,7 @@ The [field](field.md) gives the label, the hint and the error. In addition:
 | **CHP-10** | The password is hidden when the page opens, and again when the form is sent. | test |
 | **CHP-11** | Pasting and password managers are never blocked. | review |
 | **CHP-12** | The only rule asked for is a length, given before the entry. No second field to confirm: "Show" replaces it. | review |
-| **CHP-13** | After an error, the server sends the field back empty. | review |
+| **CHP-13** | After an error, the server sends the field back empty. | `check.py`, review |
 
 ## Keyboard and screen readers
 

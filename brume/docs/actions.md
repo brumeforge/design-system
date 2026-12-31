@@ -60,8 +60,8 @@ Up to 760 px wide, the buttons share the line, and a long label takes a line of 
 
 | Rule | | Check |
 |---|---|---|
-| **ACT-01** | The primary button comes first. In a dialog, it comes last. | review |
-| **ACT-02** | An unavailable action comes last, with its reason right after it. | review |
+| **ACT-01** | The primary button comes first. In a dialog, it comes last. | `check.py`, review |
+| **ACT-02** | An unavailable action comes last, with its reason right after it. | `check.py`, review |
 | **ACT-03** | A group has only one unavailable action with a reason. If there are two, make two groups. | review |
 | **ACT-04** | An icon button goes with a single text button. After two, it ends up alone on its line on a phone. | review |
 

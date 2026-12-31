@@ -110,7 +110,7 @@ Say what happened, or what is wrong, then what to do.
 | **MSG-02** | No error and no useful information in a message that goes away by itself. | review |
 | **MSG-03** | The result already shows on the screen: no message on top of it. | review |
 | **MSG-04** | The text is enough to understand, without the color or the icon. | review |
-| **MSG-05** | A button acts, and there is only one. A link leads elsewhere. | review |
+| **MSG-05** | A button acts, and there is only one. A link leads elsewhere. | `check.py`, review |
 | **MSG-06** | No cross to close it: the message goes when the situation changes. | review |
 | **MSG-07** | A message is announced only once: by the area, by the focus or by the title of the page. | review |
 

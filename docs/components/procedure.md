@@ -43,5 +43,5 @@ Do something in order, with what each step needs at hand.
 | Rule | | Check |
 |---|---|---|
 | **MAR-01** | The title of a step is what to do, starting with a verb. | review |
-| **MAR-02** | One action per step. Five steps at most: beyond that, make several parts. | review |
+| **MAR-02** | One action per step. Five steps at most: beyond that, make several parts. | `check.py`, review |
 | **MAR-03** | The last step says how one knows that it worked. | review |

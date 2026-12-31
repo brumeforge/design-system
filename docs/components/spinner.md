@@ -113,7 +113,7 @@ For a value, one line is enough.
 | Rule | | Check |
 |---|---|---|
 | **ATT-01** | Less than one second: no indicator. | test |
-| **ATT-04** | The sentence names what is under way: "Searching", "Loading sign-ins". Neither "Please wait" nor an ellipsis. | review |
+| **ATT-04** | The sentence names what is under way: "Searching", "Loading sign-ins". Neither "Please wait" nor an ellipsis. | `check.py`, review |
 | **ATT-05** | Only one waiting sentence per part of the screen, in place of what it announces. | review |
 | **ATT-06** | Every wait has an end: the answer, or the failure with a way to try again. A task of more than ten seconds goes on without the page, and the person can leave. | review |
 

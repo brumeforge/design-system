@@ -168,11 +168,11 @@ The column of hours is as wide as the longest one. A text that is too long wraps
 | **TIM-02** | The most recent at the top, for days as for hours. | review |
 | **TIM-03** | Only an exception, or what is in progress, carries a badge. The ordinary is written in full: "Backup finished". | review |
 | **TIM-04** | With a badge, the title names the thing and the badge gives its state, without repeating it: "Backup", then "Failed". | review |
-| **TIM-05** | One badge per event at most. | review |
+| **TIM-05** | One badge per event at most. | `check.py`, review |
 | **TIM-06** | The dot has the same size for every event, and the color of the badge. | test |
 | **TIM-07** | "Today" and "Yesterday", then the date: "Sunday, December 27". Add the year if it is not the current one. | review |
-| **TIM-08** | An exact hour, never "2 hours ago": it would become wrong on a page left open. | review |
-| **TIM-09** | Twenty events at most, then a [link](link.md) "Show earlier events" under the timeline. | review |
+| **TIM-08** | An exact hour, never "2 hours ago": it would become wrong on a page left open. | `check.py`, review |
+| **TIM-09** | Twenty events at most, then a [link](link.md) "Show earlier events" under the timeline. | `check.py`, review |
 | **TIM-10** | Without any event, an [empty state](empty.md) takes the place. | review |
 
 ## Keyboard and screen readers

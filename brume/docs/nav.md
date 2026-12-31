@@ -74,8 +74,8 @@ The **current page** has a white line in the bar at the top, and a light pill in
 
 | Rule | | Check |
 |---|---|---|
-| **NAV-01** | A single level of menu, always visible on a large screen. At the top: five short entries at most, without a title. On the left: eight entries at most, under three titles at most. Only a site of several dozen pages, such as a documentation, has two levels: the [sections at the top, their pages on the left](page.md#menu-at-the-top-and-section-on-the-left). | review |
-| **NAV-03** | A single entry has `aria-current`, and it shows which one in both themes and in high contrast. | test |
+| **NAV-01** | A single level of menu, always visible on a large screen. At the top: five short entries at most, without a title. On the left: eight entries at most, under three titles at most. Only a site of several dozen pages, such as a documentation, has two levels: the [sections at the top, their pages on the left](page.md#menu-at-the-top-and-section-on-the-left). | `check.py`, review |
+| **NAV-03** | A single entry has `aria-current`, and it shows which one in both themes and in high contrast. | `check.py`, test |
 | **NAV-04** | A label is a noun, of one or two words, the same as the title of the screen. | review |
 | **NAV-05** | The entries keep the same order on every page. | review |
 | **NAV-06** | A title does not look like an entry: it is bolder and has no icon. On a gray ground, it is also darker. | test |

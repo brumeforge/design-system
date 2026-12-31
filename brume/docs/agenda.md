@@ -319,7 +319,7 @@ To show other hours in every week, change two numbers in the CSS of the app, and
 |---|---|---|
 | **CAL-01** | A calendar is told by its icon and its name, the color comes second. | review |
 | **CAL-02** | The first day of the week and the hours follow the person, like [numbers and dates](number.md). | review |
-| **CAL-03** | A declined or tentative event says it in words. A block too short for them keeps its strike or its dashes, and says it to a screen reader. | test |
+| **CAL-03** | A declined or tentative event says it in words. A block too short for them keeps its strike or its dashes, and says it to a screen reader. | `check.py`, test |
 | **CAL-04** | An event opens a page: it has more to say than a dialog holds, and an address to share. | review |
 | **CAL-05** | An event is where its hours say, at any width where the grid shows. | test |
 | **CAL-06** | On a phone, today opens first; in another week, its first day. | test |

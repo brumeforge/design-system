@@ -38,7 +38,7 @@ The space above and below comes from the layout, for example the one of a [form]
 |---|---|---|
 | **SEP-01** | The word is real text, written in the language of the page, without capitals. | review |
 | **SEP-02** | The most common way comes before the separator, with the only primary button. | review |
-| **SEP-03** | One separator per screen. The other ways follow one another after it. | review |
+| **SEP-03** | One separator per screen. The other ways follow one another after it. | `check.py`, review |
 
 ## Keyboard and screen readers
 

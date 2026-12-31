@@ -45,6 +45,6 @@ When room is short, the value goes under the name. A value that is too long wrap
 
 | Rule | | Check |
 |---|---|---|
-| **FAI-01** | A missing value is written: "Nobody", "Never", "Not provided". No empty cell, no dash. | review |
+| **FAI-01** | A missing value is written: "Nobody", "Never", "Not provided". No empty cell, no dash. | `check.py`, review |
 | **FAI-02** | The order is the same on all the pages of the same kind, the most consulted fact first. | review |
 | **FAI-03** | The name does not repeat the title of the page: "Content", not "Content of the backup". | review |

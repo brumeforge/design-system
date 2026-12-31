@@ -50,7 +50,7 @@ On a phone, the plans stay side by side and the name of each line goes above it.
 
 | Rule | | Check |
 |---|---|---|
-| **OFF-01** | Every cell says something: "None", never a dash, a cross or an empty cell. | review |
+| **OFF-01** | Every cell says something: "None", never a dash, a cross or an empty cell. | `check.py`, review |
 | **OFF-02** | The plan put forward is the one that suits most people, not the most expensive. Its button is the primary one. | review |
 | **OFF-03** | Taxes, the length of the commitment and what happens above the limits are written next to the table. | review |
 | **OFF-04** | The plans stay side by side at any width: comparing is the point. | test |

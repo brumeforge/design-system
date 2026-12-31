@@ -535,15 +535,15 @@ When a row is selected, the count stays at the top and the actions show at the b
 |---|---|---|
 | **TAB-01** | The first column names the row. It leads to the page of the item or opens the row, never both: in a table with rows that open, the link to that page is in the details. | review |
 | **TAB-02** | Sort, filters and page are in the URL. The links of the sort and of the pages therefore carry the current filters and the number of rows. | review |
-| **TAB-03** | "Select all" covers the page shown, and the number selected is always visible. | test |
+| **TAB-03** | "Select all" covers the page shown, and the number selected is always visible. | `check.py`, test |
 | **TAB-05** | Rows of 48 px, or 56 px when the cell carries two levels of text: the name, then the detail in gray. | review |
 | **TAB-06** | Changing the page, the sort or a filter empties the selection. | review |
 | **TAB-07** | Sorting or filtering goes back to the first page, and covers the whole list. | review |
 | **TAB-08** | The normal state is written in plain text. Only an exception carries a [badge](badge.md). | review |
-| **TAB-09** | A cell without a value says a word: "Never", "None". | review |
-| **TAB-10** | Five columns at most, not counting checkbox and menu. The rest is on the page of the item. | review |
-| **TAB-11** | Two actions at most in the bar. On a phone, they stay at the bottom of the screen and must not fill it. | review |
-| **TAB-12** | Seven places at most between the arrows: the first page, the last one, the current one and its neighbors, the gaps. Beyond seven pages, always seven places, so that the arrows do not move. | review |
+| **TAB-09** | A cell without a value says a word: "Never", "None". | `check.py`, review |
+| **TAB-10** | Five columns at most, not counting checkbox and menu. The rest is on the page of the item. | `check.py`, review |
+| **TAB-11** | Two actions at most in the bar. On a phone, they stay at the bottom of the screen and must not fill it. | `check.py`, review |
+| **TAB-12** | Seven places at most between the arrows: the first page, the last one, the current one and its neighbors, the gaps. Beyond seven pages, always seven places, so that the arrows do not move. | `check.py`, review |
 | **TAB-13** | A single page: no bar at the bottom. | review |
 | **TAB-14** | Rows per page: three choices, 20, 50 and 100, 20 by default. Changing it goes back to the first page. Offer it only if the list is longer than 20 rows. | review |
 | **TAB-15** | With a frame for the list that fills the screen, without a frame for reading on the page of an item. | review |
@@ -553,7 +553,7 @@ When a row is selected, the count stays at the top and the actions show at the b
 | **TAB-19** | Selecting a row moves nothing: it stays under the finger. | test |
 | **TAB-20** | The details complete the row: what is needed to choose or act stays in the columns. A failure can be seen without opening. | review |
 | **TAB-21** | A row without details has no arrow. When this is only known on opening, a sentence says so: "No reply received." | review |
-| **TAB-22** | Opening a row does not close the others: no `name` attribute. | test |
+| **TAB-22** | Opening a row does not close the others: no `name` attribute. | `check.py`, test |
 | **TAB-23** | The details are for reading, not for editing. Beyond about ten facts, they give the essentials and a link to the page of the item. | review |
 | **TAB-24** | The details follow their row in the sort. Changing the sort, a filter or the page closes the rows. | review |
 

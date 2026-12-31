@@ -382,7 +382,7 @@ The whole zone can be clicked and takes the files. Their list is drawn from the 
 
 | Rule | | Check |
 |---|---|---|
-| **FIC-01** | The hint gives the formats and the size before the choice. | review |
+| **FIC-01** | The hint gives the formats and the size before the choice. | `check.py`, review |
 | **FIC-02** | A refused file stays in the list with its reason, and is not sent. The others are. | test |
 | **FIC-03** | A new choice adds to the previous ones. Without `multiple`, it replaces. | test |
 | **FIC-04** | The whole name can be read, on several lines if needed. | test |

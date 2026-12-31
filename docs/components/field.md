@@ -155,12 +155,12 @@ A **sample text** shows what an entry looks like. It goes away with the first ch
 
 | Rule | | Check |
 |---|---|---|
-| **CHP-01** | Each field has a visible label. A sample text (`placeholder`) does not replace it. | axe, review |
+| **CHP-01** | Each field has a visible label. A sample text (`placeholder`) does not replace it. | `check.py`, axe, review |
 | **CHP-02** | No error before the form is sent. It goes away as soon as the entry is corrected. | test |
 | **CHP-03** | An error names the field and says how to correct it, without "invalid" or "please". When the form is sent, an [error summary](errors.md) takes the focus. | review |
 | **CHP-04** | Optional fields are marked, required ones are not. | review |
 | **CHP-07** | A field about the person has the right `autocomplete`: `name`, `email`, `username`… | review |
-| **CHP-08** | No `maxlength`: it cuts a pasted text without saying so. The server checks the length. | review |
+| **CHP-08** | No `maxlength`: it cuts a pasted text without saying so. The server checks the length. | `check.py`, review |
 | **CHP-09** | A disabled field says why in its hint. If the value is worth copying, use `readonly`. | review |
 
 ## Keyboard and screen readers

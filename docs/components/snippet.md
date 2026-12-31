@@ -135,7 +135,7 @@ backup apply --now</code></pre>
 |---|---|---|
 | **EXT-01** | Nothing is open under a result, even with several files. Without a result, the code is visible, or the first file open. | review |
 | **EXT-02** | The code shown is the one that makes the result, and it is complete: copied as is, it works. | review |
-| **EXT-03** | A command is written without a prompt (`$`), which would be copied with it. | review |
+| **EXT-03** | A command is written without a prompt (`$`), which would be copied with it. | `check.py`, review |
 | **EXT-04** | With several files, each one has its name, extension included. | review |
 | **EXT-05** | "Copied" only shows if the copy succeeded. | test |
 

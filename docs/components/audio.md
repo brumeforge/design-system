@@ -226,7 +226,7 @@ def wave(path, bars=96):
 
 | Rule | | Check |
 |---|---|---|
-| **AUD-01** | Nothing starts by itself. | review |
+| **AUD-01** | Nothing starts by itself. | `check.py`, review |
 | **AUD-02** | Only one recording plays at a time. | test |
 | **AUD-03** | A recording that holds speech has its transcript. | review |
 | **AUD-04** | Each icon says its name in a [tooltip](tooltip.md), which follows the action. | test |

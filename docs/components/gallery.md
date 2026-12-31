@@ -76,7 +76,7 @@ The thumbnails all have the same size. The edges of an image are cut: it shows w
 
 | Rule | | Check |
 |---|---|---|
-| **GAL-01** | Each image has a visible name, which tells it from the others. | review |
+| **GAL-01** | Each image has a visible name, which tells it from the others. | `check.py`, review |
 | **GAL-02** | The name wraps, it is never cut. | test |
 | **GAL-03** | At least two thumbnails per row, even at 320 px. | test |
 | **GAL-04** | In large, the "Previous" and "Next" buttons do not move: at the end, they become unavailable. | test |

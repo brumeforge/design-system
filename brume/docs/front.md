@@ -86,4 +86,4 @@ The photographs are by NathanScientific and otrow_photography (CC0), from Wikime
 | **UNE-01** | One story in front, chosen by a person. The others go from the most recent to the oldest. | review |
 | **UNE-02** | The title is the link, not the whole block: the text can be selected. | review |
 | **UNE-03** | The alternative text says what the photograph shows, not the title again. | review |
-| **UNE-04** | Each image has its `width` and `height`: the page does not move when it arrives. | review |
+| **UNE-04** | Each image has its `width` and `height`: the page does not move when it arrives. | `check.py`, review |

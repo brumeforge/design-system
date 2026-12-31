@@ -152,9 +152,9 @@ The place of the steps follows the menu of the [page layout](page.md), without a
 | Rule | | Check |
 |---|---|---|
 | **ETP-01** | Steps only if one depends on the other. Otherwise, a single form with sections. | review |
-| **ETP-02** | Three to five steps, each named in one to three words. Beyond that, shorten the task. | review |
-| **ETP-03** | Only one step carries `aria-current`, and one sees which in both themes and in high contrast. | test |
-| **ETP-04** | A step to come is never a link. | review |
+| **ETP-02** | Three to five steps, each named in one to three words. Beyond that, shorten the task. | `check.py`, review |
+| **ETP-03** | Only one step carries `aria-current`, and one sees which in both themes and in high contrast. | `check.py`, test |
+| **ETP-04** | A step to come is never a link. | `check.py`, review |
 | **ETP-05** | The `<h1>` names the task and does not change. An `<h2>` says what the step asks for: on a phone, nothing else names it. | review |
 | **ETP-06** | "Previous step" is a button of the form, to keep what was entered. A link to a step that is done, however, leaves the screen without sending anything. | review |
 | **ETP-07** | The number of steps does not change along the way. | review |

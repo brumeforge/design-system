@@ -279,10 +279,10 @@ With a line under the title, the actions come below. In a page, the title is its
 | Rule | | Check |
 |---|---|---|
 | **PAG-01** | An application keeps the same page layout on all its screens. | review |
-| **PAG-02** | The skip link is the first stop of the keyboard and leads to the content. | test |
-| **PAG-03** | Nothing goes before the header, except the skip link: the menu of a phone opens right under the bar. A message goes at the top of `<main>`. | review |
+| **PAG-02** | The skip link is the first stop of the keyboard and leads to the content. | `check.py`, test |
+| **PAG-03** | Nothing goes before the header, except the skip link: the menu of a phone opens right under the bar. A message goes at the top of `<main>`. | `check.py`, review |
 | **PAG-04** | The name of the person leads to their account. Signing out is there, not in the menu. | review |
-| **PAG-05** | With `page-section`, the current entry is marked in both menus: the section at the top, the page on the left. | review |
+| **PAG-05** | With `page-section`, the current entry is marked in both menus: the section at the top, the page on the left. | `check.py`, review |
 
 ## Keyboard and screen readers
 

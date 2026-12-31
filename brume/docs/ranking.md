@@ -63,7 +63,7 @@ The column of names takes a third of the width, and up to half so that a long na
 | Rule | | Check |
 |---|---|---|
 | **CLA-01** | From the largest to the smallest. | review |
-| **CLA-02** | Eight rows at most, then a [link](link.md) to the whole list. | review |
+| **CLA-02** | Eight rows at most, then a [link](link.md) to the whole list. | `check.py`, review |
 | **CLA-03** | The longest bar is the one of the first row; the others are on the same scale, which starts at zero. | test |
 | **CLA-04** | A single color: the length is enough. | test |
 | **CLA-05** | A negative amount has no bar. If there are several, use a bar [chart](chart.md). | test |

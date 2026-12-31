@@ -61,7 +61,7 @@ Try a whole screen inside a page, at several sizes, in both themes and in severa
 | **PRV-01** | The screen is the real page, never an image of it. | review |
 | **PRV-02** | A tool changes the screen only, never the page around it. | test |
 | **PRV-03** | A width larger than the room is not reached: the screen never scrolls the page sideways. | test |
-| **PRV-04** | The title of the `<iframe>` names the screen. | test |
+| **PRV-04** | The title of the `<iframe>` names the screen. | `check.py`, test |
 
 ## Keyboard and screen readers
 
