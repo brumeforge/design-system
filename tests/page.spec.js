@@ -476,17 +476,18 @@ test.describe("the menu in the main colour", () => {
     expect(await image()).toBe("none");
   });
 
-  test("the small words beside the calendars hold on the mist, where a low screen puts them", async ({ page }) => {
-    await page.goto("/_site/templates/calendar/index.html");
-    await page.setViewportSize(WIDE);
-    for (const [colorScheme, sky] of [["light", DAY], ["dark", NIGHT]]) {
+  // One test for each theme: with twelve logos, both would not fit in the time of a test on a busy machine.
+  for (const [colorScheme, sky] of [["light", DAY], ["dark", NIGHT]]) {
+    test(`the small words beside the calendars hold on the mist, where a low screen puts them, ${colorScheme}`, async ({ page }) => {
+      await page.goto("/_site/templates/calendar/index.html");
+      await page.setViewportSize(WIDE);
       await page.emulateMedia({ colorScheme });
       for (const cloud of CLOUDS) {
         await page.evaluate((cloud) => (document.documentElement.dataset.accent = cloud), cloud);
-        expect(await unreadable(page, misted(sky)), `${cloud} ${colorScheme}`).toEqual([]);
+        expect(await unreadable(page, misted(sky)), cloud).toEqual([]);
       }
-    }
-  });
+    });
+  }
 
   test("at night, the initials and the opened theme stand out from the mist", async ({ page }) => {
     await page.goto("/_site/docs/components/page-side.html");
