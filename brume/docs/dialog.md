@@ -3,7 +3,7 @@
 Ask for a decision or a short entry without leaving the page.
 
 - **Use it** to confirm an action, ask one to three questions, or give information to keep.
-- **Use something else** beyond three questions or when an address must be shared (a page), to say that an action succeeded ([message](message.md)). Nothing at all when the action can be undone.
+- **Use something else** beyond three questions or when an address must be shared (a page), to say that an action succeeded ([outcome](outcome.md) or [notification](notification.md)). Nothing at all when the action can be undone.
 
 ## Example
 

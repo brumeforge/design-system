@@ -83,6 +83,8 @@ The families and their order make the menu of the site.
 | Component | Class | State |
 |---|---|---|
 | [Message](message.md) | `message` | Delivered |
+| [Notification](notification.md), or toast | `notifications`, `notification` | Delivered |
+| [Outcome](outcome.md), in the place of a line | `outcome` | Delivered |
 | [Dialog](dialog.md) | `dialog` | Delivered |
 | [Spinner](spinner.md) | `spinner` | Delivered |
 | [Progress](progress.md) | `progress` | Delivered |

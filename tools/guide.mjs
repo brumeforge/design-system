@@ -66,7 +66,7 @@ The script has no \`defer\`. \`data-accent\` is the main color, the one of the l
 
 \`/static/brume/\` stands for the function of your framework that gives the address of a static file: use it for the stylesheet, the scripts and every icon, such as \`{% static 'brume/icons.svg' %}#search\` in Django. The address then changes with the content, and no browser keeps an old file: see [production](${SITE}/docs/production.md).
 
-The body follows the [page layout](docs/page.md). What goes in \`<main>\`, in this order:
+The body follows the [page layout](docs/page.md). What goes in \`<main>\`, in this order, after the empty area of the [notifications](docs/notification.md) if the app has some:
 
 | Screen | Order in \`<main>\` | Pages to read |
 |---|---|---|

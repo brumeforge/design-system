@@ -61,6 +61,10 @@ export const WRONG = {
   "MEN-01": [`<div class="menu">${LI}</div>`, `<div class="menu">${items(8, LI)}</div>`],
   "MEN-02": ['<div class="menu"><li><button type="button">Rename</button></li></div>', '<div class="menu"><li><a href="/a">Open</a></li></div>'],
   "MSG-05": [`<div class="message">${items(2, '<button class="btn">Try again</button>')}</div>`],
+  "NOT-01": ['<div class="notification"><strong>Archived</strong></div>'],
+  "NOT-04": [`<div class="notification"><form>${items(2, '<button class="btn">Undo</button>')}</form></div>`],
+  "OUT-01": ['<li class="outcome"><strong>Archived</strong></li>'],
+  "OUT-03": [`<li class="outcome">${items(2, '<button class="btn">Undo</button>')}</li>`],
   "NAV-01": [
     page(header(items(6, LI))),
     page(header("<p>Access</p>")),
@@ -144,7 +148,13 @@ export const WRONG = {
   ],
   message: ['<div class="message"></div>', '<div class="message message-info message-danger"></div>'],
   nav: ['<nav class="nav"><a href="/a">A</a></nav>'],
+  notification: [
+    '<section class="notifications"><div class="notification"></div></section>',
+    '<div class="notification notification-info notification-danger"></div>',
+    `<body>${items(2, '<section class="notifications" aria-label="News"></section>')}</body>`,
+  ],
   number: ['<data class="number">12</data>'],
+  outcome: ['<li class="outcome"></li>', '<li class="outcome-danger"></li>'],
   page: [
     '<body class="page-top"><div class="page-menu"></div><main></main><main></main></body>',
     '<header class="page-header"><nav class="nav"></nav></header>',
@@ -228,6 +238,7 @@ export const RIGHT = {
   "MAR-02": [`<ol class="procedure">${items(5, "<li><ul><li></li><li></li></ul></li>")}</ol>`],
   "MEN-01": [2, 7].map((count) => `<div class="menu">${items(count, LI)}</div>`).concat('<div class="table-menu"><div class="menu"><li></li></div></div>'),
   "MSG-05": ['<div class="message"><button class="btn">Try again</button><dialog><button class="btn">Cancel</button></dialog></div>'],
+  "NOT-04": ['<div class="notification"><form><button class="btn">Undo</button></form><button class="btn" data-notification-close></button></div>'],
   "NAV-01": [page(header(items(5, LI))), page(header(items(8, LI) + items(3, "<p>Access</p>")), "page-side")],
   "OFF-01": ['<table class="plans"><tbody><td><svg></svg><span class="visually-hidden">Included</span></td></tbody></table>'],
   "PAG-03": ['<body><a class="skip-link" href="#content">Skip</a><script></script><svg hidden></svg><header class="page-header"></header></body>'],

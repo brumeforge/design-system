@@ -289,7 +289,7 @@ for (const colorScheme of ["light", "dark"]) {
 test.describe("on the documentation", () => {
   test("finds a component by its use, by another name or by its class, and opens its card", async ({ page }) => {
     await page.goto("/_site/index.html");
-    for (const [typed, name] of Object.entries({ cta: "Button", toast: "Message", "page-footer": "Footer" })) {
+    for (const [typed, name] of Object.entries({ cta: "Button", toast: "Notification", "page-footer": "Footer" })) {
       await page.keyboard.press("ControlOrMeta+k");
       await page.keyboard.type(typed);
       await expect(page.getByRole("option", { selected: true }).locator("strong")).toHaveText(name);

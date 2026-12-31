@@ -269,6 +269,7 @@ With a line under the title, the actions come below. In a page, the title is its
 | `account` | Required once people sign in. A site without accounts, such as a [front page](front.md), leaves it out. Link to the account of the person, last in `page-menu`: their [avatar](avatar.md), then their name. Without an avatar, the `user-circle` icon takes its place, as on the screen of the [dashboard](board.md). On a public site, a "Sign in" link, with the `login-2` icon, as on the screen of the [footer](footer.md). |
 | `<div class="page-section">` | Optional, in `page-top`, right after the header. The menu of the section: a button, which has its name and only shows on a phone, then a `<div popover>` that holds a second `<nav class="nav">`, with titles and its own `aria-label`. |
 | `<main id="content">` | Required, right after the header, or after `page-section`. Only one per page. |
+| `<section class="notifications" aria-label="…">` | Optional, first in `<main>`, empty. Where the [notifications](notification.md) arrive. |
 | `<div class="page-head">` | Optional, first thing of the screen, after a [back link](back.md) or a [breadcrumb](breadcrumb.md). Holds the title, or a `<div>` with the title and a `<p>`, then the [`actions`](actions.md). |
 | `<footer class="page-footer">` | Optional, right after `<main>`. The [footer](footer.md). |
 
