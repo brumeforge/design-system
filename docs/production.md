@@ -37,6 +37,18 @@ Without such a framework, add the version, from `brume/VERSION`, to each address
 
 Never give a long cache to an address that does not change. Two cases are easy to miss: the fonts, which the CSS calls without a version when you add `?v=` by hand, and the [outage page](components/error-page.md), a static file that no framework writes.
 
+## Leave out what the browser does not load
+
+The folder also holds what serves to write pages: `AGENTS.md`, `docs/` and `check.py`. Nothing in them is secret, but nobody needs to download them. Keep them in your repository, and out of what you put online, for example in `.dockerignore`:
+
+```text
+**/brume/AGENTS.md
+**/brume/check.py
+**/brume/docs/
+```
+
+If your tests run in the same image, leave `check.py` and `docs/` in it: the first reads the second.
+
 ## Compress
 
 Turn on Brotli or gzip on your server for CSS, JavaScript and SVG. The stylesheet becomes five times lighter. The fonts are already compressed.
