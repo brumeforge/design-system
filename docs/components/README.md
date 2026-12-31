@@ -53,7 +53,7 @@ The families and their order make the menu of the site.
 
 | Component | Class | State |
 |---|---|---|
-| [Table](table.md): sorting, selection, pages, groups, unfolding row | `table` | Delivered |
+| [Table](table.md): sorting, selection, pages, groups, unfolding row, one level per row | `table`, `table-levels` | Delivered |
 | [Row list](rows.md) | `rows` | Delivered |
 | [Plans](plans.md) and their prices | `plans` | Delivered |
 | [Fact list](facts.md) | `facts` | Delivered |

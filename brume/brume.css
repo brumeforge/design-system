@@ -3916,6 +3916,55 @@
     }
   }
 
+  /* One level to choose in each row: a column for each, or under the name when narrow. */
+  .table-levels {
+    max-width: 760px;
+  }
+
+  .table-levels tbody th {
+    font-weight: 500;
+  }
+
+  @container brume-table (min-width: 660.02px) {
+    .table-levels tr > :not(:first-child) {
+      width: 96px;
+      padding: 0;
+      text-align: center;
+    }
+
+    .table-levels .check {
+      position: relative;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 0;
+    }
+
+    .table-levels .check > input {
+      margin: 0;
+    }
+
+    /* The header already says it to the eye. */
+    .table-levels .check > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @container brume-table (max-width: 660px) {
+    .table-levels td {
+      flex: 1 1 calc(50% - 6px);
+      min-width: 0;
+    }
+
+    .table-levels .check {
+      padding-block: 6px;
+    }
+  }
+
   /* A few things, each with its own actions. */
   .rows {
     border: 1px solid var(--line);

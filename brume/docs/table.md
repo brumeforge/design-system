@@ -85,7 +85,7 @@ The example shows only four of the twenty rows of the page.
 
 In other files. Open one only if you need what it shows:
 
-- [Variants and states](table-variants.md#variants-and-states): Simple; With an avatar; Without a frame; With sums; Filtered, in the middle of a long list; Grouped; With rows that open; With rows that open, a selection, groups and a menu; With rows that open, and details loaded on opening; With rows that open, without a frame; Waiting
+- [Variants and states](table-variants.md#variants-and-states): Simple; With an avatar; Without a frame; With sums; One level per row; Filtered, in the middle of a long list; Grouped; With rows that open; With rows that open, a selection, groups and a menu; With rows that open, and details loaded on opening; With rows that open, without a frame; Waiting
 
 ## Contract
 
@@ -93,6 +93,8 @@ In other files. Open one only if you need what it shows:
 |---|---|
 | `table` | Required, around the table. On the `<form>` that sends the selection, otherwise on a `<div>`. |
 | `table-plain` | Optional, with `table`. Without a frame. Never with a selection. |
+| `table-levels` | Optional, with `table` and `table-plain`. One level to choose in each row. |
+| `<label class="check">` | Required in each cell of `table-levels`, with a radio button and a `<span>`: the level, then the name of the row in a `visually-hidden`, "Read for Volunteers". The radio buttons of a row share their `name`. |
 | `<th scope="row"><code>` | Optional. The name of a file, a command: whole beside the text of the other cells. |
 | `<caption class="visually-hidden">` | Required. Names the table. |
 | `<th scope="col">`, `<th scope="row">` | Required. The second one is the cell that names the row. |
@@ -161,10 +163,14 @@ When a row is selected, the count stays at the top and the actions show at the b
 | **TAB-22** | Opening a row does not close the others: no `name` attribute. | `check.py`, test |
 | **TAB-23** | The details are for reading, not for editing. Beyond about ten facts, they give the essentials and a link to the page of the item. | review |
 | **TAB-24** | The details follow their row in the sort. Changing the sort, a filter or the page closes the rows. | review |
+| **TAB-25** | In a table of levels, each row arrives with one level ticked, "No access" included. | `check.py` |
+| **TAB-26** | The levels go from the least to the most. One button saves them all. A row that cannot change keeps its radio buttons, `disabled`, and says why under its name. | review |
 
 ## Keyboard and screen readers
 
 Tab goes through the checkboxes and the links. Space ticks, Enter does nothing on a checkbox. The count and the actions stay on the screen as long as rows are selected, without covering the element that has the focus. On a narrow screen, the actions show below the rows, but Tab reaches them first. The count is announced at each change. `aria-sort` announces the sorted column and its direction.
+
+In a table of levels, Tab goes from one row to the next, and the arrows change the level. Each one is read with the name of its row: "Read for Volunteers".
 
 On a name that opens its row, Enter or Space opens and closes. The focus stays on the name, and its state, open or closed, comes from the browser. Tab then goes to the menu of the row, then to the details; as long as the row is closed, it skips the details.
 
