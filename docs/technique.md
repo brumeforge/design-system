@@ -25,6 +25,7 @@ Un seul dossier, `brume/`, tenu prêt dans ce dépôt :
 | `drawings.svg` | Les dessins des pages d'erreur, aux couleurs du thème |
 | `fonts/` | Geist et JetBrains Mono |
 | `licenses/` | Licences des polices et des icônes |
+| `check.py` | [Vérifie le HTML](check-html.md) d'une application, d'après la feuille de style et les fiches livrées à côté |
 | `vendor/` (à venir) | htmx et Alpine.js, dans la version testée avec Brume |
 | `AGENTS.md`, `docs/` | Guide pour les agents, et la fiche de chaque composant en Markdown. Écrits par `npm run build`, jamais à la main. |
 | `VERSION`, `SHA256SUMS` | Version, et empreinte de chaque fichier. Mises à jour par une version, jamais dans une branche. |

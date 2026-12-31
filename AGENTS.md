@@ -43,6 +43,9 @@ The sections of the site and their pages, `docs/*.md` and `docs/templates/*.md`,
 from the tables of `docs/components/README.md` (families, order) and from `CARD_ICONS`: a new card needs both, or the
 build fails. A page asks for a generated list with a comment, `<!-- colors -->`: see `LISTS`.
 
+`brume/check.py` checks the HTML of an app. Its table `CHECKS` holds one line for each requirement that the HTML is enough to
+judge, and `tests/check-html.cases.mjs` one wrong HTML for each line. A contract or a rule that changes changes its line too.
+
 The CSS has three layers: `brume.tokens`, `brume.base` (bare elements and `.prose`), `brume.components`. An app's own CSS
 always wins without `!important`.
 

@@ -127,6 +127,8 @@ length and tone. In the inventory, link the name to the card and set the state t
 `Delivered, to fix` when a defect remains listed.
 Numbered rules keep the identifiers of the mockup (`BTN-02`); a new family takes three letters,
 and a retired number is never used again, because reviews and agents quote them.
+What the HTML is enough to judge, in the contract or in the rules, also gets a line in `CHECKS` of
+`brume/check.py` and a wrong HTML in `tests/check-html.cases.mjs`; the rule then says `check.py` under "Check".
 
 **Version**: leave `brume/VERSION`, `brume/SHA256SUMS` and the `.min` files alone, only a release changes them. After adding
 an icon, a card or changing a colour, run `npm run build`.
