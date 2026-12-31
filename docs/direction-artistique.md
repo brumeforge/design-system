@@ -36,6 +36,7 @@
 | Avatars | Ronds pour une personne, carrés arrondis pour un groupe. Sans image, des initiales grises : aucune teinte tirée du nom. |
 | Date et heure | Deux champs, chacun avec son étiquette. Le jour s'écrit aussi en lettres, dans le champ. L'ordre et les 24 heures suivent la langue de la page et le pays, jamais la langue des menus du navigateur. |
 | Nombres et montants | Écrits selon la langue et le pays de la personne, la monnaie étant celle du montant. Monnaie et unité ont le même aspect que le chiffre. Un montant négatif garde la couleur du texte. |
+| Champ actif | Contour à l'encre, sur les champs, les cases et les interrupteurs, pour tous les logos : à la couleur d'un logo rouge, un champ actif passerait pour une erreur. Boutons, liens et choix segmentés gardent la couleur du logo. |
 | Liens | Soulignés dans une phrase. Seuls : graisse 500, soulignés au survol. Au survol, la couleur ne change pas. |
 | Contenu caché | Une flèche avant le titre, qui tourne d'un quart de tour. Seul ou en liste dans la page : titre en bleu, sans cadre, contenu en retrait. Dans un tableau : flèche bleue, nom en encre, détail sous la ligne, aligné sur le nom. |
 | Envoi de fichiers | Une zone dessinée, avec des feuilles qui citent les formats. Une image montre son aperçu, un document son format. L'avancement se lit sur la ligne de chaque fichier. |
@@ -120,7 +121,7 @@ Une couleur se choisit par son rôle, jamais par sa valeur.
 | `ink-muted` | `#57616e` | `#aab5c4` | Texte secondaire |
 | `accent` | `#005ce9` | `#1c6cf0` | Action principale |
 | `on-accent` | `#ffffff` | `#ffffff` | Texte sur accent |
-| `link` | `#0051cc` | `#7eb3ff` | Liens, focus, marque de sélection |
+| `link` | `#0051cc` | `#7eb3ff` | Liens, focus d'un bouton ou d'un lien, marque de sélection |
 | `visited` | `#6f35a8` | `#c9a9ff` | Lien déjà visité, dans un long texte |
 | `selection` | `#dce9ff` | `#122c56` | Ligne choisie |
 | `code-value` | `#0a665c` | `#74d3c6` | Valeur dans un extrait de code |
