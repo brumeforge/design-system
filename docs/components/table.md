@@ -160,6 +160,61 @@ The example shows only four of the twenty rows of the page.
 </div>
 ```
 
+**One level per row.** `table-levels` gives each row its level, among the same two to four: one column for each, and nothing to open. On a narrow screen, the levels go under the name, written out. For two or three rows, take groups of [radio buttons](check.md); for more than four levels, a list in each row.
+
+```html demo
+<form class="form" method="post" novalidate>
+  <div class="table table-plain table-levels">
+    <table>
+      <caption class="visually-hidden">Level of each group</caption>
+      <thead>
+        <tr><th scope="col">Group</th><th scope="col">No access</th><th scope="col">Read</th><th scope="col">Write</th><th scope="col">Manage</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Board of directors<small>14 people</small></th>
+          <td><label class="check"><input type="radio" name="board" value="none"><span>No access<span class="visually-hidden"> for Board of directors</span></span></label></td>
+          <td><label class="check"><input type="radio" name="board" value="read"><span>Read<span class="visually-hidden"> for Board of directors</span></span></label></td>
+          <td><label class="check"><input type="radio" name="board" value="write"><span>Write<span class="visually-hidden"> for Board of directors</span></span></label></td>
+          <td><label class="check"><input type="radio" name="board" value="manage" checked><span>Manage<span class="visually-hidden"> for Board of directors</span></span></label></td>
+        </tr>
+        <tr>
+          <th scope="row">Volunteers<small>86 people</small></th>
+          <td><label class="check"><input type="radio" name="volunteers" value="none"><span>No access<span class="visually-hidden"> for Volunteers</span></span></label></td>
+          <td><label class="check"><input type="radio" name="volunteers" value="read" checked><span>Read<span class="visually-hidden"> for Volunteers</span></span></label></td>
+          <td><label class="check"><input type="radio" name="volunteers" value="write"><span>Write<span class="visually-hidden"> for Volunteers</span></span></label></td>
+          <td><label class="check"><input type="radio" name="volunteers" value="manage"><span>Manage<span class="visually-hidden"> for Volunteers</span></span></label></td>
+        </tr>
+        <tr>
+          <th scope="row">Treasury<small>3 people</small></th>
+          <td><label class="check"><input type="radio" name="treasury" value="none"><span>No access<span class="visually-hidden"> for Treasury</span></span></label></td>
+          <td><label class="check"><input type="radio" name="treasury" value="read"><span>Read<span class="visually-hidden"> for Treasury</span></span></label></td>
+          <td><label class="check"><input type="radio" name="treasury" value="write" checked><span>Write<span class="visually-hidden"> for Treasury</span></span></label></td>
+          <td><label class="check"><input type="radio" name="treasury" value="manage"><span>Manage<span class="visually-hidden"> for Treasury</span></span></label></td>
+        </tr>
+        <tr>
+          <th scope="row">Summer trainees of the workshop, second year<small>9 people</small></th>
+          <td><label class="check"><input type="radio" name="trainees" value="none" checked><span>No access<span class="visually-hidden"> for Summer trainees of the workshop, second year</span></span></label></td>
+          <td><label class="check"><input type="radio" name="trainees" value="read"><span>Read<span class="visually-hidden"> for Summer trainees of the workshop, second year</span></span></label></td>
+          <td><label class="check"><input type="radio" name="trainees" value="write"><span>Write<span class="visually-hidden"> for Summer trainees of the workshop, second year</span></span></label></td>
+          <td><label class="check"><input type="radio" name="trainees" value="manage"><span>Manage<span class="visually-hidden"> for Summer trainees of the workshop, second year</span></span></label></td>
+        </tr>
+        <tr>
+          <th scope="row">Owners<small>They always manage everything</small></th>
+          <td><label class="check"><input type="radio" name="owners" value="none" disabled><span>No access<span class="visually-hidden"> for Owners</span></span></label></td>
+          <td><label class="check"><input type="radio" name="owners" value="read" disabled><span>Read<span class="visually-hidden"> for Owners</span></span></label></td>
+          <td><label class="check"><input type="radio" name="owners" value="write" disabled><span>Write<span class="visually-hidden"> for Owners</span></span></label></td>
+          <td><label class="check"><input type="radio" name="owners" value="manage" checked disabled><span>Manage<span class="visually-hidden"> for Owners</span></span></label></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">Save the levels</button>
+  </div>
+</form>
+```
+
 **Filtered, in the middle of a long list.** Above the table, `results` carries the count and the link that removes the [filters](filters.md). Below, both arrows lead somewhere, and a `<span>` takes the place of the skipped pages.
 
 ```html demo
@@ -491,6 +546,8 @@ A row that has nothing more to show has no arrow: its name stays in line with th
 |---|---|
 | `table` | Required, around the table. On the `<form>` that sends the selection, otherwise on a `<div>`. |
 | `table-plain` | Optional, with `table`. Without a frame. Never with a selection. |
+| `table-levels` | Optional, with `table` and `table-plain`. One level to choose in each row. |
+| `<label class="check">` | Required in each cell of `table-levels`, with a radio button and a `<span>`: the level, then the name of the row in a `visually-hidden`, "Read for Volunteers". The radio buttons of a row share their `name`. |
 | `<th scope="row"><code>` | Optional. The name of a file, a command: whole beside the text of the other cells. |
 | `<caption class="visually-hidden">` | Required. Names the table. |
 | `<th scope="col">`, `<th scope="row">` | Required. The second one is the cell that names the row. |
@@ -559,10 +616,14 @@ When a row is selected, the count stays at the top and the actions show at the b
 | **TAB-22** | Opening a row does not close the others: no `name` attribute. | `check.py`, test |
 | **TAB-23** | The details are for reading, not for editing. Beyond about ten facts, they give the essentials and a link to the page of the item. | review |
 | **TAB-24** | The details follow their row in the sort. Changing the sort, a filter or the page closes the rows. | review |
+| **TAB-25** | In a table of levels, each row arrives with one level ticked, "No access" included. | `check.py` |
+| **TAB-26** | The levels go from the least to the most. One button saves them all. A row that cannot change keeps its radio buttons, `disabled`, and says why under its name. | review |
 
 ## Keyboard and screen readers
 
 Tab goes through the checkboxes and the links. Space ticks, Enter does nothing on a checkbox. The count and the actions stay on the screen as long as rows are selected, without covering the element that has the focus. On a narrow screen, the actions show below the rows, but Tab reaches them first. The count is announced at each change. `aria-sort` announces the sorted column and its direction.
+
+In a table of levels, Tab goes from one row to the next, and the arrows change the level. Each one is read with the name of its row: "Read for Volunteers".
 
 On a name that opens its row, Enter or Space opens and closes. The focus stays on the name, and its state, open or closed, comes from the browser. Tab then goes to the menu of the row, then to the details; as long as the row is closed, it skips the details.
 
