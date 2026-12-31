@@ -21,11 +21,39 @@ Each line gives the file, the line, a code and what is wrong. The code is the nu
 
 The HTML that your application sends, not its templates: a file, a folder, or the answer of a server. In a folder, it reads the `.html` files.
 
+Not the page of a browser after its scripts ran, such as `document.documentElement.outerHTML` or `page.content()` in Playwright: the scripts of Brume change some attributes, such as the `hidden` of a [theme switch](components/theme.md), and what is right would be reported.
+
 ```sh
 curl -sSf http://localhost:8000/orders | python3 static/brume/check.py -
 ```
 
 The easiest way is to let your tests write the pages that they receive in a folder. A fragment for htmx works too: the rules about a whole page do not apply to it.
+
+## In the tests of a Django application
+
+A middleware of the tests checks every page that they ask for: a page breaks a rule, its test fails.
+
+```python
+import runpy
+
+from django.conf import settings
+
+problems = runpy.run_path(str(settings.BASE_DIR / "static/brume/check.py"))["problems"]
+
+
+class CheckHtml:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if response.headers.get("Content-Type", "").startswith("text/html") and response.content:
+            found = problems(response.content.decode())
+            assert not found, f"{request.path}: {found}"
+        return response
+```
+
+Add it first in the `MIDDLEWARE` of the settings of your tests, and only there. `problems` returns a list of lines, codes and sentences, empty when all is well.
 
 ## What it checks
 

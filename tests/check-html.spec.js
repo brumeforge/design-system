@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { RIGHT, WRONG } from "./check-html.cases.mjs";
@@ -342,4 +342,32 @@ test.describe("the templates", () => {
     for (const file of ["a.html", "b.html.erb", "c.blade.php", "d.txt"]) writeFileSync(join(folder, file), '<b class="btn-blue">');
     expect(check(["--templates", "templates"]).lines).toEqual(["a.html", "b.html.erb", "c.blade.php"].map((file) => `templates/${file}:1  class  unknown class "btn-blue"`));
   });
+});
+
+test("the middleware of the page stops on a wrong page, and lets the others through", () => {
+  const [, code] = readFileSync(join(ROOT, "docs/check-html.md"), "utf8").match(/```python\n([^]*?)```/);
+  // Django is not needed to run it: the two settings and the answer are all that it reads.
+  const run = `
+import sys, types
+from pathlib import Path
+conf = types.ModuleType("django.conf")
+conf.settings = types.SimpleNamespace(BASE_DIR=Path("app"))
+sys.modules.update({"django": types.ModuleType("django"), "django.conf": conf})
+exec(sys.stdin.read())
+request = types.SimpleNamespace(path="/people")
+def ask(content, kind="text/html; charset=utf-8"):
+    response = types.SimpleNamespace(headers={"Content-Type": kind}, content=content.encode())
+    try:
+        assert CheckHtml(lambda request: response)(request) is response
+        return "ok"
+    except AssertionError as error:
+        return str(error)
+print(ask("<p>Café</p>"), ask("<b class='btn-blue'>"), ask("", "text/html"), ask("<b class='btn-blue'>", "image/png"), sep="\\n")
+`;
+  const folder = test.info().outputPath("django");
+  mkdirSync(join(folder, "app/static"), { recursive: true });
+  cpSync(join(ROOT, "brume"), join(folder, "app/static/brume"), { recursive: true });
+  const { stdout, stderr } = spawnSync("python3", ["-c", run], { cwd: folder, input: code, encoding: "utf8" });
+  expect(stderr).toBe("");
+  expect(stdout.trim().split("\n")).toEqual(["ok", expect.stringMatching(/^\/people: \[.*btn-blue/), "ok", "ok"]);
 });
