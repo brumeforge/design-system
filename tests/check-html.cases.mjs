@@ -201,7 +201,10 @@ export const WRONG = {
   ],
   theme: ["<div data-theme-switch></div>"],
   thread: ['<ul class="thread"></ul>', '<form class="composer"></form>'],
-  tiles: [`<ul class="tiles"><li><div class="tiles-view"></div><div>${items(2, '<a href="/a">A</a>')}</div></li></ul>`],
+  tiles: [
+    `<ul class="tiles"><li><div class="tiles-view"></div><div>${items(2, '<a href="/a">A</a>')}</div></li></ul>`,
+    '<ul class="tiles-launch"><li><div>Photos</div></li></ul>',
+  ],
   timeline: ['<div class="timeline"></div>', `<div class="timeline"><ol>${LI}</ol></div>`],
   tooltip: ['<span class="tooltip">Copy</span>'],
   uptime: ['<ul class="uptime"><li><ol><li></li></ol></li></ul>'],

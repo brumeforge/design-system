@@ -31,3 +31,20 @@ test("a preview larger than its frame is cut, and never widens the page", async 
   expect(view.width).toBeLessThanOrEqual(frame.width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("a tile that opens an application holds in the height of its text, and in the width of a phone", async ({ page }) => {
+  const launch = page.locator(".tiles-launch > li");
+  const [icon, text, frame] = await Promise.all([launch.locator(".avatar"), launch.locator("div"), launch].map((part) => part.first().boundingBox()));
+  expect(icon.width).toBe(44);
+  expect(text.x).toBeGreaterThan(icon.x + icon.width);
+  expect(frame.height).toBeLessThan(90);
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  await launch.first().getByRole("link").evaluate((link) => (link.textContent = "Wohnungsbaugenossenschaftsverwaltung"));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("a press beside the name of an application opens it", async ({ page }) => {
+  await tile(page, "Shared documents").click({ position: { x: 6, y: 6 } });
+  await expect(page).toHaveURL(/#to-open-an-application/);
+});
