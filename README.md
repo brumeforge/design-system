@@ -59,6 +59,14 @@ Le CSS de l'application passe toujours devant celui de Brume, sans `!important`.
 
 Le texte doit garder un contraste d'au moins 4,5:1. Les rôles de chaque couleur sont dans [la direction artistique](docs/direction-artistique.md#couleurs).
 
+## Vérifier le HTML
+
+```sh
+python3 static/brume/check.py pages/
+```
+
+La commande signale les classes et les icônes que Brume n'a pas, et les écarts avec le contrat des composants et les règles des fiches : voir [la page qui la décrit](docs/check-html.md).
+
 ## Logos
 
 Un nuage par application, à prendre dans [`logos/`](logos/README.md).
