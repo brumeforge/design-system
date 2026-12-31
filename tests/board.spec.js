@@ -132,3 +132,14 @@ test("a cell takes the whole width when it is asked to", async ({ page }) => {
   const [cell, whole] = [await board.locator("figure").first().boundingBox(), await board.boundingBox()];
   expect(Math.abs(cell.width - whole.width)).toBeLessThanOrEqual(2);
 });
+
+test("without a frame, the text of the cells lines up with the title above them", async ({ page }) => {
+  await page.goto("/_site/docs/components/board.html");
+  const board = page.locator(".board-plain");
+  for (const width of [390, 750, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const lefts = await board.evaluate((board) => [board.previousElementSibling, board.querySelector("h3")].map((el) => el.getBoundingClientRect().left));
+    expect(Math.abs(lefts[0] - lefts[1]), `${width} px`).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width} px`).toBeLessThanOrEqual(width);
+  }
+});

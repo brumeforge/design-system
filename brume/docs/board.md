@@ -147,6 +147,22 @@ One part: its title, its main chart and, beside it, what explains it.
 </div>
 ```
 
+**Without a frame.** `board-plain`, to lay different things side by side on the page of a site: only the lines between them stay, and the text lines up with the title. A name that leads somewhere is a link, in gray.
+
+```html
+<h2>What the office sees</h2>
+<div class="board board-plain">
+  <section class="board-main">
+    <h3><a href="table.html">Berths</a></h3>
+    <div class="table"><table><caption class="visually-hidden">Berths</caption><thead><tr><th scope="col">Berth</th><th scope="col">Boat</th></tr></thead><tbody><tr><th scope="row"><a href="#example">A12</a></th><td>Marsh Heron</td></tr><tr><th scope="row"><a href="#example">C03</a></th><td>Petrel</td></tr></tbody></table></div>
+  </section>
+  <section class="board-side">
+    <h3><a href="rows.html">On watch</a></h3>
+    <ul class="rows"><li><div><strong>Hana Okafor</strong><p>Until 6:00 PM</p></div></li></ul>
+  </section>
+</div>
+```
+
 ## A whole screen
 
 The settings, a summary in [key figures](figures.md), then titled parts. Everything is visible: nothing hides behind a tab. The site has no server: changing the dates or the grouping there does not change the data. Someone has just chosen "Week".
@@ -517,6 +533,7 @@ The server groups, and writes the titles again: "Requests per week". Bars are to
 | `board-by`, `role="radiogroup"`, `aria-labelledby` | Around the words "Group by" and a [segmented control](segmented.md). |
 | `<h2>` or `<h3>` | The title of a part, right before its `board`. |
 | `<div class="board">` | Required. One surface, cut into cells. One child per cell: the `<figure>` of a [chart](chart.md), or a `<section>` with a title and an optional `<p>`. |
+| `board-plain` | Added to `board`: no frame, no ground. |
 | `board-main`, `board-side` | On a cell: two thirds, one third. With neither: half. |
 | `board-wide` | On a cell: the whole width. |
 | `data-chart-together` | On a `board` whose charts have the same periods: what is read on one is read on all. |

@@ -4988,6 +4988,47 @@
     margin-block-end: 10px;
   }
 
+  /* Without a frame: only the lines between the cells, and their text in line with the title of the page. */
+  .board-plain {
+    margin-inline: -20px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    clip-path: inset(0 16px);
+  }
+
+  .board-plain > * {
+    padding-block-end: 32px;
+    border-block-start-width: 1px;
+  }
+
+  /* A name that is a link steps back: what the cell holds speaks for itself. */
+  .board-plain > section > :is(h2, h3, h4) {
+    margin-block-end: 14px;
+  }
+
+  .board-plain > section > :is(h2, h3, h4) > a {
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .board-plain > section > :is(h2, h3, h4) > a:not(:hover) {
+    text-decoration: none;
+  }
+
+  @container brume-board (max-width: 900px) {
+    .board-plain > :is(*, .board-main, .board-side) {
+      grid-column: 1 / -1;
+      padding-inline: 16px;
+    }
+
+    .board-plain {
+      margin-inline: -16px;
+      clip-path: inset(0 12px);
+    }
+  }
+
   :is(h2, h3):has(+ .board) {
     font-size: 16px;
     line-height: 24px;
