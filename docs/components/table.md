@@ -491,6 +491,7 @@ A row that has nothing more to show has no arrow: its name stays in line with th
 |---|---|
 | `table` | Required, around the table. On the `<form>` that sends the selection, otherwise on a `<div>`. |
 | `table-plain` | Optional, with `table`. Without a frame. Never with a selection. |
+| `<th scope="row"><code>` | Optional. The name of a file, a command: whole beside the text of the other cells. |
 | `<caption class="visually-hidden">` | Required. Names the table. |
 | `<th scope="col">`, `<th scope="row">` | Required. The second one is the cell that names the row. |
 | `avatar` | Optional, first child of the cell that names the row. See the [avatar](avatar.md). Never in a table with rows that open. |

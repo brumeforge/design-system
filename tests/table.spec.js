@@ -566,3 +566,17 @@ test("leaves alone a last row that sums each column", async ({ page }) => {
   const cells = await plain.locator("tfoot td").evaluateAll((all) => all.map((el) => el.getBoundingClientRect().right));
   expect(Math.max(...cells)).toBeLessThanOrEqual(320);
 });
+
+test("keeps a file name whole in a column, and folds a long code on a phone", async ({ page }) => {
+  await page.goto(CARD);
+  const rows = page.locator(".table-plain tbody").first();
+  const code = rows.locator("th > code").first();
+  const write = (name) => rows.evaluate((body, text) => body.querySelectorAll("th").forEach((th) => (th.innerHTML = `<code>${text}</code>`)), name);
+  await write("charts.min.js");
+  await rows.locator("td").first().evaluate((cell) => (cell.textContent = "Draws the charts, and only the pages that have some load it. ".repeat(6)));
+  await page.setViewportSize({ width: 1000, height: 800 });
+  expect(await code.evaluate((el) => el.getClientRects().length)).toBe(1);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await write("9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08");
+  expect((await code.boundingBox()).width).toBeLessThan(390);
+});

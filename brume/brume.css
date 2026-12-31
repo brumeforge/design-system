@@ -3060,6 +3060,11 @@
 
   /* In a column, a figure and a state stay whole: the other cells give way. A block has room for them. */
   @container brume-table (min-width: 660.02px) {
+    /* The name of a file, a command. */
+    .table tbody th > code {
+      overflow-wrap: break-word;
+    }
+
     .table td.number {
       white-space: nowrap;
     }
