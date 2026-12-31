@@ -1,0 +1,5 @@
+{% for error in errors %}{% include 'brume/message.html' with level='danger' text=error only %}{% endfor %}
+{% if fields %}<div class="fields">
+{% for field, errors in fields %}{{ field.as_field_group }}
+{% endfor %}</div>{% endif %}
+{% for field in hidden_fields %}{{ field }}{% endfor %}

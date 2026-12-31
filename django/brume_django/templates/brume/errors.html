@@ -1,0 +1,13 @@
+{# What to correct in a refused `form`, under a `title` that says what did not happen. A single field says it by itself. #}
+{% if form.visible_fields|length > 1 %}{% if form.errors and not form.non_field_errors or form.errors|length > 1 %}
+<div class="errors" role="group" tabindex="-1" aria-labelledby="{% if form.prefix %}{{ form.prefix }}-{% endif %}errors-title" autofocus>
+  {% include 'brume/icon.html' with name='alert-circle' only %}
+  <div>
+    <h2 id="{% if form.prefix %}{{ form.prefix }}-{% endif %}errors-title">{{ title }}</h2>
+    <ul>
+      {% for field in form.visible_fields %}{% if field.errors %}<li><a href="#{% firstof field.id_for_label field.auto_id|add:'_0' %}">{{ field.errors|join:' ' }}</a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}{% endif %}

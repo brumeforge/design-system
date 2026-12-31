@@ -1,0 +1,5 @@
+{# `level` is success, warning, danger or info, or a level of django.contrib.messages. `title` is optional. #}
+<div class="message message-{% if level == 'success' or level == 'warning' %}{{ level }}{% elif level == 'danger' or level == 'error' %}danger{% else %}info{% endif %}">
+  {% if level == 'success' %}{% include 'brume/icon.html' with name='circle-check' only %}{% elif level == 'warning' %}{% include 'brume/icon.html' with name='alert-triangle' only %}{% elif level == 'danger' or level == 'error' %}{% include 'brume/icon.html' with name='alert-circle' only %}{% else %}{% include 'brume/icon.html' with name='info-circle' only %}{% endif %}
+  <div>{% if title %}<p><strong>{{ title }}</strong></p>{% endif %}<p>{{ text }}</p></div>
+</div>
