@@ -7,10 +7,12 @@ For an application whose interface uses Brume, a design system in plain HTML and
 1. Find the component in the tables below, from the need.
 2. Read its page in `docs/`. It gives the HTML, its contract and its rules.
 3. Copy the HTML as it is. Change the texts, the addresses, the `id`s and the `name`s.
-4. Online, start a whole screen from a [template](https://brumeforge.github.io/design-system/docs/templates/index.md).
+4. Online, start a whole screen from a [template](#templates).
 5. Check the HTML that the application sends, with the `check.py` of this folder, `python3 static/brume/check.py page.html`, and correct what it reports. [More about it](https://brumeforge.github.io/design-system/docs/check-html.md).
 
-A long page starts with its simplest example. Read it, then the contract and the rules; look into the variants only for what you need.
+A page holds the simplest example, the contract and the rules. When a component has many variants, they are in other files: its page names them, open one only for what you need.
+
+To recall what a component requires without reading its page again, look for its class in `check.py`: the table `CHECKS`, at the top, has one line for each requirement that a program can verify. `grep '\.facts' static/brume/check.py` gives those of the fact list. It does not replace the page, which has the HTML and the rules that need a judgment.
 
 A page starts like this:
 
@@ -176,6 +178,27 @@ The body follows the [page layout](docs/page.md). What goes in `<main>`, in this
 | Slide a line between two views of the same screen: day and night, before and after. | [Comparison](docs/compare.md) | `compare` | before after slider split view image comparison diff |
 | Listen to a recording without leaving the page. | [Audio](docs/audio.md) | `player` | player sound recording podcast voice message mp3 waveform |
 | Watch a video in the page, with its captions. | [Video](docs/video.md) | `player` | player movie film screencast subtitles captions mp4 webm |
+
+## Templates
+
+Whole screens, one complete file each. Get the file itself, for the version in `VERSION`:
+
+```sh
+curl -sSf https://raw.githubusercontent.com/brumeforge/design-system/v$(cat static/brume/VERSION)/templates/records/index.html
+```
+
+| Need | About it | Files |
+|---|---|---|
+| Publish notes, and give people a reason to read one more. | [Blog](https://brumeforge.github.io/design-system/docs/templates/blog.md) | `blog/index.html`, `blog/article.html` |
+| See the week, open an event, answer, change it. | [Calendar](https://brumeforge.github.io/design-system/docs/templates/calendar.md) | `calendar/index.html`, `calendar/month.html`, `calendar/event.html`, `calendar/edit.html` |
+| The state of a service at a glance, then the detail of one of its parts. | [Dashboard](https://brumeforge.github.io/design-system/docs/templates/dashboard.md) | `dashboard/index.html`, `dashboard/service.html` |
+| What people read when the page cannot be shown. | [Error pages](https://brumeforge.github.io/design-system/docs/templates/errors.md) | `errors/index.html`, `errors/404-visitor.html`, `errors/403.html`, `errors/500.html`, `errors/503.html`, `errors/offline.html` |
+| From a new account to an application ready to use, in three steps. | [First steps](https://brumeforge.github.io/design-system/docs/templates/first-steps.md) | `first-steps/index.html`, `first-steps/team.html`, `first-steps/import.html`, `first-steps/import-check.html`, `first-steps/import-review.html`, `first-steps/ready.html`, `first-steps/skipped.html`, `first-steps/later.html` |
+| Go through messages, read one, answer. | [Mail and chat](https://brumeforge.github.io/design-system/docs/templates/mail.md) | `mail/index.html`, `mail/message.html`, `mail/chats.html`, `mail/chat.html` |
+| Find one thing among many, read it, change it. | [List and record](https://brumeforge.github.io/design-system/docs/templates/records.md) | `records/index.html`, `records/index-empty.html`, `records/record.html`, `records/edit-refused.html`, `records/new.html` |
+| A profile, its security, what is sent and where, and the workspace itself. | [Settings](https://brumeforge.github.io/design-system/docs/templates/settings.md) | `settings/index.html`, `settings/index-saved.html`, `settings/security.html`, `settings/security-refused.html`, `settings/security-codes.html`, `settings/notifications.html`, `settings/notifications-saved.html`, `settings/space.html` |
+| The first page people see, the second step, and what a refusal looks like. | [Sign-in](https://brumeforge.github.io/design-system/docs/templates/sign-in.md) | `sign-in/index.html`, `sign-in/index-refused.html`, `sign-in/code.html` |
+| Present a product on one page, from what it does to its price. | [Product site](https://brumeforge.github.io/design-system/docs/templates/site.md) | `site/index.html` |
 
 ## More
 
