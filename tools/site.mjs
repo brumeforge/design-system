@@ -30,6 +30,7 @@ const CARD_ICONS = {
   codes: "key",
   compare: "arrows-left-right",
   convos: "messages",
+  "copy-value": "copy",
   date: "calendar-event",
   dialog: "app-window",
   disclosure: "fold-down",

@@ -105,6 +105,7 @@ The families and their order make the menu of the site.
 | [Long text](prose.md) | `prose` | Delivered |
 | [Code snippet](snippet.md), with its result or in several files | `snippet`, `snippets` | Delivered |
 | [Codes to keep](codes.md) | `codes` | Delivered |
+| [Value to copy](copy-value.md) | `copy-value` | Delivered |
 | [Instructions](procedure.md) | `procedure` | Delivered |
 | [Disclosure](disclosure.md) | `disclosure` | Delivered |
 | ["Or" separator](separator.md) | `separator` | Delivered |

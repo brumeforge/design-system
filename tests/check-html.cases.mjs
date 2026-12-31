@@ -104,6 +104,7 @@ export const WRONG = {
   "TIM-09": [`<div class="timeline">${items(21, LI)}</div>`],
   "TYP-04": ["<body><h1>Orders</h1><h1>People</h1></body>", "<body><h1>Orders</h1><h3>Today</h3></body>"],
   "UNE-04": ['<div class="front"><img src="/a.webp" alt=""></div>'],
+  "VAL-03": ['<div class="copy-value"><input class="input" disabled></div>'],
   "VID-01": ["<video autoplay></video>"],
   "VIG-03": ['<a href="/a">A</a>', "<button></button>", "<input>"].map((html) => `<div class="tiles-view" aria-hidden="true">${html}</div>`),
 
@@ -127,6 +128,11 @@ export const WRONG = {
   check: ['<label class="check"></label>', '<fieldset class="field"></fieldset>'],
   code: ['<input class="input-code" type="number">'],
   codes: ['<ul class="codes"></ul>', '<button data-copy="codes"></button>'],
+  "copy-value": [
+    '<div class="copy-value"></div>',
+    '<div class="copy-value"><input class="input" readonly><button data-copy="a" data-copied="Copied">Copy</button><p role="status"></p></div>',
+    '<div class="copy-value"><input class="input" readonly><p role="status"></p><button data-copy="a" data-copied="Copied"><svg class="icon"></svg>Copy</button></div>',
+  ],
   compare: ['<div class="compare"><img><img><input type="range" aria-label="Share of the first image"></div>'],
   convos: ['<div class="convos"><li><a href="/1"></a></li></div>'],
   date: ['<div class="date"><div popover></div></div>', '<input class="input" type="time">'],

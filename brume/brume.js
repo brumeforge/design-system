@@ -1079,7 +1079,11 @@ document.addEventListener("click", ({ target }) => {
 (() => {
   const marks = new WeakMap();
 
-  // A page shows many snippets: each one is soon ready again. Codes to keep stay marked as copied.
+  const isField = (source) => source.matches("input, textarea");
+  // `innerText` is empty while the code is folded.
+  const read = (source) => (isField(source) ? source.value : source.innerText || source.textContent);
+
+  // A page shows many snippets: each one is soon ready again, and so is a value. Codes to keep stay marked as copied.
   function mark(button) {
     const { label, timer } = marks.get(button) ?? { label: button.lastChild.data };
     const use = button.querySelector("use");
@@ -1100,20 +1104,24 @@ document.addEventListener("click", ({ target }) => {
     if (!button) return;
     const source = document.getElementById(button.dataset.copy);
     try {
-      // `innerText` is empty while the code is folded.
-      await navigator.clipboard.writeText(source.innerText || source.textContent);
+      await navigator.clipboard.writeText(read(source));
     } catch {
       // Refused, or absent outside HTTPS: select the text, which must show, and copy it the old way.
       const folded = source.closest("details");
       if (folded) folded.open = true;
       const { hidden } = source;
       source.hidden = false;
-      getSelection().selectAllChildren(source);
+      // The selection of a field only counts while it has the focus.
+      if (isField(source)) {
+        source.focus();
+        source.select();
+      } else getSelection().selectAllChildren(source);
       const done = document.execCommand("copy");
       source.hidden = hidden;
       if (!done) return;
+      if (isField(source)) button.focus();
     }
-    if (button.matches(".snippet > *")) mark(button);
+    if (button.matches(":is(.snippet, .copy-value) > *")) mark(button);
     button.lastChild.data = button.dataset.copied;
     button.nextElementSibling.textContent = button.dataset.copied;
   });

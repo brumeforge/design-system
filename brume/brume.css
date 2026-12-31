@@ -1514,6 +1514,56 @@
     }
   }
 
+  /* A value to read again and the button that copies it, in one box. */
+  .copy-value {
+    display: flex;
+    align-items: center;
+    padding-right: 4px;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--ground-muted);
+  }
+
+  .copy-value:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .copy-value > .input {
+    flex: 1;
+    min-width: 0;
+    min-height: calc(var(--control-size) - 2px);
+    border: 0;
+    background: none;
+    outline: 0;
+    text-overflow: ellipsis;
+  }
+
+  .copy-value > button {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    align-items: center;
+    max-width: 60%;
+    min-height: calc(var(--control-size) - 10px);
+    padding: 0 10px;
+    border: 1px solid var(--edge);
+    border-radius: 5px;
+    background: var(--ground);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .copy-value > button:hover {
+    background: var(--ground-muted);
+  }
+
+  @media (scripting: none) {
+    .copy-value > button {
+      display: none;
+    }
+  }
+
   /* Files to send: a place to choose or drop them, then their list. One outline around both, and all of it takes a drop. */
   .file {
     display: flex;
