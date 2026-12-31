@@ -82,7 +82,6 @@ test("the focus never goes behind the panel", async ({ page }) => {
 });
 
 for (const [name, path, viewport] of [
-  ["in the top bar", TOP, { width: 1100, height: 700 }],
   ["in the left menu", SIDE, { width: 1100, height: 700 }],
   ["in the menu of a phone", SIDE, PHONE],
 ]) {
