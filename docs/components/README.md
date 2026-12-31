@@ -114,5 +114,6 @@ The families and their order make the menu of the site.
 | [Image](image.md), and its display in large | `image`, `viewer` | Delivered |
 | [Gallery](gallery.md) | `gallery` | Delivered |
 | [Tiles](tiles.md) | `tiles`, `tiles-small` | Delivered |
+| [Comparison](compare.md) of two views | `compare` | Delivered |
 | [Audio](audio.md) | `player` | Delivered |
 | [Video](video.md) | `player`, `player-screen` | Delivered |

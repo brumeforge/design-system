@@ -2338,6 +2338,33 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   document.addEventListener("htmx:after:swap", showAll);
 })();
 
+// Two views of the same thing: the line between them follows the slider.
+(() => {
+  const VIEWS = ".compare > input";
+  const slide = (input) => input.parentElement.style.setProperty("--split", input.value);
+
+  function showAll() {
+    for (const input of document.querySelectorAll(VIEWS)) {
+      input.hidden = false;
+      slide(input);
+    }
+  }
+
+  document.addEventListener("input", ({ target }) => target.matches(VIEWS) && slide(target));
+  // A finger that lands on it to scroll the page moves the line too: it goes back.
+  let before;
+  document.addEventListener("pointerdown", ({ target }) => target.matches(VIEWS) && (before = target.value));
+  document.addEventListener("pointercancel", ({ target }) => {
+    if (!target.matches(VIEWS)) return;
+    target.value = before;
+    slide(target);
+  });
+  document.addEventListener("DOMContentLoaded", showAll);
+  // After a return with the Back button, the browser gives the slider its last place.
+  addEventListener("pageshow", showAll);
+  document.addEventListener("htmx:after:swap", showAll);
+})();
+
 // The main color comes with its logo: for the page, or for a screen that it previews.
 (() => {
   const KEY = "brume-accent";
