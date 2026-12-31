@@ -2,7 +2,7 @@
 
 What an application has to change when it moves to a new version. A version that is not listed asks for nothing.
 
-## Unreleased
+## 0.37.0
 
 **Minified files.** Brume now comes with `brume.min.css`, `brume.min.js` and `charts.min.js`, about a third lighter once compressed. The files that you load today stay, so nothing breaks if you change nothing.
 
