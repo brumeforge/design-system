@@ -79,7 +79,7 @@
           <h2 id="what">What is sent</h2>
           <p>Email to marisol.quintero@example.org, texts to +1&nbsp;503&nbsp;555&nbsp;0142, app on your Pixel 8. <a href="index.html#email">Change the email address</a></p>
         </header>
-        <form class="form" method="post" action="notifications-saved.html">
+        <form class="form" method="post" action="notifications-saved.html" novalidate>
           <div class="table">
             <table>
               <caption class="visually-hidden">What is sent, and where</caption>
@@ -125,11 +125,11 @@
               <div class="fields-row">
                 <div class="field">
                 <label for="quiet-from">From</label>
-                <input class="input" type="time" id="quiet-from" name="quiet-from" value="22:00" required>
+                <input class="input input-time" type="time" id="quiet-from" name="quiet-from" value="22:00" required>
               </div>
                 <div class="field">
                 <label for="quiet-until">Until</label>
-                <input class="input" type="time" id="quiet-until" name="quiet-until" value="07:00" required>
+                <input class="input input-time" type="time" id="quiet-until" name="quiet-until" value="07:00" required>
               </div>
               </div>
             </fieldset>

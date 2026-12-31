@@ -23,15 +23,21 @@ A complete page: a header with its menu, a title, a form.
     <div class="page-menu" id="menu" popover>
       <nav class="nav" aria-label="Main">
         <ul>
-          <li><a href="/profile" aria-current="page">Profile</a></li>
-          <li><a href="/devices">Devices</a></li>
+          <li><a href="/profile" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#user"/></svg>
+            Profile
+          </a></li>
+          <li><a href="/devices">
+            <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#key"/></svg>
+            Devices
+          </a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main id="content">
     <h1>Profile</h1>
-    <form class="form" method="post">
+    <form class="form" method="post" novalidate>
       <div class="field">
         <label for="name">Display name</label>
         <input class="input" id="name" name="name" autocomplete="name">
