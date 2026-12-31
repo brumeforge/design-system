@@ -102,6 +102,7 @@ With a line under the title, the actions come below. In a page, the title is its
 In other files. Open one only if you need what it shows:
 
 - [Menu on the left](page-side.md#menu-on-the-left)
+- [Menu of the account](page-account.md#menu-of-the-account)
 - [Menu at the top and section on the left](page-section.md#menu-at-the-top-and-section-on-the-left)
 
 ## Contract
@@ -115,7 +116,7 @@ In other files. Open one only if you need what it shows:
 | `<button class="btn" popovertarget="menu">` | Required. Visible on a phone only, it opens `page-menu`. The icon is always followed by the word "Menu". |
 | `<div class="page-menu" id="menu" popover>` | Required. `id` and `popovertarget` have the same value. |
 | `theme` | Optional, in `page-menu`, between the `<nav>` and the account. The [theme switch](theme.md): an icon in the bar at the top, a line elsewhere. |
-| `account` | Required once people sign in. A site without accounts, such as a [front page](front.md), leaves it out. Link to the account of the person, last in `page-menu`: their [avatar](avatar.md), then their name. Without an avatar, the `user-circle` icon takes its place, as on the screen of the [dashboard](board.md). On a public site, a "Sign in" link, with the `login-2` icon, as on the screen of the [footer](footer.md). |
+| `account` | Required once people sign in. A site without accounts, such as a [front page](front.md), leaves it out. Last in `page-menu`: a link to the account of the person, or a `<button>` that opens a [menu](page-account.md#menu-of-the-account), with `popovertarget`. It holds their [avatar](avatar.md), then their name, then `chevron-down` in a button. Without an avatar, the `user-circle` icon takes its place, as on the screen of the [dashboard](board.md). On a public site, a "Sign in" link, with the `login-2` icon, as on the screen of the [footer](footer.md). |
 | `<div class="page-section">` | Optional, in `page-top`, right after the header. The menu of the section: a button, which has its name and only shows on a phone, then a `<div popover>` that holds a second `<nav class="nav">`, with titles and its own `aria-label`. |
 | `<main id="content">` | Required, right after the header, or after `page-section`. Only one per page. |
 | `<section class="notifications" aria-label="…">` | Optional, first in `<main>`, empty. Where the [notifications](notification.md) arrive. |
@@ -131,7 +132,7 @@ In other files. Open one only if you need what it shows:
 | **PAG-01** | An application keeps the same page layout on all its screens. | review |
 | **PAG-02** | The skip link is the first stop of the keyboard and leads to the content. | `check.py`, test |
 | **PAG-03** | Nothing goes before the header, except the skip link: the menu of a phone opens right under the bar. A message goes at the top of `<main>`. | `check.py`, review |
-| **PAG-04** | The name of the person leads to their account. Signing out is there, not in the menu. | review |
+| **PAG-04** | The name of the person leads to their account, where they sign out. If it leads to several places, it opens a menu that ends with "Sign out", after a hairline. | `check.py`, review |
 | **PAG-05** | With `page-section`, the current entry is marked in both menus: the section at the top, the page on the left. | `check.py`, review |
 
 ## Keyboard and screen readers

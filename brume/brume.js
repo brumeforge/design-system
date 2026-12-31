@@ -82,7 +82,7 @@
   document.addEventListener(
     "beforetoggle",
     ({ target, newState }) => {
-      if (newState === "closed" && target.matches(".theme > :focus-within")) target.previousElementSibling.focus();
+      if (newState === "closed" && target.matches(":is(.theme, .page-menu) > :focus-within")) target.previousElementSibling.focus();
     },
     true,
   );
