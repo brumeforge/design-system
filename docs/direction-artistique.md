@@ -27,6 +27,7 @@
 | Barre du haut | À la couleur du logo, texte blanc, dans les deux thèmes. Ce qui s'ouvre depuis la barre garde les couleurs de la page. |
 | Menu à gauche d'une application | Toute la colonne est un ciel à la couleur du logo, texte blanc. Il est plus profond que la couleur vive (76 %), et deux bandes de brume l'éclaircissent en bas : sur la couleur vive, le texte blanc ne s'y lirait plus. En sombre, la même teinte à mi-chemin du fond de la page (45 %) : vive, elle éblouirait à côté des données. |
 | Barre du haut et menu de section ensemble | Le menu en `ground-muted`, la page blanche en clair, `canvas` en sombre : le menu et la page ne se confondent pas. |
+| Nom de la personne | Un lien vers son compte, où se trouve la déconnexion. S'il mène à plusieurs endroits, un bouton avec un chevron, qui ouvre un menu : les pages d'abord, « Se déconnecter » en dernier, sous un trait. |
 | Titres du menu | Graisse 600, sans icône ; les entrées ont une icône. Sur un fond gris, les titres sont en encre et les entrées en gris. Sur la couleur du logo, tout est blanc : c'est la seule couleur lisible. |
 | Étapes d'un parcours | Avec un menu en haut : en colonne, à gauche du formulaire. Avec un menu à gauche : en ligne, au-dessus. Sur téléphone : « Étape 3 sur 4 » et un trait par étape. |
 | Pied de page | Une ligne sous une application, sans fond à part. Sur un site public, des groupes de liens au-dessus, en colonnes. Liens gris, soulignés au survol. En bas de l'écran si la page est courte, jamais flottant. |

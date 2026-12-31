@@ -76,6 +76,10 @@ export const WRONG = {
   "NAV-07": [`<body>${items(2, '<a class="back" href="/people">Back to people</a>')}</body>`],
   "OFF-01": ["—", "✓", ""].map((text) => `<table class="plans"><tbody><td>${text}</td></tbody></table>`),
   "PAG-03": ['<body><p>News</p><header class="page-header"></header></body>'],
+  "PAG-04": [
+    '<button class="account"><svg class="icon"></svg></button>',
+    '<button class="account" popovertarget="account">Camille</button>',
+  ],
   "PAG-05": ['<div class="page-section"></div>'],
   "PER-04": [`<div class="period"><div class="panel" popover>${items(9, '<button data-from=""></button>')}</div></div>`],
   "PIE-07": [

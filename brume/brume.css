@@ -7401,7 +7401,20 @@
   }
 
   .page-header .account {
+    border: 0;
+    background: none;
     color: var(--ink-muted);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .page-header .account:has(+ :popover-open) {
+    background: var(--line);
+  }
+
+  /* A long name gives way, not its arrow. */
+  .account > .icon {
+    flex: none;
   }
 
   .skip-link {
@@ -7635,6 +7648,7 @@
 
     .page-menu > .account {
       gap: 10px;
+      width: 100%;
       margin-top: 12px;
       padding-inline: 11px;
     }
@@ -11914,7 +11928,7 @@
       background: var(--shade);
     }
 
-    .page-header .theme > .btn:has(+ :popover-open) {
+    .page-header :is(.account, .theme > .btn):has(+ :popover-open) {
       background: var(--shade-deep);
     }
 
@@ -11938,7 +11952,7 @@
     }
 
     /* Both stand on the mist: at night, what is lighter than the sky would melt into it. */
-    .page-side > .page-header :is(.avatar, .theme > .btn:has(+ :popover-open)) {
+    .page-side > .page-header :is(.avatar, :is(.account, .theme > .btn):has(+ :popover-open)) {
       background: light-dark(var(--shade-deep), var(--sky));
       color: var(--on-accent);
     }
