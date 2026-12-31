@@ -49,12 +49,12 @@ The chevrons and the arrow of the phone come from the CSS: no icon and no separa
 
 | Rule | | Check |
 |---|---|---|
-| **ARI-01** | At least two links. With only one, use a back link. | review |
+| **ARI-01** | At least two links. With only one, use a back link. | `check.py`, review |
 | **ARI-02** | The first link is the entry of the menu, which stays marked. No "Home": the brand already leads there. | review |
-| **ARI-03** | The last link is the parent. The current page is not in it: its title is right below. | review |
+| **ARI-03** | The last link is the parent. The current page is not in it: its title is right below. | `check.py`, review |
 | **ARI-04** | The breadcrumb follows the way the pages are arranged, never the way the person came. A page always has the same one. | review |
 | **ARI-05** | Each name is the title of the page it leads to, without being shortened. | review |
-| **ARI-06** | A breadcrumb or a back link, never both. The breadcrumb does not replace the menu. | review |
+| **ARI-06** | A breadcrumb or a back link, never both. The breadcrumb does not replace the menu. | `check.py`, review |
 
 ## Keyboard and screen readers
 

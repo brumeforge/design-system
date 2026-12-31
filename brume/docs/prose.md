@@ -112,9 +112,9 @@ A link already visited turns purple.
 | Rule | | Check |
 |---|---|---|
 | **PRO-01** | The server cleans the text that a person wrote before showing it: no script, no style, no class. | review |
-| **PRO-02** | No component of the interface in the block: the margins of the text would apply to it. | review |
+| **PRO-02** | No component of the interface in the block: the margins of the text would apply to it. | `check.py`, review |
 | **PRO-03** | The headings of the text start below the one of the page. If the page already has an `<h1>`, the converter moves them down one level. | review |
-| **PRO-04** | An image has an `alt`, as well as `width` and `height` so that the text does not jump while it loads. | axe, review |
+| **PRO-04** | An image has an `alt`, as well as `width` and `height` so that the text does not jump while it loads. | `check.py`, axe, review |
 
 ## Keyboard and screen readers
 

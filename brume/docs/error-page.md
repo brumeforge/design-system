@@ -139,7 +139,7 @@ The outage and maintenance pages are **static files, sent by the web server** (n
 
 | Rule | | Check |
 |---|---|---|
-| **ERR-01** | The title says what happened in everyday words. No code ("404"), no "Error", no "Oops". | review |
+| **ERR-01** | The title says what happened in everyday words. No code ("404"), no "Error", no "Oops". | `check.py`, review |
 | **ERR-02** | Do not blame: "a character may be missing", not "you mistyped the address". For an outage, say that the problem comes from the application. | review |
 | **ERR-03** | The first button says where it leads or what it does. A second one only if it really helps. | review |
 | **ERR-04** | Promise only what is certain: a time of return, data that is kept. | review |

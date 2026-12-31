@@ -76,7 +76,7 @@ In an [audio](audio.md) or [video](video.md) player, it goes under the buttons, 
 |---|---|---|
 | **INF-01** | The tooltip repeats a name. A reason, a limit or an instruction is written in the page. | review |
 | **INF-02** | An icon alone is kept for a well-known action: close, copy, play, next page, "⋯". Otherwise, a word goes with it. | review |
-| **INF-03** | In a list, the name says what the action is on: "Actions on Media". | review |
+| **INF-03** | In a list, the name says what the action is on: "Actions on Media". | `check.py`, review |
 | **INF-04** | It shows by keyboard as on hover, and Escape removes it. | test |
 | **INF-05** | The pointer can go over it without losing it. A click there does nothing. | test |
 | **INF-06** | It stays whole on the screen, at 320 px too. | test |

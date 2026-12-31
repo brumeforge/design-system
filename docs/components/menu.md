@@ -122,8 +122,8 @@ The menu goes under its button, or above when there is no room. On a screen too 
 
 | Rule | | Check |
 |---|---|---|
-| **MEN-01** | Two to seven actions. A single action is a button. | review |
-| **MEN-02** | Each action has an icon, different from the others in the menu, and the same everywhere in the application. | review |
+| **MEN-01** | Two to seven actions. A single action is a button. | `check.py`, review |
+| **MEN-02** | Each action has an icon, different from the others in the menu, and the same everywhere in the application. | `check.py`, review |
 | **MEN-03** | Label = verb + object, like a button (BTN-02). | review |
 | **MEN-04** | On a page about one thing, the most common action stays a button, next to the menu. | review |
 | **MEN-05** | Actions that disturb or cannot be undone come last, after a hairline. Only an action that cannot be undone is red (`menu-danger`): a suspension is not. | review |

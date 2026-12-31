@@ -89,7 +89,7 @@ The choice is kept in the browser, under the key `brume-theme`. It does not go t
 
 | Rule | | Check |
 |---|---|---|
-| **THM-01** | The three options, in the order Auto, Light, Dark. Auto is the default choice. | review |
+| **THM-01** | The three options, in the order Auto, Light, Dark. Auto is the default choice. | `check.py`, review |
 | **THM-02** | Each option is written in full: an icon alone does not say "Auto". | review |
 | **THM-03** | The theme changes at once and the panel stays open, to compare. | test |
 | **THM-04** | No button that goes from one theme to the next at each click: the choices do not show, and the new one is not announced reliably. | review |

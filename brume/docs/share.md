@@ -37,7 +37,7 @@ The strip is drawn by `charts.js`, to load as for a [chart](chart.md).
 
 | Rule | | Check |
 |---|---|---|
-| **REP-01** | Four named parts at most, then "Other", in gray and last. | review |
+| **REP-01** | Four named parts at most, then "Other", in gray and last. | `check.py`, review |
 | **REP-02** | From the largest to the smallest, except "Other". | review |
 | **REP-03** | The amount and the percentage are written: the color only connects them to the strip. | review |
 | **REP-04** | The strip follows the order, the colors and the proportions of the table. | test |

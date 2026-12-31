@@ -96,11 +96,11 @@ Hide secondary content under a title, alone or in a list.
 
 | Rule | | Check |
 |---|---|---|
-| **DEP-01** | The title says what people will find: "Advanced settings", "Connection details". Never "Learn more" or "Click here". | review |
-| **DEP-02** | A block that contains an error arrives open. | review |
-| **DEP-03** | No empty required field in a closed block. | review |
-| **DEP-04** | Opening a block does not close the others: no `name` attribute. People can compare two contents, and the page does not jump. | test |
-| **DEP-05** | No disclosure inside another one. | review |
+| **DEP-01** | The title says what people will find: "Advanced settings", "Connection details". Never "Learn more" or "Click here". | `check.py`, review |
+| **DEP-02** | A block that contains an error arrives open. | `check.py`, review |
+| **DEP-03** | No empty required field in a closed block. | `check.py`, review |
+| **DEP-04** | Opening a block does not close the others: no `name` attribute. People can compare two contents, and the page does not jump. | `check.py`, test |
+| **DEP-05** | No disclosure inside another one. | `check.py`, review |
 
 ## Keyboard and screen readers
 

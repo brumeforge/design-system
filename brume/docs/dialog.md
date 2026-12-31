@@ -156,10 +156,10 @@ The dialog is in the center of the screen, 480 px wide at most, even on a phone.
 | **FEN-02** | One to three questions: a dialog. Beyond that, or when an address must be shared: a page. | review |
 | **FEN-03** | An action that can be undone: act, then offer "Undo". One that cannot: name the object, give the consequence, ask to type the name. The server checks the name. | review |
 | **FEN-04** | Escape closes it, and the focus goes back to the button that opened it. Only exception: information shown once. | test |
-| **FEN-05** | A click outside closes nothing: an entry would be lost. Only exception: the [quick search](search.md). | test |
+| **FEN-05** | A click outside closes nothing: an entry would be lost. Only exception: the [quick search](search.md). | `check.py`, test |
 | **FEN-06** | No cross. A button says how to get out: "Keep the group" rather than "No", "Cancel" for an entry. | review |
 | **FEN-07** | The main button repeats the verb of the title, and stays active even if the entry is wrong. | review |
-| **FEN-08** | A dialog does not open another one. | review |
+| **FEN-08** | A dialog does not open another one. | `check.py`, review |
 
 ## Keyboard and screen readers
 

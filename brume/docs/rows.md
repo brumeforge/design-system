@@ -68,11 +68,11 @@ Show a few items, each with its own actions.
 
 | Rule | | Check |
 |---|---|---|
-| **LIS-01** | Two actions per row at most. The others are on the page of the item. | review |
+| **LIS-01** | Two actions per row at most. The others are on the page of the item. | `check.py`, review |
 | **LIS-02** | The same actions, in the same order, on every row. | review |
-| **LIS-03** | Each button repeats the full name of its item in a hidden text, for screen readers. | review |
+| **LIS-03** | Each button repeats the full name of its item in a hidden text, for screen readers. | `check.py`, review |
 | **LIS-04** | An action that removes or deletes is a normal button. The confirmation says the consequence. | review |
-| **LIS-05** | No list without a row: show an [empty state](empty.md). | review |
+| **LIS-05** | No list without a row: show an [empty state](empty.md). | `check.py`, review |
 
 ## Without JavaScript, with htmx
 

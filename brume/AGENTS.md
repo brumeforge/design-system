@@ -8,6 +8,7 @@ For an application whose interface uses Brume, a design system in plain HTML and
 2. Read its page in `docs/`. It gives the HTML, its contract and its rules.
 3. Copy the HTML as it is. Change the texts, the addresses, the `id`s and the `name`s.
 4. Online, start a whole screen from a [template](https://brumeforge.github.io/design-system/docs/templates/index.md).
+5. Check the HTML that the application sends, with the `check.py` of this folder, `python3 static/brume/check.py page.html`, and correct what it reports. [More about it](https://brumeforge.github.io/design-system/docs/check-html.md).
 
 A long page starts with its simplest example. Read it, then the contract and the rules; look into the variants only for what you need.
 

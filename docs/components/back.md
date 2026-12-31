@@ -26,5 +26,5 @@ Go up from an item to the list it comes from.
 
 | Rule | | Check |
 |---|---|---|
-| **NAV-02** | The page of an item has a back link with a name, not a second menu. The label says where it leads: "Back to people", never "Back" alone. | review |
-| **NAV-07** | A single back link per page, before the `<h1>`. | review |
+| **NAV-02** | The page of an item has a back link with a name, not a second menu. The label says where it leads: "Back to people", never "Back" alone. | `check.py`, review |
+| **NAV-07** | A single back link per page, before the `<h1>`. | `check.py`, review |

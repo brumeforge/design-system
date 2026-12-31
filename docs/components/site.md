@@ -126,7 +126,7 @@ The page keeps the header of `page-top`. Its `<main>` holds strips that reach bo
 |---|---|---|
 | **SIT-01** | The title says what one gets, in the words of the people who will use it. Not a slogan. | review |
 | **SIT-02** | The product shows on the first screen, made of real components with believable data. Never a picture of a screen. | review |
-| **SIT-03** | Two strips in the main color at most: the opening and the last call. | review |
+| **SIT-03** | Two strips in the main color at most: the opening and the last call. | `check.py`, review |
 | **SIT-04** | One action, with the same words at the top and at the bottom. | review |
 | **SIT-05** | What the product does not do is said too. | review |
 | **SIT-06** | The strips reach both edges, and their text lines up with the header, at any width. | test |

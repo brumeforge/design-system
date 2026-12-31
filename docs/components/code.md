@@ -47,7 +47,7 @@ The [field](field.md) gives the label, the hint and the error. In addition:
 | Rule | | Check |
 |---|---|---|
 | **CHP-05** | A code fits in a single field, which accepts pasting. | test |
-| **CHP-14** | The server removes spaces and hyphens before it checks. No `maxlength`: "204 815" would be cut. | review |
+| **CHP-14** | The server removes spaces and hyphens before it checks. No `maxlength`: "204 815" would be cut. | `check.py`, review |
 | **CHP-15** | The label says how many digits are expected. | review |
 
 No box for each digit: a screen reader would announce as many fields, and the digits would shift when a person changes the spacing of the text.

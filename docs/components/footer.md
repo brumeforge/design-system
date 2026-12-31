@@ -218,7 +218,7 @@ A complete public page, with the cookies and the [theme switch](theme.md). When 
 | **PIE-04** | The normal state stays silent: no "All systems operational". A badge signals the incident. | review |
 | **PIE-05** | A language is written in that language, "Deutsch" and not "German", without a flag: a flag stands for a country. | review |
 | **PIE-06** | Links to a social network or to the source code are written in full, in a group. No row of icons. | review |
-| **PIE-07** | Four groups at most, of five links at most. Beyond that, one link to a page that sorts them. | review |
+| **PIE-07** | Four groups at most, of five links at most. Beyond that, one link to a page that sorts them. | `check.py`, review |
 
 ## What French law asks for
 

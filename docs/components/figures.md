@@ -107,7 +107,7 @@ Say where things stand in a few numbers, before any chart.
 
 | Rule | | Check |
 |---|---|---|
-| **CHI-01** | A number never comes alone: under it, what is needed to judge it. | review |
+| **CHI-01** | A number never comes alone: under it, what is needed to judge it. | `check.py`, review |
 | **CHI-02** | The comparison says with what: "compared with last quarter". | review |
 | **CHI-03** | A rise is neither green nor red: only an anomaly takes a color. | review |
 | **CHI-04** | These numbers are not tabs: they do not change what the page shows. | review |

@@ -111,8 +111,8 @@ Pick one of two to four options, all visible, with an immediate effect.
 
 | Rule | | Check |
 |---|---|---|
-| **SEG-01** | Two to four options, of one or two words if possible. Wrapping is a fallback, not a layout. | review |
-| **SEG-02** | One option is checked from the start, and it is the one that applies. | review |
+| **SEG-01** | Two to four options, of one or two words if possible. Wrapping is a fallback, not a layout. | `check.py`, review |
+| **SEG-02** | One option is checked from the start, and it is the one that applies. | `check.py`, review |
 | **SEG-03** | The legend names what is chosen: "Period", not "Choose". | review |
 | **SEG-04** | A disabled choice keeps its checked option, and a sentence says why it is disabled. | review |
 

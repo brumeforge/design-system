@@ -73,6 +73,6 @@ The other elements have no margin: the space between them comes from the layout.
 | **TYP-01** | Codes, identifiers and IP addresses are in a fixed-width font, so that I, l and 1, or O and 0, are not confused. | review |
 | **TYP-02** | Weight 400 to read, 500 to spot (name, button, current menu entry), 600 for titles. No 700. | review |
 | **TYP-03** | Nothing under 13 px. | test |
-| **TYP-04** | A single `<h1>` per page, and no level skipped. | review |
+| **TYP-04** | A single `<h1>` per page, and no level skipped. | `check.py`, review |
 | **TYP-05** | Gray text stays useful but secondary: an instruction or an error is never in gray. | review |
 | **TYP-06** | Words are written in lowercase, with their accents, never all in capitals. | review |

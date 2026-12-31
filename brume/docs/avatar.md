@@ -129,7 +129,7 @@ The size depends on the place: 24 px for the account, 32 px elsewhere.
 | Rule | | Check |
 |---|---|---|
 | **AVA-01** | Round for a person, square for a group, in the whole application. | review |
-| **AVA-02** | Initials: the first letter of the first and the last word, in capitals, with their accents. A single word gives a single letter. | review |
+| **AVA-02** | Initials: the first letter of the first and the last word, in capitals, with their accents. A single word gives a single letter. | `check.py`, review |
 | **AVA-03** | No color drawn from the name: it would pass for a state. | review |
 | **AVA-04** | The name is written beside it, and the avatar stays silent. Alone, it says the full name. | test |
 | **AVA-05** | An image that is not found leaves the initials in sight. | test |

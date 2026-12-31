@@ -60,8 +60,8 @@ A visited link changes color only in a [long text](prose.md), where it helps to 
 
 | Rule | | Check |
 |---|---|---|
-| **LIE-01** | The text says where the link leads, even read outside its sentence. Never "click here" or "learn more". | review |
+| **LIE-01** | The text says where the link leads, even read outside its sentence. Never "click here" or "learn more". | `check.py`, review |
 | **LIE-02** | In a sentence, a link is always underlined. | axe |
 | **LIE-03** | A link to another site names it. | review |
 | **LIE-04** | A file to download gives its format and its size. | review |
-| **LIE-05** | A link leads somewhere. An `<a>` without `href`, or to `#`, is a button written wrong. | review |
+| **LIE-05** | A link leads somewhere. An `<a>` without `href`, or to `#`, is a button written wrong. | `check.py` |

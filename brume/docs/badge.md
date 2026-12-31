@@ -50,9 +50,9 @@ A text that is too long wraps, without being cut. In a column of a [table](table
 | **ETA-01** | The badge is kept for states. A group or a category stays a neutral tag. | review |
 | **ETA-02** | The word is enough to understand, without the color. | review |
 | **ETA-03** | In a list, the normal state stays in plain text: only the exceptions carry a badge. | review |
-| **ETA-04** | One to three words. | review |
+| **ETA-04** | One to three words. | `check.py`, review |
 | **ETA-05** | The same state has the same word and the same color in the whole application. | review |
-| **ETA-06** | Neither one can be clicked. | review |
+| **ETA-06** | Neither one can be clicked. | `check.py`, review |
 
 ## Keyboard and screen readers
 
