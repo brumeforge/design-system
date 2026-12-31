@@ -148,7 +148,7 @@ The body follows the [page layout](docs/page.md). What goes in `<main>`, in this
 | Say that something is under way, when nobody knows for how long. | [Spinner](docs/spinner.md) | `spinner` | loader loading waiting ring busy |
 | Say how far a task has gone, when it is known. | [Progress](docs/progress.md) | `progress` | progress bar percentage gauge meter |
 | Hold the place of what is about to arrive, so that the page stays still. | [Skeleton](docs/skeleton.md) | `skeleton` | placeholder loading ghost shimmer |
-| Say why there is nothing to show, and offer a way out. | [Empty state](docs/empty.md) | `empty` | blank slate zero state no results no data |
+| Say why there is nothing to show, and offer a way out if there is one. | [Empty state](docs/empty.md) | `empty` | blank slate zero state no results no data |
 | Try a whole screen inside a page, at several sizes, in both themes and in several colors. | [Screen preview](docs/preview.md) | `preview` | iframe responsive viewer playground device frame demo |
 | Say what happened and what to do next, when the page cannot be shown. | [Error page](docs/error-page.md) | `error-page` | 404 403 500 503 not found access denied forbidden outage down maintenance unavailable |
 
