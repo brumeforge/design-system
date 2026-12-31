@@ -298,10 +298,17 @@ def tile(name, draw):
     )
 
 
+# A cloud without its tile, in its own tones: for the sky of a page, which has the color.
+def alone(name, draw):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 64 60">{draw(Cloud(name), palette(name)[3])}</svg>\n'
+
+
 def main():
     here = Path(__file__).parent
+    (here / "clouds").mkdir(exist_ok=True)
     for name, draw in DRAWINGS.items():
         (here / f"{name}.svg").write_text(tile(name, draw))
+        (here / "clouds" / f"{name}.svg").write_text(alone(name, draw))
     for name, draw in SMALL.items():
         (here / f"{name}-small.svg").write_text(tile(name, draw))
 

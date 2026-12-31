@@ -210,8 +210,9 @@ test("draws every icon", async ({ page }) => {
 test("shows every colour and every icon of the kit", async ({ page, request }) => {
   await page.goto(PAGE);
   const css = await (await request.get("/brume/brume.css")).text();
+  const tokens = css.slice(0, css.indexOf("@layer brume.base {"));
   // An accent gives some of them another value.
-  const colors = [...new Set([...css.matchAll(/^ {4}--([a-z-]+): light-dark\(/gm)].map((m) => m[1]))];
+  const colors = [...new Set([...tokens.matchAll(/^ {4}--([a-z-]+): light-dark\(/gm)].map((m) => m[1]))];
   expect(await page.locator("[data-color]").evaluateAll((all) => all.map((e) => e.dataset.color))).toEqual(colors);
 
   const sprite = await (await request.get("/brume/icons.svg")).text();

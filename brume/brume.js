@@ -2355,7 +2355,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
     if (place.documentElement.dataset.accent !== accent) place.documentElement.dataset.accent = accent;
     // Around a live screen, the page may show no logo.
     if (!logo) return;
-    for (const image of place.querySelectorAll(".brand img, .page-art image, .so-far > header > img")) {
+    for (const image of place.querySelectorAll(".brand img, .page-footer > div:last-child > p > img[alt=''], .page-art image, .so-far > header > img")) {
       // Not in a part that has a color of its own.
       if (image.closest("[data-accent]") !== place.documentElement) continue;
       // In a drawing, the logo is an image of the SVG.
@@ -2387,9 +2387,13 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   function show() {
     for (const control of document.querySelectorAll(SWITCH)) {
-      for (const radio of control.querySelectorAll("input")) radio.checked = radio.value === root.dataset.accent;
+      // A page that names no color keeps the option that its HTML chose.
+      if (root.dataset.accent) for (const radio of control.querySelectorAll("input")) radio.checked = radio.value === root.dataset.accent;
       control.hidden = false;
     }
+    // In a sky, the chosen cloud is the one of the logo.
+    const near = document.querySelector(".sky-clouds :checked + img");
+    if (near) for (const cloud of document.querySelectorAll(".sky-cloud")) cloud.src = near.src;
   }
 
   function follow() {
@@ -2407,7 +2411,8 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 
   document.addEventListener("change", ({ target }) => {
     if (!target.closest(SWITCH)) return;
-    const logo = target.closest("label").querySelector("img").src;
+    // The cloud of a sky is not the logo: its option says where the logo is.
+    const logo = target.dataset.logo ? new URL(target.dataset.logo, document.baseURI).href : target.closest("label").querySelector("img").src;
     wear(document, target.value, logo);
     show();
     if (previewed) return;

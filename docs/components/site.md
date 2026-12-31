@@ -5,6 +5,7 @@ Say what a product does, show it, and lead to the first try.
 <!-- Also called: landing page hero marketing one-page website home banner -->
 
 - **Use it** for the public page of a product, or the home page of an organization.
+- **When the look is what people come to see**, open it with a [sky](sky.md) instead of the `hero`.
 - **Use something else** for the screens of the application ([page layout](page.md)), or for a text to read ([article](story.md)).
 
 The page keeps the header of `page-top`. Its `<main>` holds strips that reach both edges, and their content stays on the width of the page.
