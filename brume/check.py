@@ -172,10 +172,15 @@ LIE-01      a                                           never reads  (?i)click h
 link        a[target=_blank]                            needs  &[rel*=noopener]
 link        a.link                                      needs  &[href]
 MEN-01      .menu:not(.table-menu *)                    least 2  li
-MEN-01      .menu                                       most 7  li
-MEN-02      .menu li > button, .menu li > a             needs  svg.icon
+MEN-01      .menu:not(.menu-languages)                  most 7  li
+MEN-02      .menu:not(.menu-languages) li > button, .menu:not(.menu-languages) li > a  needs  svg.icon
+MEN-09      .menu-languages a                           needs  &[lang][hreflang]
+MEN-09      .menu-languages button                      needs  &[lang]
 menu        .menu                                       needs  &[id][popover]
-menu        .menu                                       needs  li:first-child > [autofocus]
+menu        .menu:not(.menu-languages)                  needs  li:first-child > [autofocus]
+menu        .menu-languages                             needs  &.menu
+menu        .menu-languages                             needs  [aria-current][autofocus]
+menu        .menu-languages                             most 1  [aria-current]
 menu        .menu                                       most 1  [autofocus]
 menu        .menu[role=menu], .menu [data-busy], .menu dialog  never
 menu        .menu [aria-disabled=true]                  needs  small

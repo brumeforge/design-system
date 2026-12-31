@@ -52,20 +52,30 @@
         <div>
           <a class="link" href="#help">Help</a>
           <a class="link" href="#privacy">Privacy</a>
-          <div class="theme" data-theme-switch hidden>
-            <button class="btn btn-quiet" type="button" popovertarget="theme">
-              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
-              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
-              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
-              <span>Theme</span>
-            </button>
-            <div id="theme" popover>
-              <fieldset>
-                <legend class="visually-hidden">Theme</legend>
-                <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
-                <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
-                <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
-              </fieldset>
+          <div>
+            <button class="btn btn-quiet" type="button" popovertarget="languages"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#language"/></svg><span class="visually-hidden">Language:</span> English</button>
+            <div class="menu menu-languages" id="languages" popover>
+              <ul>
+                <li><a href="#de" lang="de" hreflang="de">Deutsch</a></li>
+                <li><a href="#en" lang="en" hreflang="en" aria-current="true" autofocus>English</a></li>
+                <li><a href="#fr" lang="fr" hreflang="fr">Français</a></li>
+              </ul>
+            </div>
+            <div class="theme" data-theme-switch hidden>
+              <button class="btn btn-quiet" type="button" popovertarget="theme">
+                <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>
+                <span>Theme</span>
+              </button>
+              <div id="theme" popover>
+                <fieldset>
+                  <legend class="visually-hidden">Theme</legend>
+                  <label><input type="radio" name="theme" value="auto"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#device-desktop"/></svg><span>Auto<small>Follows your device</small></span></label>
+                  <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#sun"/></svg>Light</label>
+                  <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#moon"/></svg>Dark</label>
+                </fieldset>
+              </div>
             </div>
           </div>
         </div>

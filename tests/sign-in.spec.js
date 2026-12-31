@@ -80,3 +80,37 @@ test("takes the logo of the main color chosen", async ({ page }) => {
   await page.goto(url("sign-in-form"));
   await expect(page.locator(".page-art image")).toHaveAttribute("href", /pileus\.svg$/);
 });
+
+test("the language stays beside the theme, and goes to the end of the line without it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url("sign-in-form"));
+  const box = (locator) => locator.boundingBox();
+  const language = page.getByRole("button", { name: "Language: English" });
+  const [one, theme] = [await box(language), await box(page.locator(".theme"))];
+  expect(theme.y).toBe(one.y);
+  expect(theme.x - one.x - one.width).toBeLessThan(10);
+  await page.locator(".theme").evaluate((theme) => (theme.hidden = true));
+  const alone = await box(language);
+  expect(alone.x + alone.width).toBeCloseTo(theme.x + theme.width, 0);
+
+  await page.locator(".theme").evaluate((theme) => (theme.hidden = false));
+  await page.setViewportSize({ width: 320, height: 568 });
+  expect((await box(page.locator(".theme"))).y).toBe((await box(language)).y);
+});
+
+test("long names of languages fit a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(url("sign-in-form"));
+  await page.locator(".menu-languages ul").evaluate((list) => {
+    const names = ["Português (Brasil), rascunho da comunidade", "Донаудампфшифффартсгезельшафтскапитан", "Schwizerdütsch"];
+    list.innerHTML = Array.from({ length: 24 }, (_, i) => `<li><a href="#${i}" lang="pt">${names[i % 3]}</a></li>`).join("");
+  });
+  const button = page.getByRole("button", { name: "Language: English" });
+  await button.evaluate((button) => (button.lastChild.data = "Português (Brasil), rascunho"));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator(".menu-languages").evaluate((menu) => menu.showPopover());
+  const { x, y, width, height } = await page.locator(".menu-languages").boundingBox();
+  expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
+  expect(x + width).toBeLessThanOrEqual(320);
+  expect(y + height).toBeLessThanOrEqual(568);
+});
