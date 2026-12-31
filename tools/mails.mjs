@@ -17,12 +17,21 @@ const pairs = (block) =>
 const TOKENS = pairs(CSS.match(/ {2}:root \{([^}]*)\}/)[1]);
 const ACCENTS = [...CSS.matchAll(/^ {2}\[data-accent="(\w+)"\] \{([^}]*)\}/gm)].map(([, cloud, block]) => [cloud, pairs(block)]);
 
+const mix = (from, to, share) =>
+  `#${[1, 3, 5].map((i) => Math.round(parseInt(from.slice(i, i + 2), 16) * (1 - share) + parseInt(to.slice(i, i + 2), 16) * share).toString(16).padStart(2, "0")).join("")}`;
+
+// The sky fades into the page in three bands, `[height, share of the page]`: the mist, for a reader without its image.
+const BANDS = [[8, 0.3], [6, 0.6], [4, 0.85]];
+const MIST = 36;
+
 const palette = (accent) => {
   const token = { ...TOKENS, ...accent };
+  const sky = token.accent.light;
+  const bands = BANDS.map(([, share], index) => [`mist-${index + 1}`, { light: mix(sky, token.ground.light, share), dark: mix(sky, token.ground.dark, share) }]);
   // White text and the sky keep the same colour in the dark theme, like a logo: no `dark`.
   return {
     text: { ink: token.ink, muted: token["ink-muted"], link: token.link, danger: token.danger, white: { light: "#ffffff" } },
-    ground: { ground: token.ground, panel: token["ground-muted"], neutral: token.line, danger: token["danger-bg"], accent: token.accent, sky: { light: token.accent.light } },
+    ground: { ground: token.ground, panel: token["ground-muted"], neutral: token.line, danger: token["danger-bg"], accent: token.accent, sky: { light: sky }, ...Object.fromEntries(bands) },
     line: token.line,
   };
 };
@@ -201,15 +210,24 @@ function write(mail, colours) {
   const { subject, preview, title, reason, settings } = typeset(mail);
   const content = stack(mail.content(typed));
   const column = (inside, padding) => table(`<tr><td style="padding:${padding}">\n${inside}\n</td></tr>`, 'align="center" width="560"', "width:100%;max-width:560px;margin:0 auto");
-  const brand = table(`<tr><td width="46" valign="middle"><img src="${SITE}/static/mail/cloud.png" width="36" height="36" alt="" style="display:block;border:0"></td><td valign="middle" ${paint({ text: "white" }, "font-size:19px;line-height:36px;font-weight:700")}>Harbor</td></tr>`, "");
+  // A browser draws the frame of a missing image whose width and height are both fixed: one of them stays `auto`.
+  // The old Outlook reads the attributes, and `mso-padding-alt` on a cell instead of the margin of an image.
+  const brand = table(`<tr><td valign="middle" style="mso-padding-alt:0 10px 0 0"><img src="${SITE}/static/mail/cloud.png" width="36" alt="" style="display:block;width:auto;height:36px;margin-right:10px;border:0"></td><td valign="middle" ${paint({ text: "white" }, "font-size:19px;line-height:36px;font-weight:700")}>Harbor</td></tr>`, "");
+  const filler = (height) => `font-size:0;line-height:${height}px`;
+  const bands = BANDS.map(([height], index) => `<tr><td height="${height}" ${paint({ ground: `mist-${index + 1}` }, filler(height))}>&nbsp;</td></tr>`);
+  const rest = MIST - BANDS.reduce((sum, [height]) => sum + height, 0);
+  const mist = table([...bands, `<tr><td height="${rest}" style="${filler(rest)}">&nbsp;</td></tr>`].join("\n"));
   const footer = `${escape(reason)}${settings ? ` ${add.link(settings, `${SITE}/settings`)}` : ""}<br>\nHarbor, example.org`;
   const body = table(
     `<!-- Sky -->
 <tr><td ${paint({ ground: "sky" })}>
 ${column(`${brand}\n<h1 ${paint({ text: "white" }, "margin:24px 0 0;font-size:26px;line-height:33px;font-weight:600;letter-spacing:-0.3px")}>${escape(title)}</h1>`, "20px 24px 14px")}
 </td></tr>
-<!-- Mist. The old Outlook would size it from its file, and widen the whole mail. -->
-<!--[if !mso]><!--><tr><td ${paint({ ground: "ground" }, "font-size:0;line-height:0")}><img src="${SITE}/static/mail/mist.png" width="100%" height="36" alt="" style="display:block;width:100%;height:36px;border:0"></td></tr><!--<![endif]-->
+<!-- Mist: an image that takes no height, over three bands for a reader without images. The old Outlook gets the bands: it would size the image from its file, and widen the whole mail. -->
+<tr><td ${paint({ ground: "ground" })}>
+<!--[if !mso]><!--><div style="max-height:0;font-size:0;line-height:0"><img src="${SITE}/static/mail/mist.png" width="100%" height="${MIST}" alt="" style="display:block;width:auto;min-width:100%;max-width:100%;height:${MIST}px;border:0"></div><!--<![endif]-->
+${mist}
+</td></tr>
 <tr><td ${paint({ ground: "ground" })}>
 ${column(content.html, "16px 24px 0")}
 </td></tr>
