@@ -5,7 +5,7 @@ Say where one is in a task over several screens, and what is left.
 <!-- Also called: stepper wizard progress tracker multi-step form -->
 
 - **Use it** when a step depends on the one before: connect an application, then test it.
-- **Use something else** when the answers do not depend on each other, even if there are many: a [form with sections](form.md#long-form).
+- **Use something else** when the answers do not depend on each other, even if there are many: a [form with sections](form.md#long-form). For two steps, a sentence is enough: see [two steps](#two-steps).
 
 ## Example
 
@@ -135,6 +135,17 @@ The place of the steps follows the menu of the [page layout](page.md), without a
 </nav>
 ```
 
+## Two steps
+
+Without the component: a sentence under the title says it all. The `<title>` of the page starts with the same words, "Step 1 of 2: Your name".
+
+```html
+<h1>Create your account</h1>
+<p class="muted">Step 1 of 2: your name</p>
+```
+
+The rules ETP-05 to ETP-08 still apply.
+
 ## Contract
 
 | Element, class or attribute | Role |
@@ -152,7 +163,7 @@ The place of the steps follows the menu of the [page layout](page.md), without a
 | Rule | | Check |
 |---|---|---|
 | **ETP-01** | Steps only if one depends on the other. Otherwise, a single form with sections. | review |
-| **ETP-02** | Three to five steps, each named in one to three words. Beyond that, shorten the task. | `check.py`, review |
+| **ETP-02** | Three to five steps, each named in one to three words. With two, a [sentence](#two-steps); beyond five, shorten the task. | `check.py`, review |
 | **ETP-03** | Only one step carries `aria-current`, and one sees which in both themes and in high contrast. | `check.py`, test |
 | **ETP-04** | A step to come is never a link. | `check.py`, review |
 | **ETP-05** | The `<h1>` names the task and does not change. An `<h2>` says what the step asks for: on a phone, nothing else names it. | review |

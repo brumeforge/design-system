@@ -139,7 +139,7 @@ The body follows the [page layout](docs/page.md). What goes in \`<main>\`, in th
 | Screen | Order in \`<main>\` | Pages to read |
 |---|---|---|
 | List | \`page-head\` with the title and the main action, \`filters\`, \`results\`, \`table\`, then a \`dialog\` if an action needs one | [Page layout](docs/page.md), [filters](docs/filters.md), [table](docs/table.md), [menu](docs/menu.md), [dialog](docs/dialog.md), [badge](docs/badge.md) |
-| One record | \`back\`, \`page-head\` with the name and its actions, \`facts\`, then the related lists | [Back link](docs/back.md), [facts](docs/facts.md), [rows](docs/rows.md), [timeline](docs/timeline.md) |
+| One record | \`back\`, \`page-head\` with the name and its actions, \`facts\`, then the related lists. When the facts are only looked up, they go in the side column of a \`split\` | [Back link](docs/back.md), [facts](docs/facts.md), [side column](docs/split.md), [rows](docs/rows.md), [timeline](docs/timeline.md) |
 | Form | \`page-head\` with the title, then \`form\`: \`errors\` first when it was refused, the fields, \`actions\` | [Form](docs/form.md), [field](docs/field.md), [checkbox and radio](docs/check.md), [error summary](docs/errors.md) |
 | Settings | \`page-head\`, then a \`form-section\` for each subject | [Form](docs/form.md), [switch](docs/switch.md), [split layout](docs/split.md) |
 | Dashboard | \`page-head\`, \`figures\`, then the \`board\` | [Dashboard](docs/board.md), [key figures](docs/figures.md), [chart](docs/chart.md) |
