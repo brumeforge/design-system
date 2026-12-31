@@ -14,6 +14,9 @@ npm run site     # builds the documentation in _site/
 npm run build    # after a change of card, icon, colour or dependency: refreshes brume/docs, icons.svg, fonts, licences and mails
 npm test         # builds the site, serves it, runs Playwright in Chromium, Firefox and WebKit
 
+# After a change of look: the screens of README.md, in both themes. Look at them before committing.
+npm run site && PORT=8931 node tools/readme.mjs
+
 # One file, one browser, one test
 PORT=8931 npx playwright test tests/btn.spec.js --project=chromium -g "part of the test name"
 
@@ -113,7 +116,7 @@ The site is the first user of Brume. If a page cannot be built with Brume, Brume
   this rule and on its way out: never add a line to it.
 - **Its own rules apply to it.** The site follows the numbered rules of the cards it publishes: page layout, menu,
   heading order, waiting states.
-- **English only**: pages, cards, examples, search. Issues and pull requests stay in French.
+- **English only**: `README.md`, pages, cards, examples, search. Issues and pull requests stay in French.
 - **Two levels of navigation.** The bar holds the four sections: Getting started, Foundations, Components, Templates. The
   menu on the left holds the pages of the section, under titles, each with its icon. A section with two entries is not
   finished.
