@@ -387,7 +387,7 @@ A row that has nothing more to show has no arrow: its name stays in line with th
 </form>
 ```
 
-**With rows that open, and details loaded on opening.** Three states, written in the row of the details: the wait, the failure, nothing to show. The HTML that loads the details is [below](#without-javascript-with-htmx).
+**With rows that open, and details loaded on opening.** Three states, written in the row of the details: the wait, the failure, nothing to show. The HTML that loads the details is given [with htmx](#without-javascript-with-htmx).
 
 ```html demo
 <div class="table">

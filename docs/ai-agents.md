@@ -10,6 +10,7 @@ The folder that you copy holds a guide for agents, and the page of every compone
 |---|---|
 | `static/brume/AGENTS.md` | The rules, and which component for which need |
 | `static/brume/docs/btn.md` | One page for each component: HTML, contract, rules |
+| `static/brume/docs/btn-variants.md` | The variants of a component that has many. Its page says what they are, so that an agent opens this file only when it needs one |
 
 Point the instructions of your project, `AGENTS.md` or `CLAUDE.md`, to it:
 

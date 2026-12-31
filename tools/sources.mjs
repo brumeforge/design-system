@@ -25,6 +25,14 @@ export const FAMILIES = Object.fromEntries(
 
 // Links and code marks out: these words go into attributes and lists.
 export const plain = (markdown) => markdown.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*]/g, "");
+// The anchor of a title.
+export const slug = (text) =>
+  text
+    .toLowerCase()
+    .replace(/<[^>]+>|[^\p{L}\p{N}\s-]/gu, "")
+    .trim()
+    .replace(/\s+/g, "-");
+
 export const about = (source) => {
   const [title, lead] = read(source).split("\n\n");
   return { title: title.replace(/^# /, ""), lead: plain(lead) };

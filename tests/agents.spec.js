@@ -85,15 +85,25 @@ test("credits every media of the examples and of the templates", () => {
   }
 });
 
+const CARDS = readdirSync(join(ROOT, "docs/components")).filter((file) => file !== "README.md");
+const KIT = readdirSync(join(ROOT, "brume/docs"));
+const slug = (title) => title.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s+/g, "-");
+
 test("gives applications the guide and every card, with links that work offline", () => {
-  const cards = readdirSync(join(ROOT, "docs/components")).filter((file) => file !== "README.md");
-  expect(readdirSync(join(ROOT, "brume/docs")).sort()).toEqual(cards.sort());
+  expect(CARDS.filter((file) => !KIT.includes(file))).toEqual([]);
   const guide = read("brume/AGENTS.md");
-  expect(cards.filter((file) => !guide.includes(`](docs/${file})`))).toEqual([]);
-  const files = ["AGENTS.md", ...cards.map((file) => `docs/${file}`)];
+  expect(CARDS.filter((file) => !guide.includes(`](docs/${file})`))).toEqual([]);
+  const files = ["AGENTS.md", ...KIT.map((file) => `docs/${file}`)];
   const broken = files.flatMap((file) =>
     links(read(`brume/${file}`))
-      .filter((href) => !/^(https:|#)/.test(href) && !existsSync(join(ROOT, "brume", posix.dirname(file), href.split("#")[0])))
+      .filter((href) => {
+        if (/^https:/.test(href)) return false;
+        const [path, anchor] = href.split("#");
+        const target = path ? posix.join(posix.dirname(file), path) : file;
+        if (!files.includes(target)) return true;
+        const titles = [...outsideCode(read(`brume/${target}`)).matchAll(/^#+ (.*)$/gm)].map(([, title]) => slug(title));
+        return Boolean(anchor) && !titles.includes(anchor);
+      })
       .map((href) => `${file}: ${href}`),
   );
   expect(broken).toEqual([]);
@@ -102,4 +112,42 @@ test("gives applications the guide and every card, with links that work offline"
   const accents = [...read("brume/brume.css").matchAll(/\[data-accent="(\w+)"\]/g)].map(([, name]) => name);
   expect(accents.length).toBeGreaterThan(10);
   expect(accents.filter((name) => !guide.includes(`\`${name}\``))).toEqual([]);
+});
+
+test("keeps the example, the contract and the rules of a component together, and its variants within reach", () => {
+  const others = KIT.filter((file) => !CARDS.includes(file));
+  expect(others.length).toBeGreaterThan(10);
+  const reached = new Set();
+  for (const card of CARDS) {
+    // A title, a rule or a line of an example: whatever is not a link reads the same in both.
+    const lines = (text) => text.split("\n").filter((line) => line && !/\]\(|(src|href|poster)="|^```|^<!--|\{\{/.test(line));
+    const source = read(`docs/components/${card}`);
+    const page = read(`brume/docs/${card}`);
+    const [, list = ""] = page.match(/^## More examples$([^]*?)^## /m) ?? [];
+    const more = [...new Set(links(list).map((href) => href.split("#")[0]))];
+    for (const file of more) reached.add(file);
+    const whole = [page, ...more.map((file) => read(`brume/docs/${file}`))].join("\n").split("\n");
+    expect(lines(source).filter((line) => !whole.includes(line)), card).toEqual([]);
+    if (!more.length) continue;
+    expect(page, card).toMatch(/^## Contract$/m);
+    expect(page.indexOf("```html"), card).toBeLessThan(page.indexOf("## More examples"));
+    const rules = (text) => [...text.matchAll(/^\| \*\*([A-Z]{3}-\d{2})\*\*/gm)].map(([, number]) => number);
+    expect(rules(page), card).toEqual(rules(source));
+  }
+  expect([...reached].sort()).toEqual(others.sort());
+});
+
+test("gives each menu of the page layout in a file of its own", () => {
+  for (const [file, body] of [["page.md", "page-top"], ["page-side.md", "page-side"], ["page-section.md", "page-top"]]) {
+    const layouts = [...read(`brume/docs/${file}`).matchAll(/^<body class="([^"]+)"/gm)].map(([, name]) => name);
+    expect(layouts, file).toEqual([body]);
+  }
+  expect(read("brume/docs/page-section.md")).toContain('class="page-section');
+});
+
+test("lists for agents the file of every whole screen", () => {
+  const [, table] = read("brume/AGENTS.md").match(/^## Templates$([^]*?)^## /m);
+  const listed = [...table.matchAll(/`([\w-]+\/[\w-]+\.html)`/g)].map(([, file]) => file);
+  const files = readdirSync(join(ROOT, "templates"), { recursive: true }).filter((file) => file.endsWith(".html"));
+  expect(listed.sort()).toEqual(files.sort());
 });

@@ -7,7 +7,7 @@ import { front, FRONT } from "./front.mjs";
 import { escape, highlight } from "./highlight.mjs";
 import { inlineSprite, sprite, tabler } from "./icons.mjs";
 import { minify } from "./minify.mjs";
-import { about, alsoCalled, capital, CARDS, classesOf, content, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE } from "./sources.mjs";
+import { about, alsoCalled, capital, CARDS, classesOf, content, FAMILIES as CARDS_BY_FAMILY, INVENTORY, markdown, plain, read, REPOSITORY, ROOT, SITE, slug } from "./sources.mjs";
 
 const OUT = join(ROOT, "_site");
 
@@ -188,13 +188,6 @@ PAGES[TEMPLATES] = "docs/templates/index.html";
 const HOME = "tools/front.mjs";
 PAGES[HOME] = "index.html";
 for (const card of CARDS) if (!PAGES[card]) throw new Error(`${card} is in no family of ${INVENTORY}`);
-
-const slug = (text) =>
-  text
-    .toLowerCase()
-    .replace(/<[^>]+>|[^\p{L}\p{N}\s-]/gu, "")
-    .trim()
-    .replace(/\s+/g, "-");
 
 // Links to files that the site does not carry lead to the repository.
 function resolve(href, source) {
