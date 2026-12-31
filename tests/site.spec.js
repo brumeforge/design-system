@@ -158,6 +158,37 @@ test("no page uses an id twice", async ({ page }) => {
   expect(twice).toEqual({});
 });
 
+// The live examples are in the page too: a whole screen, with its own main title, gets a page apart.
+test("every page has a single main title", async ({ page }) => {
+  const others = {};
+  for (const path of PAGES) {
+    const html = await (await page.request.get(`/_site/${path}`)).text();
+    const titles = await page.evaluate(
+      (html) =>
+        [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("h1")]
+          .filter((title) => !title.closest('[aria-hidden="true"]'))
+          .map((title) => title.textContent),
+      html,
+    );
+    if (titles.length !== 1) others[path] = titles;
+  }
+  expect(others).toEqual({});
+});
+
+test("the type scale names each style, shows it as it says, and adds no title to the page", async ({ page }) => {
+  await page.goto("/_site/docs/typography.html");
+  const scale = page.getByRole("table", { name: "Type scale" });
+  await expect(scale.getByRole("rowheader")).toHaveText(["<h1>", "<h2>", "<h3>", "<body>", "<small>", "<code>"]);
+  await expect(scale.getByRole("heading")).toHaveCount(0);
+  const rows = await scale.locator("tbody tr").evaluateAll((all) =>
+    all.map(({ cells: [, sample, size, weight] }) => {
+      const style = getComputedStyle(sample.firstElementChild ?? sample);
+      return { said: [size.textContent, weight.textContent], shown: [`${parseFloat(style.fontSize)}/${parseFloat(style.lineHeight)}`, style.fontWeight] };
+    }),
+  );
+  for (const { said, shown } of rows) expect(shown).toEqual(said);
+});
+
 test("every class of the components is in an example", () => {
   const read = (path) => readFileSync(join(import.meta.dirname, "..", path), "utf8");
   const [, components] = read("brume/brume.css").replace(/\/\*[^]*?\*\//g, "").split("@layer brume.components {");
