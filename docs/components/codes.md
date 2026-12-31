@@ -4,7 +4,7 @@ Show codes to store in a safe place, and copy them at once.
 
 <!-- Also called: backup recovery codes api key token secret -->
 
-- **Use it** for recovery codes, an API key, a secret that is shown only once.
+- **Use it** for recovery codes, an API key, the key to type in an authenticator, a secret that is shown only once.
 - **Use something else** for a value that can be read again at any time ([code in the text](text.md#code-and-keys)).
 
 ## Example

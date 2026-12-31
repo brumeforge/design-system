@@ -5,7 +5,7 @@ Show code and copy it at once, alone or under its result.
 <!-- Also called: code block pre example copy clipboard -->
 
 - **Use it** in documentation or a help page: an example and its code, a command to run, a file to copy.
-- **Use something else** for a word or a value ([code in the text](text.md#code-and-keys)), in a [long text](prose.md) from Markdown (a plain `<pre>`), or for a secret shown only once ([codes to keep](codes.md)).
+- **Use something else** for a word or a value ([code in the text](text.md#code-and-keys)), in a [long text](prose.md) from Markdown (a plain `<pre>`), or for a key or a secret to keep or to type ([codes to keep](codes.md)).
 
 ## Example
 
