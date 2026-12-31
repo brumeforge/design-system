@@ -96,6 +96,7 @@ code        .input-code                                 needs  &[autocomplete=on
 code        .input-code[type=number]                    never
 codes       .codes                                      needs  li > code
 codes       [data-copy]                                 needs  &[data-copied]
+codes       [data-download]                             needs  &[data-filename]
 copy-value  .copy-value                                 needs  > [data-copy][data-copied] > .icon
 copy-value  .copy-value                                 needs  > [data-copy] + [role=status]
 VAL-03      .copy-value                                 needs  > .input[readonly]
@@ -348,7 +349,7 @@ uptime      .uptime ol > li                             needs  &[data-state]
 # What holds the id of other elements, in the first attribute. An application can have its own `data-views`.
 LINKS = (
     "[aria-controls] [aria-describedby] [aria-labelledby] [commandfor] [for] [form] [list] [popovertarget]"
-    " [data-copy][data-copied] .filters[data-filters] .gallery[data-viewer] .image[data-viewer] .segmented[data-views]"
+    " [data-copy][data-copied] [data-download][data-filename] .filters[data-filters] .gallery[data-viewer] .image[data-viewer] .segmented[data-views]"
 ).split()
 # An end tag that HTML lets one leave out: what a new element closes, and where to stop looking for it.
 ROW = "tr td th"

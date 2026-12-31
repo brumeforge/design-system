@@ -61,7 +61,7 @@
     <div class="form">
       <header>
         <h1>Your new backup codes</h1>
-        <p class="muted">The old ones no longer work. These are shown once: copy them somewhere safe.</p>
+        <p class="muted">The old ones no longer work. These are shown once: keep them somewhere safe.</p>
       </header>
       <section class="form-section" aria-labelledby="codes">
         <header>
@@ -87,6 +87,12 @@
               Copy codes
             </button>
             <p class="visually-hidden" role="status"></p>
+            <button class="btn" type="button" data-download="backup-codes" data-filename="trestle-backup-codes.txt">
+              <svg class="icon" aria-hidden="true"><use href="/static/brume/icons.svg#download"/></svg>
+              Download codes
+            </button>
+          </div>
+          <div class="actions">
             <a class="btn btn-primary" href="security.html">I have saved these codes</a>
           </div>
         </div>
