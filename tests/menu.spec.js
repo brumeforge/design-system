@@ -214,3 +214,49 @@ for (const colorScheme of ["light", "dark"]) {
     }
   });
 }
+
+test.describe("the menu of languages", () => {
+  const change = (page) => page.getByRole("button", { name: "Language: English" });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("opens on the current language, and Escape gives the focus back", async ({ page }) => {
+      await change(page).press("Enter");
+      await expect(page.getByRole("link", { name: "English" })).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(change(page)).toBeFocused();
+    });
+  });
+
+  test("goes to the page in the language chosen, and closes", async ({ page }) => {
+    await change(page).press("Enter");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#example$/);
+    await expect(opened(page)).toHaveCount(0);
+  });
+
+  test("sends the language to the server when the choice is a form", async ({ page }) => {
+    await page.locator("#languages").evaluate((menu) => {
+      menu.innerHTML = '<form><ul><li><button type="submit" name="language" value="fr" lang="fr">Français</button></li></ul></form>';
+    });
+    await change(page).click();
+    await page.getByRole("button", { name: "Français" }).click();
+    await expect(page).toHaveURL(/\?language=fr$/);
+  });
+
+  test("marks the current language, and lines up all the names", async ({ page }) => {
+    await change(page).click();
+    const [marks, edges] = await opened(page).locator("a").evaluateAll((links) => [
+      links.map((link) => getComputedStyle(link, "::before").borderBottomStyle),
+      links.map((link) => {
+        const name = document.createRange();
+        name.selectNodeContents(link);
+        return name.getBoundingClientRect().left;
+      }),
+    ]);
+    expect(marks).toEqual(["none", "solid", "none"]);
+    expect(new Set(edges).size).toBe(1);
+  });
+});
