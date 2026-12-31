@@ -8,14 +8,14 @@ One typeface for the interface, Geist, and JetBrains Mono for what is copied or 
 <div class="table table-plain">
   <table>
     <caption class="visually-hidden">Type scale</caption>
-    <thead><tr><th scope="col">Sample</th><th scope="col">Size and line</th><th scope="col">Weight</th></tr></thead>
+    <thead><tr><th scope="col">Element</th><th scope="col">Sample</th><th scope="col">Size and line</th><th scope="col">Weight</th></tr></thead>
     <tbody>
-      <tr><td><h1>Page title</h1></td><td>24/32</td><td>600</td></tr>
-      <tr><td><h2>Section title</h2></td><td>18/26</td><td>600</td></tr>
-      <tr><td><h3>Block title</h3></td><td>14/20</td><td>600</td></tr>
-      <tr><td>Interface text</td><td>14/20</td><td>400</td></tr>
-      <tr><td><small>Secondary line</small></td><td>13/18</td><td>400</td></tr>
-      <tr><td><code>203.0.113.77</code></td><td>13/20</td><td>400</td></tr>
+      <tr><th scope="row"><code>&lt;h1&gt;</code></th><td><h1 aria-hidden="true">Page title</h1></td><td data-label="Size:">24/32</td><td data-label="Weight:">600</td></tr>
+      <tr><th scope="row"><code>&lt;h2&gt;</code></th><td><h2 aria-hidden="true">Section title</h2></td><td data-label="Size:">18/26</td><td data-label="Weight:">600</td></tr>
+      <tr><th scope="row"><code>&lt;h3&gt;</code></th><td><h3 aria-hidden="true">Block title</h3></td><td data-label="Size:">14/20</td><td data-label="Weight:">600</td></tr>
+      <tr><th scope="row"><code>&lt;body&gt;</code></th><td>Interface text</td><td data-label="Size:">14/20</td><td data-label="Weight:">400</td></tr>
+      <tr><th scope="row"><code>&lt;small&gt;</code></th><td><small>Secondary line</small></td><td data-label="Size:">13/18</td><td data-label="Weight:">400</td></tr>
+      <tr><th scope="row"><code>&lt;code&gt;</code></th><td><code>203.0.113.77</code></td><td data-label="Size:">13/20</td><td data-label="Weight:">400</td></tr>
     </tbody>
   </table>
 </div>
