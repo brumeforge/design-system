@@ -133,6 +133,124 @@ test("a stored file is kept or removed with the form", async ({ page }) => {
   expect(await sent(files)).toEqual(["a.pdf"]);
 });
 
+test.describe("a single file, with one already stored", () => {
+  const cross = (files, name) => files.getByRole("button", { name: `Remove ${name}`, exact: true });
+  const shown = (files) => files.locator("li:visible strong").allTextContents();
+  // What the form would send: the stored files to keep, then the new one.
+  const leaving = (files) =>
+    files.evaluate((zone) => {
+      const form = document.createElement("form");
+      zone.replaceWith(form);
+      form.append(zone);
+      const data = new FormData(form);
+      form.replaceWith(zone);
+      return [...data.getAll("kept_ids"), ...data.getAll("bank").map(({ name }) => name)].filter(Boolean);
+    });
+  let files;
+
+  test.beforeEach(async ({ page }) => {
+    files = zone(page, "Bank details");
+    const stored = await rows(page.locator(".file", { has: page.locator("#kept") })).nth(1).evaluate((row) => row.outerHTML);
+    await files.locator("ul").evaluate((list, stored) => (list.innerHTML = stored), stored);
+  });
+
+  for (const [what, refused, reason] of [
+    ["of a wrong format", file("visit.mov"), "Will not be sent: not a PDF"],
+    ["too heavy", file("scan.pdf", 2_000_001), "Will not be sent: over 2 MB"],
+  ])
+    test(`stays when the new one is ${what}`, async () => {
+      await input(files).setInputFiles(refused);
+      expect(await shown(files)).toEqual(["Port Hotel invoice.pdf", refused.name]);
+      await expect(rows(files).nth(1).locator(".error")).toHaveText(reason);
+      expect(await leaving(files)).toEqual(["13"]);
+      await expect(count(files)).toHaveText(`1 file, 1.2\u00a0MB. ${refused.name}: ${reason}`);
+
+      await cross(files, refused.name).press("Enter");
+      await expect(cross(files, "Port Hotel invoice.pdf")).toBeFocused();
+      expect(await shown(files)).toEqual(["Port Hotel invoice.pdf"]);
+      expect(await leaving(files)).toEqual(["13"]);
+    });
+
+  test("gives its place to an accepted one, and comes back when that one is removed", async () => {
+    for (const name of ["old.pdf", "new.pdf"]) {
+      await input(files).setInputFiles(file(name, 100_000));
+      expect(await shown(files)).toEqual([name]);
+      expect(await leaving(files)).toEqual([name]);
+      await expect(count(files)).toHaveText(/^1 file, 100\sKB$/);
+    }
+    await cross(files, "new.pdf").press("Enter");
+    await expect(cross(files, "Port Hotel invoice.pdf")).toBeFocused();
+    expect(await shown(files)).toEqual(["Port Hotel invoice.pdf"]);
+    expect(await leaving(files)).toEqual(["13"]);
+    await expect(count(files)).toHaveText(/^1 file, 1\.2\sMB$/);
+  });
+
+  test("comes back beside a refusal when the accepted one is removed", async () => {
+    await input(files).setInputFiles(file("new.pdf"));
+    await input(files).setInputFiles(file("visit.mov"));
+    expect(await shown(files)).toEqual(["new.pdf", "visit.mov"]);
+    expect(await leaving(files)).toEqual(["new.pdf"]);
+    await cross(files, "new.pdf").press("Enter");
+    await expect(cross(files, "visit.mov")).toBeFocused();
+    expect(await shown(files)).toEqual(["Port Hotel invoice.pdf", "visit.mov"]);
+    expect(await leaving(files)).toEqual(["13"]);
+  });
+
+  test("does not come back once removed with its own cross", async () => {
+    await cross(files, "Port Hotel invoice.pdf").press("Enter");
+    await expect(input(files)).toBeFocused();
+    await input(files).setInputFiles(file("new.pdf"));
+    await cross(files, "new.pdf").press("Enter");
+    await expect(rows(files)).toHaveCount(0);
+    expect(await leaving(files)).toEqual([]);
+  });
+
+  test("comes back with the form as it was", async ({ page }) => {
+    await files.evaluate((zone) => {
+      const form = document.createElement("form");
+      zone.closest(".field").replaceWith(form);
+      form.append(zone);
+    });
+    const own = page.locator("form .file");
+    await input(own).setInputFiles(file("new.pdf"));
+    expect(await shown(own)).toEqual(["new.pdf"]);
+    await page.evaluate(() => document.querySelector("form:has(.file)").reset());
+    await expect(cross(own, "Port Hotel invoice.pdf")).toBeVisible();
+    expect(await shown(own)).toEqual(["Port Hotel invoice.pdf"]);
+    expect(await leaving(own)).toEqual(["13"]);
+  });
+
+  test("gives its place to the file that the browser fills in after a return", async () => {
+    await input(files).evaluate((input) => {
+      const transfer = new DataTransfer();
+      transfer.items.add(new File(["1"], "new.pdf"));
+      input.files = transfer.files;
+      dispatchEvent(new Event("pageshow"));
+    });
+    expect(await shown(files)).toEqual(["new.pdf"]);
+    expect(await leaving(files)).toEqual(["new.pdf"]);
+  });
+});
+
+test("a refused file leaves alone the good one chosen before, and goes with the next choice", async ({ page }) => {
+  const files = zone(page, "Bank details");
+  await input(files).setInputFiles(file("good.pdf"));
+  for (const name of ["visit.mov", "notes.txt"]) {
+    await input(files).setInputFiles(file(name));
+    await expect(rows(files)).toHaveCount(2);
+    await expect(rows(files).nth(1)).toContainText(name);
+    expect(await sent(files)).toEqual(["good.pdf"]);
+    await expect(count(files)).toHaveText(/^1 file, 2\sKB\. /);
+  }
+  await input(files).setInputFiles(file("better.pdf"));
+  await expect(rows(files)).toHaveCount(1);
+  expect(await sent(files)).toEqual(["better.pdf"]);
+
+  await files.getByRole("button", { name: "Remove better.pdf" }).click();
+  await input(files).setInputFiles(file("visit.mov"));
+  await expect(count(files)).toHaveText(/^No file to send/);
+});
+
 test("the list empties with the form", async ({ page }) => {
   const files = zone(page);
   await files.evaluate((zone) => {
@@ -360,6 +478,46 @@ test.describe("sent with htmx", () => {
     await expect(rows(files)).toHaveCount(1);
     await expect(rows(files)).toContainText("added on December 14");
     expect(await sent(files)).toEqual([]);
+  });
+
+  test.describe("a single file, with one already stored", () => {
+    const cross = (files) => files.getByRole("button", { name: "Remove new.pdf" });
+    let files;
+    let blank;
+
+    test.beforeEach(async ({ page }) => {
+      files = zone(page);
+      const stored = await page.locator(".file", { has: page.locator("#kept") }).locator("li").nth(1).evaluate((row) => row.outerHTML);
+      blank = await form(page).evaluate((form, stored) => {
+        form.querySelector('[type="file"]').multiple = false;
+        form.querySelector(".file > ul").innerHTML = stored;
+        return form.outerHTML;
+      }, stored);
+      await input(files).setInputFiles(file("new.pdf"));
+    });
+
+    test("the new one still replaces it when the form comes back with errors, and can be removed", async ({ page }) => {
+      answer = (route) =>
+        route.fulfill({ status: 422, contentType: "text/html", body: blank.replace('id="receipts"', 'id="receipts" aria-invalid="true"') });
+      await send(page).click();
+      await expect(input(files)).toHaveAttribute("aria-invalid", "true");
+      await expect(rows(files).filter({ visible: true })).toHaveText(/new\.pdf/);
+      expect(await sent(files)).toEqual(["new.pdf"]);
+      await expect(files.locator('[name="kept_ids"]')).toBeDisabled();
+
+      await cross(files).click();
+      await expect(rows(files).filter({ visible: true })).toHaveText(/Port Hotel invoice\.pdf/);
+      await expect(files.locator('[name="kept_ids"]')).toBeEnabled();
+    });
+
+    test("it does not come back once the new one has arrived", async ({ page }) => {
+      answer = (route) => route.fulfill({ status: 204 });
+      await send(page).click();
+      await expect(rows(files)).toHaveCount(0);
+      await input(files).setInputFiles(file("new.pdf"));
+      await cross(files).click();
+      await expect(rows(files)).toHaveCount(0);
+    });
   });
 
   test("a long sending outlives the time limit of htmx", async ({ page }) => {
